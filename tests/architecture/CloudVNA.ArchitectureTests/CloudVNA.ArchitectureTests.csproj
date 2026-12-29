@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>CloudVNA.ArchitectureTests</AssemblyName>
+    <RootNamespace>CloudVNA.ArchitectureTests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\src\modules\Tenancy\CloudVNA.Modules.Tenancy.Domain\CloudVNA.Modules.Tenancy.Domain.csproj" />
+    <ProjectReference Include="..\..\..\src\modules\Identity\CloudVNA.Modules.Identity.Domain\CloudVNA.Modules.Identity.Domain.csproj" />
+    <ProjectReference Include="..\..\..\src\modules\Gateways\CloudVNA.Modules.Gateways.Domain\CloudVNA.Modules.Gateways.Domain.csproj" />
+    <ProjectReference Include="..\..\..\src\modules\Storage\CloudVNA.Modules.Storage.Domain\CloudVNA.Modules.Storage.Domain.csproj" />
+    <ProjectReference Include="..\..\..\src\modules\Ingestion\CloudVNA.Modules.Ingestion.Domain\CloudVNA.Modules.Ingestion.Domain.csproj" />
+    <ProjectReference Include="..\..\..\src\modules\DicomMetadata\CloudVNA.Modules.DicomMetadata.Domain\CloudVNA.Modules.DicomMetadata.Domain.csproj" />
+    <ProjectReference Include="..\..\..\src\modules\StorageCommitment\CloudVNA.Modules.StorageCommitment.Domain\CloudVNA.Modules.StorageCommitment.Domain.csproj" />
+    <ProjectReference Include="..\..\..\src\modules\Manifest\CloudVNA.Modules.Manifest.Domain\CloudVNA.Modules.Manifest.Domain.csproj" />
+    <ProjectReference Include="..\..\..\src\modules\DicomWeb\CloudVNA.Modules.DicomWeb.Domain\CloudVNA.Modules.DicomWeb.Domain.csproj" />
+    <ProjectReference Include="..\..\..\src\modules\DicomQueryRetrieve\CloudVNA.Modules.DicomQueryRetrieve.Domain\CloudVNA.Modules.DicomQueryRetrieve.Domain.csproj" />
+    <ProjectReference Include="..\..\..\src\modules\ResearchExport\CloudVNA.Modules.ResearchExport.Domain\CloudVNA.Modules.ResearchExport.Domain.csproj" />
+    <ProjectReference Include="..\..\..\src\modules\Lifecycle\CloudVNA.Modules.Lifecycle.Domain\CloudVNA.Modules.Lifecycle.Domain.csproj" />
+    <ProjectReference Include="..\..\..\src\modules\Audit\CloudVNA.Modules.Audit.Domain\CloudVNA.Modules.Audit.Domain.csproj" />
+    <ProjectReference Include="..\..\..\src\modules\BuildingBlocks\CloudVNA.Modules.BuildingBlocks.Domain\CloudVNA.Modules.BuildingBlocks.Domain.csproj" />
+  </ItemGroup>
+</Project>

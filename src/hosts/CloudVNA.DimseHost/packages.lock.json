@@ -1,6 +1,42 @@
 {
   "version": 2,
   "dependencies": {
-    "net10.0": {}
+    "net10.0": {
+      "cloudvna.modules.buildingblocks.domain": {
+        "type": "Project"
+      },
+      "cloudvna.modules.dicomqueryretrieve.application": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.DicomQueryRetrieve.Contracts": "[1.0.0, )",
+          "CloudVNA.Modules.DicomQueryRetrieve.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.dicomqueryretrieve.contracts": {
+        "type": "Project"
+      },
+      "cloudvna.modules.dicomqueryretrieve.domain": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.BuildingBlocks.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.storagecommitment.application": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.StorageCommitment.Contracts": "[1.0.0, )",
+          "CloudVNA.Modules.StorageCommitment.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.storagecommitment.contracts": {
+        "type": "Project"
+      },
+      "cloudvna.modules.storagecommitment.domain": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.BuildingBlocks.Domain": "[1.0.0, )"
+        }
+      }
+    }
   }
 }

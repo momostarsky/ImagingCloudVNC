@@ -19,3 +19,6 @@ TestResults/
 Thumbs.db
 *.swp
 *~
+
+# 里程碑证据目录中的原始测试报告需随证据入库
+!docs/verification/artifacts/*/test-results/*.trx

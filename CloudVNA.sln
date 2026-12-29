@@ -159,6 +159,12 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CloudVNA.Modules.BuildingBl
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CloudVNA.Modules.BuildingBlocks.Infrastructure", "src\modules\BuildingBlocks\CloudVNA.Modules.BuildingBlocks.Infrastructure\CloudVNA.Modules.BuildingBlocks.Infrastructure.csproj", "{35D3B559-6B9E-47D5-A8E5-82D8D57B8C45}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05-4346-4AA6-1389-037BE0695223}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "architecture", "architecture", "{875CD587-DE2F-08EE-74FB-D6BE4E474EF3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CloudVNA.ArchitectureTests", "tests\architecture\CloudVNA.ArchitectureTests\CloudVNA.ArchitectureTests.csproj", "{DC415D02-FA6E-4647-A1D2-B99EDAE4AB30}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -901,6 +907,18 @@ Global
 		{35D3B559-6B9E-47D5-A8E5-82D8D57B8C45}.Release|x64.Build.0 = Release|Any CPU
 		{35D3B559-6B9E-47D5-A8E5-82D8D57B8C45}.Release|x86.ActiveCfg = Release|Any CPU
 		{35D3B559-6B9E-47D5-A8E5-82D8D57B8C45}.Release|x86.Build.0 = Release|Any CPU
+		{DC415D02-FA6E-4647-A1D2-B99EDAE4AB30}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DC415D02-FA6E-4647-A1D2-B99EDAE4AB30}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DC415D02-FA6E-4647-A1D2-B99EDAE4AB30}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{DC415D02-FA6E-4647-A1D2-B99EDAE4AB30}.Debug|x64.Build.0 = Debug|Any CPU
+		{DC415D02-FA6E-4647-A1D2-B99EDAE4AB30}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{DC415D02-FA6E-4647-A1D2-B99EDAE4AB30}.Debug|x86.Build.0 = Debug|Any CPU
+		{DC415D02-FA6E-4647-A1D2-B99EDAE4AB30}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DC415D02-FA6E-4647-A1D2-B99EDAE4AB30}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DC415D02-FA6E-4647-A1D2-B99EDAE4AB30}.Release|x64.ActiveCfg = Release|Any CPU
+		{DC415D02-FA6E-4647-A1D2-B99EDAE4AB30}.Release|x64.Build.0 = Release|Any CPU
+		{DC415D02-FA6E-4647-A1D2-B99EDAE4AB30}.Release|x86.ActiveCfg = Release|Any CPU
+		{DC415D02-FA6E-4647-A1D2-B99EDAE4AB30}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -983,5 +1001,7 @@ Global
 		{B4F9425E-9793-4014-8732-959A6C5F4F6E} = {13D5A196-6FC1-CF41-FA7A-277F5DA3A5DC}
 		{924199A4-A3C5-4F4C-91C8-6E5128C4F7F5} = {13D5A196-6FC1-CF41-FA7A-277F5DA3A5DC}
 		{35D3B559-6B9E-47D5-A8E5-82D8D57B8C45} = {13D5A196-6FC1-CF41-FA7A-277F5DA3A5DC}
+		{875CD587-DE2F-08EE-74FB-D6BE4E474EF3} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{DC415D02-FA6E-4647-A1D2-B99EDAE4AB30} = {875CD587-DE2F-08EE-74FB-D6BE4E474EF3}
 	EndGlobalSection
 EndGlobal

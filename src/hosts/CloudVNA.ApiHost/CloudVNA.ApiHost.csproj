@@ -1,2 +1,22 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="..\..\modules\Tenancy\CloudVNA.Modules.Tenancy.Application\CloudVNA.Modules.Tenancy.Application.csproj" />
+    <ProjectReference Include="..\..\modules\Tenancy\CloudVNA.Modules.Tenancy.Contracts\CloudVNA.Modules.Tenancy.Contracts.csproj" />
+    <ProjectReference Include="..\..\modules\Identity\CloudVNA.Modules.Identity.Application\CloudVNA.Modules.Identity.Application.csproj" />
+    <ProjectReference Include="..\..\modules\Identity\CloudVNA.Modules.Identity.Contracts\CloudVNA.Modules.Identity.Contracts.csproj" />
+    <ProjectReference Include="..\..\modules\Gateways\CloudVNA.Modules.Gateways.Application\CloudVNA.Modules.Gateways.Application.csproj" />
+    <ProjectReference Include="..\..\modules\Gateways\CloudVNA.Modules.Gateways.Contracts\CloudVNA.Modules.Gateways.Contracts.csproj" />
+    <ProjectReference Include="..\..\modules\Storage\CloudVNA.Modules.Storage.Application\CloudVNA.Modules.Storage.Application.csproj" />
+    <ProjectReference Include="..\..\modules\Storage\CloudVNA.Modules.Storage.Contracts\CloudVNA.Modules.Storage.Contracts.csproj" />
+    <ProjectReference Include="..\..\modules\Manifest\CloudVNA.Modules.Manifest.Application\CloudVNA.Modules.Manifest.Application.csproj" />
+    <ProjectReference Include="..\..\modules\Manifest\CloudVNA.Modules.Manifest.Contracts\CloudVNA.Modules.Manifest.Contracts.csproj" />
+    <ProjectReference Include="..\..\modules\DicomMetadata\CloudVNA.Modules.DicomMetadata.Application\CloudVNA.Modules.DicomMetadata.Application.csproj" />
+    <ProjectReference Include="..\..\modules\DicomMetadata\CloudVNA.Modules.DicomMetadata.Contracts\CloudVNA.Modules.DicomMetadata.Contracts.csproj" />
+    <ProjectReference Include="..\..\modules\ResearchExport\CloudVNA.Modules.ResearchExport.Application\CloudVNA.Modules.ResearchExport.Application.csproj" />
+    <ProjectReference Include="..\..\modules\ResearchExport\CloudVNA.Modules.ResearchExport.Contracts\CloudVNA.Modules.ResearchExport.Contracts.csproj" />
+    <ProjectReference Include="..\..\modules\Lifecycle\CloudVNA.Modules.Lifecycle.Application\CloudVNA.Modules.Lifecycle.Application.csproj" />
+    <ProjectReference Include="..\..\modules\Lifecycle\CloudVNA.Modules.Lifecycle.Contracts\CloudVNA.Modules.Lifecycle.Contracts.csproj" />
+    <ProjectReference Include="..\..\modules\Audit\CloudVNA.Modules.Audit.Application\CloudVNA.Modules.Audit.Application.csproj" />
+    <ProjectReference Include="..\..\modules\Audit\CloudVNA.Modules.Audit.Contracts\CloudVNA.Modules.Audit.Contracts.csproj" />
+  </ItemGroup>
 </Project>

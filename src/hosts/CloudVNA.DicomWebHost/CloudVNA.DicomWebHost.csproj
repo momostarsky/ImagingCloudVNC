@@ -1,2 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="..\..\modules\DicomWeb\CloudVNA.Modules.DicomWeb.Application\CloudVNA.Modules.DicomWeb.Application.csproj" />
+    <ProjectReference Include="..\..\modules\DicomWeb\CloudVNA.Modules.DicomWeb.Contracts\CloudVNA.Modules.DicomWeb.Contracts.csproj" />
+  </ItemGroup>
 </Project>

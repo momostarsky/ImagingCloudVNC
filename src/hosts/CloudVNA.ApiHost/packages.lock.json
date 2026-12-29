@@ -1,6 +1,154 @@
 {
   "version": 2,
   "dependencies": {
-    "net10.0": {}
+    "net10.0": {
+      "cloudvna.modules.audit.application": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.Audit.Contracts": "[1.0.0, )",
+          "CloudVNA.Modules.Audit.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.audit.contracts": {
+        "type": "Project"
+      },
+      "cloudvna.modules.audit.domain": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.BuildingBlocks.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.buildingblocks.domain": {
+        "type": "Project"
+      },
+      "cloudvna.modules.dicommetadata.application": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.DicomMetadata.Contracts": "[1.0.0, )",
+          "CloudVNA.Modules.DicomMetadata.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.dicommetadata.contracts": {
+        "type": "Project"
+      },
+      "cloudvna.modules.dicommetadata.domain": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.BuildingBlocks.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.gateways.application": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.Gateways.Contracts": "[1.0.0, )",
+          "CloudVNA.Modules.Gateways.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.gateways.contracts": {
+        "type": "Project"
+      },
+      "cloudvna.modules.gateways.domain": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.BuildingBlocks.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.identity.application": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.Identity.Contracts": "[1.0.0, )",
+          "CloudVNA.Modules.Identity.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.identity.contracts": {
+        "type": "Project"
+      },
+      "cloudvna.modules.identity.domain": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.BuildingBlocks.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.lifecycle.application": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.Lifecycle.Contracts": "[1.0.0, )",
+          "CloudVNA.Modules.Lifecycle.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.lifecycle.contracts": {
+        "type": "Project"
+      },
+      "cloudvna.modules.lifecycle.domain": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.BuildingBlocks.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.manifest.application": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.Manifest.Contracts": "[1.0.0, )",
+          "CloudVNA.Modules.Manifest.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.manifest.contracts": {
+        "type": "Project"
+      },
+      "cloudvna.modules.manifest.domain": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.BuildingBlocks.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.researchexport.application": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.ResearchExport.Contracts": "[1.0.0, )",
+          "CloudVNA.Modules.ResearchExport.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.researchexport.contracts": {
+        "type": "Project"
+      },
+      "cloudvna.modules.researchexport.domain": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.BuildingBlocks.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.storage.application": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.Storage.Contracts": "[1.0.0, )",
+          "CloudVNA.Modules.Storage.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.storage.contracts": {
+        "type": "Project"
+      },
+      "cloudvna.modules.storage.domain": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.BuildingBlocks.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.tenancy.application": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.Tenancy.Contracts": "[1.0.0, )",
+          "CloudVNA.Modules.Tenancy.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.tenancy.contracts": {
+        "type": "Project"
+      },
+      "cloudvna.modules.tenancy.domain": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.BuildingBlocks.Domain": "[1.0.0, )"
+        }
+      }
+    }
   }
 }

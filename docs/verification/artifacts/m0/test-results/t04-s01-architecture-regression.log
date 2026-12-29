@@ -1,0 +1,6 @@
+Test run for /home/dhz/proj/ImagingCloudVNC/tests/architecture/CloudVNA.ArchitectureTests/bin/Release/net10.0/CloudVNA.ArchitectureTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+WARNING: Overwriting results file: /home/dhz/proj/ImagingCloudVNC/docs/verification/artifacts/m0/test-results/t04-s01-architecture-regression.trx
+Results File: /home/dhz/proj/ImagingCloudVNC/docs/verification/artifacts/m0/test-results/t04-s01-architecture-regression.trx
+
+Passed!  - Failed:     0, Passed:    48, Skipped:     0, Total:    48, Duration: 104 ms - CloudVNA.ArchitectureTests.dll (net10.0)

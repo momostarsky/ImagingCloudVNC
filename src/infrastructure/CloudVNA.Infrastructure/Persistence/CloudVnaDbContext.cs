@@ -1,4 +1,6 @@
 using System.Reflection;
+using CloudVNA.Infrastructure.Tenancy;
+using CloudVNA.Modules.BuildingBlocks.Domain;
 using CloudVNA.Modules.Tenancy.Domain;
 using CloudVNA.Modules.Tenancy.Infrastructure.Persistence.Configurations;
 using Microsoft.EntityFrameworkCore;
@@ -12,8 +14,34 @@ public sealed class CloudVnaDbContext : DbContext
         typeof(TenantConfiguration).Assembly,
     ];
 
-    public CloudVnaDbContext(DbContextOptions<CloudVnaDbContext> options) : base(options)
+    private readonly ITenantContextAccessor? _tenantContextAccessor;
+    private Guid? _sessionTenantId;
+
+    public CloudVnaDbContext(
+        DbContextOptions<CloudVnaDbContext> options,
+        ITenantContextAccessor? tenantContextAccessor = null) : base(options)
     {
+        _tenantContextAccessor = tenantContextAccessor;
+    }
+
+    /// <summary>查询过滤器使用的当前租户；缺失时为 Guid.Empty（无数据可见），不得回退默认租户。</summary>
+    public Guid CurrentTenantId =>
+        _tenantContextAccessor?.Current?.TenantId ?? _sessionTenantId ?? Guid.Empty;
+
+    public ITenantContext? CurrentTenantContext => _tenantContextAccessor?.Current;
+
+    public Guid RequireTenantId()
+    {
+        var tenantId = CurrentTenantId;
+        return tenantId == Guid.Empty
+            ? throw new TenantContextMissingException()
+            : tenantId;
+    }
+
+    internal void ApplySessionTenant(Guid tenantId)
+    {
+        if (tenantId == Guid.Empty) throw new TenantContextMissingException();
+        _sessionTenantId = tenantId;
     }
 
     public DbSet<Tenant> Tenants => Set<Tenant>();
@@ -31,5 +59,16 @@ public sealed class CloudVnaDbContext : DbContext
         {
             modelBuilder.ApplyConfigurationsFromAssembly(assembly);
         }
+
+        var applyFilter = typeof(CloudVnaDbContext)
+            .GetMethod(nameof(ApplyTenantQueryFilter), BindingFlags.Instance | BindingFlags.NonPublic)!;
+        foreach (var entityType in modelBuilder.Model.GetEntityTypes())
+        {
+            if (!typeof(ITenantScoped).IsAssignableFrom(entityType.ClrType)) continue;
+            applyFilter.MakeGenericMethod(entityType.ClrType).Invoke(this, [modelBuilder]);
+        }
     }
+
+    private void ApplyTenantQueryFilter<TEntity>(ModelBuilder modelBuilder) where TEntity : class, ITenantScoped =>
+        modelBuilder.Entity<TEntity>().HasQueryFilter(entity => entity.TenantId == CurrentTenantId);
 }

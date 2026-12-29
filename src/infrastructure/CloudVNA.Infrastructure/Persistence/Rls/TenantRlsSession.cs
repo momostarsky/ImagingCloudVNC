@@ -31,5 +31,9 @@ public static class TenantRlsSession
         await dbContext.Database.ExecuteSqlInterpolatedAsync(
             $"SELECT set_config({TenantIdSetting}, {tenantIdValue}, true)",
             cancellationToken);
+        if (dbContext is CloudVnaDbContext context)
+        {
+            context.ApplySessionTenant(tenantId);
+        }
     }
 }

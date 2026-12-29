@@ -76,5 +76,5 @@
 
 ## 3. X0 准出评审（尚未举行）
 
-- **状态**：`未启动`；`M0` 的 10 项主任务中 `CVNA-M0-T01`、`CVNA-M0-T02`、`CVNA-M0-T03`、`CVNA-M0-T04` 已完成，`CVNA-M0-T05` 进行中（`S01` 完成），其余 5 项 `未开始`；`SP0` 未举行，**本文件不预填 X0 结论与签署**。
+- **状态**：`未启动`；`M0` 的 10 项主任务中 `CVNA-M0-T01`、`CVNA-M0-T02`、`CVNA-M0-T03`、`CVNA-M0-T04` 已完成，`CVNA-M0-T05` 进行中（`S01`、`S02` 完成），其余 5 项 `未开始`；`SP0` 未举行，**本文件不预填 X0 结论与签署**。
 - **计划输出**：届时补齐 [03 §4.1 ④](../dev/03_里程碑产物验证与输出文档规范.md#L187-L208) `X0` 准出核对表与签署表；`docs/dcs/dicomweb-capabilities-draft.json`、`m0-evidence-manifest.json`、`docs/verification/artifacts/m0/SHA256SUMS` 按 `03` 规范生成。

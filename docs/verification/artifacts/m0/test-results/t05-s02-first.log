@@ -1,0 +1,39 @@
+Test run for /home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.16)
+[xUnit.net 00:00:00.08]   Discovering: CloudVNA.RlsPrimitiveTests
+[xUnit.net 00:00:00.15]   Discovered:  CloudVNA.RlsPrimitiveTests
+[xUnit.net 00:00:00.19]   Starting:    CloudVNA.RlsPrimitiveTests
+[xUnit.net 00:00:02.68]     CloudVNA.RlsPrimitiveTests.OutboxDispatchInboxTests.Expired_worker_lease_is_reclaimed_while_active_lease_is_not_double_claimed [FAIL]
+[xUnit.net 00:00:02.68]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:02.68]       Expected: 3
+[xUnit.net 00:00:02.68]       Actual:   4
+[xUnit.net 00:00:02.68]       Stack Trace:
+[xUnit.net 00:00:02.68]         /_/tests/integration/CloudVNA.RlsPrimitiveTests/OutboxDispatchInboxTests.cs(237,0): at CloudVNA.RlsPrimitiveTests.OutboxDispatchInboxTests.<Expired_worker_lease_is_reclaimed_while_active_lease_is_not_double_claimed>b__10_0()
+[xUnit.net 00:00:02.68]         /_/tests/integration/CloudVNA.RlsPrimitiveTests/RlsTestFixture.cs(99,0): at CloudVNA.RlsPrimitiveTests.RlsDatabaseFixture.RunIsolatedAsync(Func`1 testBody)
+[xUnit.net 00:00:02.68]         /_/tests/integration/CloudVNA.RlsPrimitiveTests/RlsTestFixture.cs(103,0): at CloudVNA.RlsPrimitiveTests.RlsDatabaseFixture.RunIsolatedAsync(Func`1 testBody)
+[xUnit.net 00:00:02.68]         /_/tests/integration/CloudVNA.RlsPrimitiveTests/OutboxDispatchInboxTests.cs(182,0): at CloudVNA.RlsPrimitiveTests.OutboxDispatchInboxTests.Expired_worker_lease_is_reclaimed_while_active_lease_is_not_double_claimed()
+[xUnit.net 00:00:02.68]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:02.69]   Finished:    CloudVNA.RlsPrimitiveTests
+  Passed CloudVNA.RlsPrimitiveTests.OutboxDispatchInboxTests.Dispatcher_restores_system_job_tenant_and_processes_outbox_with_inbox_side_effect [754 ms]
+  Passed CloudVNA.RlsPrimitiveTests.OutboxDispatchInboxTests.Handler_failure_backs_off_then_dead_letters_without_leaving_inbox_row [194 ms]
+  Passed CloudVNA.RlsPrimitiveTests.OutboxDispatchInboxTests.Crash_before_ack_redelivery_is_deduplicated_and_acked_without_repeating_side_effect [170 ms]
+  Failed CloudVNA.RlsPrimitiveTests.OutboxDispatchInboxTests.Expired_worker_lease_is_reclaimed_while_active_lease_is_not_double_claimed [167 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 3
+Actual:   4
+  Stack Trace:
+     at CloudVNA.RlsPrimitiveTests.OutboxDispatchInboxTests.<Expired_worker_lease_is_reclaimed_while_active_lease_is_not_double_claimed>b__10_0() in /_/tests/integration/CloudVNA.RlsPrimitiveTests/OutboxDispatchInboxTests.cs:line 237
+   at CloudVNA.RlsPrimitiveTests.RlsDatabaseFixture.RunIsolatedAsync(Func`1 testBody) in /_/tests/integration/CloudVNA.RlsPrimitiveTests/RlsTestFixture.cs:line 99
+   at CloudVNA.RlsPrimitiveTests.RlsDatabaseFixture.RunIsolatedAsync(Func`1 testBody) in /_/tests/integration/CloudVNA.RlsPrimitiveTests/RlsTestFixture.cs:line 103
+   at CloudVNA.RlsPrimitiveTests.OutboxDispatchInboxTests.Expired_worker_lease_is_reclaimed_while_active_lease_is_not_double_claimed() in /_/tests/integration/CloudVNA.RlsPrimitiveTests/OutboxDispatchInboxTests.cs:line 182
+--- End of stack trace from previous location ---
+WARNING: Overwriting results file: /home/dhz/proj/ImagingCloudVNC/docs/verification/artifacts/m0/test-results/t05-s02-first.trx
+Results File: /home/dhz/proj/ImagingCloudVNC/docs/verification/artifacts/m0/test-results/t05-s02-first.trx
+
+Test Run Failed.
+Total tests: 4
+     Passed: 3
+     Failed: 1
+ Total time: 3.0408 Seconds

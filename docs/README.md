@@ -2,11 +2,11 @@
 
 - **架构基线标识：** `CVNA-ARCH-1.2.1`
 - **修订日期：** 2026-12-29
-- **本轮审核修订：** 2026-12-29 产品定位审核修订（明确非诊断用途定位；`E0` 签署前基线评审修订，定位裁定见 docs/README §1.1）
-- **当前状态：** 架构与过程治理设计基线（本次仅修订/编制 Markdown 设计文档，**不编码**；`M0`–`M9` 均未启动准出，任务 `0%`/`未开始`，真实软件缺陷 `0` 个）
-- **NAME** CloudVNA (Vendor Neutral Archive)
+- **最近审核修订：** 2026-12-29 文档包去重与一致性清理（合并重复导航、删除冗余文件、修正错误描述；原因与修订方法见 §6）
+- **当前状态：** 架构与过程治理设计基线（本次仅修订 Markdown 文档，**不编码**；`M0`–`M9` 全部未准出，100 项主任务 `未开始`/`0%`，真实软件缺陷 `0` 个）
+- **项目名称：** CloudVNA（Vendor Neutral Archive）
 
-本包包含外部《ImagingFlow Gateway V1.1.0 升级开发指南》原文、Cloud VNA 五份架构与实施设计文档（统一修订版），以及 `docs/dev/` 下八份研发与交付过程治理文档。
+本包包含外部《ImagingFlow Gateway V1.1.0 升级开发指南》原文、Cloud VNA 五份架构与实施设计文档，以及 `docs/dev/` 下七份研发与交付过程治理文档。
 
 ## 1. 核心边界
 
@@ -24,13 +24,19 @@
 3. **表述红线**：不得虚假宣称“绝对匿名”或无事实依据的合规认证（`ADR-012`、[07 §4.3](dev/07_风险登记与ADR关闭计划.md)）；去标识声明限定 DICOM PS3.15 Profile/Option，且 PS3.15 Annex E 明示属性去标识不保证信息对象完全匿名：<https://dicom.nema.org/medical/dicom/current/output/chtml/part15/chapter_E.html>。
 4. **变更触发**：未来若新增诊断用途或分析/解释功能，必须走 `CR-Scope` + `CR-ADR` 重新评估。
 
+### 1.2 与外部《ImagingFlow Gateway V1.1.0 升级开发指南》的关系
+
+- [ImagingFlowGateway_V1.1.0_Upgrade_Guide.md](ImagingFlowGateway_V1.1.0_Upgrade_Guide.md) 是外部独立产品（ImagingFlow Gateway）的指南原文，本仓**保持原文件字节与 SHA-256 不变**，严禁手改本地 Guide 冒充外部新版。
+- 该 Guide 与本基线存在 8 项待对齐差异（接口层级、mTLS 与 DIMSE TLS 分离、Role Selection 与反向关联参数、禁止 HTTPS 拉取置 `Committed`、`ManifestFinalized` 条件、整包发布门禁与 `G-SC-SITE` 解耦、共享 Spool 清理联锁、任务号段表述），权威差异说明见 [Roadmap §13.3](CloudVNA_Development_Roadmap_V1.3.0.md) 第 13.3 节，闭环跟踪与关闭判据见 [07 §6](dev/07_风险登记与ADR关闭计划.md)。
+- Gateway 仓内的正式任务号段建议为 `V11-CVNA-001`–`V11-CVNA-012`（或维护者登记的其他确定号段），**未经 Gateway 维护者书面确认，不声称这些 ID 已被预留**；`V11-001`–`V11-010` 已被 Gateway 既有事项占用。
+
 ## 2. 版本说明与基线规则
 
 1. **架构基线统一标识**为 `CVNA-ARCH-1.2.1`（替代早期文档中的 `V1.2.0` 基线号写法）。
-2. **文件名保留历史版本号不变**（`V1.2.0` / `V1.3.0`），以避免破坏跨文档相对链接；**文档内部版本号**按修订递增（PRD/MT/ING/SC 为 `V1.2.1`，Roadmap 为 `V1.3.1`，`docs/dev/` 八份文档均为 `V1.0.0`）。
+2. **文件名保留历史版本号不变**（`V1.2.0` / `V1.3.0`），以避免破坏跨文档相对链接；**文档内部版本号**按修订递增（PRD/MT/ING/SC 为 `V1.2.1`，Roadmap 为 `V1.3.1`，`docs/dev/` 七份文档均为 `V1.0.0`）。
 3. **废止“附录优先于正文”**：各文档附录（含 PRD 附录 A 旧路径映射）仅作历史追溯与查阅辅助，权威规范以正文、Accepted ADR 与上述优先级规则为准。
-4. 冲突裁决优先级（PRD §1.1）：法律法规/DICOM 标准 > Accepted ADR > PRD > Roadmap > 三份专项（MT/ING/SC） > `docs/dev` 过程治理文档。`docs/dev` 内部各主题的唯一权威范围见 [docs/dev/README.md](dev/README.md) §2–§3。
-5. 《ImagingFlow Gateway V1.1.0 升级开发指南》属于外部独立产品文档，本次**保持原文件字节与 SHA-256 完全不变**；其与 Cloud VNA 基线的 8 项差异（`GUIDE-DIFF-1`–`8`）在 Roadmap §13.3 说明，并由 [07 §6](dev/07_风险登记与ADR关闭计划.md) 跟踪闭环，严禁手改本地 Guide 冒充外部新版。
+4. 冲突裁决优先级（PRD §1.1）：法律法规/DICOM 标准 > Accepted ADR > PRD > Roadmap > 三份专项（MT/ING/SC） > `docs/dev` 过程治理文档。
+5. 文档包内每个主题只有一个权威定义位置；同一规则不在多处重复定义，其他文档只允许引用编号或链接。
 
 ## 3. 文档清单与版本表
 
@@ -40,7 +46,7 @@
 |---|---|---|
 | [ImagingFlowGateway_V1.1.0_Upgrade_Guide.md](ImagingFlowGateway_V1.1.0_Upgrade_Guide.md) | 外部 `V1.1.0` | 外部原文，未修改；差异见 Roadmap §13.3 与 `07` §6 |
 
-### 3.2 Cloud VNA 架构与实施设计文档（本次修订）
+### 3.2 Cloud VNA 架构与实施设计文档
 
 | 文档 | 内部版本 | 架构基线 | 核心职责 |
 |---|---|---|---|
@@ -50,38 +56,73 @@
 | [CloudVNA_Storage_Commitment_Design_V1.2.0.md](CloudVNA_Storage_Commitment_Design_V1.2.0.md) | `V1.2.1` | `CVNA-ARCH-1.2.1` | DIMSE SC 正向/反向 Role Selection、Level 2 Full 验证、正交状态机、Spool C1–C4、`G-SC-SITE` 与 `TC-SC-*` 权威定义 |
 | [CloudVNA_Development_Roadmap_V1.3.0.md](CloudVNA_Development_Roadmap_V1.3.0.md) | `V1.3.1` | `CVNA-ARCH-1.2.1` | 唯一 `M0`–`M9` 串行门禁路线图、`E0`–`E9`/`X0`–`X9` 准入准出、每里程碑目标/产物/验证/未来输出文档/回退、外部 Guide 差异 |
 
-### 3.3 研发与交付过程治理文档（`docs/dev/`，本次新增设计）
+### 3.3 研发与交付过程治理文档（`docs/dev/`）
 
-| 文档 | 版本 | 核心职责 |
+| 文档 | 版本 | 核心职责（唯一权威范围） | 不承担的职责（指向其他文档） |
+|---|---|---|---|
+| [01_研发总体计划与工程规范.md](dev/01_研发总体计划与工程规范.md) | `V1.0.0` | 串行门禁研发纪律、MoSCoW 与 `P0–P3` 分离、5 Host/14 模块工程结构、分支/提交/评审/编码/EF 迁移规范、依赖安全、契约消费、DoR/DoD | 具体用例步骤（见 02）、逐任务状态（见 04） |
+| [02_测试与验证总体计划.md](dev/02_测试与验证总体计划.md) | `V1.0.0` | 测试分层与环境矩阵、合成测试数据规范、非 MT/ING/SC 家族测试用例**逐条权威定义**（MT/STO/PKI/SEC/RET/DWEB/QR/EXP/OPS）、NFR-01~09 验证方案、质量准出指标 | `TC-ING-*`/`TC-MAN-*` 定义（见 ING §9.4）；`TC-SC-*` 定义（见 SC §11.2）；里程碑报告模板路径（见 03） |
+| [03_里程碑产物验证与输出文档规范.md](dev/03_里程碑产物验证与输出文档规范.md) | `V1.0.0` | 产物四分法、命名/哈希/证据 Manifest 规范、`M0`–`M9` 每个里程碑的交付产物、验证活动、未来输出文档清单、准出核对表、签署与回退规则、契约包与 DCS 演进 | 实时任务进度（见 04）；TC 逐条预期（见 02/ING/SC） |
+| [04_工作台账与任务分解.md](dev/04_工作台账与任务分解.md) | `V1.0.0` | 台账字段字典与状态/进度机械计算规则、M0–M9 各 10 项共 100 项主任务台账、任务依赖 DAG、Spike 与 `G-SC-SITE` 工作包、`XGW-001`–`012` 外部任务表、角色分工（角色级，未虚构人名） | 进度公式与周报模板（见 05）；变更审批流（见 05） |
+| [05_进度跟踪与变更控制.md](dev/05_进度跟踪与变更控制.md) | `V1.0.0` | 进度唯一口径与当前基线值、红黄绿预警规则（非工期导向）、例会/评审节奏与报告模板、CR 类型/字段/审批矩阵、契约兼容与 `schemaVersion` 规则、CR 台账（当前为空） | 缺陷 SLA（见 06）；ADR 细节验证归属（见 07） |
+| [06_缺陷管理与BUG修复流程.md](dev/06_缺陷管理与BUG修复流程.md) | `V1.0.0` | 与 Gateway 对齐的 `P0–P3` 严重度与示例、SLA 响应/缓解政策、缺陷状态机与字段字典、修复闭环/回归/RCA 规范、当前真实缺陷台账（0 项）与空白缺陷单模板 | 未发生的设计假设与外部风险（见 07）；需求优先级（MoSCoW，见 01） |
+| [07_风险登记与ADR关闭计划.md](dev/07_风险登记与ADR关闭计划.md) | `V1.0.0` | 风险评级与处置流程、`R-001`–`R-021` 初始风险台账、ADR 生命周期与 ADR-011~021 签署/验证两层关闭计划、ADR 签署模板（未代签）、外部 Upgrade Guide 8 项差异闭环台账 | 已发生软件缺陷（见 06）；实时任务状态（见 04） |
+
+> 原 `docs/dev/README.md` 的导航、事实基线与维护规则已合并入本文件，该重复文件已删除（详见 §6 第 1 条）。
+
+## 4. 文档权威边界、阅读顺序与冲突裁决
+
+### 4.1 推荐审阅顺序（`E0` 准入评审前）
+
+1. 本文件 → [PRD](ImagingFlow_Cloud_VNA_Architecture_PRD_V1.2.0.md)（产品边界、14 模块、ADR-001~021、协议与 NFR 基线）。
+2. [Roadmap](CloudVNA_Development_Roadmap_V1.3.0.md)（唯一 `M0`–`M9` 顺序、门禁规则、100 项任务范围、与外部 Guide 的 8 项差异）。
+3. 三份专项：[MT](CloudVNA_MultiTenant_Implementation_Plan_V1.2.0.md)、[ING](CloudVNA_DICOM_Ingestion_Implementation_Plan_V1.2.0.md)、[SC](CloudVNA_Storage_Commitment_Design_V1.2.0.md)。
+4. 过程治理：`01`（怎么写代码）→ `02`（怎么测与验收）→ `03`（每里程碑交什么、出什么文档、怎么签）→ `04`（谁做什么、前置依赖与当前状态）→ `05`（怎么报进度与提变更）→ `06`（出缺陷怎么办）→ `07`（风险、ADR 关闭与外部差异闭环）。
+
+### 4.2 `docs/dev` 内部冲突裁决规则
+
+沿用 PRD §1.1 总优先级（法律法规/DICOM 标准 > Accepted ADR > PRD > Roadmap > 三份专项 > `docs/dev` 过程治理文档）。在 `docs/dev` 内部：
+
+- **流程与字段规则**：以各文件“核心职责”列为准，不跨文件重复定义同一字段的枚举值。
+- **任务名称与里程碑顺序**：任务名称/范围与 [Roadmap](CloudVNA_Development_Roadmap_V1.3.0.md) 第 3–12 节保持一致；`04` 是任务**实时状态、前置依赖、证据链接**的唯一维护点，Roadmap 不记录实时完成状态。
+- **测试用例定义**：每个 `TC-XXX-nnn` 只有一个权威定义位置（见 [02 §3.1 权威定义位置总表](dev/02_测试与验证总体计划.md)），其余文档只能引用编号，不得另写冲突的预期。
+- **里程碑未来输出文档路径**：以 Roadmap 第 3–12 节“未来输出文档”列出的路径为必交项；[03](dev/03_里程碑产物验证与输出文档规范.md) 为其超集（明确区分“Roadmap 必交”与“规范补充”），二者增删必须同步走 `CR-Gate` 或 `CR-Baseline`。
+
+## 5. 当前真实进度与基线事实
+
+| 维度 | 当前真实值 | 核验依据 |
 |---|---|---|
-| [dev/README.md](dev/README.md) | `V1.0.0` | `docs/dev` 导航、当前真实进度与事实基线、文档优先级与维护规则 |
-| [01_研发总体计划与工程规范.md](dev/01_研发总体计划与工程规范.md) | `V1.0.0` | 研发纪律、各门禁阶段允许/禁止活动、工程结构与编码/分支/迁移规范、DoR/DoD |
-| [02_测试与验证总体计划.md](dev/02_测试与验证总体计划.md) | `V1.0.0` | 测试分层与环境矩阵、非 MT/ING/SC 家族 150 个 TC 权威定义、NFR-01~09 验证、质量门禁与不可豁免规则 |
-| [03_里程碑产物验证与输出文档规范.md](dev/03_里程碑产物验证与输出文档规范.md) | `V1.0.0` | 产物四分法、Evidence Manifest 与哈希规范、`M0`–`M9` 每里程碑交付产物、验证活动、未来输出文档清单、签署与回退规则 |
-| [04_工作台账与任务分解.md](dev/04_工作台账与任务分解.md) | `V1.0.0` | 100 项主任务台账（全部 `未开始`/`0%`）、依赖 DAG、`SP0` 与 `SITECHECK-01`–`11` 工作包、`XGW-001`–`012` 外部任务、角色分工 |
-| [05_进度跟踪与变更控制.md](dev/05_进度跟踪与变更控制.md) | `V1.0.0` | 进度唯一口径、门禁状态机（`milestoneStage`/`gateConclusion`）、预警与报告节奏、契约兼容与五类 CR 变更控制（当前 CR 为 0） |
-| [06_缺陷管理与BUG修复流程.md](dev/06_缺陷管理与BUG修复流程.md) | `V1.0.0` | `P0`–`P3` 严重度、SLA 响应/缓解/根因目标、缺陷状态机与 RCA/防回归规范、真实缺陷台账（当前 0 项）与空白模板 |
-| [07_风险登记与ADR关闭计划.md](dev/07_风险登记与ADR关闭计划.md) | `V1.0.0` | 风险评级与 `R-001`–`R-021` 台账（全 `Open`）、ADR 生命周期与 ADR-011~021 两层关闭计划、Guide 8 项差异（`GUIDE-DIFF-1`–`8`）跟踪 |
+| 源码与工程 | 0 个 Cloud VNA 源码/项目/迁移文件；截至最近一次提交 `4fd874b`，Git 历史为 `a7458ac`（初始）→ `3ec63ce`（架构基线与 `docs/dev` 文档）→ `4fd874b`（产品定位修订），`docs/` 已纳入版本控制 | `git log` 与工作区状态 |
+| 里程碑准出 | **0 / 10 `Pass`**（`M0`–`M9` 全部未准出；`E0` 未召开正式准入签署评审） | [Roadmap](CloudVNA_Development_Roadmap_V1.3.0.md) |
+| 主台账任务 | **100 项全部 `未开始`、进度 `0%`、`Done` 计数 = 0** | [04 工作台账](dev/04_工作台账与任务分解.md) |
+| 跨仓外部任务 | `XGW-001`–`XGW-012` 全部 `未开始`（外部协同确认状态：未确认） | [04 外部任务表](dev/04_工作台账与任务分解.md) |
+| 已登记真实软件缺陷 | **0 个**（未编码，无真实软件运行缺陷；本套文档只定义缺陷流程、字段与空台账） | [06 缺陷管理](dev/06_缺陷管理与BUG修复流程.md) |
+| 风险登记 | `R-001`–`R-021` 共 21 项已识别设计/外部/合规风险，初始状态均为 `Open` | [07 风险与 ADR](dev/07_风险登记与ADR关闭计划.md) |
+| ADR 状态 | ADR-001~010 保留 `Accepted`；ADR-011~021 为 `Proposed`（本基线默认方案，待 `E0`/`X0` 前评审签署） | [PRD §3](ImagingFlow_Cloud_VNA_Architecture_PRD_V1.2.0.md) |
 
-## 4. 阅读与执行入口
+> 任何文档、汇报或演示若声称“已完成某里程碑”“部分业务已编码”“已有缺陷修复闭环”，均与本基线冲突，属于无效或伪造陈述。
 
-1. 架构与产品基线审阅：先读本文件 → [PRD](ImagingFlow_Cloud_VNA_Architecture_PRD_V1.2.0.md) → [Roadmap](CloudVNA_Development_Roadmap_V1.3.0.md) → 三份专项（[MT](CloudVNA_MultiTenant_Implementation_Plan_V1.2.0.md)、[ING](CloudVNA_DICOM_Ingestion_Implementation_Plan_V1.2.0.md)、[SC](CloudVNA_Storage_Commitment_Design_V1.2.0.md)）。
-2. 研发与交付过程治理入口：进入 [docs/dev/README.md](dev/README.md)，按其推荐顺序阅读 `01`–`07`。
-3. **不预建未来产物目录**：`docs/verification/`、`docs/dcs/`、`docs/ops/`、`docs/security/`、`docs/user-guide/`、`docs/pilot/`、`docs/decisions/`、`contracts/`、`spikes/`、`deploy/` 等路径仅为未来里程碑真实执行时的规范约定，本次一律不创建目录或占位文件。
+## 6. 文档审核与修订记录（2026-12-29）
 
-## 5. 非 dev 文档去留评估与内容合并说明（2026-12-29 审核结论）
+**文件去留结论**：删除重复文件 `docs/dev/README.md`（内容已合并入本文件 §3.3、§4、§5、§7）；其余文档全部保留，原因如下：
 
-**结论：6 份非 dev 文档全部保留，本轮不移除任何文件。** 依据（引用计数为 dev 八份文档 + 本索引中按文件名出现的次数，可脚本复核；另有大量 § 级引用未计入）：
+- 五份设计文档各承载唯一权威内容（PRD 产品与 ADR 总表、MT/ING/SC 三组共 60 个 TC 权威定义、Roadmap 里程碑与必交输出清单），删除任一将破坏唯一权威与既有引用。
+- 外部《ImagingFlowGateway_V1.1.0_Upgrade_Guide.md》是 `GUIDE-DIFF-1`–`8` 差异闭环的对照基准且受 SHA-256 锚定，不属于可删除文件。
 
-| 文档 | 去留结论 | 依据 |
-|---|---|---|
-| [PRD](ImagingFlow_Cloud_VNA_Architecture_PRD_V1.2.0.md) | 保留 | 产品定位/范围 MoSCoW/ADR-001~021 总表（§3）与 MVP/试点 DoD 的唯一权威；被按文件名引用 14 处 |
-| [Roadmap](CloudVNA_Development_Roadmap_V1.3.0.md) | 保留 | `M0`–`M9` 门禁骨架与“未来输出文档”必交清单的唯一权威；被引用 24 处；[03](dev/03_里程碑产物验证与输出文档规范.md) 各里程碑 A 类清单逐字依赖它 |
-| [MT 专项](CloudVNA_MultiTenant_Implementation_Plan_V1.2.0.md) | 保留 | `TC-MT-001`–`020` 共 20 个用例与 RLS/BYOS/配额细则的权威定义；被引用 6 处 |
-| [ING 专项](CloudVNA_DICOM_Ingestion_Implementation_Plan_V1.2.0.md) | 保留 | `TC-ING-*`/`TC-MAN-*` 共 36 个用例的唯一权威定义（[02](dev/02_测试与验证总体计划.md) 明确不重复定义）；被引用 8 处 |
-| [SC 专项](CloudVNA_Storage_Commitment_Design_V1.2.0.md) | 保留 | `TC-SC-001`–`024` 共 24 个用例的唯一权威定义与 SC 协议/Spool C1–C4 细则；被引用 7 处 |
-| [Upgrade Guide](ImagingFlowGateway_V1.1.0_Upgrade_Guide.md) | 保留（外部原文，不修改） | 外部 Gateway 产品指南原文与 SHA-256 锚定对象；`GUIDE-DIFF-1`–`8` 差异闭环（[07 §6](dev/07_风险登记与ADR关闭计划.md)）的对照基准；被引用 10 处 |
+| 编号 | 发现的问题/错误 | 涉及文档 | 错误/问题原因 | 修订方法与结果 |
+|---|---|---|---|---|
+| 1 | `docs/README.md` 与 `docs/dev/README.md` 重复维护文档清单、版本表、阅读顺序、冲突优先级与定位说明 | `docs/README.md`、`docs/dev/README.md`、`docs/dev/03`、`docs/dev/07`、PRD | 两处导航分别维护，内容已出现计数与事实不同步 | 将 `docs/dev/README.md` 的职责分工、阅读顺序、冲突裁决、外部 Guide 关系、真实基线事实与维护规则合并进本文件；删除 `docs/dev/README.md`；同步更新所有指向它的链接与说明 |
+| 2 | 声称“`docs/` 尚未提交、仓库仅有初始提交 `a7458ac`” | PRD §1.2、`docs/dev/README.md` | 事实过期：后续已产生提交 `3ec63ce`、`4fd874b`，`docs/` 已提交 | 改为当前真实的提交历史与“`docs/` 已纳入版本控制”；源码/迁移仍为 0 的事实不变（见 §5） |
+| 3 | `07` §4.3 标题写 `ADR-011～ADR-016`，但该节实际包含 `ADR-011`～`ADR-021` 共 11 张评审卡 | `docs/dev/07` | 标题范围未随 ADR 卡扩充同步更新，与第 4 节标题、正文“11 张卡”矛盾 | 标题更正为 `ADR-011～ADR-021 逐项评审卡` |
+| 4 | `02` 头部引用“PRD（§17 NFR、§11 DICOMweb）” | `docs/dev/02` | PRD 没有 §17，NFR 位于 PRD §15.4；属于不存在的节号引用 | 更正为“PRD（§15.4 NFR、§11 DICOMweb）” |
+| 5 | `07` 头部引用“Roadmap（§M0、…）” | `docs/dev/07` | `§M0` 不是有效章节号（Roadmap 的 M0 是第 3 节） | 更正为“Roadmap（M0 章节、…）” |
+| 6 | 索引元数据行 `- **NAME** CloudVNA (Vendor Neutral Archive)` 格式混用、字段名不规范 | `docs/README.md` | 早期草稿英文字段未随文档中文化统一 | 更正为 `- **项目名称：** CloudVNA（Vendor Neutral Archive）` |
+| 7 | 文档总数仍写“八份研发与交付过程治理文档 / `docs/dev/` 八份 / 基线文档 5+8 份” | `docs/README.md`、`docs/dev/03` | 删除重复的 `docs/dev/README.md` 后计数过期 | 统一更新为七份，`03` 两处更新为 7 份与 5+7 份 |
+| 8 | 原索引 §5“非 dev 文档去留评估…本轮不移除任何文件”与一次性过程说明 | `docs/README.md` | 属于任务过程自述，不是长期有效的文档规则；且“不移除任何文件”已与本次合并删除矛盾 | 以本节“文档审核与修订记录”替代原 §5，保留去留结论与修订依据；`docs/README.md` 移除一次性“本轮审核修订”过程说明，其他文档保留该行作为修订日期说明（不构成规范） |
 
-移除任何一份都会破坏“每个 TC 只有一个权威定义位置”“Roadmap 必交清单”与既有相对链接，属于 `CR-Baseline` 级重构，本轮不执行。若未来确需精简文档包，正确路径是先走 `CR-Baseline` 把专项 TC 定义与细则并入 PRD/Roadmap 并同步改写全部引用，而不是直接删除文件。
+## 7. 文档维护规则
 
-**已合并进本索引的内容**：产品定位裁定（§1.1，汇总 PRD §2.1–§2.2、`ADR-012` 与本轮产品负责人裁定）、核心边界（§1）、版本表（§3）。各设计文档的技术细节仍以其正文为权威，本索引不重复定义。
+1. 文档修改必须通过 PR 评审，并按 [05 变更控制](dev/05_进度跟踪与变更控制.md) 判断是否需要 `CR-Scope`/`CR-Gate`/`CR-ADR`/`CR-Interface`/`CR-Baseline`。
+2. 修改基线版本号时同步检查各文件头部“内部版本/基线号”与本文件版本表；文件名保持现状不改（避免破坏跨文档相对链接）。
+3. **禁止**创建占位空目录、空报告或伪造签署文件来“预先满足”里程碑未来输出文档要求；未来文档只在对应里程碑真实执行时产出并附可核验证据。未来路径（`docs/verification/`、`docs/dcs/`、`docs/ops/`、`docs/security/`、`docs/user-guide/`、`docs/pilot/`、`docs/decisions/`、`contracts/`、`spikes/`、`deploy/` 等）仅以反引号规范约定，不预创建、不写成可点击链接。
+4. 删除或合并文件前必须先确认其内容已被唯一权威文档覆盖、同步更新全部引用；涉及权威定义迁移的按 [05](dev/05_进度跟踪与变更控制.md) 走 `CR-Baseline`。

@@ -24,13 +24,13 @@
 3. 本 PRD（架构与产品需求基线）。
 4. [开发路线图 V1.3.1](CloudVNA_Development_Roadmap_V1.3.0.md)（唯一里程碑顺序与门禁）。
 5. 三份专项设计（[多租户](CloudVNA_MultiTenant_Implementation_Plan_V1.2.0.md)、[入库](CloudVNA_DICOM_Ingestion_Implementation_Plan_V1.2.0.md)、[Storage Commitment](CloudVNA_Storage_Commitment_Design_V1.2.0.md)）。
-6. [docs/dev](dev/README.md) 下的过程治理文档（开发、测试、门禁产物、台账、进度、缺陷、风险、模板）。
+6. [docs/README](README.md) 与 `docs/dev/` 下的过程治理文档（开发、测试、门禁产物、台账、进度、缺陷、风险、模板）。
 
 实时执行状态只以 [04 工作台账](dev/04_工作台账与任务分解.md) 与可核验证据为准，文档自述不构成完成证明。外部《ImagingFlowGateway V1.1.0 升级开发指南》约束 Gateway 仓目标形态，本基线不直接修改该文件；其与本基线的差异须通过跨仓变更流程闭环。
 
 ### 1.2 当前真实状态
 
-- 仓库当前仅有 Git 初始提交（`a7458ac`，跟踪根 `README.md`），`docs/` 尚未纳入提交，**不存在 Cloud VNA 源码、工程文件、迁移、测试或已部署环境**。
+- 仓库 Git 历史为 `a7458ac`（初始）→ `3ec63ce`（架构基线与 `docs/dev` 文档）→ `4fd874b`（产品定位修订），`docs/` 已纳入版本控制；**不存在 Cloud VNA 源码、工程文件、迁移、测试或已部署环境**。
 - 里程碑准出计数：**通过 0 / 10（M0–M9）**；基线任务进度：**100 项主台账任务全部 `未开始` / `0%`**（见 [04](dev/04_工作台账与任务分解.md)）。
 - 本机环境已核验：.NET SDK `10.0.405`、Docker Server `29.10.2`、Node `v26.15.0`、DCMTK `3.6.6`（`storescu`/`storescp`/`findscu`/`getscu`/`movescu`/`echoscu`/`dcmqrscp` 等，**未安装 `stgcmts`**）、x86_64。`psql` CLI、`pnpm`、Java/dcm4che 不在宿主 PATH（集成测试用 Testcontainers，dcm4che 用容器镜像，`pnpm` 按 OHIF 锁定版本 `packageManager` 在容器内提供）。
 - 本机**不存在** `/home/dhz/proj/ImagingFlowGateway` 工作副本；跨仓联调前必须按已核验 tag/commit 拉取并锁定。

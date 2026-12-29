@@ -1,0 +1,1519 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "cloudvna-project-dependency-graph",
+  "baseline": "CVNA-ARCH-1.2.1",
+  "nodes": [
+    {
+      "name": "CloudVNA.ApiHost",
+      "kind": "Host",
+      "module": null,
+      "layer": null,
+      "projectPath": "src/hosts/CloudVNA.ApiHost/CloudVNA.ApiHost.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.Audit.Application",
+        "CloudVNA.Modules.Audit.Contracts",
+        "CloudVNA.Modules.DicomMetadata.Application",
+        "CloudVNA.Modules.DicomMetadata.Contracts",
+        "CloudVNA.Modules.Gateways.Application",
+        "CloudVNA.Modules.Gateways.Contracts",
+        "CloudVNA.Modules.Identity.Application",
+        "CloudVNA.Modules.Identity.Contracts",
+        "CloudVNA.Modules.Lifecycle.Application",
+        "CloudVNA.Modules.Lifecycle.Contracts",
+        "CloudVNA.Modules.Manifest.Application",
+        "CloudVNA.Modules.Manifest.Contracts",
+        "CloudVNA.Modules.ResearchExport.Application",
+        "CloudVNA.Modules.ResearchExport.Contracts",
+        "CloudVNA.Modules.Storage.Application",
+        "CloudVNA.Modules.Storage.Contracts",
+        "CloudVNA.Modules.Tenancy.Application",
+        "CloudVNA.Modules.Tenancy.Contracts"
+      ]
+    },
+    {
+      "name": "CloudVNA.DicomWebHost",
+      "kind": "Host",
+      "module": null,
+      "layer": null,
+      "projectPath": "src/hosts/CloudVNA.DicomWebHost/CloudVNA.DicomWebHost.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.DicomWeb.Application",
+        "CloudVNA.Modules.DicomWeb.Contracts"
+      ]
+    },
+    {
+      "name": "CloudVNA.DimseHost",
+      "kind": "Host",
+      "module": null,
+      "layer": null,
+      "projectPath": "src/hosts/CloudVNA.DimseHost/CloudVNA.DimseHost.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.DicomQueryRetrieve.Application",
+        "CloudVNA.Modules.DicomQueryRetrieve.Contracts",
+        "CloudVNA.Modules.StorageCommitment.Application",
+        "CloudVNA.Modules.StorageCommitment.Contracts"
+      ]
+    },
+    {
+      "name": "CloudVNA.IngestionHost",
+      "kind": "Host",
+      "module": null,
+      "layer": null,
+      "projectPath": "src/hosts/CloudVNA.IngestionHost/CloudVNA.IngestionHost.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.Ingestion.Application",
+        "CloudVNA.Modules.Ingestion.Contracts",
+        "CloudVNA.Modules.StorageCommitment.Application",
+        "CloudVNA.Modules.StorageCommitment.Contracts"
+      ]
+    },
+    {
+      "name": "CloudVNA.Modules.Audit.Application",
+      "kind": "Module",
+      "module": "Audit",
+      "layer": "Application",
+      "projectPath": "src/modules/Audit/CloudVNA.Modules.Audit.Application/CloudVNA.Modules.Audit.Application.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.Audit.Contracts",
+        "CloudVNA.Modules.Audit.Domain"
+      ]
+    },
+    {
+      "name": "CloudVNA.Modules.Audit.Contracts",
+      "kind": "Module",
+      "module": "Audit",
+      "layer": "Contracts",
+      "projectPath": "src/modules/Audit/CloudVNA.Modules.Audit.Contracts/CloudVNA.Modules.Audit.Contracts.csproj",
+      "projectReferences": []
+    },
+    {
+      "name": "CloudVNA.Modules.Audit.Domain",
+      "kind": "Module",
+      "module": "Audit",
+      "layer": "Domain",
+      "projectPath": "src/modules/Audit/CloudVNA.Modules.Audit.Domain/CloudVNA.Modules.Audit.Domain.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.BuildingBlocks.Domain"
+      ]
+    },
+    {
+      "name": "CloudVNA.Modules.Audit.Infrastructure",
+      "kind": "Module",
+      "module": "Audit",
+      "layer": "Infrastructure",
+      "projectPath": "src/modules/Audit/CloudVNA.Modules.Audit.Infrastructure/CloudVNA.Modules.Audit.Infrastructure.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.Audit.Application",
+        "CloudVNA.Modules.Audit.Domain"
+      ]
+    },
+    {
+      "name": "CloudVNA.Modules.BuildingBlocks.Application",
+      "kind": "Module",
+      "module": "BuildingBlocks",
+      "layer": "Application",
+      "projectPath": "src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Application/CloudVNA.Modules.BuildingBlocks.Application.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.BuildingBlocks.Contracts",
+        "CloudVNA.Modules.BuildingBlocks.Domain"
+      ]
+    },
+    {
+      "name": "CloudVNA.Modules.BuildingBlocks.Contracts",
+      "kind": "Module",
+      "module": "BuildingBlocks",
+      "layer": "Contracts",
+      "projectPath": "src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Contracts/CloudVNA.Modules.BuildingBlocks.Contracts.csproj",
+      "projectReferences": []
+    },
+    {
+      "name": "CloudVNA.Modules.BuildingBlocks.Domain",
+      "kind": "Module",
+      "module": "BuildingBlocks",
+      "layer": "Domain",
+      "projectPath": "src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj",
+      "projectReferences": []
+    },
+    {
+      "name": "CloudVNA.Modules.BuildingBlocks.Infrastructure",
+      "kind": "Module",
+      "module": "BuildingBlocks",
+      "layer": "Infrastructure",
+      "projectPath": "src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Infrastructure/CloudVNA.Modules.BuildingBlocks.Infrastructure.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.BuildingBlocks.Application",
+        "CloudVNA.Modules.BuildingBlocks.Domain"
+      ]
+    },
+    {
+      "name": "CloudVNA.Modules.DicomMetadata.Application",
+      "kind": "Module",
+      "module": "DicomMetadata",
+      "layer": "Application",
+      "projectPath": "src/modules/DicomMetadata/CloudVNA.Modules.DicomMetadata.Application/CloudVNA.Modules.DicomMetadata.Application.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.DicomMetadata.Contracts",
+        "CloudVNA.Modules.DicomMetadata.Domain"
+      ]
+    },
+    {
+      "name": "CloudVNA.Modules.DicomMetadata.Contracts",
+      "kind": "Module",
+      "module": "DicomMetadata",
+      "layer": "Contracts",
+      "projectPath": "src/modules/DicomMetadata/CloudVNA.Modules.DicomMetadata.Contracts/CloudVNA.Modules.DicomMetadata.Contracts.csproj",
+      "projectReferences": []
+    },
+    {
+      "name": "CloudVNA.Modules.DicomMetadata.Domain",
+      "kind": "Module",
+      "module": "DicomMetadata",
+      "layer": "Domain",
+      "projectPath": "src/modules/DicomMetadata/CloudVNA.Modules.DicomMetadata.Domain/CloudVNA.Modules.DicomMetadata.Domain.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.BuildingBlocks.Domain"
+      ]
+    },
+    {
+      "name": "CloudVNA.Modules.DicomMetadata.Infrastructure",
+      "kind": "Module",
+      "module": "DicomMetadata",
+      "layer": "Infrastructure",
+      "projectPath": "src/modules/DicomMetadata/CloudVNA.Modules.DicomMetadata.Infrastructure/CloudVNA.Modules.DicomMetadata.Infrastructure.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.DicomMetadata.Application",
+        "CloudVNA.Modules.DicomMetadata.Domain"
+      ]
+    },
+    {
+      "name": "CloudVNA.Modules.DicomQueryRetrieve.Application",
+      "kind": "Module",
+      "module": "DicomQueryRetrieve",
+      "layer": "Application",
+      "projectPath": "src/modules/DicomQueryRetrieve/CloudVNA.Modules.DicomQueryRetrieve.Application/CloudVNA.Modules.DicomQueryRetrieve.Application.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.DicomQueryRetrieve.Contracts",
+        "CloudVNA.Modules.DicomQueryRetrieve.Domain"
+      ]
+    },
+    {
+      "name": "CloudVNA.Modules.DicomQueryRetrieve.Contracts",
+      "kind": "Module",
+      "module": "DicomQueryRetrieve",
+      "layer": "Contracts",
+      "projectPath": "src/modules/DicomQueryRetrieve/CloudVNA.Modules.DicomQueryRetrieve.Contracts/CloudVNA.Modules.DicomQueryRetrieve.Contracts.csproj",
+      "projectReferences": []
+    },
+    {
+      "name": "CloudVNA.Modules.DicomQueryRetrieve.Domain",
+      "kind": "Module",
+      "module": "DicomQueryRetrieve",
+      "layer": "Domain",
+      "projectPath": "src/modules/DicomQueryRetrieve/CloudVNA.Modules.DicomQueryRetrieve.Domain/CloudVNA.Modules.DicomQueryRetrieve.Domain.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.BuildingBlocks.Domain"
+      ]
+    },
+    {
+      "name": "CloudVNA.Modules.DicomQueryRetrieve.Infrastructure",
+      "kind": "Module",
+      "module": "DicomQueryRetrieve",
+      "layer": "Infrastructure",
+      "projectPath": "src/modules/DicomQueryRetrieve/CloudVNA.Modules.DicomQueryRetrieve.Infrastructure/CloudVNA.Modules.DicomQueryRetrieve.Infrastructure.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.DicomQueryRetrieve.Application",
+        "CloudVNA.Modules.DicomQueryRetrieve.Domain"
+      ]
+    },
+    {
+      "name": "CloudVNA.Modules.DicomWeb.Application",
+      "kind": "Module",
+      "module": "DicomWeb",
+      "layer": "Application",
+      "projectPath": "src/modules/DicomWeb/CloudVNA.Modules.DicomWeb.Application/CloudVNA.Modules.DicomWeb.Application.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.DicomWeb.Contracts",
+        "CloudVNA.Modules.DicomWeb.Domain"
+      ]
+    },
+    {
+      "name": "CloudVNA.Modules.DicomWeb.Contracts",
+      "kind": "Module",
+      "module": "DicomWeb",
+      "layer": "Contracts",
+      "projectPath": "src/modules/DicomWeb/CloudVNA.Modules.DicomWeb.Contracts/CloudVNA.Modules.DicomWeb.Contracts.csproj",
+      "projectReferences": []
+    },
+    {
+      "name": "CloudVNA.Modules.DicomWeb.Domain",
+      "kind": "Module",
+      "module": "DicomWeb",
+      "layer": "Domain",
+      "projectPath": "src/modules/DicomWeb/CloudVNA.Modules.DicomWeb.Domain/CloudVNA.Modules.DicomWeb.Domain.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.BuildingBlocks.Domain"
+      ]
+    },
+    {
+      "name": "CloudVNA.Modules.DicomWeb.Infrastructure",
+      "kind": "Module",
+      "module": "DicomWeb",
+      "layer": "Infrastructure",
+      "projectPath": "src/modules/DicomWeb/CloudVNA.Modules.DicomWeb.Infrastructure/CloudVNA.Modules.DicomWeb.Infrastructure.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.DicomWeb.Application",
+        "CloudVNA.Modules.DicomWeb.Domain"
+      ]
+    },
+    {
+      "name": "CloudVNA.Modules.Gateways.Application",
+      "kind": "Module",
+      "module": "Gateways",
+      "layer": "Application",
+      "projectPath": "src/modules/Gateways/CloudVNA.Modules.Gateways.Application/CloudVNA.Modules.Gateways.Application.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.Gateways.Contracts",
+        "CloudVNA.Modules.Gateways.Domain"
+      ]
+    },
+    {
+      "name": "CloudVNA.Modules.Gateways.Contracts",
+      "kind": "Module",
+      "module": "Gateways",
+      "layer": "Contracts",
+      "projectPath": "src/modules/Gateways/CloudVNA.Modules.Gateways.Contracts/CloudVNA.Modules.Gateways.Contracts.csproj",
+      "projectReferences": []
+    },
+    {
+      "name": "CloudVNA.Modules.Gateways.Domain",
+      "kind": "Module",
+      "module": "Gateways",
+      "layer": "Domain",
+      "projectPath": "src/modules/Gateways/CloudVNA.Modules.Gateways.Domain/CloudVNA.Modules.Gateways.Domain.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.BuildingBlocks.Domain"
+      ]
+    },
+    {
+      "name": "CloudVNA.Modules.Gateways.Infrastructure",
+      "kind": "Module",
+      "module": "Gateways",
+      "layer": "Infrastructure",
+      "projectPath": "src/modules/Gateways/CloudVNA.Modules.Gateways.Infrastructure/CloudVNA.Modules.Gateways.Infrastructure.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.Gateways.Application",
+        "CloudVNA.Modules.Gateways.Domain"
+      ]
+    },
+    {
+      "name": "CloudVNA.Modules.Identity.Application",
+      "kind": "Module",
+      "module": "Identity",
+      "layer": "Application",
+      "projectPath": "src/modules/Identity/CloudVNA.Modules.Identity.Application/CloudVNA.Modules.Identity.Application.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.Identity.Contracts",
+        "CloudVNA.Modules.Identity.Domain"
+      ]
+    },
+    {
+      "name": "CloudVNA.Modules.Identity.Contracts",
+      "kind": "Module",
+      "module": "Identity",
+      "layer": "Contracts",
+      "projectPath": "src/modules/Identity/CloudVNA.Modules.Identity.Contracts/CloudVNA.Modules.Identity.Contracts.csproj",
+      "projectReferences": []
+    },
+    {
+      "name": "CloudVNA.Modules.Identity.Domain",
+      "kind": "Module",
+      "module": "Identity",
+      "layer": "Domain",
+      "projectPath": "src/modules/Identity/CloudVNA.Modules.Identity.Domain/CloudVNA.Modules.Identity.Domain.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.BuildingBlocks.Domain"
+      ]
+    },
+    {
+      "name": "CloudVNA.Modules.Identity.Infrastructure",
+      "kind": "Module",
+      "module": "Identity",
+      "layer": "Infrastructure",
+      "projectPath": "src/modules/Identity/CloudVNA.Modules.Identity.Infrastructure/CloudVNA.Modules.Identity.Infrastructure.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.Identity.Application",
+        "CloudVNA.Modules.Identity.Domain"
+      ]
+    },
+    {
+      "name": "CloudVNA.Modules.Ingestion.Application",
+      "kind": "Module",
+      "module": "Ingestion",
+      "layer": "Application",
+      "projectPath": "src/modules/Ingestion/CloudVNA.Modules.Ingestion.Application/CloudVNA.Modules.Ingestion.Application.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.Ingestion.Contracts",
+        "CloudVNA.Modules.Ingestion.Domain"
+      ]
+    },
+    {
+      "name": "CloudVNA.Modules.Ingestion.Contracts",
+      "kind": "Module",
+      "module": "Ingestion",
+      "layer": "Contracts",
+      "projectPath": "src/modules/Ingestion/CloudVNA.Modules.Ingestion.Contracts/CloudVNA.Modules.Ingestion.Contracts.csproj",
+      "projectReferences": []
+    },
+    {
+      "name": "CloudVNA.Modules.Ingestion.Domain",
+      "kind": "Module",
+      "module": "Ingestion",
+      "layer": "Domain",
+      "projectPath": "src/modules/Ingestion/CloudVNA.Modules.Ingestion.Domain/CloudVNA.Modules.Ingestion.Domain.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.BuildingBlocks.Domain"
+      ]
+    },
+    {
+      "name": "CloudVNA.Modules.Ingestion.Infrastructure",
+      "kind": "Module",
+      "module": "Ingestion",
+      "layer": "Infrastructure",
+      "projectPath": "src/modules/Ingestion/CloudVNA.Modules.Ingestion.Infrastructure/CloudVNA.Modules.Ingestion.Infrastructure.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.Ingestion.Application",
+        "CloudVNA.Modules.Ingestion.Domain"
+      ]
+    },
+    {
+      "name": "CloudVNA.Modules.Lifecycle.Application",
+      "kind": "Module",
+      "module": "Lifecycle",
+      "layer": "Application",
+      "projectPath": "src/modules/Lifecycle/CloudVNA.Modules.Lifecycle.Application/CloudVNA.Modules.Lifecycle.Application.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.Lifecycle.Contracts",
+        "CloudVNA.Modules.Lifecycle.Domain"
+      ]
+    },
+    {
+      "name": "CloudVNA.Modules.Lifecycle.Contracts",
+      "kind": "Module",
+      "module": "Lifecycle",
+      "layer": "Contracts",
+      "projectPath": "src/modules/Lifecycle/CloudVNA.Modules.Lifecycle.Contracts/CloudVNA.Modules.Lifecycle.Contracts.csproj",
+      "projectReferences": []
+    },
+    {
+      "name": "CloudVNA.Modules.Lifecycle.Domain",
+      "kind": "Module",
+      "module": "Lifecycle",
+      "layer": "Domain",
+      "projectPath": "src/modules/Lifecycle/CloudVNA.Modules.Lifecycle.Domain/CloudVNA.Modules.Lifecycle.Domain.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.BuildingBlocks.Domain"
+      ]
+    },
+    {
+      "name": "CloudVNA.Modules.Lifecycle.Infrastructure",
+      "kind": "Module",
+      "module": "Lifecycle",
+      "layer": "Infrastructure",
+      "projectPath": "src/modules/Lifecycle/CloudVNA.Modules.Lifecycle.Infrastructure/CloudVNA.Modules.Lifecycle.Infrastructure.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.Lifecycle.Application",
+        "CloudVNA.Modules.Lifecycle.Domain"
+      ]
+    },
+    {
+      "name": "CloudVNA.Modules.Manifest.Application",
+      "kind": "Module",
+      "module": "Manifest",
+      "layer": "Application",
+      "projectPath": "src/modules/Manifest/CloudVNA.Modules.Manifest.Application/CloudVNA.Modules.Manifest.Application.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.Manifest.Contracts",
+        "CloudVNA.Modules.Manifest.Domain"
+      ]
+    },
+    {
+      "name": "CloudVNA.Modules.Manifest.Contracts",
+      "kind": "Module",
+      "module": "Manifest",
+      "layer": "Contracts",
+      "projectPath": "src/modules/Manifest/CloudVNA.Modules.Manifest.Contracts/CloudVNA.Modules.Manifest.Contracts.csproj",
+      "projectReferences": []
+    },
+    {
+      "name": "CloudVNA.Modules.Manifest.Domain",
+      "kind": "Module",
+      "module": "Manifest",
+      "layer": "Domain",
+      "projectPath": "src/modules/Manifest/CloudVNA.Modules.Manifest.Domain/CloudVNA.Modules.Manifest.Domain.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.BuildingBlocks.Domain"
+      ]
+    },
+    {
+      "name": "CloudVNA.Modules.Manifest.Infrastructure",
+      "kind": "Module",
+      "module": "Manifest",
+      "layer": "Infrastructure",
+      "projectPath": "src/modules/Manifest/CloudVNA.Modules.Manifest.Infrastructure/CloudVNA.Modules.Manifest.Infrastructure.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.Manifest.Application",
+        "CloudVNA.Modules.Manifest.Domain"
+      ]
+    },
+    {
+      "name": "CloudVNA.Modules.ResearchExport.Application",
+      "kind": "Module",
+      "module": "ResearchExport",
+      "layer": "Application",
+      "projectPath": "src/modules/ResearchExport/CloudVNA.Modules.ResearchExport.Application/CloudVNA.Modules.ResearchExport.Application.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.ResearchExport.Contracts",
+        "CloudVNA.Modules.ResearchExport.Domain"
+      ]
+    },
+    {
+      "name": "CloudVNA.Modules.ResearchExport.Contracts",
+      "kind": "Module",
+      "module": "ResearchExport",
+      "layer": "Contracts",
+      "projectPath": "src/modules/ResearchExport/CloudVNA.Modules.ResearchExport.Contracts/CloudVNA.Modules.ResearchExport.Contracts.csproj",
+      "projectReferences": []
+    },
+    {
+      "name": "CloudVNA.Modules.ResearchExport.Domain",
+      "kind": "Module",
+      "module": "ResearchExport",
+      "layer": "Domain",
+      "projectPath": "src/modules/ResearchExport/CloudVNA.Modules.ResearchExport.Domain/CloudVNA.Modules.ResearchExport.Domain.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.BuildingBlocks.Domain"
+      ]
+    },
+    {
+      "name": "CloudVNA.Modules.ResearchExport.Infrastructure",
+      "kind": "Module",
+      "module": "ResearchExport",
+      "layer": "Infrastructure",
+      "projectPath": "src/modules/ResearchExport/CloudVNA.Modules.ResearchExport.Infrastructure/CloudVNA.Modules.ResearchExport.Infrastructure.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.ResearchExport.Application",
+        "CloudVNA.Modules.ResearchExport.Domain"
+      ]
+    },
+    {
+      "name": "CloudVNA.Modules.Storage.Application",
+      "kind": "Module",
+      "module": "Storage",
+      "layer": "Application",
+      "projectPath": "src/modules/Storage/CloudVNA.Modules.Storage.Application/CloudVNA.Modules.Storage.Application.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.Storage.Contracts",
+        "CloudVNA.Modules.Storage.Domain"
+      ]
+    },
+    {
+      "name": "CloudVNA.Modules.Storage.Contracts",
+      "kind": "Module",
+      "module": "Storage",
+      "layer": "Contracts",
+      "projectPath": "src/modules/Storage/CloudVNA.Modules.Storage.Contracts/CloudVNA.Modules.Storage.Contracts.csproj",
+      "projectReferences": []
+    },
+    {
+      "name": "CloudVNA.Modules.Storage.Domain",
+      "kind": "Module",
+      "module": "Storage",
+      "layer": "Domain",
+      "projectPath": "src/modules/Storage/CloudVNA.Modules.Storage.Domain/CloudVNA.Modules.Storage.Domain.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.BuildingBlocks.Domain"
+      ]
+    },
+    {
+      "name": "CloudVNA.Modules.Storage.Infrastructure",
+      "kind": "Module",
+      "module": "Storage",
+      "layer": "Infrastructure",
+      "projectPath": "src/modules/Storage/CloudVNA.Modules.Storage.Infrastructure/CloudVNA.Modules.Storage.Infrastructure.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.Storage.Application",
+        "CloudVNA.Modules.Storage.Domain"
+      ]
+    },
+    {
+      "name": "CloudVNA.Modules.StorageCommitment.Application",
+      "kind": "Module",
+      "module": "StorageCommitment",
+      "layer": "Application",
+      "projectPath": "src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Application/CloudVNA.Modules.StorageCommitment.Application.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.StorageCommitment.Contracts",
+        "CloudVNA.Modules.StorageCommitment.Domain"
+      ]
+    },
+    {
+      "name": "CloudVNA.Modules.StorageCommitment.Contracts",
+      "kind": "Module",
+      "module": "StorageCommitment",
+      "layer": "Contracts",
+      "projectPath": "src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Contracts/CloudVNA.Modules.StorageCommitment.Contracts.csproj",
+      "projectReferences": []
+    },
+    {
+      "name": "CloudVNA.Modules.StorageCommitment.Domain",
+      "kind": "Module",
+      "module": "StorageCommitment",
+      "layer": "Domain",
+      "projectPath": "src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Domain/CloudVNA.Modules.StorageCommitment.Domain.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.BuildingBlocks.Domain"
+      ]
+    },
+    {
+      "name": "CloudVNA.Modules.StorageCommitment.Infrastructure",
+      "kind": "Module",
+      "module": "StorageCommitment",
+      "layer": "Infrastructure",
+      "projectPath": "src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Infrastructure/CloudVNA.Modules.StorageCommitment.Infrastructure.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.StorageCommitment.Application",
+        "CloudVNA.Modules.StorageCommitment.Domain"
+      ]
+    },
+    {
+      "name": "CloudVNA.Modules.Tenancy.Application",
+      "kind": "Module",
+      "module": "Tenancy",
+      "layer": "Application",
+      "projectPath": "src/modules/Tenancy/CloudVNA.Modules.Tenancy.Application/CloudVNA.Modules.Tenancy.Application.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.Tenancy.Contracts",
+        "CloudVNA.Modules.Tenancy.Domain"
+      ]
+    },
+    {
+      "name": "CloudVNA.Modules.Tenancy.Contracts",
+      "kind": "Module",
+      "module": "Tenancy",
+      "layer": "Contracts",
+      "projectPath": "src/modules/Tenancy/CloudVNA.Modules.Tenancy.Contracts/CloudVNA.Modules.Tenancy.Contracts.csproj",
+      "projectReferences": []
+    },
+    {
+      "name": "CloudVNA.Modules.Tenancy.Domain",
+      "kind": "Module",
+      "module": "Tenancy",
+      "layer": "Domain",
+      "projectPath": "src/modules/Tenancy/CloudVNA.Modules.Tenancy.Domain/CloudVNA.Modules.Tenancy.Domain.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.BuildingBlocks.Domain"
+      ]
+    },
+    {
+      "name": "CloudVNA.Modules.Tenancy.Infrastructure",
+      "kind": "Module",
+      "module": "Tenancy",
+      "layer": "Infrastructure",
+      "projectPath": "src/modules/Tenancy/CloudVNA.Modules.Tenancy.Infrastructure/CloudVNA.Modules.Tenancy.Infrastructure.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.Tenancy.Application",
+        "CloudVNA.Modules.Tenancy.Domain"
+      ]
+    },
+    {
+      "name": "CloudVNA.WorkerHost",
+      "kind": "Host",
+      "module": null,
+      "layer": null,
+      "projectPath": "src/hosts/CloudVNA.WorkerHost/CloudVNA.WorkerHost.csproj",
+      "projectReferences": [
+        "CloudVNA.Modules.Audit.Application",
+        "CloudVNA.Modules.Audit.Contracts",
+        "CloudVNA.Modules.DicomMetadata.Application",
+        "CloudVNA.Modules.DicomMetadata.Contracts",
+        "CloudVNA.Modules.Lifecycle.Application",
+        "CloudVNA.Modules.Lifecycle.Contracts",
+        "CloudVNA.Modules.Manifest.Application",
+        "CloudVNA.Modules.Manifest.Contracts",
+        "CloudVNA.Modules.ResearchExport.Application",
+        "CloudVNA.Modules.ResearchExport.Contracts",
+        "CloudVNA.Modules.Storage.Application",
+        "CloudVNA.Modules.Storage.Contracts",
+        "CloudVNA.Modules.StorageCommitment.Application",
+        "CloudVNA.Modules.StorageCommitment.Contracts"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "CloudVNA.ApiHost",
+      "to": "CloudVNA.Modules.Audit.Application",
+      "fromKind": "Host",
+      "toKind": "Module",
+      "category": "host-composition"
+    },
+    {
+      "from": "CloudVNA.ApiHost",
+      "to": "CloudVNA.Modules.Audit.Contracts",
+      "fromKind": "Host",
+      "toKind": "Module",
+      "category": "host-composition"
+    },
+    {
+      "from": "CloudVNA.ApiHost",
+      "to": "CloudVNA.Modules.DicomMetadata.Application",
+      "fromKind": "Host",
+      "toKind": "Module",
+      "category": "host-composition"
+    },
+    {
+      "from": "CloudVNA.ApiHost",
+      "to": "CloudVNA.Modules.DicomMetadata.Contracts",
+      "fromKind": "Host",
+      "toKind": "Module",
+      "category": "host-composition"
+    },
+    {
+      "from": "CloudVNA.ApiHost",
+      "to": "CloudVNA.Modules.Gateways.Application",
+      "fromKind": "Host",
+      "toKind": "Module",
+      "category": "host-composition"
+    },
+    {
+      "from": "CloudVNA.ApiHost",
+      "to": "CloudVNA.Modules.Gateways.Contracts",
+      "fromKind": "Host",
+      "toKind": "Module",
+      "category": "host-composition"
+    },
+    {
+      "from": "CloudVNA.ApiHost",
+      "to": "CloudVNA.Modules.Identity.Application",
+      "fromKind": "Host",
+      "toKind": "Module",
+      "category": "host-composition"
+    },
+    {
+      "from": "CloudVNA.ApiHost",
+      "to": "CloudVNA.Modules.Identity.Contracts",
+      "fromKind": "Host",
+      "toKind": "Module",
+      "category": "host-composition"
+    },
+    {
+      "from": "CloudVNA.ApiHost",
+      "to": "CloudVNA.Modules.Lifecycle.Application",
+      "fromKind": "Host",
+      "toKind": "Module",
+      "category": "host-composition"
+    },
+    {
+      "from": "CloudVNA.ApiHost",
+      "to": "CloudVNA.Modules.Lifecycle.Contracts",
+      "fromKind": "Host",
+      "toKind": "Module",
+      "category": "host-composition"
+    },
+    {
+      "from": "CloudVNA.ApiHost",
+      "to": "CloudVNA.Modules.Manifest.Application",
+      "fromKind": "Host",
+      "toKind": "Module",
+      "category": "host-composition"
+    },
+    {
+      "from": "CloudVNA.ApiHost",
+      "to": "CloudVNA.Modules.Manifest.Contracts",
+      "fromKind": "Host",
+      "toKind": "Module",
+      "category": "host-composition"
+    },
+    {
+      "from": "CloudVNA.ApiHost",
+      "to": "CloudVNA.Modules.ResearchExport.Application",
+      "fromKind": "Host",
+      "toKind": "Module",
+      "category": "host-composition"
+    },
+    {
+      "from": "CloudVNA.ApiHost",
+      "to": "CloudVNA.Modules.ResearchExport.Contracts",
+      "fromKind": "Host",
+      "toKind": "Module",
+      "category": "host-composition"
+    },
+    {
+      "from": "CloudVNA.ApiHost",
+      "to": "CloudVNA.Modules.Storage.Application",
+      "fromKind": "Host",
+      "toKind": "Module",
+      "category": "host-composition"
+    },
+    {
+      "from": "CloudVNA.ApiHost",
+      "to": "CloudVNA.Modules.Storage.Contracts",
+      "fromKind": "Host",
+      "toKind": "Module",
+      "category": "host-composition"
+    },
+    {
+      "from": "CloudVNA.ApiHost",
+      "to": "CloudVNA.Modules.Tenancy.Application",
+      "fromKind": "Host",
+      "toKind": "Module",
+      "category": "host-composition"
+    },
+    {
+      "from": "CloudVNA.ApiHost",
+      "to": "CloudVNA.Modules.Tenancy.Contracts",
+      "fromKind": "Host",
+      "toKind": "Module",
+      "category": "host-composition"
+    },
+    {
+      "from": "CloudVNA.DicomWebHost",
+      "to": "CloudVNA.Modules.DicomWeb.Application",
+      "fromKind": "Host",
+      "toKind": "Module",
+      "category": "host-composition"
+    },
+    {
+      "from": "CloudVNA.DicomWebHost",
+      "to": "CloudVNA.Modules.DicomWeb.Contracts",
+      "fromKind": "Host",
+      "toKind": "Module",
+      "category": "host-composition"
+    },
+    {
+      "from": "CloudVNA.DimseHost",
+      "to": "CloudVNA.Modules.DicomQueryRetrieve.Application",
+      "fromKind": "Host",
+      "toKind": "Module",
+      "category": "host-composition"
+    },
+    {
+      "from": "CloudVNA.DimseHost",
+      "to": "CloudVNA.Modules.DicomQueryRetrieve.Contracts",
+      "fromKind": "Host",
+      "toKind": "Module",
+      "category": "host-composition"
+    },
+    {
+      "from": "CloudVNA.DimseHost",
+      "to": "CloudVNA.Modules.StorageCommitment.Application",
+      "fromKind": "Host",
+      "toKind": "Module",
+      "category": "host-composition"
+    },
+    {
+      "from": "CloudVNA.DimseHost",
+      "to": "CloudVNA.Modules.StorageCommitment.Contracts",
+      "fromKind": "Host",
+      "toKind": "Module",
+      "category": "host-composition"
+    },
+    {
+      "from": "CloudVNA.IngestionHost",
+      "to": "CloudVNA.Modules.Ingestion.Application",
+      "fromKind": "Host",
+      "toKind": "Module",
+      "category": "host-composition"
+    },
+    {
+      "from": "CloudVNA.IngestionHost",
+      "to": "CloudVNA.Modules.Ingestion.Contracts",
+      "fromKind": "Host",
+      "toKind": "Module",
+      "category": "host-composition"
+    },
+    {
+      "from": "CloudVNA.IngestionHost",
+      "to": "CloudVNA.Modules.StorageCommitment.Application",
+      "fromKind": "Host",
+      "toKind": "Module",
+      "category": "host-composition"
+    },
+    {
+      "from": "CloudVNA.IngestionHost",
+      "to": "CloudVNA.Modules.StorageCommitment.Contracts",
+      "fromKind": "Host",
+      "toKind": "Module",
+      "category": "host-composition"
+    },
+    {
+      "from": "CloudVNA.Modules.Audit.Application",
+      "to": "CloudVNA.Modules.Audit.Contracts",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.Audit.Application",
+      "to": "CloudVNA.Modules.Audit.Domain",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.Audit.Domain",
+      "to": "CloudVNA.Modules.BuildingBlocks.Domain",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.Audit.Infrastructure",
+      "to": "CloudVNA.Modules.Audit.Application",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.Audit.Infrastructure",
+      "to": "CloudVNA.Modules.Audit.Domain",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.BuildingBlocks.Application",
+      "to": "CloudVNA.Modules.BuildingBlocks.Contracts",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.BuildingBlocks.Application",
+      "to": "CloudVNA.Modules.BuildingBlocks.Domain",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.BuildingBlocks.Infrastructure",
+      "to": "CloudVNA.Modules.BuildingBlocks.Application",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.BuildingBlocks.Infrastructure",
+      "to": "CloudVNA.Modules.BuildingBlocks.Domain",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.DicomMetadata.Application",
+      "to": "CloudVNA.Modules.DicomMetadata.Contracts",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.DicomMetadata.Application",
+      "to": "CloudVNA.Modules.DicomMetadata.Domain",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.DicomMetadata.Domain",
+      "to": "CloudVNA.Modules.BuildingBlocks.Domain",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.DicomMetadata.Infrastructure",
+      "to": "CloudVNA.Modules.DicomMetadata.Application",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.DicomMetadata.Infrastructure",
+      "to": "CloudVNA.Modules.DicomMetadata.Domain",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.DicomQueryRetrieve.Application",
+      "to": "CloudVNA.Modules.DicomQueryRetrieve.Contracts",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.DicomQueryRetrieve.Application",
+      "to": "CloudVNA.Modules.DicomQueryRetrieve.Domain",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.DicomQueryRetrieve.Domain",
+      "to": "CloudVNA.Modules.BuildingBlocks.Domain",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.DicomQueryRetrieve.Infrastructure",
+      "to": "CloudVNA.Modules.DicomQueryRetrieve.Application",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.DicomQueryRetrieve.Infrastructure",
+      "to": "CloudVNA.Modules.DicomQueryRetrieve.Domain",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.DicomWeb.Application",
+      "to": "CloudVNA.Modules.DicomWeb.Contracts",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.DicomWeb.Application",
+      "to": "CloudVNA.Modules.DicomWeb.Domain",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.DicomWeb.Domain",
+      "to": "CloudVNA.Modules.BuildingBlocks.Domain",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.DicomWeb.Infrastructure",
+      "to": "CloudVNA.Modules.DicomWeb.Application",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.DicomWeb.Infrastructure",
+      "to": "CloudVNA.Modules.DicomWeb.Domain",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.Gateways.Application",
+      "to": "CloudVNA.Modules.Gateways.Contracts",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.Gateways.Application",
+      "to": "CloudVNA.Modules.Gateways.Domain",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.Gateways.Domain",
+      "to": "CloudVNA.Modules.BuildingBlocks.Domain",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.Gateways.Infrastructure",
+      "to": "CloudVNA.Modules.Gateways.Application",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.Gateways.Infrastructure",
+      "to": "CloudVNA.Modules.Gateways.Domain",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.Identity.Application",
+      "to": "CloudVNA.Modules.Identity.Contracts",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.Identity.Application",
+      "to": "CloudVNA.Modules.Identity.Domain",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.Identity.Domain",
+      "to": "CloudVNA.Modules.BuildingBlocks.Domain",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.Identity.Infrastructure",
+      "to": "CloudVNA.Modules.Identity.Application",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.Identity.Infrastructure",
+      "to": "CloudVNA.Modules.Identity.Domain",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.Ingestion.Application",
+      "to": "CloudVNA.Modules.Ingestion.Contracts",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.Ingestion.Application",
+      "to": "CloudVNA.Modules.Ingestion.Domain",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.Ingestion.Domain",
+      "to": "CloudVNA.Modules.BuildingBlocks.Domain",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.Ingestion.Infrastructure",
+      "to": "CloudVNA.Modules.Ingestion.Application",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.Ingestion.Infrastructure",
+      "to": "CloudVNA.Modules.Ingestion.Domain",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.Lifecycle.Application",
+      "to": "CloudVNA.Modules.Lifecycle.Contracts",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.Lifecycle.Application",
+      "to": "CloudVNA.Modules.Lifecycle.Domain",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.Lifecycle.Domain",
+      "to": "CloudVNA.Modules.BuildingBlocks.Domain",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.Lifecycle.Infrastructure",
+      "to": "CloudVNA.Modules.Lifecycle.Application",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.Lifecycle.Infrastructure",
+      "to": "CloudVNA.Modules.Lifecycle.Domain",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.Manifest.Application",
+      "to": "CloudVNA.Modules.Manifest.Contracts",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.Manifest.Application",
+      "to": "CloudVNA.Modules.Manifest.Domain",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.Manifest.Domain",
+      "to": "CloudVNA.Modules.BuildingBlocks.Domain",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.Manifest.Infrastructure",
+      "to": "CloudVNA.Modules.Manifest.Application",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.Manifest.Infrastructure",
+      "to": "CloudVNA.Modules.Manifest.Domain",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.ResearchExport.Application",
+      "to": "CloudVNA.Modules.ResearchExport.Contracts",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.ResearchExport.Application",
+      "to": "CloudVNA.Modules.ResearchExport.Domain",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.ResearchExport.Domain",
+      "to": "CloudVNA.Modules.BuildingBlocks.Domain",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.ResearchExport.Infrastructure",
+      "to": "CloudVNA.Modules.ResearchExport.Application",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.ResearchExport.Infrastructure",
+      "to": "CloudVNA.Modules.ResearchExport.Domain",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.Storage.Application",
+      "to": "CloudVNA.Modules.Storage.Contracts",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.Storage.Application",
+      "to": "CloudVNA.Modules.Storage.Domain",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.Storage.Domain",
+      "to": "CloudVNA.Modules.BuildingBlocks.Domain",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.Storage.Infrastructure",
+      "to": "CloudVNA.Modules.Storage.Application",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.Storage.Infrastructure",
+      "to": "CloudVNA.Modules.Storage.Domain",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.StorageCommitment.Application",
+      "to": "CloudVNA.Modules.StorageCommitment.Contracts",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.StorageCommitment.Application",
+      "to": "CloudVNA.Modules.StorageCommitment.Domain",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.StorageCommitment.Domain",
+      "to": "CloudVNA.Modules.BuildingBlocks.Domain",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.StorageCommitment.Infrastructure",
+      "to": "CloudVNA.Modules.StorageCommitment.Application",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.StorageCommitment.Infrastructure",
+      "to": "CloudVNA.Modules.StorageCommitment.Domain",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.Tenancy.Application",
+      "to": "CloudVNA.Modules.Tenancy.Contracts",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.Tenancy.Application",
+      "to": "CloudVNA.Modules.Tenancy.Domain",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.Tenancy.Domain",
+      "to": "CloudVNA.Modules.BuildingBlocks.Domain",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.Tenancy.Infrastructure",
+      "to": "CloudVNA.Modules.Tenancy.Application",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.Modules.Tenancy.Infrastructure",
+      "to": "CloudVNA.Modules.Tenancy.Domain",
+      "fromKind": "Module",
+      "toKind": "Module",
+      "category": "layer-dependency"
+    },
+    {
+      "from": "CloudVNA.WorkerHost",
+      "to": "CloudVNA.Modules.Audit.Application",
+      "fromKind": "Host",
+      "toKind": "Module",
+      "category": "host-composition"
+    },
+    {
+      "from": "CloudVNA.WorkerHost",
+      "to": "CloudVNA.Modules.Audit.Contracts",
+      "fromKind": "Host",
+      "toKind": "Module",
+      "category": "host-composition"
+    },
+    {
+      "from": "CloudVNA.WorkerHost",
+      "to": "CloudVNA.Modules.DicomMetadata.Application",
+      "fromKind": "Host",
+      "toKind": "Module",
+      "category": "host-composition"
+    },
+    {
+      "from": "CloudVNA.WorkerHost",
+      "to": "CloudVNA.Modules.DicomMetadata.Contracts",
+      "fromKind": "Host",
+      "toKind": "Module",
+      "category": "host-composition"
+    },
+    {
+      "from": "CloudVNA.WorkerHost",
+      "to": "CloudVNA.Modules.Lifecycle.Application",
+      "fromKind": "Host",
+      "toKind": "Module",
+      "category": "host-composition"
+    },
+    {
+      "from": "CloudVNA.WorkerHost",
+      "to": "CloudVNA.Modules.Lifecycle.Contracts",
+      "fromKind": "Host",
+      "toKind": "Module",
+      "category": "host-composition"
+    },
+    {
+      "from": "CloudVNA.WorkerHost",
+      "to": "CloudVNA.Modules.Manifest.Application",
+      "fromKind": "Host",
+      "toKind": "Module",
+      "category": "host-composition"
+    },
+    {
+      "from": "CloudVNA.WorkerHost",
+      "to": "CloudVNA.Modules.Manifest.Contracts",
+      "fromKind": "Host",
+      "toKind": "Module",
+      "category": "host-composition"
+    },
+    {
+      "from": "CloudVNA.WorkerHost",
+      "to": "CloudVNA.Modules.ResearchExport.Application",
+      "fromKind": "Host",
+      "toKind": "Module",
+      "category": "host-composition"
+    },
+    {
+      "from": "CloudVNA.WorkerHost",
+      "to": "CloudVNA.Modules.ResearchExport.Contracts",
+      "fromKind": "Host",
+      "toKind": "Module",
+      "category": "host-composition"
+    },
+    {
+      "from": "CloudVNA.WorkerHost",
+      "to": "CloudVNA.Modules.Storage.Application",
+      "fromKind": "Host",
+      "toKind": "Module",
+      "category": "host-composition"
+    },
+    {
+      "from": "CloudVNA.WorkerHost",
+      "to": "CloudVNA.Modules.Storage.Contracts",
+      "fromKind": "Host",
+      "toKind": "Module",
+      "category": "host-composition"
+    },
+    {
+      "from": "CloudVNA.WorkerHost",
+      "to": "CloudVNA.Modules.StorageCommitment.Application",
+      "fromKind": "Host",
+      "toKind": "Module",
+      "category": "host-composition"
+    },
+    {
+      "from": "CloudVNA.WorkerHost",
+      "to": "CloudVNA.Modules.StorageCommitment.Contracts",
+      "fromKind": "Host",
+      "toKind": "Module",
+      "category": "host-composition"
+    }
+  ],
+  "summary": {
+    "totalProjects": 61,
+    "hostProjects": 5,
+    "moduleProjects": 56,
+    "modules": 14,
+    "layersPerModule": 4,
+    "hostReferenceEdges": 42,
+    "moduleReferenceEdges": 69,
+    "totalEdges": 111,
+    "edgesBySourceLayer": {
+      "Host": 42,
+      "Domain": 13,
+      "Contracts": 0,
+      "Application": 28,
+      "Infrastructure": 28
+    },
+    "crossModuleEdges": 13,
+    "sharedKernelEdges": 13,
+    "forbiddenCrossModulePrivateLayerEdges": 0,
+    "acyclic": true
+  },
+  "cycleCheck": {
+    "acyclic": true,
+    "cycles": [],
+    "topologicalOrder": [
+      "CloudVNA.Modules.Audit.Contracts",
+      "CloudVNA.Modules.BuildingBlocks.Contracts",
+      "CloudVNA.Modules.BuildingBlocks.Domain",
+      "CloudVNA.Modules.Audit.Domain",
+      "CloudVNA.Modules.Audit.Application",
+      "CloudVNA.Modules.Audit.Infrastructure",
+      "CloudVNA.Modules.BuildingBlocks.Application",
+      "CloudVNA.Modules.BuildingBlocks.Infrastructure",
+      "CloudVNA.Modules.DicomMetadata.Contracts",
+      "CloudVNA.Modules.DicomMetadata.Domain",
+      "CloudVNA.Modules.DicomMetadata.Application",
+      "CloudVNA.Modules.DicomMetadata.Infrastructure",
+      "CloudVNA.Modules.DicomQueryRetrieve.Contracts",
+      "CloudVNA.Modules.DicomQueryRetrieve.Domain",
+      "CloudVNA.Modules.DicomQueryRetrieve.Application",
+      "CloudVNA.Modules.DicomQueryRetrieve.Infrastructure",
+      "CloudVNA.Modules.DicomWeb.Contracts",
+      "CloudVNA.Modules.DicomWeb.Domain",
+      "CloudVNA.Modules.DicomWeb.Application",
+      "CloudVNA.DicomWebHost",
+      "CloudVNA.Modules.DicomWeb.Infrastructure",
+      "CloudVNA.Modules.Gateways.Contracts",
+      "CloudVNA.Modules.Gateways.Domain",
+      "CloudVNA.Modules.Gateways.Application",
+      "CloudVNA.Modules.Gateways.Infrastructure",
+      "CloudVNA.Modules.Identity.Contracts",
+      "CloudVNA.Modules.Identity.Domain",
+      "CloudVNA.Modules.Identity.Application",
+      "CloudVNA.Modules.Identity.Infrastructure",
+      "CloudVNA.Modules.Ingestion.Contracts",
+      "CloudVNA.Modules.Ingestion.Domain",
+      "CloudVNA.Modules.Ingestion.Application",
+      "CloudVNA.Modules.Ingestion.Infrastructure",
+      "CloudVNA.Modules.Lifecycle.Contracts",
+      "CloudVNA.Modules.Lifecycle.Domain",
+      "CloudVNA.Modules.Lifecycle.Application",
+      "CloudVNA.Modules.Lifecycle.Infrastructure",
+      "CloudVNA.Modules.Manifest.Contracts",
+      "CloudVNA.Modules.Manifest.Domain",
+      "CloudVNA.Modules.Manifest.Application",
+      "CloudVNA.Modules.Manifest.Infrastructure",
+      "CloudVNA.Modules.ResearchExport.Contracts",
+      "CloudVNA.Modules.ResearchExport.Domain",
+      "CloudVNA.Modules.ResearchExport.Application",
+      "CloudVNA.Modules.ResearchExport.Infrastructure",
+      "CloudVNA.Modules.Storage.Contracts",
+      "CloudVNA.Modules.Storage.Domain",
+      "CloudVNA.Modules.Storage.Application",
+      "CloudVNA.Modules.Storage.Infrastructure",
+      "CloudVNA.Modules.StorageCommitment.Contracts",
+      "CloudVNA.Modules.StorageCommitment.Domain",
+      "CloudVNA.Modules.StorageCommitment.Application",
+      "CloudVNA.DimseHost",
+      "CloudVNA.IngestionHost",
+      "CloudVNA.Modules.StorageCommitment.Infrastructure",
+      "CloudVNA.Modules.Tenancy.Contracts",
+      "CloudVNA.Modules.Tenancy.Domain",
+      "CloudVNA.Modules.Tenancy.Application",
+      "CloudVNA.ApiHost",
+      "CloudVNA.Modules.Tenancy.Infrastructure",
+      "CloudVNA.WorkerHost"
+    ]
+  }
+}

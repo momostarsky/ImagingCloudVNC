@@ -1,0 +1,205 @@
+flowchart LR
+  subgraph hosts["Hosts (5)"]
+    CloudVNA_ApiHost["CloudVNA.ApiHost"]
+    CloudVNA_IngestionHost["CloudVNA.IngestionHost"]
+    CloudVNA_DicomWebHost["CloudVNA.DicomWebHost"]
+    CloudVNA_DimseHost["CloudVNA.DimseHost"]
+    CloudVNA_WorkerHost["CloudVNA.WorkerHost"]
+  end
+  subgraph modules["Modules (14 x 4 layers)"]
+    subgraph module_Audit["Audit"]
+      CloudVNA_Modules_Audit_Domain["Audit.Domain"]
+      CloudVNA_Modules_Audit_Contracts["Audit.Contracts"]
+      CloudVNA_Modules_Audit_Application["Audit.Application"]
+      CloudVNA_Modules_Audit_Infrastructure["Audit.Infrastructure"]
+    end
+    subgraph module_BuildingBlocks["BuildingBlocks"]
+      CloudVNA_Modules_BuildingBlocks_Domain["BuildingBlocks.Domain"]
+      CloudVNA_Modules_BuildingBlocks_Contracts["BuildingBlocks.Contracts"]
+      CloudVNA_Modules_BuildingBlocks_Application["BuildingBlocks.Application"]
+      CloudVNA_Modules_BuildingBlocks_Infrastructure["BuildingBlocks.Infrastructure"]
+    end
+    subgraph module_DicomMetadata["DicomMetadata"]
+      CloudVNA_Modules_DicomMetadata_Domain["DicomMetadata.Domain"]
+      CloudVNA_Modules_DicomMetadata_Contracts["DicomMetadata.Contracts"]
+      CloudVNA_Modules_DicomMetadata_Application["DicomMetadata.Application"]
+      CloudVNA_Modules_DicomMetadata_Infrastructure["DicomMetadata.Infrastructure"]
+    end
+    subgraph module_DicomQueryRetrieve["DicomQueryRetrieve"]
+      CloudVNA_Modules_DicomQueryRetrieve_Domain["DicomQueryRetrieve.Domain"]
+      CloudVNA_Modules_DicomQueryRetrieve_Contracts["DicomQueryRetrieve.Contracts"]
+      CloudVNA_Modules_DicomQueryRetrieve_Application["DicomQueryRetrieve.Application"]
+      CloudVNA_Modules_DicomQueryRetrieve_Infrastructure["DicomQueryRetrieve.Infrastructure"]
+    end
+    subgraph module_DicomWeb["DicomWeb"]
+      CloudVNA_Modules_DicomWeb_Domain["DicomWeb.Domain"]
+      CloudVNA_Modules_DicomWeb_Contracts["DicomWeb.Contracts"]
+      CloudVNA_Modules_DicomWeb_Application["DicomWeb.Application"]
+      CloudVNA_Modules_DicomWeb_Infrastructure["DicomWeb.Infrastructure"]
+    end
+    subgraph module_Gateways["Gateways"]
+      CloudVNA_Modules_Gateways_Domain["Gateways.Domain"]
+      CloudVNA_Modules_Gateways_Contracts["Gateways.Contracts"]
+      CloudVNA_Modules_Gateways_Application["Gateways.Application"]
+      CloudVNA_Modules_Gateways_Infrastructure["Gateways.Infrastructure"]
+    end
+    subgraph module_Identity["Identity"]
+      CloudVNA_Modules_Identity_Domain["Identity.Domain"]
+      CloudVNA_Modules_Identity_Contracts["Identity.Contracts"]
+      CloudVNA_Modules_Identity_Application["Identity.Application"]
+      CloudVNA_Modules_Identity_Infrastructure["Identity.Infrastructure"]
+    end
+    subgraph module_Ingestion["Ingestion"]
+      CloudVNA_Modules_Ingestion_Domain["Ingestion.Domain"]
+      CloudVNA_Modules_Ingestion_Contracts["Ingestion.Contracts"]
+      CloudVNA_Modules_Ingestion_Application["Ingestion.Application"]
+      CloudVNA_Modules_Ingestion_Infrastructure["Ingestion.Infrastructure"]
+    end
+    subgraph module_Lifecycle["Lifecycle"]
+      CloudVNA_Modules_Lifecycle_Domain["Lifecycle.Domain"]
+      CloudVNA_Modules_Lifecycle_Contracts["Lifecycle.Contracts"]
+      CloudVNA_Modules_Lifecycle_Application["Lifecycle.Application"]
+      CloudVNA_Modules_Lifecycle_Infrastructure["Lifecycle.Infrastructure"]
+    end
+    subgraph module_Manifest["Manifest"]
+      CloudVNA_Modules_Manifest_Domain["Manifest.Domain"]
+      CloudVNA_Modules_Manifest_Contracts["Manifest.Contracts"]
+      CloudVNA_Modules_Manifest_Application["Manifest.Application"]
+      CloudVNA_Modules_Manifest_Infrastructure["Manifest.Infrastructure"]
+    end
+    subgraph module_ResearchExport["ResearchExport"]
+      CloudVNA_Modules_ResearchExport_Domain["ResearchExport.Domain"]
+      CloudVNA_Modules_ResearchExport_Contracts["ResearchExport.Contracts"]
+      CloudVNA_Modules_ResearchExport_Application["ResearchExport.Application"]
+      CloudVNA_Modules_ResearchExport_Infrastructure["ResearchExport.Infrastructure"]
+    end
+    subgraph module_Storage["Storage"]
+      CloudVNA_Modules_Storage_Domain["Storage.Domain"]
+      CloudVNA_Modules_Storage_Contracts["Storage.Contracts"]
+      CloudVNA_Modules_Storage_Application["Storage.Application"]
+      CloudVNA_Modules_Storage_Infrastructure["Storage.Infrastructure"]
+    end
+    subgraph module_StorageCommitment["StorageCommitment"]
+      CloudVNA_Modules_StorageCommitment_Domain["StorageCommitment.Domain"]
+      CloudVNA_Modules_StorageCommitment_Contracts["StorageCommitment.Contracts"]
+      CloudVNA_Modules_StorageCommitment_Application["StorageCommitment.Application"]
+      CloudVNA_Modules_StorageCommitment_Infrastructure["StorageCommitment.Infrastructure"]
+    end
+    subgraph module_Tenancy["Tenancy"]
+      CloudVNA_Modules_Tenancy_Domain["Tenancy.Domain"]
+      CloudVNA_Modules_Tenancy_Contracts["Tenancy.Contracts"]
+      CloudVNA_Modules_Tenancy_Application["Tenancy.Application"]
+      CloudVNA_Modules_Tenancy_Infrastructure["Tenancy.Infrastructure"]
+    end
+  end
+  CloudVNA_ApiHost --> CloudVNA_Modules_Audit_Application
+  CloudVNA_ApiHost --> CloudVNA_Modules_Audit_Contracts
+  CloudVNA_ApiHost --> CloudVNA_Modules_DicomMetadata_Application
+  CloudVNA_ApiHost --> CloudVNA_Modules_DicomMetadata_Contracts
+  CloudVNA_ApiHost --> CloudVNA_Modules_Gateways_Application
+  CloudVNA_ApiHost --> CloudVNA_Modules_Gateways_Contracts
+  CloudVNA_ApiHost --> CloudVNA_Modules_Identity_Application
+  CloudVNA_ApiHost --> CloudVNA_Modules_Identity_Contracts
+  CloudVNA_ApiHost --> CloudVNA_Modules_Lifecycle_Application
+  CloudVNA_ApiHost --> CloudVNA_Modules_Lifecycle_Contracts
+  CloudVNA_ApiHost --> CloudVNA_Modules_Manifest_Application
+  CloudVNA_ApiHost --> CloudVNA_Modules_Manifest_Contracts
+  CloudVNA_ApiHost --> CloudVNA_Modules_ResearchExport_Application
+  CloudVNA_ApiHost --> CloudVNA_Modules_ResearchExport_Contracts
+  CloudVNA_ApiHost --> CloudVNA_Modules_Storage_Application
+  CloudVNA_ApiHost --> CloudVNA_Modules_Storage_Contracts
+  CloudVNA_ApiHost --> CloudVNA_Modules_Tenancy_Application
+  CloudVNA_ApiHost --> CloudVNA_Modules_Tenancy_Contracts
+  CloudVNA_DicomWebHost --> CloudVNA_Modules_DicomWeb_Application
+  CloudVNA_DicomWebHost --> CloudVNA_Modules_DicomWeb_Contracts
+  CloudVNA_DimseHost --> CloudVNA_Modules_DicomQueryRetrieve_Application
+  CloudVNA_DimseHost --> CloudVNA_Modules_DicomQueryRetrieve_Contracts
+  CloudVNA_DimseHost --> CloudVNA_Modules_StorageCommitment_Application
+  CloudVNA_DimseHost --> CloudVNA_Modules_StorageCommitment_Contracts
+  CloudVNA_IngestionHost --> CloudVNA_Modules_Ingestion_Application
+  CloudVNA_IngestionHost --> CloudVNA_Modules_Ingestion_Contracts
+  CloudVNA_IngestionHost --> CloudVNA_Modules_StorageCommitment_Application
+  CloudVNA_IngestionHost --> CloudVNA_Modules_StorageCommitment_Contracts
+  CloudVNA_Modules_Audit_Application --> CloudVNA_Modules_Audit_Contracts
+  CloudVNA_Modules_Audit_Application --> CloudVNA_Modules_Audit_Domain
+  CloudVNA_Modules_Audit_Domain --> CloudVNA_Modules_BuildingBlocks_Domain
+  CloudVNA_Modules_Audit_Infrastructure --> CloudVNA_Modules_Audit_Application
+  CloudVNA_Modules_Audit_Infrastructure --> CloudVNA_Modules_Audit_Domain
+  CloudVNA_Modules_BuildingBlocks_Application --> CloudVNA_Modules_BuildingBlocks_Contracts
+  CloudVNA_Modules_BuildingBlocks_Application --> CloudVNA_Modules_BuildingBlocks_Domain
+  CloudVNA_Modules_BuildingBlocks_Infrastructure --> CloudVNA_Modules_BuildingBlocks_Application
+  CloudVNA_Modules_BuildingBlocks_Infrastructure --> CloudVNA_Modules_BuildingBlocks_Domain
+  CloudVNA_Modules_DicomMetadata_Application --> CloudVNA_Modules_DicomMetadata_Contracts
+  CloudVNA_Modules_DicomMetadata_Application --> CloudVNA_Modules_DicomMetadata_Domain
+  CloudVNA_Modules_DicomMetadata_Domain --> CloudVNA_Modules_BuildingBlocks_Domain
+  CloudVNA_Modules_DicomMetadata_Infrastructure --> CloudVNA_Modules_DicomMetadata_Application
+  CloudVNA_Modules_DicomMetadata_Infrastructure --> CloudVNA_Modules_DicomMetadata_Domain
+  CloudVNA_Modules_DicomQueryRetrieve_Application --> CloudVNA_Modules_DicomQueryRetrieve_Contracts
+  CloudVNA_Modules_DicomQueryRetrieve_Application --> CloudVNA_Modules_DicomQueryRetrieve_Domain
+  CloudVNA_Modules_DicomQueryRetrieve_Domain --> CloudVNA_Modules_BuildingBlocks_Domain
+  CloudVNA_Modules_DicomQueryRetrieve_Infrastructure --> CloudVNA_Modules_DicomQueryRetrieve_Application
+  CloudVNA_Modules_DicomQueryRetrieve_Infrastructure --> CloudVNA_Modules_DicomQueryRetrieve_Domain
+  CloudVNA_Modules_DicomWeb_Application --> CloudVNA_Modules_DicomWeb_Contracts
+  CloudVNA_Modules_DicomWeb_Application --> CloudVNA_Modules_DicomWeb_Domain
+  CloudVNA_Modules_DicomWeb_Domain --> CloudVNA_Modules_BuildingBlocks_Domain
+  CloudVNA_Modules_DicomWeb_Infrastructure --> CloudVNA_Modules_DicomWeb_Application
+  CloudVNA_Modules_DicomWeb_Infrastructure --> CloudVNA_Modules_DicomWeb_Domain
+  CloudVNA_Modules_Gateways_Application --> CloudVNA_Modules_Gateways_Contracts
+  CloudVNA_Modules_Gateways_Application --> CloudVNA_Modules_Gateways_Domain
+  CloudVNA_Modules_Gateways_Domain --> CloudVNA_Modules_BuildingBlocks_Domain
+  CloudVNA_Modules_Gateways_Infrastructure --> CloudVNA_Modules_Gateways_Application
+  CloudVNA_Modules_Gateways_Infrastructure --> CloudVNA_Modules_Gateways_Domain
+  CloudVNA_Modules_Identity_Application --> CloudVNA_Modules_Identity_Contracts
+  CloudVNA_Modules_Identity_Application --> CloudVNA_Modules_Identity_Domain
+  CloudVNA_Modules_Identity_Domain --> CloudVNA_Modules_BuildingBlocks_Domain
+  CloudVNA_Modules_Identity_Infrastructure --> CloudVNA_Modules_Identity_Application
+  CloudVNA_Modules_Identity_Infrastructure --> CloudVNA_Modules_Identity_Domain
+  CloudVNA_Modules_Ingestion_Application --> CloudVNA_Modules_Ingestion_Contracts
+  CloudVNA_Modules_Ingestion_Application --> CloudVNA_Modules_Ingestion_Domain
+  CloudVNA_Modules_Ingestion_Domain --> CloudVNA_Modules_BuildingBlocks_Domain
+  CloudVNA_Modules_Ingestion_Infrastructure --> CloudVNA_Modules_Ingestion_Application
+  CloudVNA_Modules_Ingestion_Infrastructure --> CloudVNA_Modules_Ingestion_Domain
+  CloudVNA_Modules_Lifecycle_Application --> CloudVNA_Modules_Lifecycle_Contracts
+  CloudVNA_Modules_Lifecycle_Application --> CloudVNA_Modules_Lifecycle_Domain
+  CloudVNA_Modules_Lifecycle_Domain --> CloudVNA_Modules_BuildingBlocks_Domain
+  CloudVNA_Modules_Lifecycle_Infrastructure --> CloudVNA_Modules_Lifecycle_Application
+  CloudVNA_Modules_Lifecycle_Infrastructure --> CloudVNA_Modules_Lifecycle_Domain
+  CloudVNA_Modules_Manifest_Application --> CloudVNA_Modules_Manifest_Contracts
+  CloudVNA_Modules_Manifest_Application --> CloudVNA_Modules_Manifest_Domain
+  CloudVNA_Modules_Manifest_Domain --> CloudVNA_Modules_BuildingBlocks_Domain
+  CloudVNA_Modules_Manifest_Infrastructure --> CloudVNA_Modules_Manifest_Application
+  CloudVNA_Modules_Manifest_Infrastructure --> CloudVNA_Modules_Manifest_Domain
+  CloudVNA_Modules_ResearchExport_Application --> CloudVNA_Modules_ResearchExport_Contracts
+  CloudVNA_Modules_ResearchExport_Application --> CloudVNA_Modules_ResearchExport_Domain
+  CloudVNA_Modules_ResearchExport_Domain --> CloudVNA_Modules_BuildingBlocks_Domain
+  CloudVNA_Modules_ResearchExport_Infrastructure --> CloudVNA_Modules_ResearchExport_Application
+  CloudVNA_Modules_ResearchExport_Infrastructure --> CloudVNA_Modules_ResearchExport_Domain
+  CloudVNA_Modules_Storage_Application --> CloudVNA_Modules_Storage_Contracts
+  CloudVNA_Modules_Storage_Application --> CloudVNA_Modules_Storage_Domain
+  CloudVNA_Modules_Storage_Domain --> CloudVNA_Modules_BuildingBlocks_Domain
+  CloudVNA_Modules_Storage_Infrastructure --> CloudVNA_Modules_Storage_Application
+  CloudVNA_Modules_Storage_Infrastructure --> CloudVNA_Modules_Storage_Domain
+  CloudVNA_Modules_StorageCommitment_Application --> CloudVNA_Modules_StorageCommitment_Contracts
+  CloudVNA_Modules_StorageCommitment_Application --> CloudVNA_Modules_StorageCommitment_Domain
+  CloudVNA_Modules_StorageCommitment_Domain --> CloudVNA_Modules_BuildingBlocks_Domain
+  CloudVNA_Modules_StorageCommitment_Infrastructure --> CloudVNA_Modules_StorageCommitment_Application
+  CloudVNA_Modules_StorageCommitment_Infrastructure --> CloudVNA_Modules_StorageCommitment_Domain
+  CloudVNA_Modules_Tenancy_Application --> CloudVNA_Modules_Tenancy_Contracts
+  CloudVNA_Modules_Tenancy_Application --> CloudVNA_Modules_Tenancy_Domain
+  CloudVNA_Modules_Tenancy_Domain --> CloudVNA_Modules_BuildingBlocks_Domain
+  CloudVNA_Modules_Tenancy_Infrastructure --> CloudVNA_Modules_Tenancy_Application
+  CloudVNA_Modules_Tenancy_Infrastructure --> CloudVNA_Modules_Tenancy_Domain
+  CloudVNA_WorkerHost --> CloudVNA_Modules_Audit_Application
+  CloudVNA_WorkerHost --> CloudVNA_Modules_Audit_Contracts
+  CloudVNA_WorkerHost --> CloudVNA_Modules_DicomMetadata_Application
+  CloudVNA_WorkerHost --> CloudVNA_Modules_DicomMetadata_Contracts
+  CloudVNA_WorkerHost --> CloudVNA_Modules_Lifecycle_Application
+  CloudVNA_WorkerHost --> CloudVNA_Modules_Lifecycle_Contracts
+  CloudVNA_WorkerHost --> CloudVNA_Modules_Manifest_Application
+  CloudVNA_WorkerHost --> CloudVNA_Modules_Manifest_Contracts
+  CloudVNA_WorkerHost --> CloudVNA_Modules_ResearchExport_Application
+  CloudVNA_WorkerHost --> CloudVNA_Modules_ResearchExport_Contracts
+  CloudVNA_WorkerHost --> CloudVNA_Modules_Storage_Application
+  CloudVNA_WorkerHost --> CloudVNA_Modules_Storage_Contracts
+  CloudVNA_WorkerHost --> CloudVNA_Modules_StorageCommitment_Application
+  CloudVNA_WorkerHost --> CloudVNA_Modules_StorageCommitment_Contracts

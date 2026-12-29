@@ -1,0 +1,21 @@
+# .NET build outputs
+bin/
+obj/
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+*.nupkg
+*.snupkg
+
+# Rider / VS / VS Code local settings
+.idea/
+.vs/
+*.user
+*.suo
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*~

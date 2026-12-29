@@ -1,0 +1,27 @@
+Test run for /home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:02.23]     CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_006_Rls_rejects_cross_tenant_modification_of_tenant_id [FAIL]
+  Failed CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_006_Rls_rejects_cross_tenant_modification_of_tenant_id [555 ms]
+  Error Message:
+   System.InvalidOperationException : The property 'Membership.TenantId' is part of a key and so cannot be modified or marked as modified. To change the principal of an existing entity with an identifying foreign key, first delete the dependent and invoke 'SaveChanges', and then associate the dependent with the new principal.
+  Stack Trace:
+     at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.InternalEntryBase.SetPropertyModified(IProperty property, Boolean changeState, Boolean isModified, Boolean isConceptualNull, Boolean acceptChanges)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.ChangeDetector.PropertyChanged(IInternalEntry entry, IPropertyBase propertyBase, Boolean setModified)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.InternalEntityEntryNotifier.PropertyChanged(IInternalEntry entry, IPropertyBase property, Boolean setModified)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.InternalEntryBase.OnPropertyChanged(IPropertyBase propertyBase, Object value, Boolean setModified)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.InternalEntityEntry.OnPropertyChanged(IPropertyBase propertyBase, Object value, Boolean setModified)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.InternalEntryBase.SetProperty(IPropertyBase propertyBase, Object value, Boolean isMaterialization, Boolean setModified, Boolean isCascadeDelete, CurrentValueType valueType)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.InternalEntryBase.SetProperty(IPropertyBase propertyBase, Object value, Boolean isMaterialization, Boolean setModified, Boolean isCascadeDelete)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.InternalEntryBase.set_Item(IPropertyBase propertyBase, Object value)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.MemberEntry.set_CurrentValue(Object value)
+   at CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.<TC_MT_006_Rls_rejects_cross_tenant_modification_of_tenant_id>b__14_0() in /_/tests/integration/CloudVNA.RlsPrimitiveTests/RlsPrimitiveTcTests.cs:line 717
+   at CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.<TC_MT_006_Rls_rejects_cross_tenant_modification_of_tenant_id>b__14_0() in /_/tests/integration/CloudVNA.RlsPrimitiveTests/RlsPrimitiveTcTests.cs:line 720
+   at CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.<TC_MT_006_Rls_rejects_cross_tenant_modification_of_tenant_id>b__14_0() in /_/tests/integration/CloudVNA.RlsPrimitiveTests/RlsPrimitiveTcTests.cs:line 720
+   at CloudVNA.RlsPrimitiveTests.RlsDatabaseFixture.RunIsolatedAsync(Func`1 testBody) in /_/tests/integration/CloudVNA.RlsPrimitiveTests/RlsTestFixture.cs:line 99
+   at CloudVNA.RlsPrimitiveTests.RlsDatabaseFixture.RunIsolatedAsync(Func`1 testBody) in /_/tests/integration/CloudVNA.RlsPrimitiveTests/RlsTestFixture.cs:line 103
+   at CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_006_Rls_rejects_cross_tenant_modification_of_tenant_id() in /_/tests/integration/CloudVNA.RlsPrimitiveTests/RlsPrimitiveTcTests.cs:line 693
+--- End of stack trace from previous location ---
+WARNING: Overwriting results file: /home/dhz/proj/ImagingCloudVNC/docs/verification/artifacts/m0/test-results/t03-s03-rls-primitive-final.trx
+Results File: /home/dhz/proj/ImagingCloudVNC/docs/verification/artifacts/m0/test-results/t03-s03-rls-primitive-final.trx
+
+Failed!  - Failed:     1, Passed:     9, Skipped:     0, Total:    10, Duration: 3 s - CloudVNA.RlsPrimitiveTests.dll (net10.0)

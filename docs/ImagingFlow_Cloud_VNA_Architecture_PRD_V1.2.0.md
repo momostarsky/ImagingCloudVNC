@@ -30,7 +30,7 @@
 
 ### 1.2 当前真实状态
 
-- 仓库 Git 历史为 `a7458ac`（初始）→ `3ec63ce`（架构基线与 `docs/dev` 文档）→ `4fd874b`（产品定位修订），`docs/` 已纳入版本控制；**不存在 Cloud VNA 源码、工程文件、迁移、测试或已部署环境**。
+- 仓库 Git 历史为 `a7458ac`（初始）→ `3ec63ce`（架构基线与 `docs/dev` 文档）→ `4fd874b`（产品定位修订）→ `e5e4bd8`（合并重复文档导航、修订一致性错误），`docs/` 已纳入版本控制；**不存在 Cloud VNA 源码、工程文件、迁移、测试或已部署环境**。
 - 里程碑准出计数：**通过 0 / 10（M0–M9）**；基线任务进度：**100 项主台账任务全部 `未开始` / `0%`**（见 [04](dev/04_工作台账与任务分解.md)）。
 - 本机环境已核验：.NET SDK `10.0.405`、Docker Server `29.10.2`、Node `v26.15.0`、DCMTK `3.6.6`（`storescu`/`storescp`/`findscu`/`getscu`/`movescu`/`echoscu`/`dcmqrscp` 等，**未安装 `stgcmts`**）、x86_64。`psql` CLI、`pnpm`、Java/dcm4che 不在宿主 PATH（集成测试用 Testcontainers，dcm4che 用容器镜像，`pnpm` 按 OHIF 锁定版本 `packageManager` 在容器内提供）。
 - 本机**不存在** `/home/dhz/proj/ImagingFlowGateway` 工作副本；跨仓联调前必须按已核验 tag/commit 拉取并锁定。

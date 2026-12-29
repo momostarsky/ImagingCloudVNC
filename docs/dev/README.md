@@ -2,7 +2,9 @@
 
 - **文档集版本：** V1.0.0（对齐架构基线 `CVNA-ARCH-1.2.1`；PRD `V1.2.1`、Roadmap `V1.3.1`、MT/ING/SC 三专项 `V1.2.1`）
 - **修订日期：** 2026-12-29
+- **本轮审核修订：** 2026-12-29 产品定位审核修订（明确非诊断用途定位；`E0` 签署前基线评审修订，定位裁定见 docs/README §1.1）
 - **状态：** Process Governance Baseline（过程治理设计基线；未编码；待 M0 准入评审 `E0` 评审确认）
+- **产品定位：** 本产品为**非诊断用途**的影像归档与科研数据服务，不替代 PACS/临床诊断工作流（定位裁定见 [docs/README §1.1](../README.md)）
 - **本次范围声明：** 本次仅编制与修订 Markdown 设计/治理文档，**不编写任何业务或框架源代码、不创建 `.csproj`/SQL/JSON 契约实体文件、不执行 `git add`/`git commit`**；下文提到的 `docs/verification/`、`docs/dcs/`、`docs/ops/`、`docs/security/`、`docs/user-guide/`、`docs/pilot/`、`contracts/` 等未来路径**全部仅作规范约定，本次不预创建**。
 
 ---

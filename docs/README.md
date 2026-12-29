@@ -2,6 +2,7 @@
 
 - **架构基线标识：** `CVNA-ARCH-1.2.1`
 - **修订日期：** 2026-12-29
+- **本轮审核修订：** 2026-12-29 产品定位审核修订（明确非诊断用途定位；`E0` 签署前基线评审修订，定位裁定见 docs/README §1.1）
 - **当前状态：** 架构与过程治理设计基线（本次仅修订/编制 Markdown 设计文档，**不编码**；`M0`–`M9` 均未启动准出，任务 `0%`/`未开始`，真实软件缺陷 `0` 个）
 - **NAME** CloudVNA (Vendor Neutral Archive)
 
@@ -15,6 +16,13 @@
 - Cloud VNA 是 Gateway 的可选目标，不是 Gateway Core 的依赖。
 - Cloud VNA 生产 SC 放行按 `G-SC-SITE` **逐站点独立放行**（11 项核验 `SITECHECK-01`–`11` + 五项签署）；放行规则核验在 `M6` 正式执行并在 `X6` 统一核验，单个申请站点未通过 `G-SC-SITE` 不阻塞 `X6` MVP 准出，但未放行站点必须系统级强制 `SiteStorageCommitmentEnabled=false`、`rehearsalOnly=true` 并标识“SC 预演未放行”；所有试点目标站点必须在 `X9` 前通过 `G-SC-SITE`。
 - 唯一里程碑顺序为 `M0`–`M9` 严格串行：准入 `E(n+1)` 硬依赖准出 `X(n)=Pass`（`ConditionalPass` 不解锁下游业务编码）；`MVP` = `X6=Pass`（满足 PRD §16.2 DoD），`医院生产试点` = `X9=Pass`（满足 PRD §16.3 DoD）。
+
+### 1.1 产品定位（V1.0 基线裁定）
+
+1. **核心定位**：Cloud VNA 是**非诊断用途**的医学影像归档与科研数据服务平台（VNA + 影像数据服务层），运行在现有 PACS/RIS/HIS/影像设备之上，**不替代 PACS，也不提供临床诊断功能**（不自研诊断级 Viewer、不做 AI 诊断、不替代诊断工作流；OHIF 仅用于授权浏览）。权威出处：[PRD §2.1–§2.2](ImagingFlow_Cloud_VNA_Architecture_PRD_V1.2.0.md)。
+2. **数据使用治理**：医院伦理/数据治理审批属于**数据使用授权**，仍须按 [03](dev/03_里程碑产物验证与输出文档规范.md) M8/M9 要求取得书面批准；适用数据保护法规与合同义务仍须履行。
+3. **表述红线**：不得虚假宣称“绝对匿名”或无事实依据的合规认证（`ADR-012`、[07 §4.3](dev/07_风险登记与ADR关闭计划.md)）；去标识声明限定 DICOM PS3.15 Profile/Option，且 PS3.15 Annex E 明示属性去标识不保证信息对象完全匿名：<https://dicom.nema.org/medical/dicom/current/output/chtml/part15/chapter_E.html>。
+4. **变更触发**：未来若新增诊断用途或分析/解释功能，必须走 `CR-Scope` + `CR-ADR` 重新评估。
 
 ## 2. 版本说明与基线规则
 
@@ -60,3 +68,20 @@
 1. 架构与产品基线审阅：先读本文件 → [PRD](ImagingFlow_Cloud_VNA_Architecture_PRD_V1.2.0.md) → [Roadmap](CloudVNA_Development_Roadmap_V1.3.0.md) → 三份专项（[MT](CloudVNA_MultiTenant_Implementation_Plan_V1.2.0.md)、[ING](CloudVNA_DICOM_Ingestion_Implementation_Plan_V1.2.0.md)、[SC](CloudVNA_Storage_Commitment_Design_V1.2.0.md)）。
 2. 研发与交付过程治理入口：进入 [docs/dev/README.md](dev/README.md)，按其推荐顺序阅读 `01`–`07`。
 3. **不预建未来产物目录**：`docs/verification/`、`docs/dcs/`、`docs/ops/`、`docs/security/`、`docs/user-guide/`、`docs/pilot/`、`docs/decisions/`、`contracts/`、`spikes/`、`deploy/` 等路径仅为未来里程碑真实执行时的规范约定，本次一律不创建目录或占位文件。
+
+## 5. 非 dev 文档去留评估与内容合并说明（2026-12-29 审核结论）
+
+**结论：6 份非 dev 文档全部保留，本轮不移除任何文件。** 依据（引用计数为 dev 八份文档 + 本索引中按文件名出现的次数，可脚本复核；另有大量 § 级引用未计入）：
+
+| 文档 | 去留结论 | 依据 |
+|---|---|---|
+| [PRD](ImagingFlow_Cloud_VNA_Architecture_PRD_V1.2.0.md) | 保留 | 产品定位/范围 MoSCoW/ADR-001~021 总表（§3）与 MVP/试点 DoD 的唯一权威；被按文件名引用 14 处 |
+| [Roadmap](CloudVNA_Development_Roadmap_V1.3.0.md) | 保留 | `M0`–`M9` 门禁骨架与“未来输出文档”必交清单的唯一权威；被引用 24 处；[03](dev/03_里程碑产物验证与输出文档规范.md) 各里程碑 A 类清单逐字依赖它 |
+| [MT 专项](CloudVNA_MultiTenant_Implementation_Plan_V1.2.0.md) | 保留 | `TC-MT-001`–`020` 共 20 个用例与 RLS/BYOS/配额细则的权威定义；被引用 6 处 |
+| [ING 专项](CloudVNA_DICOM_Ingestion_Implementation_Plan_V1.2.0.md) | 保留 | `TC-ING-*`/`TC-MAN-*` 共 36 个用例的唯一权威定义（[02](dev/02_测试与验证总体计划.md) 明确不重复定义）；被引用 8 处 |
+| [SC 专项](CloudVNA_Storage_Commitment_Design_V1.2.0.md) | 保留 | `TC-SC-001`–`024` 共 24 个用例的唯一权威定义与 SC 协议/Spool C1–C4 细则；被引用 7 处 |
+| [Upgrade Guide](ImagingFlowGateway_V1.1.0_Upgrade_Guide.md) | 保留（外部原文，不修改） | 外部 Gateway 产品指南原文与 SHA-256 锚定对象；`GUIDE-DIFF-1`–`8` 差异闭环（[07 §6](dev/07_风险登记与ADR关闭计划.md)）的对照基准；被引用 10 处 |
+
+移除任何一份都会破坏“每个 TC 只有一个权威定义位置”“Roadmap 必交清单”与既有相对链接，属于 `CR-Baseline` 级重构，本轮不执行。若未来确需精简文档包，正确路径是先走 `CR-Baseline` 把专项 TC 定义与细则并入 PRD/Roadmap 并同步改写全部引用，而不是直接删除文件。
+
+**已合并进本索引的内容**：产品定位裁定（§1.1，汇总 PRD §2.1–§2.2、`ADR-012` 与本轮产品负责人裁定）、核心边界（§1）、版本表（§3）。各设计文档的技术细节仍以其正文为权威，本索引不重复定义。

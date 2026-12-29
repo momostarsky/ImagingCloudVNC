@@ -3,6 +3,7 @@
 - **文档标识：** CVNA-ARCH（基线号 `CVNA-ARCH-1.2.1`）
 - **内部版本：** V1.2.1（文件名保留 V1.2.0 以维持既有引用稳定，版本以文内标识为准）
 - **修订日期：** 2026-12-29
+- **本轮审核修订：** 2026-12-29 产品定位审核修订（明确非诊断用途定位；`E0` 签署前基线评审修订，定位裁定见 docs/README §1.1）
 - **状态：** Architecture Baseline（待 M0 准入评审签署；未编码）
 - **配套产品：** ImagingFlow Gateway（独立产品；V1.0.0 tag 解引用提交 `ea0a6ac8a47b3270d0c4f4e7620ef21419dfd069`，`main` 核验提交 `e7eac040111ebb3933dc2cffd6e6c95e71c1922b`）
 - **技术基线：** C# / .NET 10、ASP.NET Core（Web API + Razor Pages 管理门户）、PostgreSQL 16、EF Core 10、fo-dicom（版本在 M0 SP0 锁定，互操作基线对齐 Gateway 的 5.2.6）、S3 兼容 BYOS、OHIF
@@ -47,7 +48,7 @@
 
 ### 2.1 产品定位与核心边界
 
-ImagingFlow Cloud VNA 是面向海外中小型医院、影像中心和医疗集团的共享式、多租户医学影像归档与数据服务平台（VNA + 影像数据服务层），运行在现有 PACS/RIS/HIS/设备之上，不替代其诊断工作流。
+ImagingFlow Cloud VNA 是面向海外中小型医院、影像中心和医疗集团的共享式、多租户医学影像归档与数据服务平台（VNA + 影像数据服务层），运行在现有 PACS/RIS/HIS/设备之上，不替代其诊断工作流。本产品为**非诊断用途**的影像归档与科研数据服务（定位裁定见 [docs/README §1.1](README.md)）。
 
 - **Shared Control Plane, Tenant-owned Storage**：应用平台与 PostgreSQL 元数据索引共享；影像对象写入各医院自有 BYOS（Bring Your Own Storage）。
 - **Central Metadata, Immutable Objects**：中心库保存租户、权限、元数据索引、对象引用与状态，不保存 Pixel Data 或大体积 DICOM 文件；对象写入后不可变。

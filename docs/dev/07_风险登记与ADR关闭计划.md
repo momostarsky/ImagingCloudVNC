@@ -3,6 +3,7 @@
 - 文档版本：`V1.0.0`
 - 架构基线：`CVNA-ARCH-1.2.1`
 - 修订日期：`2026-12-29`
+- **本轮审核修订：** 2026-12-29 产品定位审核修订（明确非诊断用途定位；`E0` 签署前基线评审修订，定位裁定见 docs/README §1.1）
 - 适用阶段：CloudVNA 全生命周期（重点约束 `M0` 的 `E0` 准入、`SP0` 验证、`ADR-011`～`ADR-021` 签署与 `X0` 准出，以及跨仓差异与全周期风险治理）
 - 关联文档：[PRD](../ImagingFlow_Cloud_VNA_Architecture_PRD_V1.2.0.md)（§3 ADR 总表、§16 准出 DoD）、[Roadmap](../CloudVNA_Development_Roadmap_V1.3.0.md)（§M0、`E0`/`X0`、§13.3 Upgrade Guide 差异）、[MT](../CloudVNA_MultiTenant_Implementation_Plan_V1.2.0.md)、[ING](../CloudVNA_DICOM_Ingestion_Implementation_Plan_V1.2.0.md)、[SC](../CloudVNA_Storage_Commitment_Design_V1.2.0.md)、[01 研发总体计划](01_研发总体计划与工程规范.md)、[02 测试与验证总体计划](02_测试与验证总体计划.md)、[03 里程碑产物验证与输出文档规范](03_里程碑产物验证与输出文档规范.md)、[04 工作台账与任务分解](04_工作台账与任务分解.md)、[05 进度跟踪与变更控制](05_进度跟踪与变更控制.md)、[06 缺陷管理与 BUG 修复流程](06_缺陷管理与BUG修复流程.md)
 

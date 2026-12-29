@@ -1,0 +1,344 @@
+using CloudVNA.Infrastructure.Persistence;
+using CloudVNA.Infrastructure.Persistence.Rls;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Migrations;
+using Npgsql;
+using Xunit;
+using Xunit.Abstractions;
+
+namespace CloudVNA.RlsPrimitiveTests;
+
+/// <summary>
+/// CVNA-M0-T03-S04 迁移回归：在独立临时数据库中验证重复迁移、部分/全量回滚与重新前滚，
+/// 以及迁移完成后“无租户上下文启动”的自检健康与 fail-closed 数据访问行为。
+/// </summary>
+[Collection(RlsPrimitiveTestCollection.Name)]
+[Trait("Requirement", "CVNA-M0-T03-S04")]
+public sealed class MigrationRegressionTests
+{
+    private const string TempDatabaseName = "cloudvna_migration_s04";
+    private const string BaselineMigration = "20261229120728_InitialTenancyBaseline";
+    private const string RlsMigration = "20261229122143_AddTenantRlsPolicies";
+
+    private readonly RlsDatabaseFixture _fixture;
+    private readonly ITestOutputHelper _output;
+    private readonly string _adminConnectionString;
+
+    public MigrationRegressionTests(RlsDatabaseFixture fixture, ITestOutputHelper output)
+    {
+        _fixture = fixture;
+        _output = output;
+        _adminConnectionString = _fixture.BuildConnectionString(
+            "postgres",
+            builder => builder.Database = "postgres");
+    }
+
+    [Fact]
+    public async Task Repeated_migrations_and_rollback_cycles_are_reversible_and_idempotent()
+    {
+        await CreateTempDatabaseAsync();
+        try
+        {
+            await MigrateAsync(null);
+            var initial = await SnapshotAsync();
+            Assert.Equal(2, initial.MigrationIds.Count);
+            Assert.Contains(BaselineMigration, initial.MigrationIds);
+            Assert.Contains(RlsMigration, initial.MigrationIds);
+            Assert.Equal(3, initial.TenantTables);
+            Assert.Equal(2, initial.RlsForcedTables);
+            Assert.Equal(2, initial.Policies);
+            Assert.Equal(2, initial.TenantPolicies);
+            Assert.True(initial.AppSchemaUsage);
+            Assert.Equal(2, initial.CompliantPolicyCount);
+
+            await MigrateAsync(null);
+            var repeatedUp = await SnapshotAsync();
+            AssertSnapshotsEqual(initial, repeatedUp);
+
+            await MigrateAsync(BaselineMigration);
+            var partialDown = await SnapshotAsync();
+            Assert.Single(partialDown.MigrationIds);
+            Assert.Equal(BaselineMigration, partialDown.MigrationIds[0]);
+            Assert.Equal(3, partialDown.TenantTables);
+            Assert.Equal(0, partialDown.RlsForcedTables);
+            Assert.Equal(0, partialDown.Policies);
+            Assert.False(partialDown.AppSchemaUsage);
+
+            await MigrateAsync(null);
+            var reUpAfterPartialDown = await SnapshotAsync();
+            AssertSnapshotsEqual(initial, reUpAfterPartialDown);
+
+            await MigrateAsync("0");
+            var downToZero = await SnapshotAsync();
+            Assert.Empty(downToZero.MigrationIds);
+            Assert.Equal(0, downToZero.TenantTables);
+            Assert.Equal(0, downToZero.RlsForcedTables);
+            Assert.Equal(0, downToZero.Policies);
+            Assert.False(downToZero.AppSchemaUsage);
+
+            await MigrateAsync(null);
+            var reUpAfterZero = await SnapshotAsync();
+            AssertSnapshotsEqual(initial, reUpAfterZero);
+
+            await MigrateAsync(null);
+            var repeatedAfterCycle = await SnapshotAsync();
+            AssertSnapshotsEqual(initial, repeatedAfterCycle);
+
+            _output.WriteLine(
+                "S04 migration regression metrics: migrations=2 tenantTables=3 rlsForcedTables=2 policies=2 " +
+                $"compliantPolicies=2 schemaUsage=true repeatedUpIdentical=true partialDownMigrations={partialDown.MigrationIds.Count} " +
+                $"partialDownPolicies={partialDown.Policies} partialDownRlsForced={partialDown.RlsForcedTables} " +
+                $"zeroDownMigrations={downToZero.MigrationIds.Count} zeroDownTenantTables={downToZero.TenantTables} " +
+                "reUpIdentical=true repeatedAfterCycleIdentical=true");
+        }
+        finally
+        {
+            await DropTempDatabaseAsync();
+        }
+    }
+
+    [Fact]
+    public async Task Empty_context_startup_passes_readiness_and_remains_fail_closed()
+    {
+        await CreateTempDatabaseAsync();
+        try
+        {
+            await MigrateAsync(null);
+
+            await using (var preSeedAppConnection = await OpenTempAsync("cvna_app"))
+            {
+                var readiness = await RlsReadinessCheck.EvaluateAsync(preSeedAppConnection);
+                Assert.True(readiness.IsHealthy, string.Join(" | ", readiness.Failures));
+                Assert.Empty(readiness.Failures);
+                Assert.Equal("", await CurrentTenantSettingAsync(preSeedAppConnection));
+                Assert.Equal(0, await ScalarLongAsync(preSeedAppConnection, "SELECT count(*) FROM tenancy.membership"));
+                Assert.Equal(0, await ScalarLongAsync(preSeedAppConnection, "SELECT count(*) FROM tenancy.role_assignment"));
+            }
+
+            await SeedTempDatabaseAsync();
+
+            await using var appConnection = await OpenTempAsync("cvna_app");
+            var postSeedReadiness = await RlsReadinessCheck.EvaluateAsync(appConnection);
+            Assert.True(postSeedReadiness.IsHealthy, string.Join(" | ", postSeedReadiness.Failures));
+            Assert.Empty(postSeedReadiness.Failures);
+            Assert.Equal("", await CurrentTenantSettingAsync(appConnection));
+
+            var membershipInsertSql =
+                "INSERT INTO tenancy.membership(tenant_id, id, user_id, status) VALUES " +
+                "('11111111-1111-1111-1111-111111111111', '99999999-9999-9999-9999-999999999999', " +
+                "'99999999-1111-1111-1111-999999999999', 'Active')";
+            var roleAssignmentInsertSql =
+                "INSERT INTO tenancy.role_assignment(tenant_id, id, membership_id, role_code) VALUES " +
+                "('11111111-1111-1111-1111-111111111111', '99999999-aaaa-aaaa-aaaa-999999999999', " +
+                "'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'Doctor')";
+
+            var membershipDenied = await Assert.ThrowsAsync<PostgresException>(
+                () => RlsDatabaseFixture.ExecuteAsync(appConnection, membershipInsertSql));
+            Assert.Equal("42501", membershipDenied.SqlState);
+            var roleDenied = await Assert.ThrowsAsync<PostgresException>(
+                () => RlsDatabaseFixture.ExecuteAsync(appConnection, roleAssignmentInsertSql));
+            Assert.Equal("42501", roleDenied.SqlState);
+
+            await using var context = CreateAppContext();
+            Assert.Equal(0, await context.Memberships.CountAsync());
+            Assert.Equal(0, await context.RoleAssignments.CountAsync());
+
+            await using var verifyConnection = await OpenTempAsync("postgres");
+            Assert.Equal(2, await ScalarLongAsync(verifyConnection, "SELECT count(*) FROM tenancy.membership"));
+            Assert.Equal(2, await ScalarLongAsync(verifyConnection, "SELECT count(*) FROM tenancy.role_assignment"));
+
+            var freshReadinessConnection = await OpenTempAsync("cvna_app");
+            await using (freshReadinessConnection)
+            {
+                var freshReadiness = await RlsReadinessCheck.EvaluateAsync(freshReadinessConnection);
+                Assert.True(freshReadiness.IsHealthy, string.Join(" | ", freshReadiness.Failures));
+                Assert.Equal("", await CurrentTenantSettingAsync(freshReadinessConnection));
+            }
+
+            _output.WriteLine(
+                "S04 empty-context startup metrics: readinessHealthy=true failures=0 preSeedRows=0/0 " +
+                "seededRows=2/2 postSeedNoContextRows=0/0 deniedInserts=2 sqlStates=42501/42501 writes=0 " +
+                "efNoContextRows=0/0 freshStartupReadinessHealthy=true currentSetting=empty");
+        }
+        finally
+        {
+            await DropTempDatabaseAsync();
+        }
+    }
+
+    private DbContextOptions<CloudVnaDbContext> BuildOptions(string username)
+    {
+        var builder = new DbContextOptionsBuilder<CloudVnaDbContext>();
+        builder.UseNpgsql(
+            BuildTempConnectionString(username),
+            npgsql => npgsql.SetPostgresVersion(new Version(16, 0)));
+        return builder.Options;
+    }
+
+    private CloudVnaDbContext CreateAppContext()
+    {
+        var builder = new DbContextOptionsBuilder<CloudVnaDbContext>();
+        builder.UseNpgsql(
+            BuildTempConnectionString("cvna_app"),
+            npgsql => npgsql.SetPostgresVersion(new Version(16, 0)));
+        builder.AddInterceptors(new TenantRlsCommandInterceptor());
+        return new CloudVnaDbContext(builder.Options);
+    }
+
+    private string BuildTempConnectionString(string username) =>
+        _fixture.BuildConnectionString(username, builder => builder.Database = TempDatabaseName);
+
+    private async Task MigrateAsync(string? targetMigration)
+    {
+        await using var context = new CloudVnaDbContext(BuildOptions("cvna_migrator"));
+        if (targetMigration is null)
+        {
+            await context.Database.MigrateAsync();
+        }
+        else
+        {
+            await context.Database.GetService<IMigrator>().MigrateAsync(targetMigration);
+        }
+    }
+
+    private async Task<MigrationSnapshot> SnapshotAsync()
+    {
+        await using var connection = await OpenTempAsync("postgres");
+        var migrationIds = new List<string>();
+        await using (var command = connection.CreateCommand())
+        {
+            command.CommandText =
+                "SELECT \"MigrationId\" FROM public.\"__EFMigrationsHistory\" ORDER BY \"MigrationId\"";
+            await using var reader = await command.ExecuteReaderAsync();
+            while (await reader.ReadAsync())
+            {
+                migrationIds.Add(reader.GetString(0));
+            }
+        }
+
+        var tenantTables = await ScalarLongAsync(
+            connection,
+            "SELECT count(*) FROM pg_tables WHERE schemaname = 'tenancy' " +
+            "AND tablename IN ('tenant', 'membership', 'role_assignment')");
+        var rlsForcedTables = await ScalarLongAsync(
+            connection,
+            "SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace " +
+            "WHERE n.nspname = 'tenancy' AND c.relname IN ('membership', 'role_assignment') " +
+            "AND c.relrowsecurity AND c.relforcerowsecurity");
+        var policies = await ScalarLongAsync(
+            connection,
+            "SELECT count(*) FROM pg_policies WHERE schemaname = 'tenancy' " +
+            "AND tablename IN ('membership', 'role_assignment') AND policyname = 'tenant_isolation_policy'");
+        var tenantPolicies = await ScalarLongAsync(
+            connection,
+            "SELECT count(*) FROM pg_policies WHERE schemaname = 'tenancy' " +
+            "AND tablename IN ('membership', 'role_assignment') " +
+            "AND 'cvna_app' = ANY(roles) AND 'cvna_worker' = ANY(roles) AND cmd = 'ALL' AND permissive = 'PERMISSIVE'");
+        var compliantPolicyCount = await ScalarLongAsync(
+            connection,
+            "SELECT count(*) FROM pg_policies WHERE schemaname = 'tenancy' " +
+            "AND tablename IN ('membership', 'role_assignment') AND policyname = 'tenant_isolation_policy' " +
+            "AND qual LIKE '%app.tenant_id%' AND with_check LIKE '%app.tenant_id%' " +
+            "AND 'cvna_app' = ANY(roles) AND 'cvna_worker' = ANY(roles) AND cmd = 'ALL' AND permissive = 'PERMISSIVE'");
+        var appSchemaUsage = await RlsDatabaseFixture.ScalarAsync<bool>(
+            connection,
+            "SELECT has_schema_privilege('cvna_app', 'tenancy', 'USAGE')");
+        var policyDefinitions = await ScalarStringAsync(
+            connection,
+            "SELECT coalesce(string_agg(schemaname || '.' || tablename || ':' || policyname || ':' || " +
+            "coalesce(array_to_string(roles, ','), '') || ':' || coalesce(qual, '') || ':' || " +
+            "coalesce(with_check, ''), '||' ORDER BY schemaname, tablename, policyname), '') " +
+            "FROM pg_policies WHERE schemaname = 'tenancy' " +
+            "AND tablename IN ('membership', 'role_assignment')");
+
+        return new MigrationSnapshot(
+            migrationIds,
+            tenantTables,
+            rlsForcedTables,
+            policies,
+            tenantPolicies,
+            compliantPolicyCount,
+            appSchemaUsage,
+            policyDefinitions);
+    }
+
+    private async Task SeedTempDatabaseAsync()
+    {
+        await using var connection = await OpenTempAsync("postgres");
+        await RlsDatabaseFixture.ExecuteAsync(
+            connection,
+            "INSERT INTO tenancy.tenant(id, status, country, time_zone) VALUES " +
+            "('11111111-1111-1111-1111-111111111111', 'Active', 'US', 'UTC'), " +
+            "('22222222-2222-2222-2222-222222222222', 'Active', 'GB', 'Europe/London'); " +
+            "INSERT INTO tenancy.membership(tenant_id, id, user_id, status) VALUES " +
+            "('11111111-1111-1111-1111-111111111111', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', " +
+            "'aaaaaaaa-1111-1111-1111-aaaaaaaaaaaa', 'Active'), " +
+            "('22222222-2222-2222-2222-222222222222', 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', " +
+            "'bbbbbbbb-2222-2222-2222-bbbbbbbbbbbb', 'Active'); " +
+            "INSERT INTO tenancy.role_assignment(tenant_id, id, membership_id, role_code) VALUES " +
+            "('11111111-1111-1111-1111-111111111111', 'dddddddd-dddd-dddd-dddd-dddddddddddd', " +
+            "'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'Doctor'), " +
+            "('22222222-2222-2222-2222-222222222222', 'eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee', " +
+            "'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'Doctor');");
+    }
+
+    private async Task<NpgsqlConnection> OpenTempAsync(string username) =>
+        await _fixture.OpenAsync(username, builder => builder.Database = TempDatabaseName);
+
+    private static async Task<long> ScalarLongAsync(NpgsqlConnection connection, string sql) =>
+        await RlsDatabaseFixture.ScalarAsync<long>(connection, sql);
+
+    private static async Task<string> ScalarStringAsync(NpgsqlConnection connection, string sql) =>
+        await RlsDatabaseFixture.ScalarNullableStringAsync(connection, sql) ?? string.Empty;
+
+    private static async Task<string> CurrentTenantSettingAsync(NpgsqlConnection connection) =>
+        await ScalarStringAsync(connection, "SELECT coalesce(current_setting('app.tenant_id', true), '')");
+
+    private static void AssertSnapshotsEqual(MigrationSnapshot expected, MigrationSnapshot actual)
+    {
+        Assert.Equal(expected.MigrationIds, actual.MigrationIds);
+        Assert.Equal(expected.TenantTables, actual.TenantTables);
+        Assert.Equal(expected.RlsForcedTables, actual.RlsForcedTables);
+        Assert.Equal(expected.Policies, actual.Policies);
+        Assert.Equal(expected.TenantPolicies, actual.TenantPolicies);
+        Assert.Equal(expected.CompliantPolicyCount, actual.CompliantPolicyCount);
+        Assert.Equal(expected.AppSchemaUsage, actual.AppSchemaUsage);
+        Assert.Equal(expected.PolicyDefinitions, actual.PolicyDefinitions);
+    }
+
+    private async Task CreateTempDatabaseAsync()
+    {
+        await using var admin = new NpgsqlConnection(_adminConnectionString);
+        await admin.OpenAsync();
+        await using (var drop = admin.CreateCommand())
+        {
+            drop.CommandText = $"DROP DATABASE IF EXISTS {TempDatabaseName} WITH (FORCE)";
+            await drop.ExecuteNonQueryAsync();
+        }
+
+        await using var create = admin.CreateCommand();
+        create.CommandText = $"CREATE DATABASE {TempDatabaseName} OWNER cvna_migrator";
+        await create.ExecuteNonQueryAsync();
+    }
+
+    private async Task DropTempDatabaseAsync()
+    {
+        NpgsqlConnection.ClearAllPools();
+        await using var admin = new NpgsqlConnection(_adminConnectionString);
+        await admin.OpenAsync();
+        await using var drop = admin.CreateCommand();
+        drop.CommandText = $"DROP DATABASE IF EXISTS {TempDatabaseName} WITH (FORCE)";
+        await drop.ExecuteNonQueryAsync();
+    }
+
+    private sealed record MigrationSnapshot(
+        IReadOnlyList<string> MigrationIds,
+        long TenantTables,
+        long RlsForcedTables,
+        long Policies,
+        long TenantPolicies,
+        long CompliantPolicyCount,
+        bool AppSchemaUsage,
+        string PolicyDefinitions);
+}

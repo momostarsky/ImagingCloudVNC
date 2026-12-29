@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="70a0019b-8740-4bba-9640-42ba308ace91" name="@hansenbook 2026-12-29 20:48:57" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-29T20:48:57.4249708+08:00" queuing="2026-12-29T20:48:57.4249719+08:00" start="2026-12-29T20:48:55.2224564+08:00" finish="2026-12-29T20:48:57.4329840+08:00" />
+  <TestSettings name="default" id="db6ab5a6-7309-4d44-a308-e805ae53b85d">
+    <Deployment runDeploymentRoot="_hansenbook_2026-12-29_20_48_57" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="c5e8de30-3f2e-494d-88a5-49b2ed5dccc8" testId="de4214ff-f93d-a85e-4683-3c569f7137d8" testName="CloudVNA.RlsPrimitiveTests.MigrationRegressionTests.Repeated_migrations_and_rollback_cycles_are_reversible_and_idempotent" computerName="hansenbook" duration="00:00:00.7077114" startTime="2026-12-29T20:48:56.2659411+08:00" endTime="2026-12-29T20:48:56.9919078+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c5e8de30-3f2e-494d-88a5-49b2ed5dccc8">
+      <Output>
+        <StdOut>S04 migration regression metrics: migrations=2 tenantTables=3 rlsForcedTables=2 policies=2 compliantPolicies=2 schemaUsage=true repeatedUpIdentical=true partialDownMigrations=1 partialDownPolicies=0 partialDownRlsForced=0 zeroDownMigrations=0 zeroDownTenantTables=0 reUpIdentical=true repeatedAfterCycleIdentical=true</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="102a9087-87cc-4523-8b85-a06d352e831e" testId="7f79b2f8-6b90-2eb3-38e2-744682ef4839" testName="CloudVNA.RlsPrimitiveTests.MigrationRegressionTests.Empty_context_startup_passes_readiness_and_remains_fail_closed" computerName="hansenbook" duration="00:00:00.3290333" startTime="2026-12-29T20:48:57.0047962+08:00" endTime="2026-12-29T20:48:57.3237467+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="102a9087-87cc-4523-8b85-a06d352e831e">
+      <Output>
+        <StdOut>S04 empty-context startup metrics: readinessHealthy=true failures=0 preSeedRows=0/0 seededRows=2/2 postSeedNoContextRows=0/0 deniedInserts=2 sqlStates=42501/42501 writes=0 efNoContextRows=0/0 freshStartupReadinessHealthy=true currentSetting=empty</StdOut>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="CloudVNA.RlsPrimitiveTests.MigrationRegressionTests.Empty_context_startup_passes_readiness_and_remains_fail_closed" storage="/home/dhz/proj/imagingcloudvnc/tests/integration/cloudvna.rlsprimitivetests/bin/release/net10.0/cloudvna.rlsprimitivetests.dll" id="7f79b2f8-6b90-2eb3-38e2-744682ef4839">
+      <Execution id="102a9087-87cc-4523-8b85-a06d352e831e" />
+      <TestMethod codeBase="/home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CloudVNA.RlsPrimitiveTests.MigrationRegressionTests" name="Empty_context_startup_passes_readiness_and_remains_fail_closed" />
+    </UnitTest>
+    <UnitTest name="CloudVNA.RlsPrimitiveTests.MigrationRegressionTests.Repeated_migrations_and_rollback_cycles_are_reversible_and_idempotent" storage="/home/dhz/proj/imagingcloudvnc/tests/integration/cloudvna.rlsprimitivetests/bin/release/net10.0/cloudvna.rlsprimitivetests.dll" id="de4214ff-f93d-a85e-4683-3c569f7137d8">
+      <Execution id="c5e8de30-3f2e-494d-88a5-49b2ed5dccc8" />
+      <TestMethod codeBase="/home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CloudVNA.RlsPrimitiveTests.MigrationRegressionTests" name="Repeated_migrations_and_rollback_cycles_are_reversible_and_idempotent" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="de4214ff-f93d-a85e-4683-3c569f7137d8" executionId="c5e8de30-3f2e-494d-88a5-49b2ed5dccc8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7f79b2f8-6b90-2eb3-38e2-744682ef4839" executionId="102a9087-87cc-4523-8b85-a06d352e831e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="2" executed="2" passed="2" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.16)
+[xUnit.net 00:00:00.05]   Discovering: CloudVNA.RlsPrimitiveTests
+[xUnit.net 00:00:00.09]   Discovered:  CloudVNA.RlsPrimitiveTests
+[xUnit.net 00:00:00.11]   Starting:    CloudVNA.RlsPrimitiveTests
+[xUnit.net 00:00:01.88]   Finished:    CloudVNA.RlsPrimitiveTests
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

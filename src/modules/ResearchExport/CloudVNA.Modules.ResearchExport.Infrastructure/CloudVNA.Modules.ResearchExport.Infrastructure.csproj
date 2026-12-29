@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\CloudVNA.Modules.ResearchExport.Application\CloudVNA.Modules.ResearchExport.Application.csproj" />
+    <ProjectReference Include="..\CloudVNA.Modules.ResearchExport.Domain\CloudVNA.Modules.ResearchExport.Domain.csproj" />
+  </ItemGroup>
+</Project>

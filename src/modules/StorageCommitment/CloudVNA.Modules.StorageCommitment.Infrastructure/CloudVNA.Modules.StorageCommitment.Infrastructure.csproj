@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\CloudVNA.Modules.StorageCommitment.Application\CloudVNA.Modules.StorageCommitment.Application.csproj" />
+    <ProjectReference Include="..\CloudVNA.Modules.StorageCommitment.Domain\CloudVNA.Modules.StorageCommitment.Domain.csproj" />
+  </ItemGroup>
+</Project>

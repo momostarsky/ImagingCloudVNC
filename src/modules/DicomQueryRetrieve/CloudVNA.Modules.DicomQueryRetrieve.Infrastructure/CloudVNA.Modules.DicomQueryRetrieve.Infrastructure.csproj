@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\CloudVNA.Modules.DicomQueryRetrieve.Application\CloudVNA.Modules.DicomQueryRetrieve.Application.csproj" />
+    <ProjectReference Include="..\CloudVNA.Modules.DicomQueryRetrieve.Domain\CloudVNA.Modules.DicomQueryRetrieve.Domain.csproj" />
+  </ItemGroup>
+</Project>

@@ -4,7 +4,7 @@
 - **内部版本：** V1.2.1（文件名保留 V1.2.0 以维持既有引用稳定，版本以文内标识为准）
 - **修订日期：** 2026-12-29
 - **本轮审核修订：** 2026-12-29 产品定位审核修订（明确非诊断用途定位；`E0` 签署前基线评审修订，定位裁定见 docs/README §1.1）
-- **状态：** Architecture Baseline（`E0` 已于 2026-12-29 通过；`M0` 执行中：工程配置基线已建立（`CVNA-M0-T01` 已完成），尚无业务源码）
+- **状态：** Architecture Baseline（`E0` 已于 2026-12-29 通过；`M0` 执行中：工程配置基线已建立（`CVNA-M0-T01` 已完成），5 Host 骨架已创建（`CVNA-M0-T02` 进行中），尚无业务源码）
 - **配套产品：** ImagingFlow Gateway（独立产品；V1.0.0 tag 解引用提交 `ea0a6ac8a47b3270d0c4f4e7620ef21419dfd069`，`main` 核验提交 `e7eac040111ebb3933dc2cffd6e6c95e71c1922b`）
 - **技术基线：** C# / .NET 10、ASP.NET Core（Web API + Razor Pages 管理门户）、PostgreSQL 16、EF Core 10、fo-dicom（版本在 M0 SP0 锁定，互操作基线对齐 Gateway 的 5.2.6）、S3 兼容 BYOS、OHIF
 - **标准基线：** DICOM PS3.4（Storage Commitment Push Model）、PS3.8（DIMSE / TLS / Role Selection / User Identity）、PS3.15（安全与去标识）、PS3.18 `2026e`（DICOMweb）
@@ -31,7 +31,7 @@
 ### 1.2 当前真实状态
 
 - 仓库 Git 历史为 `a7458ac`（初始）→ `3ec63ce`（架构基线与 `docs/dev` 文档）→ `4fd874b`（产品定位修订）→ `e5e4bd8`（合并重复文档导航、修订一致性错误）→ `71c68fe`（新增子任务分解 `08` 与子任务进度表 `09`）→ `437ed27`（更新 README 基线记录）→ `c3a22c0`（个人开发者模式与角色登记），`docs/` 已纳入版本控制；**不存在 Cloud VNA 源码、工程文件、迁移、测试或已部署环境**。
-- 里程碑门禁：**`E0 = Pass`**（2026-12-29，评审单 [`m0-gate-review.md`](verification/m0-gate-review.md#e0-signoff)），`M0` 阶段 `执行中`；里程碑准出计数：**通过 0 / 10（M0–M9）**；基线任务进度：**100 项主台账任务中 `CVNA-M0-T01` 已完成（`Done`/`100%`），其余 99 项 `未开始`/`0%`；366 项子任务中 `CVNA-M0-T01-S01`、`S02`、`S03` 已完成（`Done`/`100%`），其余 363 项 `未开始`/`0%`（平均子任务进度 `0.82%`）**（见 [04](dev/04_工作台账与任务分解.md)、[09](dev/09_子任务进度表.md)）。
+- 里程碑门禁：**`E0 = Pass`**（2026-12-29，评审单 [`m0-gate-review.md`](verification/m0-gate-review.md#e0-signoff)），`M0` 阶段 `执行中`；里程碑准出计数：**通过 0 / 10（M0–M9）**；基线任务进度：**100 项主台账任务中 `CVNA-M0-T01` 已完成（`Done`/`100%`）、`CVNA-M0-T02` 进行中（`0%`），其余 98 项 `未开始`/`0%`；366 项子任务中 `CVNA-M0-T01-S01`、`S02`、`S03`、`CVNA-M0-T02-S01` 已完成（`Done`/`100%`），其余 362 项 `未开始`/`0%`（平均子任务进度 `1.09%`）**（见 [04](dev/04_工作台账与任务分解.md)、[09](dev/09_子任务进度表.md)）。
 - 本机环境已核验：.NET SDK `10.0.405`、Docker Server `29.10.2`、Node `v24.24.0`、DCMTK `3.6.6`（`storescu`/`storescp`/`findscu`/`getscu`/`movescu`/`echoscu`/`dcmqrscp` 等，**未安装 `stgcmts`**）、PostgreSQL 16 镜像 `postgres:16`（`sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084`）、x86_64。`psql` CLI、`pnpm`、Java/dcm4che 不在宿主 PATH（集成测试用 Testcontainers，dcm4che 用容器镜像，`pnpm` 按 OHIF 锁定版本 `packageManager` 在容器内提供）。
 - 本机已有 Gateway 工作副本 `/home/dhz/proj/ImagingFlowGatway`（目录名原文拼写；remote `git@github.com:momostarsky/ImagingFlowGateway.git`）：`v1.0.0^{commit}` = `ea0a6ac8a47b3270d0c4f4e7620ef21419dfd069`、`main` = `e7eac040111ebb3933dc2cffd6e6c95e71c1922b`，与基线一致；跨仓联调前必须核对上述 commit SHA 并锁定。
 

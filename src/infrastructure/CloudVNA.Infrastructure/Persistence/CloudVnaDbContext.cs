@@ -1,4 +1,5 @@
 using System.Reflection;
+using CloudVNA.Infrastructure.Persistence.Events;
 using CloudVNA.Infrastructure.Tenancy;
 using CloudVNA.Modules.BuildingBlocks.Domain;
 using CloudVNA.Modules.Tenancy.Domain;
@@ -12,6 +13,7 @@ public sealed class CloudVnaDbContext : DbContext
     private static readonly Assembly[] ModuleConfigurationAssemblies =
     [
         typeof(TenantConfiguration).Assembly,
+        typeof(CloudVnaDbContext).Assembly,
     ];
 
     private readonly ITenantContextAccessor? _tenantContextAccessor;
@@ -49,6 +51,10 @@ public sealed class CloudVnaDbContext : DbContext
     public DbSet<Membership> Memberships => Set<Membership>();
 
     public DbSet<RoleAssignment> RoleAssignments => Set<RoleAssignment>();
+
+    public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
+
+    public DbSet<InboxMessage> InboxMessages => Set<InboxMessage>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

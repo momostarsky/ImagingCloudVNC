@@ -20,6 +20,7 @@ public sealed class MigrationRegressionTests
     private const string TempDatabaseName = "cloudvna_migration_s04";
     private const string BaselineMigration = "20261229120728_InitialTenancyBaseline";
     private const string RlsMigration = "20261229122143_AddTenantRlsPolicies";
+    private const string EventsMigration = "20261229134016_AddEventsOutboxInbox";
 
     private readonly RlsDatabaseFixture _fixture;
     private readonly ITestOutputHelper _output;
@@ -42,15 +43,21 @@ public sealed class MigrationRegressionTests
         {
             await MigrateAsync(null);
             var initial = await SnapshotAsync();
-            Assert.Equal(2, initial.MigrationIds.Count);
+            Assert.Equal(3, initial.MigrationIds.Count);
             Assert.Contains(BaselineMigration, initial.MigrationIds);
             Assert.Contains(RlsMigration, initial.MigrationIds);
+            Assert.Contains(EventsMigration, initial.MigrationIds);
             Assert.Equal(3, initial.TenantTables);
             Assert.Equal(2, initial.RlsForcedTables);
             Assert.Equal(2, initial.Policies);
             Assert.Equal(2, initial.TenantPolicies);
+            Assert.Equal(2, initial.EventTables);
+            Assert.Equal(2, initial.EventRlsForcedTables);
+            Assert.Equal(2, initial.EventPolicies);
             Assert.True(initial.AppSchemaUsage);
+            Assert.True(initial.EventSchemaUsage);
             Assert.Equal(2, initial.CompliantPolicyCount);
+            Assert.Equal(2, initial.EventCompliantPolicyCount);
 
             await MigrateAsync(null);
             var repeatedUp = await SnapshotAsync();
@@ -63,6 +70,10 @@ public sealed class MigrationRegressionTests
             Assert.Equal(3, partialDown.TenantTables);
             Assert.Equal(0, partialDown.RlsForcedTables);
             Assert.Equal(0, partialDown.Policies);
+            Assert.Equal(0, partialDown.EventTables);
+            Assert.Equal(0, partialDown.EventRlsForcedTables);
+            Assert.Equal(0, partialDown.EventPolicies);
+            Assert.False(partialDown.EventSchemaUsage);
             Assert.False(partialDown.AppSchemaUsage);
 
             await MigrateAsync(null);
@@ -75,6 +86,10 @@ public sealed class MigrationRegressionTests
             Assert.Equal(0, downToZero.TenantTables);
             Assert.Equal(0, downToZero.RlsForcedTables);
             Assert.Equal(0, downToZero.Policies);
+            Assert.Equal(0, downToZero.EventTables);
+            Assert.Equal(0, downToZero.EventRlsForcedTables);
+            Assert.Equal(0, downToZero.EventPolicies);
+            Assert.False(downToZero.EventSchemaUsage);
             Assert.False(downToZero.AppSchemaUsage);
 
             await MigrateAsync(null);
@@ -86,10 +101,12 @@ public sealed class MigrationRegressionTests
             AssertSnapshotsEqual(initial, repeatedAfterCycle);
 
             _output.WriteLine(
-                "S04 migration regression metrics: migrations=2 tenantTables=3 rlsForcedTables=2 policies=2 " +
-                $"compliantPolicies=2 schemaUsage=true repeatedUpIdentical=true partialDownMigrations={partialDown.MigrationIds.Count} " +
+                "S04 migration regression metrics: migrations=3 tenantTables=3 rlsForcedTables=2 policies=2 " +
+                "eventTables=2 eventRlsForcedTables=2 eventPolicies=2 compliantPolicies=2 eventCompliantPolicies=2 " +
+                $"schemaUsage=true repeatedUpIdentical=true partialDownMigrations={partialDown.MigrationIds.Count} " +
                 $"partialDownPolicies={partialDown.Policies} partialDownRlsForced={partialDown.RlsForcedTables} " +
-                $"zeroDownMigrations={downToZero.MigrationIds.Count} zeroDownTenantTables={downToZero.TenantTables} " +
+                $"partialDownEventTables={partialDown.EventTables} zeroDownMigrations={downToZero.MigrationIds.Count} " +
+                $"zeroDownTenantTables={downToZero.TenantTables} zeroDownEventTables={downToZero.EventTables} " +
                 "reUpIdentical=true repeatedAfterCycleIdentical=true");
         }
         finally
@@ -252,6 +269,30 @@ public sealed class MigrationRegressionTests
             "FROM pg_policies WHERE schemaname = 'tenancy' " +
             "AND tablename IN ('membership', 'role_assignment')");
 
+        var eventTables = await ScalarLongAsync(
+            connection,
+            "SELECT count(*) FROM pg_tables WHERE schemaname = 'events' " +
+            "AND tablename IN ('outbox_message', 'inbox_message')");
+        var eventRlsForcedTables = await ScalarLongAsync(
+            connection,
+            "SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace " +
+            "WHERE n.nspname = 'events' AND c.relname IN ('outbox_message', 'inbox_message') " +
+            "AND c.relrowsecurity AND c.relforcerowsecurity");
+        var eventPolicies = await ScalarLongAsync(
+            connection,
+            "SELECT count(*) FROM pg_policies WHERE schemaname = 'events' " +
+            "AND tablename IN ('outbox_message', 'inbox_message') AND policyname = 'tenant_isolation_policy'");
+        var eventCompliantPolicyCount = await ScalarLongAsync(
+            connection,
+            "SELECT count(*) FROM pg_policies WHERE schemaname = 'events' " +
+            "AND tablename IN ('outbox_message', 'inbox_message') AND policyname = 'tenant_isolation_policy' " +
+            "AND qual LIKE '%app.tenant_id%' AND with_check LIKE '%app.tenant_id%' " +
+            "AND 'cvna_app' = ANY(roles) AND 'cvna_worker' = ANY(roles) AND cmd = 'ALL' AND permissive = 'PERMISSIVE'");
+        var eventSchemaUsage = await RlsDatabaseFixture.ScalarAsync<bool>(
+            connection,
+            "SELECT CASE WHEN EXISTS (SELECT 1 FROM pg_namespace WHERE nspname = 'events') " +
+            "THEN has_schema_privilege('cvna_app', 'events', 'USAGE') ELSE false END");
+
         return new MigrationSnapshot(
             migrationIds,
             tenantTables,
@@ -260,7 +301,12 @@ public sealed class MigrationRegressionTests
             tenantPolicies,
             compliantPolicyCount,
             appSchemaUsage,
-            policyDefinitions);
+            policyDefinitions,
+            eventTables,
+            eventRlsForcedTables,
+            eventPolicies,
+            eventCompliantPolicyCount,
+            eventSchemaUsage);
     }
 
     private async Task SeedTempDatabaseAsync()
@@ -305,6 +351,11 @@ public sealed class MigrationRegressionTests
         Assert.Equal(expected.CompliantPolicyCount, actual.CompliantPolicyCount);
         Assert.Equal(expected.AppSchemaUsage, actual.AppSchemaUsage);
         Assert.Equal(expected.PolicyDefinitions, actual.PolicyDefinitions);
+        Assert.Equal(expected.EventTables, actual.EventTables);
+        Assert.Equal(expected.EventRlsForcedTables, actual.EventRlsForcedTables);
+        Assert.Equal(expected.EventPolicies, actual.EventPolicies);
+        Assert.Equal(expected.EventCompliantPolicyCount, actual.EventCompliantPolicyCount);
+        Assert.Equal(expected.EventSchemaUsage, actual.EventSchemaUsage);
     }
 
     private async Task CreateTempDatabaseAsync()
@@ -340,5 +391,10 @@ public sealed class MigrationRegressionTests
         long TenantPolicies,
         long CompliantPolicyCount,
         bool AppSchemaUsage,
-        string PolicyDefinitions);
+        string PolicyDefinitions,
+        long EventTables,
+        long EventRlsForcedTables,
+        long EventPolicies,
+        long EventCompliantPolicyCount,
+        bool EventSchemaUsage);
 }

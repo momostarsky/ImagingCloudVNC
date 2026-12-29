@@ -1,0 +1,26 @@
+Test run for /home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:05.92]     CloudVNA.RlsPrimitiveTests.MigrationRegressionTests.Repeated_migrations_and_rollback_cycles_are_reversible_and_idempotent [FAIL]
+  Failed CloudVNA.RlsPrimitiveTests.MigrationRegressionTests.Repeated_migrations_and_rollback_cycles_are_reversible_and_idempotent [363 ms]
+  Error Message:
+   Npgsql.PostgresException : 3F000: schema "events" does not exist
+  Stack Trace:
+     at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.NpgsqlDataReader.<ReadMessage>g__ReadMessageSequential|49_0(NpgsqlConnector connector, Boolean async)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteScalar(Boolean async, CancellationToken cancellationToken)
+   at CloudVNA.RlsPrimitiveTests.RlsDatabaseFixture.ScalarAsync[T](NpgsqlConnection connection, String sql, ValueTuple`2[] parameters) in /_/tests/integration/CloudVNA.RlsPrimitiveTests/RlsTestFixture.cs:line 236
+   at CloudVNA.RlsPrimitiveTests.RlsDatabaseFixture.ScalarAsync[T](NpgsqlConnection connection, String sql, ValueTuple`2[] parameters) in /_/tests/integration/CloudVNA.RlsPrimitiveTests/RlsTestFixture.cs:line 236
+   at CloudVNA.RlsPrimitiveTests.MigrationRegressionTests.SnapshotAsync() in /_/tests/integration/CloudVNA.RlsPrimitiveTests/MigrationRegressionTests.cs:line 291
+   at CloudVNA.RlsPrimitiveTests.MigrationRegressionTests.SnapshotAsync() in /_/tests/integration/CloudVNA.RlsPrimitiveTests/MigrationRegressionTests.cs:line 295
+   at CloudVNA.RlsPrimitiveTests.MigrationRegressionTests.Repeated_migrations_and_rollback_cycles_are_reversible_and_idempotent() in /_/tests/integration/CloudVNA.RlsPrimitiveTests/MigrationRegressionTests.cs:line 67
+   at CloudVNA.RlsPrimitiveTests.MigrationRegressionTests.Repeated_migrations_and_rollback_cycles_are_reversible_and_idempotent() in /_/tests/integration/CloudVNA.RlsPrimitiveTests/MigrationRegressionTests.cs:line 114
+--- End of stack trace from previous location ---
+WARNING: Overwriting results file: /home/dhz/proj/ImagingCloudVNC/docs/verification/artifacts/m0/test-results/t05-s01-full-suite-regression.trx
+Results File: /home/dhz/proj/ImagingCloudVNC/docs/verification/artifacts/m0/test-results/t05-s01-full-suite-regression.trx
+
+Failed!  - Failed:     1, Passed:    25, Skipped:     0, Total:    26, Duration: 6 s - CloudVNA.RlsPrimitiveTests.dll (net10.0)

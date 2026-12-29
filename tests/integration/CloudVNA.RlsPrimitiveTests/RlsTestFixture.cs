@@ -110,6 +110,8 @@ public sealed class RlsDatabaseFixture : IAsyncLifetime
         await using var connection = await OpenAsync("postgres");
         await using var command = connection.CreateCommand();
         command.CommandText = """
+            DELETE FROM events.inbox_message;
+            DELETE FROM events.outbox_message;
             DELETE FROM tenancy.role_assignment;
             DELETE FROM tenancy.membership;
             DELETE FROM tenancy.tenant;

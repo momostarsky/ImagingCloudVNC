@@ -4,6 +4,8 @@ internal static class ArchitecturePolicy
 {
     public const string ModulePrefix = "CloudVNA.Modules.";
 
+    public const string SharedKernelModule = "BuildingBlocks";
+
     public static readonly string[] ModuleNames =
     [
         "Tenancy",

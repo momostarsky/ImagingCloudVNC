@@ -27,7 +27,8 @@ internal static partial class SourceTableAccessRule
         foreach (Match match in QualifiedPrivateLayerPattern().Matches(code))
         {
             var referencedModule = match.Groups["module"].Value;
-            if (!string.Equals(referencedModule, module, StringComparison.Ordinal))
+            if (!string.Equals(referencedModule, module, StringComparison.Ordinal)
+                && !string.Equals(referencedModule, ArchitecturePolicy.SharedKernelModule, StringComparison.Ordinal))
             {
                 findings.Add($"{module} 源码不得访问其他模块私有层：{match.Value}");
             }

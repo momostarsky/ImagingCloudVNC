@@ -21,14 +21,22 @@ if (args.Length == 0)
     return 0;
 }
 
+IServiceCollection? capturedServices = null;
 new DicomSetupBuilder()
-    .RegisterServices(s => s.AddFellowOakDicom())
+    .RegisterServices(s =>
+    {
+        s.AddFellowOakDicom();
+        capturedServices = s;
+    })
     .Build();
+ReversePoc.ServiceProvider = capturedServices!.BuildServiceProvider();
 
 return args[0] switch
 {
     "server" => await RunServerAsync(ParseInt(args, "--port")),
     "client" => await RunClientAsync(ParseInt(args, "--port"), ParseString(args, "--case")),
+    "reverse-scp" => await ReversePoc.RunGatewayAsync(args),
+    "reverse-client" => await ReversePoc.RunClientAsync(args),
     _ => throw new ArgumentException($"unknown mode: {args[0]}"),
 };
 

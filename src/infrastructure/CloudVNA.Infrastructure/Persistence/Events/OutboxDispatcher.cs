@@ -1,3 +1,4 @@
+using System.Text.Json;
 using CloudVNA.Infrastructure.Tenancy;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
@@ -11,7 +12,8 @@ public sealed record OutboxDispatchOptions(
     int BatchSize = 20,
     TimeSpan? LeaseDuration = null,
     int MaxAttempts = 5,
-    Func<int, TimeSpan>? Backoff = null);
+    Func<int, TimeSpan>? Backoff = null,
+    Func<OutboxEnvelope, string, Task>? OnSecurityViolation = null);
 
 public sealed record OutboxDispatchResult(int Claimed, int Dispatched, int Duplicates, int Failed, int DeadLettered);
 /// <summary>
@@ -62,6 +64,12 @@ public sealed class OutboxDispatcher(
         WHERE event_id = @event_id AND tenant_id = @tenant_id AND locked_by = @worker_name;
         """;
 
+    private const string DeadLetterSecuritySql = """
+        UPDATE events.outbox_message
+        SET status = 'DeadLetter', locked_by = NULL, locked_until = NULL
+        WHERE event_id = @event_id AND tenant_id = @tenant_id AND locked_by = @worker_name;
+        """;
+
     private readonly TimeProvider _timeProvider = timeProvider ?? TimeProvider.System;
     private readonly InboxConsumer _inbox = new(options, accessor, timeProvider);
     public async Task<OutboxDispatchResult> DispatchDueAsync(
@@ -99,6 +107,28 @@ public sealed class OutboxDispatcher(
             claimed += batch.Count;
             foreach (var envelope in batch)
             {
+                var violation = OutboxEnvelopeGuard.Validate(envelope, restored.TenantId);
+                if (violation is not null)
+                {
+                    var deadLetteredNow = await InTenantTransactionAsync(
+                        (context, token) => ExecuteAsync(
+                            context,
+                            DeadLetterSecuritySql,
+                            token,
+                            ("event_id", envelope.EventId),
+                            ("tenant_id", envelope.TenantId),
+                            ("worker_name", dispatchOptions.WorkerName)),
+                        cancellationToken);
+                    if (deadLetteredNow > 0)
+                    {
+                        deadLettered++;
+                    }
+                    if (dispatchOptions.OnSecurityViolation is not null)
+                    {
+                        await dispatchOptions.OnSecurityViolation(envelope, violation);
+                    }
+                    continue;
+                }
                 try
                 {
                     var outcome = await _inbox.ConsumeAsync(
@@ -219,5 +249,52 @@ public sealed class OutboxDispatcher(
             command.Parameters.AddWithValue(name, value);
         }
         return await command.ExecuteNonQueryAsync(cancellationToken);
+    }
+}
+
+internal static class OutboxEnvelopeGuard
+{
+    public static string? Validate(OutboxEnvelope envelope, Guid expectedTenantId)
+    {
+        if (envelope.TenantId == Guid.Empty)
+        {
+            return "empty_tenant_id";
+        }
+        if (envelope.TenantId != expectedTenantId)
+        {
+            return "tenant_context_mismatch";
+        }
+        try
+        {
+            using var document = JsonDocument.Parse(envelope.Payload);
+            if (document.RootElement.ValueKind != JsonValueKind.Object)
+            {
+                return null;
+            }
+            foreach (var name in new[] { "tenantId", "tenant_id" })
+            {
+                if (!document.RootElement.TryGetProperty(name, out var property))
+                {
+                    continue;
+                }
+                if (property.ValueKind != JsonValueKind.String || !Guid.TryParse(property.GetString(), out var payloadTenant))
+                {
+                    return "invalid_payload_tenant";
+                }
+                if (payloadTenant == Guid.Empty)
+                {
+                    return "empty_payload_tenant";
+                }
+                if (payloadTenant != envelope.TenantId)
+                {
+                    return "payload_tenant_mismatch";
+                }
+            }
+            return null;
+        }
+        catch (JsonException)
+        {
+            return "invalid_payload";
+        }
     }
 }

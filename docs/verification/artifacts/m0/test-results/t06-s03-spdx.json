@@ -1,0 +1,1586 @@
+{
+  "files": [
+    {
+      "fileName": "./build-info.txt",
+      "SPDXID": "SPDXRef-File--build-info.txt-FF5DC4A4D9A8A35C306C65AEA7F3212A36A30C42",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "a2ab6a7ae3853e56581dfbffe782b9c6dc76da1a3814dae0e91e08ab55304221"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "ff5dc4a4d9a8a35c306c65aea7f3212a36a30c42"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    }
+  ],
+  "packages": [
+    {
+      "name": "Microsoft.EntityFrameworkCore.Analyzers",
+      "SPDXID": "SPDXRef-Package-8736BF79A59556433954432B3151D9DD5B45C59EF1CFD69E037D0A8705637D72",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "10.0.16",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.EntityFrameworkCore.Analyzers@10.0.16"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "Microsoft.Extensions.Logging",
+      "SPDXID": "SPDXRef-Package-2AA0A73A74E7E7887606EED9223AC518583152AAF3E37C1B615B6FBEFE144C9E",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "10.0.16",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.Extensions.Logging@10.0.16"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "Microsoft.TestPlatform.TestHost",
+      "SPDXID": "SPDXRef-Package-17ACC62B6B6E3CA78D420418D865C5C0E5AEF1013E0AEEAB3C6597014B1B5DBA",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "18.13.0",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.TestPlatform.TestHost@18.13.0"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "Microsoft.CodeAnalysis.CSharp.Workspaces",
+      "SPDXID": "SPDXRef-Package-0EE531E32948DFDD15EDD21B16FED7E584DE452E42C3CC651D7D6F7F7CACBF08",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "5.0.0",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.CodeAnalysis.CSharp.Workspaces@5.0.0"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "Microsoft.VisualStudio.SolutionPersistence",
+      "SPDXID": "SPDXRef-Package-461005E0E99265CAD92BFDC30604C2C3EC0BF19A69948899F108D326BDCA85FF",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "1.0.52",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.VisualStudio.SolutionPersistence@1.0.52"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "System.Composition.Convention",
+      "SPDXID": "SPDXRef-Package-AFD46C90FEEF4E818B3E196D07048A7A240B37C25F00AEE1ABD50D9489CF8899",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "9.0.0",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/System.Composition.Convention@9.0.0"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "Microsoft.EntityFrameworkCore.Abstractions",
+      "SPDXID": "SPDXRef-Package-017C599DA3533530C8931B7DE0572DBB4EF9DF1F605EFE5D98D56ACCF2422B1B",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "10.0.16",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.EntityFrameworkCore.Abstractions@10.0.16"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "xunit.abstractions",
+      "SPDXID": "SPDXRef-Package-29226D2DDF69C0634D1475A99C6B6064278A14AFF039824E2AF684638B05B03E",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "2.0.3",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/xunit.abstractions@2.0.3"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "xunit.assert",
+      "SPDXID": "SPDXRef-Package-B8C0CAA50CDA54C85597E882D698B50AE143310CE6686FFEFD68AEF117011745",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "2.9.3",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/xunit.assert@2.9.3"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "Microsoft.Extensions.DependencyInjection",
+      "SPDXID": "SPDXRef-Package-17AACB43ABD07A70752157157AB9FC5D975443A9813DBCCA01161F20C3F2C140",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "10.0.16",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.Extensions.DependencyInjection@10.0.16"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "xunit.runner.visualstudio",
+      "SPDXID": "SPDXRef-Package-095AC78CB36E5F4F2682008E2CEEBDEC00640A527F566F794A3BCFA8A4CCC5E8",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "3.1.5",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/xunit.runner.visualstudio@3.1.5"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "Microsoft.EntityFrameworkCore",
+      "SPDXID": "SPDXRef-Package-B578CFA00D7E32750DDC3B13505AB132420A43198688CDFFAA35F5AFD5988CE2",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "10.0.16",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.EntityFrameworkCore@10.0.16"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "System.Composition.AttributedModel",
+      "SPDXID": "SPDXRef-Package-0D7F6656A2DB275881200F5ADAD21ABAC90F9A6EBA32ADEDD138E57624565B6D",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "9.0.0",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/System.Composition.AttributedModel@9.0.0"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "Microsoft.Build.Framework",
+      "SPDXID": "SPDXRef-Package-86398D122BB82AD46A443688368557A3F7E713FC0E213B69AA1C4478A81A4B47",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "18.0.2",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.Build.Framework@18.0.2"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "Microsoft.Extensions.Configuration.Abstractions",
+      "SPDXID": "SPDXRef-Package-0C8C5974D5F9ECEBBE15364331961C3771DAC1D520AC44D6CA4B09AEE8FDA3F1",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "10.0.16",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.Extensions.Configuration.Abstractions@10.0.16"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "Microsoft.Extensions.Options",
+      "SPDXID": "SPDXRef-Package-38FBE328D5BF036C5433634BD380E35470A2CD0EAA89AED3F410F333B83278C1",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "10.0.16",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.Extensions.Options@10.0.16"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "xunit.extensibility.core",
+      "SPDXID": "SPDXRef-Package-0B4F943519AF153503BD7806F12233A384BB5F35FC16E4C373FF251CFA72EBA7",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "2.9.3",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/xunit.extensibility.core@2.9.3"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "Microsoft.CodeCoverage",
+      "SPDXID": "SPDXRef-Package-08E91F8E8F922C48A70A6998765C53A9B6B360A8658F9A8D19AB1694D9869EC6",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "18.13.0",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.CodeCoverage@18.13.0"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "Microsoft.CodeAnalysis.Common",
+      "SPDXID": "SPDXRef-Package-757D0B3D0BA6FD3FE45E89D05495CA3BD1D0A0DF76475313E120857D526FDB79",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "5.0.0",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.CodeAnalysis.Common@5.0.0"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "System.CodeDom",
+      "SPDXID": "SPDXRef-Package-8C2272E9A8C5CD64644B0DED8F50E74915AF424C4590D31B7FBC202C963E578F",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "6.0.0",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/System.CodeDom@6.0.0"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "Microsoft.Extensions.DependencyModel",
+      "SPDXID": "SPDXRef-Package-A9FAF4CA790516C92CBCE32003FDA5EE2EECD2ED3397DE9A37D4D3E996ED2FD0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "10.0.16",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.Extensions.DependencyModel@10.0.16"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "Npgsql",
+      "SPDXID": "SPDXRef-Package-728B274527C7F1E44F593342059BE9AE747AFC23F08921F39ED1ED3B88D8224A",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "10.0.4",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Npgsql@10.0.4"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "Microsoft.Extensions.Caching.Memory",
+      "SPDXID": "SPDXRef-Package-7014DC4F75D365AC1E36A897F57A413365BD5557B66C69D1E0F149A9438C2331",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "10.0.16",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.Extensions.Caching.Memory@10.0.16"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "Microsoft.Extensions.DependencyInjection.Abstractions",
+      "SPDXID": "SPDXRef-Package-E485AF778E1377EB70382049DFF818774AFB366525EB90874C91E3D1E4129E0A",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "10.0.16",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.Extensions.DependencyInjection.Abstractions@10.0.16"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "System.Composition.TypedParts",
+      "SPDXID": "SPDXRef-Package-7B33BFB5DE7AC512AF9C3BE59BA28935E1EF03AD9F61D64DD6703B14C7933264",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "9.0.0",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/System.Composition.TypedParts@9.0.0"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "Microsoft.CodeAnalysis.Workspaces.Common",
+      "SPDXID": "SPDXRef-Package-987E97419B21E89C3FCFF3137356EAEB106558520CDA927B1075159668761946",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "5.0.0",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.CodeAnalysis.Workspaces.Common@5.0.0"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "Microsoft.CodeAnalysis.CSharp",
+      "SPDXID": "SPDXRef-Package-F14E426DCE814F35E35A42664D51245915F303E08BEDDD325A75286B790F88B4",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "5.0.0",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.CodeAnalysis.CSharp@5.0.0"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "xunit",
+      "SPDXID": "SPDXRef-Package-38F9C679D240988EA6F5B9B779EF1A589B771E8C76D9F6DA14C8A67721648987",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "2.9.3",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/xunit@2.9.3"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "Microsoft.NET.Test.Sdk",
+      "SPDXID": "SPDXRef-Package-D15E01FD986DEB0B547DF8E640E48B3E05750AE7D1FD12C35B105C202EB79162",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "18.13.0",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.NET.Test.Sdk@18.13.0"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "Microsoft.TestPlatform.ObjectModel",
+      "SPDXID": "SPDXRef-Package-0E6AA0ABC15FBDE8106AA32D803E4EB3554C5D9B8EB4570C16E4A48BB6805758",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "18.13.0",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.TestPlatform.ObjectModel@18.13.0"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "Npgsql.EntityFrameworkCore.PostgreSQL",
+      "SPDXID": "SPDXRef-Package-6214F76A36D396486E1B6C64DB03C3BC3E2DF27FBB7E9835DF6B6EAE45291AC5",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "10.0.4",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Npgsql.EntityFrameworkCore.PostgreSQL@10.0.4"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "Newtonsoft.Json",
+      "SPDXID": "SPDXRef-Package-5E9902658F462BCB86875200CD3DDC2207B5BC0AE66E7368C8180514BB5FBEC6",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "13.0.4",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Newtonsoft.Json@13.0.4"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "Microsoft.CodeAnalysis.Analyzers",
+      "SPDXID": "SPDXRef-Package-3211528B57B92BFBDD6D4C47E0B785CFCD0ED832F888881C67F0DD46767EDFFB",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "3.11.0",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.CodeAnalysis.Analyzers@3.11.0"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "System.Composition",
+      "SPDXID": "SPDXRef-Package-94D023FD3578021A504FC7BD3BA23E2F75C8FCA94975859397F856813F7527EC",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "9.0.0",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/System.Composition@9.0.0"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "System.Composition.Hosting",
+      "SPDXID": "SPDXRef-Package-9EAEFE4BD7385EDA2C70A6E2FC157C4248DB470D09FF188D7151F442F2DA355B",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "9.0.0",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/System.Composition.Hosting@9.0.0"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "Microsoft.EntityFrameworkCore.Design",
+      "SPDXID": "SPDXRef-Package-2DE15BE9FE81BCFF03FF9C602A9373E7293E11195CCD23103D4518B2AFFE340A",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "10.0.16",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.EntityFrameworkCore.Design@10.0.16"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "Microsoft.Extensions.Primitives",
+      "SPDXID": "SPDXRef-Package-CAC8092249A31AF9EFD46AD2788BF8F2F3B6F1536A1B9A05F0849FA94958AC74",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "10.0.16",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.Extensions.Primitives@10.0.16"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "xunit.core",
+      "SPDXID": "SPDXRef-Package-AF314E2B58DC00B674FDA0B98E4B9BCDEFD8A6D197EBAA48D393C20F10FCDE94",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "2.9.3",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/xunit.core@2.9.3"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "Microsoft.Extensions.Logging.Abstractions",
+      "SPDXID": "SPDXRef-Package-F129CBC177DE5709F110499A0B8F6065D43531C5E5BC593E597FB72E7FB760F0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "10.0.16",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.Extensions.Logging.Abstractions@10.0.16"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "Microsoft.CodeAnalysis.Workspaces.MSBuild",
+      "SPDXID": "SPDXRef-Package-580B2ADB87EBE33FA96AFA8EF49ACA9895AED2CDA231B00A77EB2EB7B44B4D8C",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "5.0.0",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.CodeAnalysis.Workspaces.MSBuild@5.0.0"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "Mono.TextTemplating",
+      "SPDXID": "SPDXRef-Package-F2E299BF1D9192EE5E38D8DD48531572BA8959FDD836D0B39C0EBF20E9E4CB8C",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "3.0.0",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Mono.TextTemplating@3.0.0"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "xunit.extensibility.execution",
+      "SPDXID": "SPDXRef-Package-70C36BAF8E3367D398B6AC490CEA820331726C76719A96CBB7C91D07D5FD9B4D",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "2.9.3",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/xunit.extensibility.execution@2.9.3"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "xunit.analyzers",
+      "SPDXID": "SPDXRef-Package-67E2EB67D22B2E64C19568EE0B155F9F1FDC05D34142001A3A6E1F2D1779498C",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "1.18.0",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/xunit.analyzers@1.18.0"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "Microsoft.Extensions.Caching.Abstractions",
+      "SPDXID": "SPDXRef-Package-547AD56ED655F521C07E77378A72BB02E63D55F6679FBF089AA86B60650EACFB",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "10.0.16",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.Extensions.Caching.Abstractions@10.0.16"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "System.Composition.Runtime",
+      "SPDXID": "SPDXRef-Package-27D82DA507D162E05959202E6A253FDB1AA44CC24831A451E7ABF1CF2A97342B",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "9.0.0",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/System.Composition.Runtime@9.0.0"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "Humanizer.Core",
+      "SPDXID": "SPDXRef-Package-8BCE84B2C5CBD237CA83CB8307A410AE1AA8D50CF644B1DC0D1082478230E7B6",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "2.14.1",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Humanizer.Core@2.14.1"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "Microsoft.EntityFrameworkCore.Relational",
+      "SPDXID": "SPDXRef-Package-C8C6DDE249073B766C741DEEFC7DAC522B74B840718C8478DF2CFD9FF488C936",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "10.0.16",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/Microsoft.EntityFrameworkCore.Relational@10.0.16"
+        }
+      ],
+      "supplier": "NOASSERTION"
+    },
+    {
+      "name": "CloudVNA",
+      "SPDXID": "SPDXRef-RootPackage",
+      "downloadLocation": "NOASSERTION",
+      "packageVerificationCode": {
+        "packageVerificationCodeValue": "2c1f271e82a22556cbb03145f62cb12b5ceec741"
+      },
+      "filesAnalyzed": true,
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoFromFiles": [
+        "NOASSERTION"
+      ],
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "0.1.0",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:swid/CloudVNA/spdx.org/CloudVNA@0.1.0?tag_id=97e09eb6-6ec1-4cd1-a541-f9712c50b824"
+        }
+      ],
+      "supplier": "Organization: CloudVNA",
+      "hasFiles": [
+        "SPDXRef-File--build-info.txt-FF5DC4A4D9A8A35C306C65AEA7F3212A36A30C42"
+      ]
+    }
+  ],
+  "externalDocumentRefs": [],
+  "relationships": [
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-C8C6DDE249073B766C741DEEFC7DAC522B74B840718C8478DF2CFD9FF488C936",
+      "spdxElementId": "SPDXRef-Package-6214F76A36D396486E1B6C64DB03C3BC3E2DF27FBB7E9835DF6B6EAE45291AC5"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-C8C6DDE249073B766C741DEEFC7DAC522B74B840718C8478DF2CFD9FF488C936",
+      "spdxElementId": "SPDXRef-Package-2DE15BE9FE81BCFF03FF9C602A9373E7293E11195CCD23103D4518B2AFFE340A"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-8BCE84B2C5CBD237CA83CB8307A410AE1AA8D50CF644B1DC0D1082478230E7B6",
+      "spdxElementId": "SPDXRef-Package-2DE15BE9FE81BCFF03FF9C602A9373E7293E11195CCD23103D4518B2AFFE340A"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-27D82DA507D162E05959202E6A253FDB1AA44CC24831A451E7ABF1CF2A97342B",
+      "spdxElementId": "SPDXRef-Package-2DE15BE9FE81BCFF03FF9C602A9373E7293E11195CCD23103D4518B2AFFE340A"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-27D82DA507D162E05959202E6A253FDB1AA44CC24831A451E7ABF1CF2A97342B",
+      "spdxElementId": "SPDXRef-Package-0EE531E32948DFDD15EDD21B16FED7E584DE452E42C3CC651D7D6F7F7CACBF08"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-27D82DA507D162E05959202E6A253FDB1AA44CC24831A451E7ABF1CF2A97342B",
+      "spdxElementId": "SPDXRef-Package-987E97419B21E89C3FCFF3137356EAEB106558520CDA927B1075159668761946"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-27D82DA507D162E05959202E6A253FDB1AA44CC24831A451E7ABF1CF2A97342B",
+      "spdxElementId": "SPDXRef-Package-94D023FD3578021A504FC7BD3BA23E2F75C8FCA94975859397F856813F7527EC"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-27D82DA507D162E05959202E6A253FDB1AA44CC24831A451E7ABF1CF2A97342B",
+      "spdxElementId": "SPDXRef-Package-9EAEFE4BD7385EDA2C70A6E2FC157C4248DB470D09FF188D7151F442F2DA355B"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-547AD56ED655F521C07E77378A72BB02E63D55F6679FBF089AA86B60650EACFB",
+      "spdxElementId": "SPDXRef-Package-6214F76A36D396486E1B6C64DB03C3BC3E2DF27FBB7E9835DF6B6EAE45291AC5"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-547AD56ED655F521C07E77378A72BB02E63D55F6679FBF089AA86B60650EACFB",
+      "spdxElementId": "SPDXRef-Package-2DE15BE9FE81BCFF03FF9C602A9373E7293E11195CCD23103D4518B2AFFE340A"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-547AD56ED655F521C07E77378A72BB02E63D55F6679FBF089AA86B60650EACFB",
+      "spdxElementId": "SPDXRef-Package-C8C6DDE249073B766C741DEEFC7DAC522B74B840718C8478DF2CFD9FF488C936"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-547AD56ED655F521C07E77378A72BB02E63D55F6679FBF089AA86B60650EACFB",
+      "spdxElementId": "SPDXRef-Package-B578CFA00D7E32750DDC3B13505AB132420A43198688CDFFAA35F5AFD5988CE2"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-547AD56ED655F521C07E77378A72BB02E63D55F6679FBF089AA86B60650EACFB",
+      "spdxElementId": "SPDXRef-Package-7014DC4F75D365AC1E36A897F57A413365BD5557B66C69D1E0F149A9438C2331"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-67E2EB67D22B2E64C19568EE0B155F9F1FDC05D34142001A3A6E1F2D1779498C",
+      "spdxElementId": "SPDXRef-Package-38F9C679D240988EA6F5B9B779EF1A589B771E8C76D9F6DA14C8A67721648987"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-70C36BAF8E3367D398B6AC490CEA820331726C76719A96CBB7C91D07D5FD9B4D",
+      "spdxElementId": "SPDXRef-Package-38F9C679D240988EA6F5B9B779EF1A589B771E8C76D9F6DA14C8A67721648987"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-70C36BAF8E3367D398B6AC490CEA820331726C76719A96CBB7C91D07D5FD9B4D",
+      "spdxElementId": "SPDXRef-Package-AF314E2B58DC00B674FDA0B98E4B9BCDEFD8A6D197EBAA48D393C20F10FCDE94"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-F2E299BF1D9192EE5E38D8DD48531572BA8959FDD836D0B39C0EBF20E9E4CB8C",
+      "spdxElementId": "SPDXRef-Package-2DE15BE9FE81BCFF03FF9C602A9373E7293E11195CCD23103D4518B2AFFE340A"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-580B2ADB87EBE33FA96AFA8EF49ACA9895AED2CDA231B00A77EB2EB7B44B4D8C",
+      "spdxElementId": "SPDXRef-Package-2DE15BE9FE81BCFF03FF9C602A9373E7293E11195CCD23103D4518B2AFFE340A"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-F129CBC177DE5709F110499A0B8F6065D43531C5E5BC593E597FB72E7FB760F0",
+      "spdxElementId": "SPDXRef-Package-6214F76A36D396486E1B6C64DB03C3BC3E2DF27FBB7E9835DF6B6EAE45291AC5"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-F129CBC177DE5709F110499A0B8F6065D43531C5E5BC593E597FB72E7FB760F0",
+      "spdxElementId": "SPDXRef-Package-C8C6DDE249073B766C741DEEFC7DAC522B74B840718C8478DF2CFD9FF488C936"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-F129CBC177DE5709F110499A0B8F6065D43531C5E5BC593E597FB72E7FB760F0",
+      "spdxElementId": "SPDXRef-Package-2DE15BE9FE81BCFF03FF9C602A9373E7293E11195CCD23103D4518B2AFFE340A"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-F129CBC177DE5709F110499A0B8F6065D43531C5E5BC593E597FB72E7FB760F0",
+      "spdxElementId": "SPDXRef-Package-580B2ADB87EBE33FA96AFA8EF49ACA9895AED2CDA231B00A77EB2EB7B44B4D8C"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-F129CBC177DE5709F110499A0B8F6065D43531C5E5BC593E597FB72E7FB760F0",
+      "spdxElementId": "SPDXRef-Package-2AA0A73A74E7E7887606EED9223AC518583152AAF3E37C1B615B6FBEFE144C9E"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-F129CBC177DE5709F110499A0B8F6065D43531C5E5BC593E597FB72E7FB760F0",
+      "spdxElementId": "SPDXRef-Package-B578CFA00D7E32750DDC3B13505AB132420A43198688CDFFAA35F5AFD5988CE2"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-F129CBC177DE5709F110499A0B8F6065D43531C5E5BC593E597FB72E7FB760F0",
+      "spdxElementId": "SPDXRef-Package-728B274527C7F1E44F593342059BE9AE747AFC23F08921F39ED1ED3B88D8224A"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-F129CBC177DE5709F110499A0B8F6065D43531C5E5BC593E597FB72E7FB760F0",
+      "spdxElementId": "SPDXRef-Package-7014DC4F75D365AC1E36A897F57A413365BD5557B66C69D1E0F149A9438C2331"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-AF314E2B58DC00B674FDA0B98E4B9BCDEFD8A6D197EBAA48D393C20F10FCDE94",
+      "spdxElementId": "SPDXRef-Package-38F9C679D240988EA6F5B9B779EF1A589B771E8C76D9F6DA14C8A67721648987"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-CAC8092249A31AF9EFD46AD2788BF8F2F3B6F1536A1B9A05F0849FA94958AC74",
+      "spdxElementId": "SPDXRef-Package-6214F76A36D396486E1B6C64DB03C3BC3E2DF27FBB7E9835DF6B6EAE45291AC5"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-CAC8092249A31AF9EFD46AD2788BF8F2F3B6F1536A1B9A05F0849FA94958AC74",
+      "spdxElementId": "SPDXRef-Package-C8C6DDE249073B766C741DEEFC7DAC522B74B840718C8478DF2CFD9FF488C936"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-CAC8092249A31AF9EFD46AD2788BF8F2F3B6F1536A1B9A05F0849FA94958AC74",
+      "spdxElementId": "SPDXRef-Package-2DE15BE9FE81BCFF03FF9C602A9373E7293E11195CCD23103D4518B2AFFE340A"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-CAC8092249A31AF9EFD46AD2788BF8F2F3B6F1536A1B9A05F0849FA94958AC74",
+      "spdxElementId": "SPDXRef-Package-580B2ADB87EBE33FA96AFA8EF49ACA9895AED2CDA231B00A77EB2EB7B44B4D8C"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-CAC8092249A31AF9EFD46AD2788BF8F2F3B6F1536A1B9A05F0849FA94958AC74",
+      "spdxElementId": "SPDXRef-Package-2AA0A73A74E7E7887606EED9223AC518583152AAF3E37C1B615B6FBEFE144C9E"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-CAC8092249A31AF9EFD46AD2788BF8F2F3B6F1536A1B9A05F0849FA94958AC74",
+      "spdxElementId": "SPDXRef-Package-38FBE328D5BF036C5433634BD380E35470A2CD0EAA89AED3F410F333B83278C1"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-CAC8092249A31AF9EFD46AD2788BF8F2F3B6F1536A1B9A05F0849FA94958AC74",
+      "spdxElementId": "SPDXRef-Package-B578CFA00D7E32750DDC3B13505AB132420A43198688CDFFAA35F5AFD5988CE2"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-CAC8092249A31AF9EFD46AD2788BF8F2F3B6F1536A1B9A05F0849FA94958AC74",
+      "spdxElementId": "SPDXRef-Package-7014DC4F75D365AC1E36A897F57A413365BD5557B66C69D1E0F149A9438C2331"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-CAC8092249A31AF9EFD46AD2788BF8F2F3B6F1536A1B9A05F0849FA94958AC74",
+      "spdxElementId": "SPDXRef-Package-547AD56ED655F521C07E77378A72BB02E63D55F6679FBF089AA86B60650EACFB"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-3211528B57B92BFBDD6D4C47E0B785CFCD0ED832F888881C67F0DD46767EDFFB",
+      "spdxElementId": "SPDXRef-Package-2DE15BE9FE81BCFF03FF9C602A9373E7293E11195CCD23103D4518B2AFFE340A"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-3211528B57B92BFBDD6D4C47E0B785CFCD0ED832F888881C67F0DD46767EDFFB",
+      "spdxElementId": "SPDXRef-Package-F14E426DCE814F35E35A42664D51245915F303E08BEDDD325A75286B790F88B4"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-5E9902658F462BCB86875200CD3DDC2207B5BC0AE66E7368C8180514BB5FBEC6",
+      "spdxElementId": "SPDXRef-Package-2DE15BE9FE81BCFF03FF9C602A9373E7293E11195CCD23103D4518B2AFFE340A"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-5E9902658F462BCB86875200CD3DDC2207B5BC0AE66E7368C8180514BB5FBEC6",
+      "spdxElementId": "SPDXRef-Package-580B2ADB87EBE33FA96AFA8EF49ACA9895AED2CDA231B00A77EB2EB7B44B4D8C"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-6214F76A36D396486E1B6C64DB03C3BC3E2DF27FBB7E9835DF6B6EAE45291AC5",
+      "spdxElementId": "SPDXRef-RootPackage"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-0E6AA0ABC15FBDE8106AA32D803E4EB3554C5D9B8EB4570C16E4A48BB6805758",
+      "spdxElementId": "SPDXRef-Package-D15E01FD986DEB0B547DF8E640E48B3E05750AE7D1FD12C35B105C202EB79162"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-0E6AA0ABC15FBDE8106AA32D803E4EB3554C5D9B8EB4570C16E4A48BB6805758",
+      "spdxElementId": "SPDXRef-Package-17ACC62B6B6E3CA78D420418D865C5C0E5AEF1013E0AEEAB3C6597014B1B5DBA"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-D15E01FD986DEB0B547DF8E640E48B3E05750AE7D1FD12C35B105C202EB79162",
+      "spdxElementId": "SPDXRef-RootPackage"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-38F9C679D240988EA6F5B9B779EF1A589B771E8C76D9F6DA14C8A67721648987",
+      "spdxElementId": "SPDXRef-RootPackage"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-F14E426DCE814F35E35A42664D51245915F303E08BEDDD325A75286B790F88B4",
+      "spdxElementId": "SPDXRef-Package-2DE15BE9FE81BCFF03FF9C602A9373E7293E11195CCD23103D4518B2AFFE340A"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-987E97419B21E89C3FCFF3137356EAEB106558520CDA927B1075159668761946",
+      "spdxElementId": "SPDXRef-Package-2DE15BE9FE81BCFF03FF9C602A9373E7293E11195CCD23103D4518B2AFFE340A"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-987E97419B21E89C3FCFF3137356EAEB106558520CDA927B1075159668761946",
+      "spdxElementId": "SPDXRef-Package-0EE531E32948DFDD15EDD21B16FED7E584DE452E42C3CC651D7D6F7F7CACBF08"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-7B33BFB5DE7AC512AF9C3BE59BA28935E1EF03AD9F61D64DD6703B14C7933264",
+      "spdxElementId": "SPDXRef-Package-2DE15BE9FE81BCFF03FF9C602A9373E7293E11195CCD23103D4518B2AFFE340A"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-7B33BFB5DE7AC512AF9C3BE59BA28935E1EF03AD9F61D64DD6703B14C7933264",
+      "spdxElementId": "SPDXRef-Package-0EE531E32948DFDD15EDD21B16FED7E584DE452E42C3CC651D7D6F7F7CACBF08"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-7B33BFB5DE7AC512AF9C3BE59BA28935E1EF03AD9F61D64DD6703B14C7933264",
+      "spdxElementId": "SPDXRef-Package-987E97419B21E89C3FCFF3137356EAEB106558520CDA927B1075159668761946"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-7B33BFB5DE7AC512AF9C3BE59BA28935E1EF03AD9F61D64DD6703B14C7933264",
+      "spdxElementId": "SPDXRef-Package-94D023FD3578021A504FC7BD3BA23E2F75C8FCA94975859397F856813F7527EC"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-E485AF778E1377EB70382049DFF818774AFB366525EB90874C91E3D1E4129E0A",
+      "spdxElementId": "SPDXRef-Package-6214F76A36D396486E1B6C64DB03C3BC3E2DF27FBB7E9835DF6B6EAE45291AC5"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-E485AF778E1377EB70382049DFF818774AFB366525EB90874C91E3D1E4129E0A",
+      "spdxElementId": "SPDXRef-Package-C8C6DDE249073B766C741DEEFC7DAC522B74B840718C8478DF2CFD9FF488C936"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-E485AF778E1377EB70382049DFF818774AFB366525EB90874C91E3D1E4129E0A",
+      "spdxElementId": "SPDXRef-Package-2DE15BE9FE81BCFF03FF9C602A9373E7293E11195CCD23103D4518B2AFFE340A"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-E485AF778E1377EB70382049DFF818774AFB366525EB90874C91E3D1E4129E0A",
+      "spdxElementId": "SPDXRef-Package-2AA0A73A74E7E7887606EED9223AC518583152AAF3E37C1B615B6FBEFE144C9E"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-E485AF778E1377EB70382049DFF818774AFB366525EB90874C91E3D1E4129E0A",
+      "spdxElementId": "SPDXRef-Package-580B2ADB87EBE33FA96AFA8EF49ACA9895AED2CDA231B00A77EB2EB7B44B4D8C"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-E485AF778E1377EB70382049DFF818774AFB366525EB90874C91E3D1E4129E0A",
+      "spdxElementId": "SPDXRef-Package-17AACB43ABD07A70752157157AB9FC5D975443A9813DBCCA01161F20C3F2C140"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-E485AF778E1377EB70382049DFF818774AFB366525EB90874C91E3D1E4129E0A",
+      "spdxElementId": "SPDXRef-Package-728B274527C7F1E44F593342059BE9AE747AFC23F08921F39ED1ED3B88D8224A"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-E485AF778E1377EB70382049DFF818774AFB366525EB90874C91E3D1E4129E0A",
+      "spdxElementId": "SPDXRef-Package-B578CFA00D7E32750DDC3B13505AB132420A43198688CDFFAA35F5AFD5988CE2"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-E485AF778E1377EB70382049DFF818774AFB366525EB90874C91E3D1E4129E0A",
+      "spdxElementId": "SPDXRef-Package-F129CBC177DE5709F110499A0B8F6065D43531C5E5BC593E597FB72E7FB760F0"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-E485AF778E1377EB70382049DFF818774AFB366525EB90874C91E3D1E4129E0A",
+      "spdxElementId": "SPDXRef-Package-7014DC4F75D365AC1E36A897F57A413365BD5557B66C69D1E0F149A9438C2331"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-7014DC4F75D365AC1E36A897F57A413365BD5557B66C69D1E0F149A9438C2331",
+      "spdxElementId": "SPDXRef-Package-6214F76A36D396486E1B6C64DB03C3BC3E2DF27FBB7E9835DF6B6EAE45291AC5"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-7014DC4F75D365AC1E36A897F57A413365BD5557B66C69D1E0F149A9438C2331",
+      "spdxElementId": "SPDXRef-Package-2DE15BE9FE81BCFF03FF9C602A9373E7293E11195CCD23103D4518B2AFFE340A"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-7014DC4F75D365AC1E36A897F57A413365BD5557B66C69D1E0F149A9438C2331",
+      "spdxElementId": "SPDXRef-Package-C8C6DDE249073B766C741DEEFC7DAC522B74B840718C8478DF2CFD9FF488C936"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-7014DC4F75D365AC1E36A897F57A413365BD5557B66C69D1E0F149A9438C2331",
+      "spdxElementId": "SPDXRef-Package-B578CFA00D7E32750DDC3B13505AB132420A43198688CDFFAA35F5AFD5988CE2"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-728B274527C7F1E44F593342059BE9AE747AFC23F08921F39ED1ED3B88D8224A",
+      "spdxElementId": "SPDXRef-Package-6214F76A36D396486E1B6C64DB03C3BC3E2DF27FBB7E9835DF6B6EAE45291AC5"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-A9FAF4CA790516C92CBCE32003FDA5EE2EECD2ED3397DE9A37D4D3E996ED2FD0",
+      "spdxElementId": "SPDXRef-Package-2DE15BE9FE81BCFF03FF9C602A9373E7293E11195CCD23103D4518B2AFFE340A"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-8C2272E9A8C5CD64644B0DED8F50E74915AF424C4590D31B7FBC202C963E578F",
+      "spdxElementId": "SPDXRef-Package-2DE15BE9FE81BCFF03FF9C602A9373E7293E11195CCD23103D4518B2AFFE340A"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-8C2272E9A8C5CD64644B0DED8F50E74915AF424C4590D31B7FBC202C963E578F",
+      "spdxElementId": "SPDXRef-Package-F2E299BF1D9192EE5E38D8DD48531572BA8959FDD836D0B39C0EBF20E9E4CB8C"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-757D0B3D0BA6FD3FE45E89D05495CA3BD1D0A0DF76475313E120857D526FDB79",
+      "spdxElementId": "SPDXRef-Package-2DE15BE9FE81BCFF03FF9C602A9373E7293E11195CCD23103D4518B2AFFE340A"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-757D0B3D0BA6FD3FE45E89D05495CA3BD1D0A0DF76475313E120857D526FDB79",
+      "spdxElementId": "SPDXRef-Package-F14E426DCE814F35E35A42664D51245915F303E08BEDDD325A75286B790F88B4"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-08E91F8E8F922C48A70A6998765C53A9B6B360A8658F9A8D19AB1694D9869EC6",
+      "spdxElementId": "SPDXRef-Package-D15E01FD986DEB0B547DF8E640E48B3E05750AE7D1FD12C35B105C202EB79162"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-0B4F943519AF153503BD7806F12233A384BB5F35FC16E4C373FF251CFA72EBA7",
+      "spdxElementId": "SPDXRef-Package-38F9C679D240988EA6F5B9B779EF1A589B771E8C76D9F6DA14C8A67721648987"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-0B4F943519AF153503BD7806F12233A384BB5F35FC16E4C373FF251CFA72EBA7",
+      "spdxElementId": "SPDXRef-Package-AF314E2B58DC00B674FDA0B98E4B9BCDEFD8A6D197EBAA48D393C20F10FCDE94"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-38FBE328D5BF036C5433634BD380E35470A2CD0EAA89AED3F410F333B83278C1",
+      "spdxElementId": "SPDXRef-Package-6214F76A36D396486E1B6C64DB03C3BC3E2DF27FBB7E9835DF6B6EAE45291AC5"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-38FBE328D5BF036C5433634BD380E35470A2CD0EAA89AED3F410F333B83278C1",
+      "spdxElementId": "SPDXRef-Package-C8C6DDE249073B766C741DEEFC7DAC522B74B840718C8478DF2CFD9FF488C936"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-38FBE328D5BF036C5433634BD380E35470A2CD0EAA89AED3F410F333B83278C1",
+      "spdxElementId": "SPDXRef-Package-2DE15BE9FE81BCFF03FF9C602A9373E7293E11195CCD23103D4518B2AFFE340A"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-38FBE328D5BF036C5433634BD380E35470A2CD0EAA89AED3F410F333B83278C1",
+      "spdxElementId": "SPDXRef-Package-580B2ADB87EBE33FA96AFA8EF49ACA9895AED2CDA231B00A77EB2EB7B44B4D8C"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-38FBE328D5BF036C5433634BD380E35470A2CD0EAA89AED3F410F333B83278C1",
+      "spdxElementId": "SPDXRef-Package-2AA0A73A74E7E7887606EED9223AC518583152AAF3E37C1B615B6FBEFE144C9E"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-38FBE328D5BF036C5433634BD380E35470A2CD0EAA89AED3F410F333B83278C1",
+      "spdxElementId": "SPDXRef-Package-B578CFA00D7E32750DDC3B13505AB132420A43198688CDFFAA35F5AFD5988CE2"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-38FBE328D5BF036C5433634BD380E35470A2CD0EAA89AED3F410F333B83278C1",
+      "spdxElementId": "SPDXRef-Package-7014DC4F75D365AC1E36A897F57A413365BD5557B66C69D1E0F149A9438C2331"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-0C8C5974D5F9ECEBBE15364331961C3771DAC1D520AC44D6CA4B09AEE8FDA3F1",
+      "spdxElementId": "SPDXRef-Package-6214F76A36D396486E1B6C64DB03C3BC3E2DF27FBB7E9835DF6B6EAE45291AC5"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-0C8C5974D5F9ECEBBE15364331961C3771DAC1D520AC44D6CA4B09AEE8FDA3F1",
+      "spdxElementId": "SPDXRef-Package-2DE15BE9FE81BCFF03FF9C602A9373E7293E11195CCD23103D4518B2AFFE340A"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-0C8C5974D5F9ECEBBE15364331961C3771DAC1D520AC44D6CA4B09AEE8FDA3F1",
+      "spdxElementId": "SPDXRef-Package-C8C6DDE249073B766C741DEEFC7DAC522B74B840718C8478DF2CFD9FF488C936"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-86398D122BB82AD46A443688368557A3F7E713FC0E213B69AA1C4478A81A4B47",
+      "spdxElementId": "SPDXRef-Package-2DE15BE9FE81BCFF03FF9C602A9373E7293E11195CCD23103D4518B2AFFE340A"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-0D7F6656A2DB275881200F5ADAD21ABAC90F9A6EBA32ADEDD138E57624565B6D",
+      "spdxElementId": "SPDXRef-Package-2DE15BE9FE81BCFF03FF9C602A9373E7293E11195CCD23103D4518B2AFFE340A"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-0D7F6656A2DB275881200F5ADAD21ABAC90F9A6EBA32ADEDD138E57624565B6D",
+      "spdxElementId": "SPDXRef-Package-0EE531E32948DFDD15EDD21B16FED7E584DE452E42C3CC651D7D6F7F7CACBF08"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-0D7F6656A2DB275881200F5ADAD21ABAC90F9A6EBA32ADEDD138E57624565B6D",
+      "spdxElementId": "SPDXRef-Package-987E97419B21E89C3FCFF3137356EAEB106558520CDA927B1075159668761946"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-0D7F6656A2DB275881200F5ADAD21ABAC90F9A6EBA32ADEDD138E57624565B6D",
+      "spdxElementId": "SPDXRef-Package-94D023FD3578021A504FC7BD3BA23E2F75C8FCA94975859397F856813F7527EC"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-B578CFA00D7E32750DDC3B13505AB132420A43198688CDFFAA35F5AFD5988CE2",
+      "spdxElementId": "SPDXRef-Package-6214F76A36D396486E1B6C64DB03C3BC3E2DF27FBB7E9835DF6B6EAE45291AC5"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-B578CFA00D7E32750DDC3B13505AB132420A43198688CDFFAA35F5AFD5988CE2",
+      "spdxElementId": "SPDXRef-Package-2DE15BE9FE81BCFF03FF9C602A9373E7293E11195CCD23103D4518B2AFFE340A"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-B578CFA00D7E32750DDC3B13505AB132420A43198688CDFFAA35F5AFD5988CE2",
+      "spdxElementId": "SPDXRef-Package-C8C6DDE249073B766C741DEEFC7DAC522B74B840718C8478DF2CFD9FF488C936"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-095AC78CB36E5F4F2682008E2CEEBDEC00640A527F566F794A3BCFA8A4CCC5E8",
+      "spdxElementId": "SPDXRef-RootPackage"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-17AACB43ABD07A70752157157AB9FC5D975443A9813DBCCA01161F20C3F2C140",
+      "spdxElementId": "SPDXRef-Package-6214F76A36D396486E1B6C64DB03C3BC3E2DF27FBB7E9835DF6B6EAE45291AC5"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-17AACB43ABD07A70752157157AB9FC5D975443A9813DBCCA01161F20C3F2C140",
+      "spdxElementId": "SPDXRef-Package-C8C6DDE249073B766C741DEEFC7DAC522B74B840718C8478DF2CFD9FF488C936"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-17AACB43ABD07A70752157157AB9FC5D975443A9813DBCCA01161F20C3F2C140",
+      "spdxElementId": "SPDXRef-Package-2DE15BE9FE81BCFF03FF9C602A9373E7293E11195CCD23103D4518B2AFFE340A"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-17AACB43ABD07A70752157157AB9FC5D975443A9813DBCCA01161F20C3F2C140",
+      "spdxElementId": "SPDXRef-Package-580B2ADB87EBE33FA96AFA8EF49ACA9895AED2CDA231B00A77EB2EB7B44B4D8C"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-17AACB43ABD07A70752157157AB9FC5D975443A9813DBCCA01161F20C3F2C140",
+      "spdxElementId": "SPDXRef-Package-B578CFA00D7E32750DDC3B13505AB132420A43198688CDFFAA35F5AFD5988CE2"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-17AACB43ABD07A70752157157AB9FC5D975443A9813DBCCA01161F20C3F2C140",
+      "spdxElementId": "SPDXRef-Package-2AA0A73A74E7E7887606EED9223AC518583152AAF3E37C1B615B6FBEFE144C9E"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-2DE15BE9FE81BCFF03FF9C602A9373E7293E11195CCD23103D4518B2AFFE340A",
+      "spdxElementId": "SPDXRef-RootPackage"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-9EAEFE4BD7385EDA2C70A6E2FC157C4248DB470D09FF188D7151F442F2DA355B",
+      "spdxElementId": "SPDXRef-Package-2DE15BE9FE81BCFF03FF9C602A9373E7293E11195CCD23103D4518B2AFFE340A"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-9EAEFE4BD7385EDA2C70A6E2FC157C4248DB470D09FF188D7151F442F2DA355B",
+      "spdxElementId": "SPDXRef-Package-0EE531E32948DFDD15EDD21B16FED7E584DE452E42C3CC651D7D6F7F7CACBF08"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-9EAEFE4BD7385EDA2C70A6E2FC157C4248DB470D09FF188D7151F442F2DA355B",
+      "spdxElementId": "SPDXRef-Package-987E97419B21E89C3FCFF3137356EAEB106558520CDA927B1075159668761946"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-9EAEFE4BD7385EDA2C70A6E2FC157C4248DB470D09FF188D7151F442F2DA355B",
+      "spdxElementId": "SPDXRef-Package-94D023FD3578021A504FC7BD3BA23E2F75C8FCA94975859397F856813F7527EC"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-94D023FD3578021A504FC7BD3BA23E2F75C8FCA94975859397F856813F7527EC",
+      "spdxElementId": "SPDXRef-Package-2DE15BE9FE81BCFF03FF9C602A9373E7293E11195CCD23103D4518B2AFFE340A"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-94D023FD3578021A504FC7BD3BA23E2F75C8FCA94975859397F856813F7527EC",
+      "spdxElementId": "SPDXRef-Package-0EE531E32948DFDD15EDD21B16FED7E584DE452E42C3CC651D7D6F7F7CACBF08"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-94D023FD3578021A504FC7BD3BA23E2F75C8FCA94975859397F856813F7527EC",
+      "spdxElementId": "SPDXRef-Package-987E97419B21E89C3FCFF3137356EAEB106558520CDA927B1075159668761946"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-B8C0CAA50CDA54C85597E882D698B50AE143310CE6686FFEFD68AEF117011745",
+      "spdxElementId": "SPDXRef-Package-38F9C679D240988EA6F5B9B779EF1A589B771E8C76D9F6DA14C8A67721648987"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-29226D2DDF69C0634D1475A99C6B6064278A14AFF039824E2AF684638B05B03E",
+      "spdxElementId": "SPDXRef-Package-38F9C679D240988EA6F5B9B779EF1A589B771E8C76D9F6DA14C8A67721648987"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-29226D2DDF69C0634D1475A99C6B6064278A14AFF039824E2AF684638B05B03E",
+      "spdxElementId": "SPDXRef-Package-AF314E2B58DC00B674FDA0B98E4B9BCDEFD8A6D197EBAA48D393C20F10FCDE94"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-29226D2DDF69C0634D1475A99C6B6064278A14AFF039824E2AF684638B05B03E",
+      "spdxElementId": "SPDXRef-Package-0B4F943519AF153503BD7806F12233A384BB5F35FC16E4C373FF251CFA72EBA7"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-017C599DA3533530C8931B7DE0572DBB4EF9DF1F605EFE5D98D56ACCF2422B1B",
+      "spdxElementId": "SPDXRef-Package-6214F76A36D396486E1B6C64DB03C3BC3E2DF27FBB7E9835DF6B6EAE45291AC5"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-017C599DA3533530C8931B7DE0572DBB4EF9DF1F605EFE5D98D56ACCF2422B1B",
+      "spdxElementId": "SPDXRef-Package-2DE15BE9FE81BCFF03FF9C602A9373E7293E11195CCD23103D4518B2AFFE340A"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-017C599DA3533530C8931B7DE0572DBB4EF9DF1F605EFE5D98D56ACCF2422B1B",
+      "spdxElementId": "SPDXRef-Package-C8C6DDE249073B766C741DEEFC7DAC522B74B840718C8478DF2CFD9FF488C936"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-017C599DA3533530C8931B7DE0572DBB4EF9DF1F605EFE5D98D56ACCF2422B1B",
+      "spdxElementId": "SPDXRef-Package-B578CFA00D7E32750DDC3B13505AB132420A43198688CDFFAA35F5AFD5988CE2"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-AFD46C90FEEF4E818B3E196D07048A7A240B37C25F00AEE1ABD50D9489CF8899",
+      "spdxElementId": "SPDXRef-Package-2DE15BE9FE81BCFF03FF9C602A9373E7293E11195CCD23103D4518B2AFFE340A"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-AFD46C90FEEF4E818B3E196D07048A7A240B37C25F00AEE1ABD50D9489CF8899",
+      "spdxElementId": "SPDXRef-Package-0EE531E32948DFDD15EDD21B16FED7E584DE452E42C3CC651D7D6F7F7CACBF08"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-AFD46C90FEEF4E818B3E196D07048A7A240B37C25F00AEE1ABD50D9489CF8899",
+      "spdxElementId": "SPDXRef-Package-987E97419B21E89C3FCFF3137356EAEB106558520CDA927B1075159668761946"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-AFD46C90FEEF4E818B3E196D07048A7A240B37C25F00AEE1ABD50D9489CF8899",
+      "spdxElementId": "SPDXRef-Package-94D023FD3578021A504FC7BD3BA23E2F75C8FCA94975859397F856813F7527EC"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-461005E0E99265CAD92BFDC30604C2C3EC0BF19A69948899F108D326BDCA85FF",
+      "spdxElementId": "SPDXRef-Package-2DE15BE9FE81BCFF03FF9C602A9373E7293E11195CCD23103D4518B2AFFE340A"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-461005E0E99265CAD92BFDC30604C2C3EC0BF19A69948899F108D326BDCA85FF",
+      "spdxElementId": "SPDXRef-Package-580B2ADB87EBE33FA96AFA8EF49ACA9895AED2CDA231B00A77EB2EB7B44B4D8C"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-0EE531E32948DFDD15EDD21B16FED7E584DE452E42C3CC651D7D6F7F7CACBF08",
+      "spdxElementId": "SPDXRef-Package-2DE15BE9FE81BCFF03FF9C602A9373E7293E11195CCD23103D4518B2AFFE340A"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-17ACC62B6B6E3CA78D420418D865C5C0E5AEF1013E0AEEAB3C6597014B1B5DBA",
+      "spdxElementId": "SPDXRef-Package-D15E01FD986DEB0B547DF8E640E48B3E05750AE7D1FD12C35B105C202EB79162"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-2AA0A73A74E7E7887606EED9223AC518583152AAF3E37C1B615B6FBEFE144C9E",
+      "spdxElementId": "SPDXRef-Package-6214F76A36D396486E1B6C64DB03C3BC3E2DF27FBB7E9835DF6B6EAE45291AC5"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-2AA0A73A74E7E7887606EED9223AC518583152AAF3E37C1B615B6FBEFE144C9E",
+      "spdxElementId": "SPDXRef-Package-C8C6DDE249073B766C741DEEFC7DAC522B74B840718C8478DF2CFD9FF488C936"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-2AA0A73A74E7E7887606EED9223AC518583152AAF3E37C1B615B6FBEFE144C9E",
+      "spdxElementId": "SPDXRef-Package-2DE15BE9FE81BCFF03FF9C602A9373E7293E11195CCD23103D4518B2AFFE340A"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-2AA0A73A74E7E7887606EED9223AC518583152AAF3E37C1B615B6FBEFE144C9E",
+      "spdxElementId": "SPDXRef-Package-580B2ADB87EBE33FA96AFA8EF49ACA9895AED2CDA231B00A77EB2EB7B44B4D8C"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-2AA0A73A74E7E7887606EED9223AC518583152AAF3E37C1B615B6FBEFE144C9E",
+      "spdxElementId": "SPDXRef-Package-B578CFA00D7E32750DDC3B13505AB132420A43198688CDFFAA35F5AFD5988CE2"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-8736BF79A59556433954432B3151D9DD5B45C59EF1CFD69E037D0A8705637D72",
+      "spdxElementId": "SPDXRef-Package-6214F76A36D396486E1B6C64DB03C3BC3E2DF27FBB7E9835DF6B6EAE45291AC5"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-8736BF79A59556433954432B3151D9DD5B45C59EF1CFD69E037D0A8705637D72",
+      "spdxElementId": "SPDXRef-Package-2DE15BE9FE81BCFF03FF9C602A9373E7293E11195CCD23103D4518B2AFFE340A"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-8736BF79A59556433954432B3151D9DD5B45C59EF1CFD69E037D0A8705637D72",
+      "spdxElementId": "SPDXRef-Package-C8C6DDE249073B766C741DEEFC7DAC522B74B840718C8478DF2CFD9FF488C936"
+    },
+    {
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-RootPackage",
+      "spdxElementId": "SPDXRef-DOCUMENT"
+    },
+    {
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-8736BF79A59556433954432B3151D9DD5B45C59EF1CFD69E037D0A8705637D72",
+      "spdxElementId": "SPDXRef-Package-B578CFA00D7E32750DDC3B13505AB132420A43198688CDFFAA35F5AFD5988CE2"
+    }
+  ],
+  "spdxVersion": "SPDX-2.2",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "CloudVNA 0.1.0",
+  "documentNamespace": "https://spdx.org/spdxdocs/sbom-tool-4.1.13-781cafb0-675d-48b3-b49b-24d8e67d6928/CloudVNA/0.1.0/CloudVNA-M0-T06-S03",
+  "creationInfo": {
+    "created": "2026-12-30T05:11:16Z",
+    "creators": [
+      "Organization: CloudVNA",
+      "Tool: Microsoft.SBOMTool-4.1.13"
+    ]
+  },
+  "documentDescribes": [
+    "SPDXRef-RootPackage"
+  ]
+}

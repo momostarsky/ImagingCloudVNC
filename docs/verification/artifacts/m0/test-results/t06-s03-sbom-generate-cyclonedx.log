@@ -1,0 +1,1517 @@
+
+Found the following local nuget package cache locations:
+    /home/dhz/.nuget/packages/
+Scanning at /home/dhz/proj/ImagingCloudVNC/CloudVNA.sln
+
+» Solution: /home/dhz/proj/ImagingCloudVNC/CloudVNA.sln
+  Getting projects
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/hosts/CloudVNA.ApiHost/CloudVNA.ApiHost.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Application/CloudVNA.Modules.Tenancy.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Contracts/CloudVNA.Modules.Tenancy.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Identity/CloudVNA.Modules.Identity.Application/CloudVNA.Modules.Identity.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Identity/CloudVNA.Modules.Identity.Contracts/CloudVNA.Modules.Identity.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Gateways/CloudVNA.Modules.Gateways.Application/CloudVNA.Modules.Gateways.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Gateways/CloudVNA.Modules.Gateways.Contracts/CloudVNA.Modules.Gateways.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Application/CloudVNA.Modules.Storage.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Contracts/CloudVNA.Modules.Storage.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Manifest/CloudVNA.Modules.Manifest.Application/CloudVNA.Modules.Manifest.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Manifest/CloudVNA.Modules.Manifest.Contracts/CloudVNA.Modules.Manifest.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomMetadata/CloudVNA.Modules.DicomMetadata.Application/CloudVNA.Modules.DicomMetadata.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomMetadata/CloudVNA.Modules.DicomMetadata.Contracts/CloudVNA.Modules.DicomMetadata.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/ResearchExport/CloudVNA.Modules.ResearchExport.Application/CloudVNA.Modules.ResearchExport.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/ResearchExport/CloudVNA.Modules.ResearchExport.Contracts/CloudVNA.Modules.ResearchExport.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Lifecycle/CloudVNA.Modules.Lifecycle.Application/CloudVNA.Modules.Lifecycle.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Lifecycle/CloudVNA.Modules.Lifecycle.Contracts/CloudVNA.Modules.Lifecycle.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Audit/CloudVNA.Modules.Audit.Application/CloudVNA.Modules.Audit.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Audit/CloudVNA.Modules.Audit.Contracts/CloudVNA.Modules.Audit.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Domain/CloudVNA.Modules.Tenancy.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Contracts/CloudVNA.Modules.Tenancy.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Identity/CloudVNA.Modules.Identity.Domain/CloudVNA.Modules.Identity.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Identity/CloudVNA.Modules.Identity.Contracts/CloudVNA.Modules.Identity.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Gateways/CloudVNA.Modules.Gateways.Domain/CloudVNA.Modules.Gateways.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Gateways/CloudVNA.Modules.Gateways.Contracts/CloudVNA.Modules.Gateways.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Domain/CloudVNA.Modules.Storage.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Contracts/CloudVNA.Modules.Storage.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Manifest/CloudVNA.Modules.Manifest.Domain/CloudVNA.Modules.Manifest.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Manifest/CloudVNA.Modules.Manifest.Contracts/CloudVNA.Modules.Manifest.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomMetadata/CloudVNA.Modules.DicomMetadata.Domain/CloudVNA.Modules.DicomMetadata.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomMetadata/CloudVNA.Modules.DicomMetadata.Contracts/CloudVNA.Modules.DicomMetadata.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/ResearchExport/CloudVNA.Modules.ResearchExport.Domain/CloudVNA.Modules.ResearchExport.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/ResearchExport/CloudVNA.Modules.ResearchExport.Contracts/CloudVNA.Modules.ResearchExport.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Lifecycle/CloudVNA.Modules.Lifecycle.Domain/CloudVNA.Modules.Lifecycle.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Lifecycle/CloudVNA.Modules.Lifecycle.Contracts/CloudVNA.Modules.Lifecycle.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Audit/CloudVNA.Modules.Audit.Domain/CloudVNA.Modules.Audit.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Audit/CloudVNA.Modules.Audit.Contracts/CloudVNA.Modules.Audit.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/hosts/CloudVNA.IngestionHost/CloudVNA.IngestionHost.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Ingestion/CloudVNA.Modules.Ingestion.Application/CloudVNA.Modules.Ingestion.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Ingestion/CloudVNA.Modules.Ingestion.Contracts/CloudVNA.Modules.Ingestion.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Application/CloudVNA.Modules.StorageCommitment.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Contracts/CloudVNA.Modules.StorageCommitment.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Ingestion/CloudVNA.Modules.Ingestion.Domain/CloudVNA.Modules.Ingestion.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Ingestion/CloudVNA.Modules.Ingestion.Contracts/CloudVNA.Modules.Ingestion.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Domain/CloudVNA.Modules.StorageCommitment.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Contracts/CloudVNA.Modules.StorageCommitment.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/hosts/CloudVNA.DicomWebHost/CloudVNA.DicomWebHost.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomWeb/CloudVNA.Modules.DicomWeb.Application/CloudVNA.Modules.DicomWeb.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomWeb/CloudVNA.Modules.DicomWeb.Contracts/CloudVNA.Modules.DicomWeb.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomWeb/CloudVNA.Modules.DicomWeb.Domain/CloudVNA.Modules.DicomWeb.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomWeb/CloudVNA.Modules.DicomWeb.Contracts/CloudVNA.Modules.DicomWeb.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/hosts/CloudVNA.DimseHost/CloudVNA.DimseHost.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Application/CloudVNA.Modules.StorageCommitment.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Contracts/CloudVNA.Modules.StorageCommitment.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomQueryRetrieve/CloudVNA.Modules.DicomQueryRetrieve.Application/CloudVNA.Modules.DicomQueryRetrieve.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomQueryRetrieve/CloudVNA.Modules.DicomQueryRetrieve.Contracts/CloudVNA.Modules.DicomQueryRetrieve.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Domain/CloudVNA.Modules.StorageCommitment.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Contracts/CloudVNA.Modules.StorageCommitment.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomQueryRetrieve/CloudVNA.Modules.DicomQueryRetrieve.Domain/CloudVNA.Modules.DicomQueryRetrieve.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomQueryRetrieve/CloudVNA.Modules.DicomQueryRetrieve.Contracts/CloudVNA.Modules.DicomQueryRetrieve.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/hosts/CloudVNA.WorkerHost/CloudVNA.WorkerHost.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomMetadata/CloudVNA.Modules.DicomMetadata.Application/CloudVNA.Modules.DicomMetadata.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomMetadata/CloudVNA.Modules.DicomMetadata.Contracts/CloudVNA.Modules.DicomMetadata.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Application/CloudVNA.Modules.StorageCommitment.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Contracts/CloudVNA.Modules.StorageCommitment.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Manifest/CloudVNA.Modules.Manifest.Application/CloudVNA.Modules.Manifest.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Manifest/CloudVNA.Modules.Manifest.Contracts/CloudVNA.Modules.Manifest.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Application/CloudVNA.Modules.Storage.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Contracts/CloudVNA.Modules.Storage.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Lifecycle/CloudVNA.Modules.Lifecycle.Application/CloudVNA.Modules.Lifecycle.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Lifecycle/CloudVNA.Modules.Lifecycle.Contracts/CloudVNA.Modules.Lifecycle.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/ResearchExport/CloudVNA.Modules.ResearchExport.Application/CloudVNA.Modules.ResearchExport.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/ResearchExport/CloudVNA.Modules.ResearchExport.Contracts/CloudVNA.Modules.ResearchExport.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Audit/CloudVNA.Modules.Audit.Application/CloudVNA.Modules.Audit.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Audit/CloudVNA.Modules.Audit.Contracts/CloudVNA.Modules.Audit.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomMetadata/CloudVNA.Modules.DicomMetadata.Domain/CloudVNA.Modules.DicomMetadata.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomMetadata/CloudVNA.Modules.DicomMetadata.Contracts/CloudVNA.Modules.DicomMetadata.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Domain/CloudVNA.Modules.StorageCommitment.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Contracts/CloudVNA.Modules.StorageCommitment.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Manifest/CloudVNA.Modules.Manifest.Domain/CloudVNA.Modules.Manifest.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Manifest/CloudVNA.Modules.Manifest.Contracts/CloudVNA.Modules.Manifest.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Domain/CloudVNA.Modules.Storage.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Contracts/CloudVNA.Modules.Storage.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Lifecycle/CloudVNA.Modules.Lifecycle.Domain/CloudVNA.Modules.Lifecycle.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Lifecycle/CloudVNA.Modules.Lifecycle.Contracts/CloudVNA.Modules.Lifecycle.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/ResearchExport/CloudVNA.Modules.ResearchExport.Domain/CloudVNA.Modules.ResearchExport.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/ResearchExport/CloudVNA.Modules.ResearchExport.Contracts/CloudVNA.Modules.ResearchExport.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Audit/CloudVNA.Modules.Audit.Domain/CloudVNA.Modules.Audit.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Audit/CloudVNA.Modules.Audit.Contracts/CloudVNA.Modules.Audit.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Domain/CloudVNA.Modules.Tenancy.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Application/CloudVNA.Modules.Tenancy.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Domain/CloudVNA.Modules.Tenancy.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Contracts/CloudVNA.Modules.Tenancy.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Contracts/CloudVNA.Modules.Tenancy.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Infrastructure/CloudVNA.Modules.Tenancy.Infrastructure.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Application/CloudVNA.Modules.Tenancy.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Domain/CloudVNA.Modules.Tenancy.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Domain/CloudVNA.Modules.Tenancy.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Contracts/CloudVNA.Modules.Tenancy.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Identity/CloudVNA.Modules.Identity.Domain/CloudVNA.Modules.Identity.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Identity/CloudVNA.Modules.Identity.Application/CloudVNA.Modules.Identity.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Identity/CloudVNA.Modules.Identity.Domain/CloudVNA.Modules.Identity.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Identity/CloudVNA.Modules.Identity.Contracts/CloudVNA.Modules.Identity.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Identity/CloudVNA.Modules.Identity.Contracts/CloudVNA.Modules.Identity.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Identity/CloudVNA.Modules.Identity.Infrastructure/CloudVNA.Modules.Identity.Infrastructure.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Identity/CloudVNA.Modules.Identity.Application/CloudVNA.Modules.Identity.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Identity/CloudVNA.Modules.Identity.Domain/CloudVNA.Modules.Identity.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Identity/CloudVNA.Modules.Identity.Domain/CloudVNA.Modules.Identity.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Identity/CloudVNA.Modules.Identity.Contracts/CloudVNA.Modules.Identity.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Gateways/CloudVNA.Modules.Gateways.Domain/CloudVNA.Modules.Gateways.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Gateways/CloudVNA.Modules.Gateways.Application/CloudVNA.Modules.Gateways.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Gateways/CloudVNA.Modules.Gateways.Domain/CloudVNA.Modules.Gateways.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Gateways/CloudVNA.Modules.Gateways.Contracts/CloudVNA.Modules.Gateways.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Gateways/CloudVNA.Modules.Gateways.Contracts/CloudVNA.Modules.Gateways.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Gateways/CloudVNA.Modules.Gateways.Infrastructure/CloudVNA.Modules.Gateways.Infrastructure.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Gateways/CloudVNA.Modules.Gateways.Application/CloudVNA.Modules.Gateways.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Gateways/CloudVNA.Modules.Gateways.Domain/CloudVNA.Modules.Gateways.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Gateways/CloudVNA.Modules.Gateways.Domain/CloudVNA.Modules.Gateways.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Gateways/CloudVNA.Modules.Gateways.Contracts/CloudVNA.Modules.Gateways.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Domain/CloudVNA.Modules.Storage.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Application/CloudVNA.Modules.Storage.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Domain/CloudVNA.Modules.Storage.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Contracts/CloudVNA.Modules.Storage.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Contracts/CloudVNA.Modules.Storage.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Infrastructure/CloudVNA.Modules.Storage.Infrastructure.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Application/CloudVNA.Modules.Storage.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Domain/CloudVNA.Modules.Storage.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Domain/CloudVNA.Modules.Storage.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Contracts/CloudVNA.Modules.Storage.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Ingestion/CloudVNA.Modules.Ingestion.Domain/CloudVNA.Modules.Ingestion.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Ingestion/CloudVNA.Modules.Ingestion.Application/CloudVNA.Modules.Ingestion.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Ingestion/CloudVNA.Modules.Ingestion.Domain/CloudVNA.Modules.Ingestion.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Ingestion/CloudVNA.Modules.Ingestion.Contracts/CloudVNA.Modules.Ingestion.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Ingestion/CloudVNA.Modules.Ingestion.Contracts/CloudVNA.Modules.Ingestion.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Ingestion/CloudVNA.Modules.Ingestion.Infrastructure/CloudVNA.Modules.Ingestion.Infrastructure.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Ingestion/CloudVNA.Modules.Ingestion.Application/CloudVNA.Modules.Ingestion.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Ingestion/CloudVNA.Modules.Ingestion.Domain/CloudVNA.Modules.Ingestion.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Ingestion/CloudVNA.Modules.Ingestion.Domain/CloudVNA.Modules.Ingestion.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Ingestion/CloudVNA.Modules.Ingestion.Contracts/CloudVNA.Modules.Ingestion.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomMetadata/CloudVNA.Modules.DicomMetadata.Domain/CloudVNA.Modules.DicomMetadata.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomMetadata/CloudVNA.Modules.DicomMetadata.Application/CloudVNA.Modules.DicomMetadata.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomMetadata/CloudVNA.Modules.DicomMetadata.Domain/CloudVNA.Modules.DicomMetadata.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomMetadata/CloudVNA.Modules.DicomMetadata.Contracts/CloudVNA.Modules.DicomMetadata.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomMetadata/CloudVNA.Modules.DicomMetadata.Contracts/CloudVNA.Modules.DicomMetadata.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomMetadata/CloudVNA.Modules.DicomMetadata.Infrastructure/CloudVNA.Modules.DicomMetadata.Infrastructure.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomMetadata/CloudVNA.Modules.DicomMetadata.Application/CloudVNA.Modules.DicomMetadata.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomMetadata/CloudVNA.Modules.DicomMetadata.Domain/CloudVNA.Modules.DicomMetadata.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomMetadata/CloudVNA.Modules.DicomMetadata.Domain/CloudVNA.Modules.DicomMetadata.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomMetadata/CloudVNA.Modules.DicomMetadata.Contracts/CloudVNA.Modules.DicomMetadata.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Domain/CloudVNA.Modules.StorageCommitment.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Application/CloudVNA.Modules.StorageCommitment.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Domain/CloudVNA.Modules.StorageCommitment.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Contracts/CloudVNA.Modules.StorageCommitment.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Contracts/CloudVNA.Modules.StorageCommitment.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Infrastructure/CloudVNA.Modules.StorageCommitment.Infrastructure.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Application/CloudVNA.Modules.StorageCommitment.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Domain/CloudVNA.Modules.StorageCommitment.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Domain/CloudVNA.Modules.StorageCommitment.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Contracts/CloudVNA.Modules.StorageCommitment.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Manifest/CloudVNA.Modules.Manifest.Domain/CloudVNA.Modules.Manifest.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Manifest/CloudVNA.Modules.Manifest.Application/CloudVNA.Modules.Manifest.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Manifest/CloudVNA.Modules.Manifest.Domain/CloudVNA.Modules.Manifest.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Manifest/CloudVNA.Modules.Manifest.Contracts/CloudVNA.Modules.Manifest.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Manifest/CloudVNA.Modules.Manifest.Contracts/CloudVNA.Modules.Manifest.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Manifest/CloudVNA.Modules.Manifest.Infrastructure/CloudVNA.Modules.Manifest.Infrastructure.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Manifest/CloudVNA.Modules.Manifest.Application/CloudVNA.Modules.Manifest.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Manifest/CloudVNA.Modules.Manifest.Domain/CloudVNA.Modules.Manifest.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Manifest/CloudVNA.Modules.Manifest.Domain/CloudVNA.Modules.Manifest.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Manifest/CloudVNA.Modules.Manifest.Contracts/CloudVNA.Modules.Manifest.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomWeb/CloudVNA.Modules.DicomWeb.Domain/CloudVNA.Modules.DicomWeb.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomWeb/CloudVNA.Modules.DicomWeb.Application/CloudVNA.Modules.DicomWeb.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomWeb/CloudVNA.Modules.DicomWeb.Domain/CloudVNA.Modules.DicomWeb.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomWeb/CloudVNA.Modules.DicomWeb.Contracts/CloudVNA.Modules.DicomWeb.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomWeb/CloudVNA.Modules.DicomWeb.Contracts/CloudVNA.Modules.DicomWeb.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomWeb/CloudVNA.Modules.DicomWeb.Infrastructure/CloudVNA.Modules.DicomWeb.Infrastructure.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomWeb/CloudVNA.Modules.DicomWeb.Application/CloudVNA.Modules.DicomWeb.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomWeb/CloudVNA.Modules.DicomWeb.Domain/CloudVNA.Modules.DicomWeb.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomWeb/CloudVNA.Modules.DicomWeb.Domain/CloudVNA.Modules.DicomWeb.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomWeb/CloudVNA.Modules.DicomWeb.Contracts/CloudVNA.Modules.DicomWeb.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomQueryRetrieve/CloudVNA.Modules.DicomQueryRetrieve.Domain/CloudVNA.Modules.DicomQueryRetrieve.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomQueryRetrieve/CloudVNA.Modules.DicomQueryRetrieve.Application/CloudVNA.Modules.DicomQueryRetrieve.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomQueryRetrieve/CloudVNA.Modules.DicomQueryRetrieve.Domain/CloudVNA.Modules.DicomQueryRetrieve.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomQueryRetrieve/CloudVNA.Modules.DicomQueryRetrieve.Contracts/CloudVNA.Modules.DicomQueryRetrieve.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomQueryRetrieve/CloudVNA.Modules.DicomQueryRetrieve.Contracts/CloudVNA.Modules.DicomQueryRetrieve.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomQueryRetrieve/CloudVNA.Modules.DicomQueryRetrieve.Infrastructure/CloudVNA.Modules.DicomQueryRetrieve.Infrastructure.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomQueryRetrieve/CloudVNA.Modules.DicomQueryRetrieve.Application/CloudVNA.Modules.DicomQueryRetrieve.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomQueryRetrieve/CloudVNA.Modules.DicomQueryRetrieve.Domain/CloudVNA.Modules.DicomQueryRetrieve.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomQueryRetrieve/CloudVNA.Modules.DicomQueryRetrieve.Domain/CloudVNA.Modules.DicomQueryRetrieve.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomQueryRetrieve/CloudVNA.Modules.DicomQueryRetrieve.Contracts/CloudVNA.Modules.DicomQueryRetrieve.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/ResearchExport/CloudVNA.Modules.ResearchExport.Domain/CloudVNA.Modules.ResearchExport.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/ResearchExport/CloudVNA.Modules.ResearchExport.Application/CloudVNA.Modules.ResearchExport.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/ResearchExport/CloudVNA.Modules.ResearchExport.Domain/CloudVNA.Modules.ResearchExport.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/ResearchExport/CloudVNA.Modules.ResearchExport.Contracts/CloudVNA.Modules.ResearchExport.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/ResearchExport/CloudVNA.Modules.ResearchExport.Contracts/CloudVNA.Modules.ResearchExport.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/ResearchExport/CloudVNA.Modules.ResearchExport.Infrastructure/CloudVNA.Modules.ResearchExport.Infrastructure.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/ResearchExport/CloudVNA.Modules.ResearchExport.Application/CloudVNA.Modules.ResearchExport.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/ResearchExport/CloudVNA.Modules.ResearchExport.Domain/CloudVNA.Modules.ResearchExport.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/ResearchExport/CloudVNA.Modules.ResearchExport.Domain/CloudVNA.Modules.ResearchExport.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/ResearchExport/CloudVNA.Modules.ResearchExport.Contracts/CloudVNA.Modules.ResearchExport.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Lifecycle/CloudVNA.Modules.Lifecycle.Domain/CloudVNA.Modules.Lifecycle.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Lifecycle/CloudVNA.Modules.Lifecycle.Application/CloudVNA.Modules.Lifecycle.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Lifecycle/CloudVNA.Modules.Lifecycle.Domain/CloudVNA.Modules.Lifecycle.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Lifecycle/CloudVNA.Modules.Lifecycle.Contracts/CloudVNA.Modules.Lifecycle.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Lifecycle/CloudVNA.Modules.Lifecycle.Contracts/CloudVNA.Modules.Lifecycle.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Lifecycle/CloudVNA.Modules.Lifecycle.Infrastructure/CloudVNA.Modules.Lifecycle.Infrastructure.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Lifecycle/CloudVNA.Modules.Lifecycle.Application/CloudVNA.Modules.Lifecycle.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Lifecycle/CloudVNA.Modules.Lifecycle.Domain/CloudVNA.Modules.Lifecycle.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Lifecycle/CloudVNA.Modules.Lifecycle.Domain/CloudVNA.Modules.Lifecycle.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Lifecycle/CloudVNA.Modules.Lifecycle.Contracts/CloudVNA.Modules.Lifecycle.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Audit/CloudVNA.Modules.Audit.Domain/CloudVNA.Modules.Audit.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Audit/CloudVNA.Modules.Audit.Application/CloudVNA.Modules.Audit.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Audit/CloudVNA.Modules.Audit.Domain/CloudVNA.Modules.Audit.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Audit/CloudVNA.Modules.Audit.Contracts/CloudVNA.Modules.Audit.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Audit/CloudVNA.Modules.Audit.Contracts/CloudVNA.Modules.Audit.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Audit/CloudVNA.Modules.Audit.Infrastructure/CloudVNA.Modules.Audit.Infrastructure.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Audit/CloudVNA.Modules.Audit.Application/CloudVNA.Modules.Audit.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Audit/CloudVNA.Modules.Audit.Domain/CloudVNA.Modules.Audit.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Audit/CloudVNA.Modules.Audit.Domain/CloudVNA.Modules.Audit.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Audit/CloudVNA.Modules.Audit.Contracts/CloudVNA.Modules.Audit.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Application/CloudVNA.Modules.BuildingBlocks.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Contracts/CloudVNA.Modules.BuildingBlocks.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Contracts/CloudVNA.Modules.BuildingBlocks.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Infrastructure/CloudVNA.Modules.BuildingBlocks.Infrastructure.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Application/CloudVNA.Modules.BuildingBlocks.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Contracts/CloudVNA.Modules.BuildingBlocks.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/tests/architecture/CloudVNA.ArchitectureTests/CloudVNA.ArchitectureTests.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Domain/CloudVNA.Modules.Tenancy.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Identity/CloudVNA.Modules.Identity.Domain/CloudVNA.Modules.Identity.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Gateways/CloudVNA.Modules.Gateways.Domain/CloudVNA.Modules.Gateways.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Domain/CloudVNA.Modules.Storage.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Ingestion/CloudVNA.Modules.Ingestion.Domain/CloudVNA.Modules.Ingestion.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomMetadata/CloudVNA.Modules.DicomMetadata.Domain/CloudVNA.Modules.DicomMetadata.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Domain/CloudVNA.Modules.StorageCommitment.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Manifest/CloudVNA.Modules.Manifest.Domain/CloudVNA.Modules.Manifest.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomWeb/CloudVNA.Modules.DicomWeb.Domain/CloudVNA.Modules.DicomWeb.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomQueryRetrieve/CloudVNA.Modules.DicomQueryRetrieve.Domain/CloudVNA.Modules.DicomQueryRetrieve.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/ResearchExport/CloudVNA.Modules.ResearchExport.Domain/CloudVNA.Modules.ResearchExport.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Lifecycle/CloudVNA.Modules.Lifecycle.Domain/CloudVNA.Modules.Lifecycle.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Audit/CloudVNA.Modules.Audit.Domain/CloudVNA.Modules.Audit.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/infrastructure/CloudVNA.Infrastructure/CloudVNA.Infrastructure.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Infrastructure/CloudVNA.Modules.Tenancy.Infrastructure.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Application/CloudVNA.Modules.Tenancy.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Domain/CloudVNA.Modules.Tenancy.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Domain/CloudVNA.Modules.Tenancy.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Contracts/CloudVNA.Modules.Tenancy.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/CloudVNA.RlsPrimitiveTests.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/infrastructure/CloudVNA.Infrastructure/CloudVNA.Infrastructure.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Infrastructure/CloudVNA.Modules.Tenancy.Infrastructure.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Application/CloudVNA.Modules.Tenancy.Application.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Domain/CloudVNA.Modules.Tenancy.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Domain/CloudVNA.Modules.Tenancy.Domain.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Contracts/CloudVNA.Modules.Tenancy.Contracts.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/tests/unit/CloudVNA.UnitTests/CloudVNA.UnitTests.csproj
+  Getting project references
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Getting project references
+  No project references found
+  65 project(s) found
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/hosts/CloudVNA.ApiHost/CloudVNA.ApiHost.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/hosts/CloudVNA.ApiHost/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/hosts/CloudVNA.IngestionHost/CloudVNA.IngestionHost.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/hosts/CloudVNA.IngestionHost/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/hosts/CloudVNA.DicomWebHost/CloudVNA.DicomWebHost.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/hosts/CloudVNA.DicomWebHost/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/hosts/CloudVNA.DimseHost/CloudVNA.DimseHost.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/hosts/CloudVNA.DimseHost/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/hosts/CloudVNA.WorkerHost/CloudVNA.WorkerHost.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/hosts/CloudVNA.WorkerHost/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Domain/CloudVNA.Modules.Tenancy.Domain.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Domain/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Application/CloudVNA.Modules.Tenancy.Application.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Application/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Contracts/CloudVNA.Modules.Tenancy.Contracts.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Contracts/obj/project.assets.json
+  No packages found
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Infrastructure/CloudVNA.Modules.Tenancy.Infrastructure.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Infrastructure/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Identity/CloudVNA.Modules.Identity.Domain/CloudVNA.Modules.Identity.Domain.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/Identity/CloudVNA.Modules.Identity.Domain/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Identity/CloudVNA.Modules.Identity.Application/CloudVNA.Modules.Identity.Application.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/Identity/CloudVNA.Modules.Identity.Application/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Identity/CloudVNA.Modules.Identity.Contracts/CloudVNA.Modules.Identity.Contracts.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/Identity/CloudVNA.Modules.Identity.Contracts/obj/project.assets.json
+  No packages found
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Identity/CloudVNA.Modules.Identity.Infrastructure/CloudVNA.Modules.Identity.Infrastructure.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/Identity/CloudVNA.Modules.Identity.Infrastructure/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Gateways/CloudVNA.Modules.Gateways.Domain/CloudVNA.Modules.Gateways.Domain.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/Gateways/CloudVNA.Modules.Gateways.Domain/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Gateways/CloudVNA.Modules.Gateways.Application/CloudVNA.Modules.Gateways.Application.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/Gateways/CloudVNA.Modules.Gateways.Application/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Gateways/CloudVNA.Modules.Gateways.Contracts/CloudVNA.Modules.Gateways.Contracts.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/Gateways/CloudVNA.Modules.Gateways.Contracts/obj/project.assets.json
+  No packages found
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Gateways/CloudVNA.Modules.Gateways.Infrastructure/CloudVNA.Modules.Gateways.Infrastructure.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/Gateways/CloudVNA.Modules.Gateways.Infrastructure/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Domain/CloudVNA.Modules.Storage.Domain.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Domain/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Application/CloudVNA.Modules.Storage.Application.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Application/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Contracts/CloudVNA.Modules.Storage.Contracts.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Contracts/obj/project.assets.json
+  No packages found
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Infrastructure/CloudVNA.Modules.Storage.Infrastructure.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Infrastructure/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Ingestion/CloudVNA.Modules.Ingestion.Domain/CloudVNA.Modules.Ingestion.Domain.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/Ingestion/CloudVNA.Modules.Ingestion.Domain/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Ingestion/CloudVNA.Modules.Ingestion.Application/CloudVNA.Modules.Ingestion.Application.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/Ingestion/CloudVNA.Modules.Ingestion.Application/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Ingestion/CloudVNA.Modules.Ingestion.Contracts/CloudVNA.Modules.Ingestion.Contracts.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/Ingestion/CloudVNA.Modules.Ingestion.Contracts/obj/project.assets.json
+  No packages found
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Ingestion/CloudVNA.Modules.Ingestion.Infrastructure/CloudVNA.Modules.Ingestion.Infrastructure.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/Ingestion/CloudVNA.Modules.Ingestion.Infrastructure/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomMetadata/CloudVNA.Modules.DicomMetadata.Domain/CloudVNA.Modules.DicomMetadata.Domain.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/DicomMetadata/CloudVNA.Modules.DicomMetadata.Domain/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomMetadata/CloudVNA.Modules.DicomMetadata.Application/CloudVNA.Modules.DicomMetadata.Application.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/DicomMetadata/CloudVNA.Modules.DicomMetadata.Application/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomMetadata/CloudVNA.Modules.DicomMetadata.Contracts/CloudVNA.Modules.DicomMetadata.Contracts.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/DicomMetadata/CloudVNA.Modules.DicomMetadata.Contracts/obj/project.assets.json
+  No packages found
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomMetadata/CloudVNA.Modules.DicomMetadata.Infrastructure/CloudVNA.Modules.DicomMetadata.Infrastructure.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/DicomMetadata/CloudVNA.Modules.DicomMetadata.Infrastructure/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Domain/CloudVNA.Modules.StorageCommitment.Domain.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Domain/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Application/CloudVNA.Modules.StorageCommitment.Application.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Application/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Contracts/CloudVNA.Modules.StorageCommitment.Contracts.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Contracts/obj/project.assets.json
+  No packages found
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Infrastructure/CloudVNA.Modules.StorageCommitment.Infrastructure.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Infrastructure/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Manifest/CloudVNA.Modules.Manifest.Domain/CloudVNA.Modules.Manifest.Domain.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/Manifest/CloudVNA.Modules.Manifest.Domain/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Manifest/CloudVNA.Modules.Manifest.Application/CloudVNA.Modules.Manifest.Application.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/Manifest/CloudVNA.Modules.Manifest.Application/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Manifest/CloudVNA.Modules.Manifest.Contracts/CloudVNA.Modules.Manifest.Contracts.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/Manifest/CloudVNA.Modules.Manifest.Contracts/obj/project.assets.json
+  No packages found
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Manifest/CloudVNA.Modules.Manifest.Infrastructure/CloudVNA.Modules.Manifest.Infrastructure.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/Manifest/CloudVNA.Modules.Manifest.Infrastructure/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomWeb/CloudVNA.Modules.DicomWeb.Domain/CloudVNA.Modules.DicomWeb.Domain.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/DicomWeb/CloudVNA.Modules.DicomWeb.Domain/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomWeb/CloudVNA.Modules.DicomWeb.Application/CloudVNA.Modules.DicomWeb.Application.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/DicomWeb/CloudVNA.Modules.DicomWeb.Application/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomWeb/CloudVNA.Modules.DicomWeb.Contracts/CloudVNA.Modules.DicomWeb.Contracts.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/DicomWeb/CloudVNA.Modules.DicomWeb.Contracts/obj/project.assets.json
+  No packages found
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomWeb/CloudVNA.Modules.DicomWeb.Infrastructure/CloudVNA.Modules.DicomWeb.Infrastructure.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/DicomWeb/CloudVNA.Modules.DicomWeb.Infrastructure/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomQueryRetrieve/CloudVNA.Modules.DicomQueryRetrieve.Domain/CloudVNA.Modules.DicomQueryRetrieve.Domain.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/DicomQueryRetrieve/CloudVNA.Modules.DicomQueryRetrieve.Domain/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomQueryRetrieve/CloudVNA.Modules.DicomQueryRetrieve.Application/CloudVNA.Modules.DicomQueryRetrieve.Application.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/DicomQueryRetrieve/CloudVNA.Modules.DicomQueryRetrieve.Application/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomQueryRetrieve/CloudVNA.Modules.DicomQueryRetrieve.Contracts/CloudVNA.Modules.DicomQueryRetrieve.Contracts.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/DicomQueryRetrieve/CloudVNA.Modules.DicomQueryRetrieve.Contracts/obj/project.assets.json
+  No packages found
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/DicomQueryRetrieve/CloudVNA.Modules.DicomQueryRetrieve.Infrastructure/CloudVNA.Modules.DicomQueryRetrieve.Infrastructure.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/DicomQueryRetrieve/CloudVNA.Modules.DicomQueryRetrieve.Infrastructure/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/ResearchExport/CloudVNA.Modules.ResearchExport.Domain/CloudVNA.Modules.ResearchExport.Domain.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/ResearchExport/CloudVNA.Modules.ResearchExport.Domain/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/ResearchExport/CloudVNA.Modules.ResearchExport.Application/CloudVNA.Modules.ResearchExport.Application.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/ResearchExport/CloudVNA.Modules.ResearchExport.Application/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/ResearchExport/CloudVNA.Modules.ResearchExport.Contracts/CloudVNA.Modules.ResearchExport.Contracts.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/ResearchExport/CloudVNA.Modules.ResearchExport.Contracts/obj/project.assets.json
+  No packages found
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/ResearchExport/CloudVNA.Modules.ResearchExport.Infrastructure/CloudVNA.Modules.ResearchExport.Infrastructure.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/ResearchExport/CloudVNA.Modules.ResearchExport.Infrastructure/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Lifecycle/CloudVNA.Modules.Lifecycle.Domain/CloudVNA.Modules.Lifecycle.Domain.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/Lifecycle/CloudVNA.Modules.Lifecycle.Domain/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Lifecycle/CloudVNA.Modules.Lifecycle.Application/CloudVNA.Modules.Lifecycle.Application.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/Lifecycle/CloudVNA.Modules.Lifecycle.Application/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Lifecycle/CloudVNA.Modules.Lifecycle.Contracts/CloudVNA.Modules.Lifecycle.Contracts.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/Lifecycle/CloudVNA.Modules.Lifecycle.Contracts/obj/project.assets.json
+  No packages found
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Lifecycle/CloudVNA.Modules.Lifecycle.Infrastructure/CloudVNA.Modules.Lifecycle.Infrastructure.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/Lifecycle/CloudVNA.Modules.Lifecycle.Infrastructure/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Audit/CloudVNA.Modules.Audit.Domain/CloudVNA.Modules.Audit.Domain.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/Audit/CloudVNA.Modules.Audit.Domain/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Audit/CloudVNA.Modules.Audit.Application/CloudVNA.Modules.Audit.Application.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/Audit/CloudVNA.Modules.Audit.Application/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Audit/CloudVNA.Modules.Audit.Contracts/CloudVNA.Modules.Audit.Contracts.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/Audit/CloudVNA.Modules.Audit.Contracts/obj/project.assets.json
+  No packages found
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/Audit/CloudVNA.Modules.Audit.Infrastructure/CloudVNA.Modules.Audit.Infrastructure.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/Audit/CloudVNA.Modules.Audit.Infrastructure/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/obj/project.assets.json
+  No packages found
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Application/CloudVNA.Modules.BuildingBlocks.Application.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Application/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Contracts/CloudVNA.Modules.BuildingBlocks.Contracts.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Contracts/obj/project.assets.json
+  No packages found
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Infrastructure/CloudVNA.Modules.BuildingBlocks.Infrastructure.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Infrastructure/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/src/infrastructure/CloudVNA.Infrastructure/CloudVNA.Infrastructure.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/src/infrastructure/CloudVNA.Infrastructure/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/tests/architecture/CloudVNA.ArchitectureTests/CloudVNA.ArchitectureTests.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/tests/architecture/CloudVNA.ArchitectureTests/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/CloudVNA.RlsPrimitiveTests.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/obj/project.assets.json
+
+
+» Analyzing: /home/dhz/proj/ImagingCloudVNC/tests/unit/CloudVNA.UnitTests/CloudVNA.UnitTests.csproj
+  Found Assetsfile under /home/dhz/proj/ImagingCloudVNC/tests/unit/CloudVNA.UnitTests/obj/project.assets.json
+Found 91 packages
+
+Creating CycloneDX BOM
+Writing to: /home/dhz/proj/ImagingCloudVNC/docs/verification/artifacts/m0/test-results/t06-s03-cyclonedx.json
+CYCLONEDX_EXIT_CODE:0

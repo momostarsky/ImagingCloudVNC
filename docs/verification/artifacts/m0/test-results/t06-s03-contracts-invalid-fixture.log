@@ -1,0 +1,17 @@
+{
+  "tool": "contract-gate",
+  "root": "/tmp/cvna-s03-contract-invalid",
+  "openApiFiles": 1,
+  "jsonSchemaFiles": 1,
+  "sha256SumsChecked": 1,
+  "findings": [
+    "/tmp/cvna-s03-contract-invalid/openapi/v1/bad.yaml: openapi 版本必须为 3.1.0，实际为 '3.0.3'",
+    "/tmp/cvna-s03-contract-invalid/openapi/v1/bad.yaml: 缺少必需字段 info 或 paths",
+    "/tmp/cvna-s03-contract-invalid/json-schema/v1/bad.json: $schema 必须声明 Draft 2020-12，实际为 'http://json-schema.org/draft-07/schema#'",
+    "/tmp/cvna-s03-contract-invalid/json-schema/v1/bad.json: JSON Schema Draft 2020-12 校验失败: 'not-a-valid-type' is not valid under any of the given schemas",
+    "/tmp/cvna-s03-contract-invalid/openapi/v1/SHA256SUMS:1: 哈希不匹配: bad.yaml"
+  ],
+  "note": "contract files validated",
+  "result": "FAIL"
+}
+INVALID_EXIT_CODE:1

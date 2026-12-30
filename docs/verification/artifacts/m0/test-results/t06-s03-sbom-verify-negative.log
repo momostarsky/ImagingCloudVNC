@@ -1,0 +1,12 @@
+{
+  "tool": "sbom-verify",
+  "lockPackages": 47,
+  "cyclonedxPackages": 47,
+  "spdxPackages": 47,
+  "findings": [
+    "CycloneDX 版本不一致: npgsql: lock=10.0.4 sbom=9.9.9-tampered",
+    "SPDX 版本不一致: npgsql: lock=10.0.4 sbom=9.9.9-tampered"
+  ],
+  "result": "FAIL"
+}
+VERIFY_NEGATIVE_EXIT_CODE:1

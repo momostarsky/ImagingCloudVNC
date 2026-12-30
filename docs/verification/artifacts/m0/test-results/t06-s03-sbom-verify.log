@@ -1,0 +1,9 @@
+{
+  "tool": "sbom-verify",
+  "lockPackages": 47,
+  "cyclonedxPackages": 47,
+  "spdxPackages": 47,
+  "findings": [],
+  "result": "PASS"
+}
+VERIFY_EXIT_CODE:0

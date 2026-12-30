@@ -1,0 +1,11 @@
+{
+  "tool": "contract-gate",
+  "root": "contracts",
+  "openApiFiles": 0,
+  "jsonSchemaFiles": 0,
+  "sha256SumsChecked": 0,
+  "findings": [],
+  "note": "no contract files present; M0 does not pre-create future contract entities",
+  "result": "PASS"
+}
+EMPTY_EXIT_CODE:0

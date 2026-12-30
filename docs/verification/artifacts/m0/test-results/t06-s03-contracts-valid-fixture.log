@@ -1,0 +1,11 @@
+{
+  "tool": "contract-gate",
+  "root": "/tmp/cvna-s03-contract-valid",
+  "openApiFiles": 1,
+  "jsonSchemaFiles": 1,
+  "sha256SumsChecked": 1,
+  "findings": [],
+  "note": "contract files validated",
+  "result": "PASS"
+}
+VALID_EXIT_CODE:0

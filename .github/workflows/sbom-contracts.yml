@@ -1,0 +1,108 @@
+name: SBOM and Contracts
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sbom-contracts-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  CI: "true"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "true"
+  DOTNET_NOLOGO: "true"
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: "true"
+  NUGET_PACKAGES: ${{ github.workspace }}/.nuget/packages
+
+jobs:
+  sbom:
+    name: sbom
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK (global.json)
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+          cache: true
+          cache-dependency-path: "**/packages.lock.json"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Restore locked dependencies
+        run: dotnet restore CloudVNA.sln --locked-mode --verbosity minimal
+
+      - name: Install pinned SBOM tools
+        run: |
+          dotnet tool install CycloneDX --tool-path "$RUNNER_TEMP/sbom-tools" --version 6.1.0
+          dotnet tool install Microsoft.SBOM.DotNetTool --tool-path "$RUNNER_TEMP/sbom-tools" --version 4.1.13
+
+      - name: Generate CycloneDX SBOM
+        run: |
+          mkdir -p sbom-artifacts
+          "$RUNNER_TEMP/sbom-tools/dotnet-CycloneDX" CloudVNA.sln \
+            -o sbom-artifacts -fn cyclonedx.json -F Json -spv 1.6 \
+            -sn CloudVNA -sv 0.1.0 -dpr
+
+      - name: Generate SPDX SBOM
+        run: |
+          mkdir -p sbom-artifacts/drop sbom-artifacts/spdx
+          printf 'CloudVNA locked build drop marker\n' > sbom-artifacts/drop/build-info.txt
+          "$RUNNER_TEMP/sbom-tools/sbom-tool" generate \
+            -b sbom-artifacts/drop \
+            -bc . \
+            -pn CloudVNA \
+            -pv 0.1.0 \
+            -ps CloudVNA \
+            -nsu CloudVNA-M0-T06-S03 \
+            -m sbom-artifacts/spdx
+
+      - name: Verify SBOM components against packages.lock.json
+        run: |
+          python3 scripts/ci/verify-sbom.py \
+            --cyclonedx sbom-artifacts/cyclonedx.json \
+            --spdx sbom-artifacts/spdx/_manifest/spdx_2.2/manifest.spdx.json \
+            --lock-root .
+
+      - name: Upload SBOM reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom-reports
+          path: |
+            sbom-artifacts/cyclonedx.json
+            sbom-artifacts/spdx/_manifest/spdx_2.2/manifest.spdx.json
+          if-no-files-found: warn
+
+  contract-validation:
+    name: contract-validation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned contract validation libraries
+        run: python -m pip install --disable-pip-version-check openapi-spec-validator==0.9.0 jsonschema==4.26.0
+
+      - name: Validate OpenAPI and JSON Schema contracts
+        run: python3 scripts/ci/check-contracts.py --root contracts

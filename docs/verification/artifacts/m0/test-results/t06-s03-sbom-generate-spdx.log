@@ -1,0 +1,36 @@
+                               Detection Summary                                
+┌───────────────────┬───────────────────┬───────────────────┬──────────────────┐
+│ Component         │ Detection Time    │ # Components      │ # Explicitly     │
+│ Detector Id       │                   │ Found             │ Referenced       │
+├───────────────────┼───────────────────┼───────────────────┼──────────────────┤
+│ CocoaPods         │ 0.078 seconds     │ 0                 │ 0                │
+│ ConanLock         │ 0.051 seconds     │ 0                 │ 0                │
+│ DotNet            │ 0.3 seconds       │ 3                 │ 1                │
+│ Go                │ 0.076 seconds     │ 0                 │ 0                │
+│ Gradle            │ 0.076 seconds     │ 0                 │ 0                │
+│ Ivy (Beta)        │ 0.054 seconds     │ 0                 │ 0                │
+│ Linux             │ 0.0022 seconds    │ 0                 │ 0                │
+│ LinuxApplicationL │ 0.0022 seconds    │ 0                 │ 0                │
+│ ayer (Beta)       │                   │                   │                  │
+│ MvnCli            │ 0.053 seconds     │ 0                 │ 0                │
+│ Npm               │ 0.051 seconds     │ 0                 │ 0                │
+│ NpmLockfile3      │ 0.051 seconds     │ 0                 │ 0                │
+│ NpmWithRoots      │ 0.051 seconds     │ 0                 │ 0                │
+│ NuGet             │ 0.051 seconds     │ 0                 │ 0                │
+│ NuGetPackagesConf │ 0.051 seconds     │ 0                 │ 0                │
+│ ig                │                   │                   │                  │
+│ NuGetProjectCentr │ 0.11 seconds      │ 47                │ 8                │
+│ ic                │                   │                   │                  │
+│ PipReport         │ 0.17 seconds      │ 0                 │ 0                │
+│ Pnpm              │ 0.051 seconds     │ 0                 │ 0                │
+│ Poetry (Beta)     │ 0.051 seconds     │ 0                 │ 0                │
+│ Ruby              │ 0.051 seconds     │ 0                 │ 0                │
+│ RustSbom          │ 0.053 seconds     │ 0                 │ 0                │
+│ SPDX22SBOM        │ 0.051 seconds     │ 0                 │ 0                │
+│ UvLock (Beta)     │ 0.051 seconds     │ 0                 │ 0                │
+│ Vcpkg             │ 0.051 seconds     │ 0                 │ 0                │
+│ Yarn              │ 0.051 seconds     │ 0                 │ 0                │
+│ ───────────────── │ ───────────────── │ ───────────────── │ ──────────────── │
+│ Total             │ 0.31 seconds      │ 50                │ 9                │
+└───────────────────┴───────────────────┴───────────────────┴──────────────────┘
+SPDX_EXIT_CODE:0

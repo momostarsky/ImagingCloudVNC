@@ -1,0 +1,137 @@
+name: CI
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  CI: "true"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "true"
+  DOTNET_NOLOGO: "true"
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: "true"
+  NUGET_PACKAGES: ${{ github.workspace }}/.nuget/packages
+
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK (global.json)
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+          cache: true
+          cache-dependency-path: "**/packages.lock.json"
+
+      - name: Restore locked dependencies
+        run: dotnet restore CloudVNA.sln --locked-mode --verbosity minimal
+
+      - name: Build Release (warnings are errors)
+        run: dotnet build CloudVNA.sln -c Release --no-restore --verbosity minimal
+
+      - name: Verify lock files unchanged
+        run: git diff --exit-code -- '**/packages.lock.json'
+
+  format:
+    name: format
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK (global.json)
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+          cache: true
+          cache-dependency-path: "**/packages.lock.json"
+
+      - name: Restore locked dependencies
+        run: dotnet restore CloudVNA.sln --locked-mode --verbosity minimal
+
+      - name: Verify formatting
+        run: dotnet format CloudVNA.sln --verify-no-changes --no-restore --verbosity minimal
+
+  unit-tests:
+    name: unit-tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK (global.json)
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+          cache: true
+          cache-dependency-path: "**/packages.lock.json"
+
+      - name: Restore locked dependencies
+        run: dotnet restore CloudVNA.sln --locked-mode --verbosity minimal
+
+      - name: Run unit tests
+        run: >-
+          dotnet test tests/unit/CloudVNA.UnitTests/CloudVNA.UnitTests.csproj
+          -c Release --no-restore
+          --logger "console;verbosity=normal"
+          --logger "trx;LogFileName=unit-tests.trx"
+          --results-directory "${{ github.workspace }}/artifacts/ci"
+
+      - name: Upload unit test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-test-results
+          path: artifacts/ci/unit-tests.trx
+          if-no-files-found: error
+
+  architecture-tests:
+    name: architecture-tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK (global.json)
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+          cache: true
+          cache-dependency-path: "**/packages.lock.json"
+
+      - name: Restore locked dependencies
+        run: dotnet restore CloudVNA.sln --locked-mode --verbosity minimal
+
+      - name: Run architecture dependency tests
+        run: >-
+          dotnet test tests/architecture/CloudVNA.ArchitectureTests/CloudVNA.ArchitectureTests.csproj
+          -c Release --no-restore
+          --logger "console;verbosity=normal"
+          --logger "trx;LogFileName=architecture-tests.trx"
+          --results-directory "${{ github.workspace }}/artifacts/ci"
+
+      - name: Upload architecture test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: architecture-test-results
+          path: artifacts/ci/architecture-tests.trx
+          if-no-files-found: error

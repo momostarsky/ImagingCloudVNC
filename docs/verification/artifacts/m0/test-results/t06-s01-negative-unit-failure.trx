@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="5b4a3065-5a37-471a-aed8-e8e978d4f83c" name="@hansenbook 2026-12-30 12:19:02" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-30T12:19:02.2304646+08:00" queuing="2026-12-30T12:19:02.2304652+08:00" start="2026-12-30T12:19:01.6853638+08:00" finish="2026-12-30T12:19:02.2364189+08:00" />
+  <TestSettings name="default" id="e011367b-2a16-4f0d-9e9e-ef53f2ddda41">
+    <Deployment runDeploymentRoot="_hansenbook_2026-12-30_12_19_02" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="a2b10e19-ba53-48fd-8a7c-20eec1ceae4b" testId="217d6882-e732-54ef-0f78-c641f791109f" testName="CloudVNA.UnitTests.NegativeControlTest.Deliberate_failure_blocks_gate" computerName="hansenbook" duration="00:00:00.0016714" startTime="2026-12-30T12:19:02.1249743+08:00" endTime="2026-12-30T12:19:02.1362325+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a2b10e19-ba53-48fd-8a7c-20eec1ceae4b">
+      <Output>
+        <ErrorInfo>
+          <Message>negative control: CI must fail</Message>
+          <StackTrace>   at CloudVNA.UnitTests.NegativeControlTest.Deliberate_failure_blocks_gate() in /_/tests/unit/CloudVNA.UnitTests/NegativeControlTest.cs:line 8
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="CloudVNA.UnitTests.NegativeControlTest.Deliberate_failure_blocks_gate" storage="/home/dhz/proj/imagingcloudvnc/tests/unit/cloudvna.unittests/bin/release/net10.0/cloudvna.unittests.dll" id="217d6882-e732-54ef-0f78-c641f791109f">
+      <Execution id="a2b10e19-ba53-48fd-8a7c-20eec1ceae4b" />
+      <TestMethod codeBase="/home/dhz/proj/ImagingCloudVNC/tests/unit/CloudVNA.UnitTests/bin/Release/net10.0/CloudVNA.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CloudVNA.UnitTests.NegativeControlTest" name="Deliberate_failure_blocks_gate" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="217d6882-e732-54ef-0f78-c641f791109f" executionId="a2b10e19-ba53-48fd-8a7c-20eec1ceae4b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="1" executed="1" passed="0" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.16)
+[xUnit.net 00:00:00.05]   Discovering: CloudVNA.UnitTests
+[xUnit.net 00:00:00.10]   Discovered:  CloudVNA.UnitTests
+[xUnit.net 00:00:00.12]   Starting:    CloudVNA.UnitTests
+[xUnit.net 00:00:00.15]       negative control: CI must fail
+[xUnit.net 00:00:00.15]       Stack Trace:
+[xUnit.net 00:00:00.15]         /_/tests/unit/CloudVNA.UnitTests/NegativeControlTest.cs(8,0): at CloudVNA.UnitTests.NegativeControlTest.Deliberate_failure_blocks_gate()
+[xUnit.net 00:00:00.15]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.15]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.16]   Finished:    CloudVNA.UnitTests
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="hansenbook" outcome="Error" timestamp="2026-12-30T12:19:02.1382009+08:00">
+        <Text>[xUnit.net 00:00:00.15]     CloudVNA.UnitTests.NegativeControlTest.Deliberate_failure_blocks_gate [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

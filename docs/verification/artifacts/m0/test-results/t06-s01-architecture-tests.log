@@ -1,0 +1,77 @@
+  CloudVNA.Modules.BuildingBlocks.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/bin/Release/net10.0/CloudVNA.Modules.BuildingBlocks.Domain.dll
+  CloudVNA.Modules.DicomQueryRetrieve.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/DicomQueryRetrieve/CloudVNA.Modules.DicomQueryRetrieve.Domain/bin/Release/net10.0/CloudVNA.Modules.DicomQueryRetrieve.Domain.dll
+  CloudVNA.Modules.DicomWeb.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/DicomWeb/CloudVNA.Modules.DicomWeb.Domain/bin/Release/net10.0/CloudVNA.Modules.DicomWeb.Domain.dll
+  CloudVNA.Modules.Gateways.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/Gateways/CloudVNA.Modules.Gateways.Domain/bin/Release/net10.0/CloudVNA.Modules.Gateways.Domain.dll
+  CloudVNA.Modules.Audit.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/Audit/CloudVNA.Modules.Audit.Domain/bin/Release/net10.0/CloudVNA.Modules.Audit.Domain.dll
+  CloudVNA.Modules.Lifecycle.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/Lifecycle/CloudVNA.Modules.Lifecycle.Domain/bin/Release/net10.0/CloudVNA.Modules.Lifecycle.Domain.dll
+  CloudVNA.Modules.Manifest.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/Manifest/CloudVNA.Modules.Manifest.Domain/bin/Release/net10.0/CloudVNA.Modules.Manifest.Domain.dll
+  CloudVNA.Modules.Tenancy.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Domain/bin/Release/net10.0/CloudVNA.Modules.Tenancy.Domain.dll
+  CloudVNA.Modules.DicomMetadata.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/DicomMetadata/CloudVNA.Modules.DicomMetadata.Domain/bin/Release/net10.0/CloudVNA.Modules.DicomMetadata.Domain.dll
+  CloudVNA.Modules.Ingestion.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/Ingestion/CloudVNA.Modules.Ingestion.Domain/bin/Release/net10.0/CloudVNA.Modules.Ingestion.Domain.dll
+  CloudVNA.Modules.Storage.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Domain/bin/Release/net10.0/CloudVNA.Modules.Storage.Domain.dll
+  CloudVNA.Modules.Identity.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/Identity/CloudVNA.Modules.Identity.Domain/bin/Release/net10.0/CloudVNA.Modules.Identity.Domain.dll
+  CloudVNA.Modules.StorageCommitment.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Domain/bin/Release/net10.0/CloudVNA.Modules.StorageCommitment.Domain.dll
+  CloudVNA.Modules.ResearchExport.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/ResearchExport/CloudVNA.Modules.ResearchExport.Domain/bin/Release/net10.0/CloudVNA.Modules.ResearchExport.Domain.dll
+  CloudVNA.ArchitectureTests -> /home/dhz/proj/ImagingCloudVNC/tests/architecture/CloudVNA.ArchitectureTests/bin/Release/net10.0/CloudVNA.ArchitectureTests.dll
+Test run for /home/dhz/proj/ImagingCloudVNC/tests/architecture/CloudVNA.ArchitectureTests/bin/Release/net10.0/CloudVNA.ArchitectureTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.16)
+[xUnit.net 00:00:00.12]   Discovering: CloudVNA.ArchitectureTests
+[xUnit.net 00:00:00.22]   Discovered:  CloudVNA.ArchitectureTests
+[xUnit.net 00:00:00.28]   Starting:    CloudVNA.ArchitectureTests
+  Passed CloudVNA.ArchitectureTests.HostArchitectureTests.Host_project_references_only_target_module_application_and_contracts [54 ms]
+  Passed CloudVNA.ArchitectureTests.NegativeInterceptionTests.Cross_module_private_layer_access_is_rejected(module: "Storage", source: "using CloudVNA.Modules.Audit.Domain;") [53 ms]
+  Passed CloudVNA.ArchitectureTests.NegativeInterceptionTests.Cross_module_private_layer_access_is_rejected(module: "DicomWeb", source: "namespace Demo; using CloudVNA.Modules.Storage.Inf"···) [9 ms]
+  Passed CloudVNA.ArchitectureTests.NegativeInterceptionTests.Cross_module_private_layer_access_is_rejected(module: "Storage", source: "private readonly DbSet<CloudVNA.Modules.Identity.D"···) [< 1 ms]
+  Passed CloudVNA.ArchitectureTests.NegativeInterceptionTests.Allowed_reference_is_accepted(source: "CloudVNA.Modules.Tenancy.Application", target: "CloudVNA.Modules.Tenancy.Contracts") [< 1 ms]
+  Passed CloudVNA.ArchitectureTests.NegativeInterceptionTests.Allowed_reference_is_accepted(source: "CloudVNA.Modules.Tenancy.Infrastructure", target: "CloudVNA.Modules.BuildingBlocks.Domain") [< 1 ms]
+  Passed CloudVNA.ArchitectureTests.NegativeInterceptionTests.Allowed_reference_is_accepted(source: "CloudVNA.Modules.Tenancy.Domain", target: "CloudVNA.Modules.BuildingBlocks.Domain") [< 1 ms]
+  Passed CloudVNA.ArchitectureTests.NegativeInterceptionTests.Allowed_reference_is_accepted(source: "CloudVNA.Modules.Tenancy.Infrastructure", target: "CloudVNA.Modules.Tenancy.Domain") [< 1 ms]
+  Passed CloudVNA.ArchitectureTests.NegativeInterceptionTests.Allowed_reference_is_accepted(source: "CloudVNA.ApiHost", target: "CloudVNA.Modules.Tenancy.Application") [< 1 ms]
+  Passed CloudVNA.ArchitectureTests.NegativeInterceptionTests.Allowed_reference_is_accepted(source: "CloudVNA.ApiHost", target: "CloudVNA.Modules.Tenancy.Contracts") [< 1 ms]
+  Passed CloudVNA.ArchitectureTests.NegativeInterceptionTests.Allowed_reference_is_accepted(source: "CloudVNA.Modules.Tenancy.Application", target: "CloudVNA.Modules.Tenancy.Domain") [< 1 ms]
+  Passed CloudVNA.ArchitectureTests.NegativeInterceptionTests.Allowed_reference_is_accepted(source: "CloudVNA.Modules.Tenancy.Contracts", target: "CloudVNA.Modules.BuildingBlocks.Contracts") [< 1 ms]
+  Passed CloudVNA.ArchitectureTests.NegativeInterceptionTests.Allowed_reference_is_accepted(source: "CloudVNA.Modules.Tenancy.Infrastructure", target: "CloudVNA.Modules.Tenancy.Application") [< 1 ms]
+  Passed CloudVNA.ArchitectureTests.PersistenceArchitectureTests.DbContext_rule_detects_additional_DbContext_declarations [88 ms]
+  Passed CloudVNA.ArchitectureTests.NegativeInterceptionTests.Allowed_reference_is_accepted(source: "CloudVNA.ApiHost", target: "CloudVNA.Infrastructure") [7 ms]
+  Passed CloudVNA.ArchitectureTests.NegativeInterceptionTests.Allowed_reference_is_accepted(source: "CloudVNA.Modules.BuildingBlocks.Infrastructure", target: "CloudVNA.Modules.BuildingBlocks.Application") [< 1 ms]
+  Passed CloudVNA.ArchitectureTests.NegativeInterceptionTests.Forbidden_reference_is_rejected(source: "CloudVNA.Modules.Tenancy.Application", target: "CloudVNA.Modules.Tenancy.Infrastructure") [< 1 ms]
+  Passed CloudVNA.ArchitectureTests.ModuleArchitectureTests.Repository_sources_have_no_cross_module_private_table_access [94 ms]
+  Passed CloudVNA.ArchitectureTests.HostArchitectureTests.Hosts_match_documented_composition_root_mapping [34 ms]
+  Passed CloudVNA.ArchitectureTests.NegativeInterceptionTests.Forbidden_reference_is_rejected(source: "CloudVNA.Modules.Tenancy.Domain", target: "CloudVNA.Modules.Tenancy.Application") [14 ms]
+  Passed CloudVNA.ArchitectureTests.NegativeInterceptionTests.Forbidden_reference_is_rejected(source: "CloudVNA.Modules.Tenancy.Application", target: "CloudVNA.Spike.Foo") [< 1 ms]
+  Passed CloudVNA.ArchitectureTests.ModuleArchitectureTests.Module_project_references_follow_dependency_rules [12 ms]
+  Passed CloudVNA.ArchitectureTests.NegativeInterceptionTests.Forbidden_reference_is_rejected(source: "CloudVNA.Modules.Tenancy.Application", target: "CloudVNA.ApiHost") [< 1 ms]
+  Passed CloudVNA.ArchitectureTests.NegativeInterceptionTests.Forbidden_reference_is_rejected(source: "CloudVNA.Modules.Tenancy.Infrastructure", target: "CloudVNA.Modules.Storage.Domain") [< 1 ms]
+  Passed CloudVNA.ArchitectureTests.NegativeInterceptionTests.Forbidden_reference_is_rejected(source: "CloudVNA.Modules.Tenancy.Domain", target: "CloudVNA.Modules.Tenancy.Infrastructure") [< 1 ms]
+  Passed CloudVNA.ArchitectureTests.NegativeInterceptionTests.Forbidden_reference_is_rejected(source: "CloudVNA.Modules.Tenancy.Contracts", target: "CloudVNA.Modules.Tenancy.Domain") [< 1 ms]
+  Passed CloudVNA.ArchitectureTests.NegativeInterceptionTests.Forbidden_reference_is_rejected(source: "CloudVNA.Modules.Tenancy.Domain", target: "CloudVNA.Modules.Storage.Domain") [< 1 ms]
+  Passed CloudVNA.ArchitectureTests.NegativeInterceptionTests.Forbidden_reference_is_rejected(source: "CloudVNA.Modules.Tenancy.Application", target: "CloudVNA.Modules.Storage.Contracts") [< 1 ms]
+  Passed CloudVNA.ArchitectureTests.NegativeInterceptionTests.Forbidden_reference_is_rejected(source: "CloudVNA.Modules.Tenancy.Domain", target: "CloudVNA.Modules.Storage.Infrastructure") [< 1 ms]
+  Passed CloudVNA.ArchitectureTests.NegativeInterceptionTests.Forbidden_reference_is_rejected(source: "CloudVNA.Modules.Tenancy.Infrastructure", target: "CloudVNA.Modules.BuildingBlocks.Infrastructure") [< 1 ms]
+  Passed CloudVNA.ArchitectureTests.NegativeInterceptionTests.Forbidden_reference_is_rejected(source: "CloudVNA.ApiHost", target: "CloudVNA.Modules.Tenancy.Domain") [< 1 ms]
+  Passed CloudVNA.ArchitectureTests.NegativeInterceptionTests.Forbidden_reference_is_rejected(source: "CloudVNA.Modules.Tenancy.Infrastructure", target: "CloudVNA.Infrastructure") [< 1 ms]
+  Passed CloudVNA.ArchitectureTests.NegativeInterceptionTests.Forbidden_reference_is_rejected(source: "CloudVNA.ApiHost", target: "CloudVNA.Modules.Tenancy.Infrastructure") [< 1 ms]
+  Passed CloudVNA.ArchitectureTests.NegativeInterceptionTests.Forbidden_reference_is_rejected(source: "CloudVNA.Modules.Tenancy.Application", target: "CloudVNA.Modules.Storage.Domain") [< 1 ms]
+  Passed CloudVNA.ArchitectureTests.NegativeInterceptionTests.Forbidden_reference_is_rejected(source: "CloudVNA.Modules.Tenancy.Infrastructure", target: "CloudVNA.Modules.Storage.Infrastructure") [< 1 ms]
+  Passed CloudVNA.ArchitectureTests.NegativeInterceptionTests.Forbidden_reference_is_rejected(source: "CloudVNA.Modules.Tenancy.Application", target: "CloudVNA.Modules.Storage.Infrastructure") [< 1 ms]
+  Passed CloudVNA.ArchitectureTests.NegativeInterceptionTests.Forbidden_reference_is_rejected(source: "CloudVNA.ApiHost", target: "CloudVNA.IngestionHost") [< 1 ms]
+  Passed CloudVNA.ArchitectureTests.PersistenceArchitectureTests.Repository_has_exactly_one_DbContext_entry_point [21 ms]
+  Passed CloudVNA.ArchitectureTests.NegativeInterceptionTests.Contracts_assembly_reference_check_rejects_framework_assemblies [4 ms]
+  Passed CloudVNA.ArchitectureTests.NegativeInterceptionTests.Cross_module_raw_sql_table_write_is_rejected [< 1 ms]
+[xUnit.net 00:00:00.57]   Finished:    CloudVNA.ArchitectureTests
+  Passed CloudVNA.ArchitectureTests.ModuleArchitectureTests.Graph_contains_exactly_14_modules_with_four_layers_and_five_hosts [8 ms]
+  Passed CloudVNA.ArchitectureTests.ModuleArchitectureTests.Domain_assemblies_do_not_reference_forbidden_framework_assemblies [2 ms]
+  Passed CloudVNA.ArchitectureTests.NegativeInterceptionTests.Domain_assembly_reference_check_rejects_frameworks_and_cross_module_domain [4 ms]
+  Passed CloudVNA.ArchitectureTests.NegativeInterceptionTests.Cross_module_contract_reference_requires_explicit_adr_allowlist [< 1 ms]
+  Passed CloudVNA.ArchitectureTests.NegativeInterceptionTests.Cross_module_ef_table_mapping_is_rejected [5 ms]
+  Passed CloudVNA.ArchitectureTests.NegativeInterceptionTests.Own_module_domain_and_schema_access_is_accepted [< 1 ms]
+  Passed CloudVNA.ArchitectureTests.ModuleArchitectureTests.Whole_source_graph_is_acyclic [8 ms]
+  Passed CloudVNA.ArchitectureTests.ModuleArchitectureTests.Domain_and_Contracts_have_no_forbidden_framework_dependencies [4 ms]
+
+Test Run Successful.
+Total tests: 48
+     Passed: 48
+ Total time: 1.3309 Seconds
+WARNING: Overwriting results file: /home/dhz/proj/ImagingCloudVNC/docs/verification/artifacts/m0/test-results/t06-s01-architecture-tests.trx
+Results File: /home/dhz/proj/ImagingCloudVNC/docs/verification/artifacts/m0/test-results/t06-s01-architecture-tests.trx

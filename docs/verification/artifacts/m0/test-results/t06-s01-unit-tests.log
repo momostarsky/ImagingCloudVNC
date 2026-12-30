@@ -1,0 +1,19 @@
+  CloudVNA.Modules.BuildingBlocks.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/bin/Release/net10.0/CloudVNA.Modules.BuildingBlocks.Domain.dll
+  CloudVNA.UnitTests -> /home/dhz/proj/ImagingCloudVNC/tests/unit/CloudVNA.UnitTests/bin/Release/net10.0/CloudVNA.UnitTests.dll
+Test run for /home/dhz/proj/ImagingCloudVNC/tests/unit/CloudVNA.UnitTests/bin/Release/net10.0/CloudVNA.UnitTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.16)
+[xUnit.net 00:00:00.11]   Discovering: CloudVNA.UnitTests
+[xUnit.net 00:00:00.17]   Discovered:  CloudVNA.UnitTests
+[xUnit.net 00:00:00.21]   Starting:    CloudVNA.UnitTests
+[xUnit.net 00:00:00.28]   Finished:    CloudVNA.UnitTests
+  Passed CloudVNA.UnitTests.TenantContextTests.Platform_context_rejects_self_approval [5 ms]
+  Passed CloudVNA.UnitTests.TenantContextTests.Require_throws_fail_closed_when_context_is_missing [< 1 ms]
+  Passed CloudVNA.UnitTests.TenantContextTests.User_context_freezes_permissions_and_exposes_principal_type [20 ms]
+
+Test Run Successful.
+Total tests: 3
+     Passed: 3
+ Total time: 0.8907 Seconds
+WARNING: Overwriting results file: /home/dhz/proj/ImagingCloudVNC/docs/verification/artifacts/m0/test-results/t06-s01-unit-tests.trx
+Results File: /home/dhz/proj/ImagingCloudVNC/docs/verification/artifacts/m0/test-results/t06-s01-unit-tests.trx

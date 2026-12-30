@@ -41,7 +41,7 @@
 
 | 编号 | 事项 | 当前事实 | 处理安排 |
 |---|---|---|---|
-| E0-R01 | CI 流水线尚未建立 | 仓库当前仅有 `docs/`，无 `.github/` CI 配置 | 属 `M0-T06` 首个工作包建立（含构建、架构测试、SAST/依赖/密钥扫描、SBOM、契约门禁）；`E0` 条件“本机/CI 具备工具链”已由本机满足，不阻断 |
+| E0-R01 | CI 流水线尚未建立（基础 CI 已建立，安全/SBOM/分支保护待扩展） | 已提交 `.github/workflows/ci.yml`（`CVNA-M0-T06-S01`）：PR 触发的 build/format/unit-tests/architecture-tests 4 作业，本地等效全通过且负向控制退出码 1；SAST/密钥/依赖扫描、SBOM/契约、分支保护待 `M0-T06-S02`–`S04` | 基础流水线关闭本项；其余属 `M0-T06` 后续子任务，不阻断 E0 |
 | E0-R02 | `Node` 版本与旧记录不一致 | 本机 `v24.24.0`（fnm），PRD §1.2 原记录 `v26.15.0` | 已同步修订 PRD §1.2 为实测值；OHIF 所需 Node 版本在 `M0-T01`/`SP0-C` 锁定并记录到 `m0-conformance-baseline.md` |
 | E0-R03 | Gateway 路径记录过期 | PRD §1.2 原称“本机不存在 Gateway 工作副本”；实际已有本地副本（目录 `/home/dhz/proj/ImagingFlowGatway`） | 已同步修订 PRD §1.2；跨仓联调仍须核对上述 commit SHA，禁止隐式使用其他版本 |
 | E0-R04 | `XGW-001`/`XGW-002` 外部确认未完成 | Gateway 本地仓文档仅笼统提及 Cloud VNA，未检索到 `XGW-001`/`XGW-002` 确认记录；外部确认状态保持“未确认” | 属 `M0` 外部协同项，由 `R27` 对接 Gateway 维护者确认；不是 `E0` 准入条件，不阻断 E0；未确认前不声称已对齐 |
@@ -76,5 +76,5 @@
 
 ## 3. X0 准出评审（尚未举行）
 
-- **状态**：`未启动`；`M0` 的 10 项主任务中 `CVNA-M0-T01`、`CVNA-M0-T02`、`CVNA-M0-T03`、`CVNA-M0-T04`、`CVNA-M0-T05` 已完成（`CVNA-M0-T05` 的 `S01`–`S04` 全部完成，4/4），其余 5 项 `未开始`；`SP0` 未举行，**本文件不预填 X0 结论与签署**。
+- **状态**：`未启动`；`M0` 的 10 项主任务中 `CVNA-M0-T01`、`CVNA-M0-T02`、`CVNA-M0-T03`、`CVNA-M0-T04`、`CVNA-M0-T05` 已完成（`CVNA-M0-T05` 的 `S01`–`S04` 全部完成，4/4），`CVNA-M0-T06` 进行中（`S01` 完成，1/4），其余 4 项 `未开始`；`SP0` 未举行，**本文件不预填 X0 结论与签署**。
 - **计划输出**：届时补齐 [03 §4.1 ④](../dev/03_里程碑产物验证与输出文档规范.md#L187-L208) `X0` 准出核对表与签署表；`docs/dcs/dicomweb-capabilities-draft.json`、`m0-evidence-manifest.json`、`docs/verification/artifacts/m0/SHA256SUMS` 按 `03` 规范生成。

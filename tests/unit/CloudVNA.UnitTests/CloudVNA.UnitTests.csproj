@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>CloudVNA.UnitTests</AssemblyName>
+    <RootNamespace>CloudVNA.UnitTests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\src\modules\BuildingBlocks\CloudVNA.Modules.BuildingBlocks.Domain\CloudVNA.Modules.BuildingBlocks.Domain.csproj" />
+  </ItemGroup>
+</Project>

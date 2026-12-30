@@ -1,0 +1,13 @@
+$ ./spikes/sp0-a-sc/scripts/verify-isolation.sh
+SP0A_ISOLATION=PASS solution_has_spike=false src_references_spike=0
+SP0A_DEPENDENCY=PASS package=fo-dicom version=5.2.6 central_management=true lock_file=spikes/sp0-a-sc/packages.lock.json
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+SP0A_LOCKED_RESTORE=PASS
+EXIT_CODE=0
+$ dotnet spikes/sp0-a-sc/bin/Debug/net10.0/CloudVNA.Spike.Sp0A.dll
+spike=sp0-a-sc
+fo-dicom-assembly-version=5.2.6.0
+fo-dicom-informational-version=5.2.6+fb8beee64a38290160c4a966a630a6724a5d54d7
+dicom-dataset-type=FellowOakDicom.DicomDataset
+EXIT_CODE=0

@@ -25,7 +25,7 @@ internal static class Program
 
         if (options.Backend is null or "banner")
         {
-            Console.WriteLine("usage=--backend <minio|aws> [--create-bucket] [--require-credentials] [--scenario <probe|streaming-multipart>] [--object-size-mib <n>] [--part-size-mib <n>]");
+            Console.WriteLine("usage=--backend <minio|aws> [--create-bucket] [--require-credentials] [--scenario <probe|streaming-multipart|envelope-conditional>] [--object-size-mib <n>] [--part-size-mib <n>]");
             return 0;
         }
 
@@ -85,6 +85,16 @@ internal static class Program
                     bucket,
                     options.ObjectSizeMiB,
                     options.PartSizeMiB,
+                    options.CreateBucket,
+                    CancellationToken.None);
+            }
+
+            if (options.Scenario == "envelope-conditional")
+            {
+                return await EnvelopeConditionalPoc.RunAsync(
+                    client,
+                    options.Backend,
+                    bucket,
                     options.CreateBucket,
                     CancellationToken.None);
             }

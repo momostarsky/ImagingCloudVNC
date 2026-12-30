@@ -1,0 +1,3 @@
+$ GITHUB_TOKEN=<redacted> bash scripts/ci/apply-branch-protection.sh --apply
+applied branch protection: momostarsky/ImagingCloudVNC@main
+exit_code=0

@@ -18,9 +18,14 @@ internal static class Program
             ?? "unknown";
 
         Console.WriteLine($"SP0B_SPIKE=sp0-b-s3 aws_sdk_s3={assemblyVersion}");
+        if (options.Scenario == "digest-selftest")
+        {
+            return DigestHeader.RunSelfTest();
+        }
+
         if (options.Backend is null or "banner")
         {
-            Console.WriteLine("usage=--backend <minio|aws> [--create-bucket] [--require-credentials]");
+            Console.WriteLine("usage=--backend <minio|aws> [--create-bucket] [--require-credentials] [--scenario <probe|streaming-multipart>] [--object-size-mib <n>] [--part-size-mib <n>]");
             return 0;
         }
 
@@ -72,6 +77,18 @@ internal static class Program
         try
         {
             using var client = new AmazonS3Client(credentials, config);
+            if (options.Scenario == "streaming-multipart")
+            {
+                return await StreamingMultipartPoc.RunAsync(
+                    client,
+                    options.Backend,
+                    bucket,
+                    options.ObjectSizeMiB,
+                    options.PartSizeMiB,
+                    options.CreateBucket,
+                    CancellationToken.None);
+            }
+
             var list = await client.ListBucketsAsync(CancellationToken.None);
             var bucketNames = list.Buckets?.Select(b => b.BucketName).ToList() ?? [];
             var bucketExists = false;
@@ -147,6 +164,15 @@ internal static class Program
                 case "--backend" when i + 1 < args.Length:
                     options.Backend = args[++i].ToLowerInvariant();
                     break;
+                case "--scenario" when i + 1 < args.Length:
+                    options.Scenario = args[++i].ToLowerInvariant();
+                    break;
+                case "--object-size-mib" when i + 1 < args.Length:
+                    options.ObjectSizeMiB = int.Parse(args[++i], System.Globalization.CultureInfo.InvariantCulture);
+                    break;
+                case "--part-size-mib" when i + 1 < args.Length:
+                    options.PartSizeMiB = int.Parse(args[++i], System.Globalization.CultureInfo.InvariantCulture);
+                    break;
                 case "--create-bucket":
                     options.CreateBucket = true;
                     break;
@@ -164,6 +190,9 @@ internal static class Program
     private sealed class Options
     {
         public string? Backend { get; set; }
+        public string? Scenario { get; set; }
+        public int ObjectSizeMiB { get; set; } = 100;
+        public int PartSizeMiB { get; set; } = 8;
         public bool CreateBucket { get; set; }
         public bool RequireCredentials { get; set; }
     }

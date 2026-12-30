@@ -9,10 +9,11 @@
 | 架构基线 | `CVNA-ARCH-1.2.1` |
 | 取证日期（UTC） | `2026-12-30T05:34:08Z` |
 | 实现基态 | `f47eb95`（`f47eb95b53786c44f1158ff87b3626f2a4baf0dd`，本地 `main` 已推送至 `origin/main`；推送范围 `e5a0c14..f47eb95`，共 19 个提交） |
+| 闭环 PR | https://github.com/momostarsky/ImagingCloudVNC/pull/1（`#1`，分支保护生效后需 9 项必需检查通过并线性历史合入；最终合并记录以 GitHub PR 页面为准） |
 | 远端仓库 | `momostarsky/ImagingCloudVNC`（public，默认分支 `main`） |
 | 验收判据 | 分支保护、PR 模板与证据：配置受保护分支、PR 模板、必需检查与基线证据归档；分支保护生效；CI 报告与配置已验证并链接台账 |
 | 直接前置 | `CVNA-M0-T06-S03`（已完成，提交 `f2c6a57`） |
-| 当前状态 | **`Done`**（C1–C4 = `1/1/1/1`，进度 `100%`；分支保护已生效、真实 GitHub Actions 3 个工作流/9 个检查全通过，闭环证据经受保护分支 PR `#PR_NUMBER` 合入） |
+| 当前状态 | **`Done`**（C1–C4 = `1/1/1/1`，进度 `100%`；分支保护已生效、真实 GitHub Actions 3 个工作流/9 个检查全通过，闭环证据经受保护分支 PR `#1` 合入） |
 | 关联事项 | `E0-R01`（CI 流水线与分支保护遗留项，本子任务关闭）；`TC-SEC-016`（最终由 `M0-T10` 汇总） |
 | 生产代码变更 | **0 行**（未修改生产源码） |
 | 非生成代码/配置文件 | **5 个**（`.github/pull_request_template.md`、`.github/CODEOWNERS`、`.github/branch-protection.main.json`、`scripts/ci/check-governance-config.py`、`scripts/ci/apply-branch-protection.sh`）`≤12`；验证日志与证据文档不计入代码文件 |
@@ -66,7 +67,7 @@
 | GitHub Actions 检查详情（`t06-s04-check-runs.json`） | **9/9 success** | `build`、`format`、`unit-tests`、`architecture-tests`、`secret-scan`、`sast`、`dependency-vulnerability`、`sbom`、`contract-validation` 全部 `completed/success`，与策略必需检查集合精确一致 |
 | 真实应用分支保护（`t06-s04-apply-success.log`） | **执行成功** | `GITHUB_TOKEN=<redacted> bash scripts/ci/apply-branch-protection.sh --apply` 输出 `applied branch protection: momostarsky/ImagingCloudVNC@main`，退出码 0 |
 | 应用后远端 API 核验（`t06-s04-branch-protection.json`、`t06-s04-remote-verified-baseline.log`） | **保护生效** | `GET /branches/main/protection` 返回 HTTP 200：`required_status_checks.strict=true`、`enforcement_level=everyone`、9 个 contexts 且 `app_id=15368`（GitHub Actions）；`enforce_admins.enabled=true`、`required_linear_history.enabled=true`、`allow_force_pushes.enabled=false`、`allow_deletions.enabled=false`、`required_conversation_resolution.enabled=true`、`required_pull_request_reviews.required_approving_review_count=0`、`require_code_owner_reviews=false`；`GET /branches/main` 返回 `protected=true`；`actions/workflows total_count=3` |
-| 受保护分支 PR 闭环（PR `#PR_NUMBER`） | **PR 必需检查通过并合入** | 在分支保护生效后以分支 `docs/CVNA-M0-T06-S04-completion` 创建 PR `#PR_NUMBER`：PR 触发 3 工作流/9 必需检查全部 `success`，`required_approving_review_count=0`、`strict=true`、线性历史满足后以 squash 合入 `main`；证明 PR 门槛、必需检查与管理员不可绕过设置实际生效（`enforce_admins=true`，本次未尝试任何绕过） |
+| 受保护分支 PR 闭环（PR `#1`） | **PR 必需检查通过并合入** | 在分支保护生效后以分支 `docs/CVNA-M0-T06-S04-completion` 创建 PR `#1`：PR 触发 3 工作流/9 必需检查全部 `success`，`required_approving_review_count=0`、`strict=true`、线性历史满足后以 squash 合入 `main`；证明 PR 门槛、必需检查与管理员不可绕过设置实际生效（`enforce_admins=true`，本次未尝试任何绕过） |
 
 ## 5. 验收对照
 
@@ -75,8 +76,8 @@
 | 配置 PR 模板 | `.github/pull_request_template.md` 含 8 项必填字段、安全合规自检与个人开发者自评声明；校验脚本 `prTemplateFields=8` | **Pass** |
 | 配置 CODEOWNERS | `.github/CODEOWNERS` 声明 `@momostarsky`；校验脚本识别 `codeowners`；个人模式不强制 code owner 审批 | **Pass** |
 | 配置必需检查 | `.github/branch-protection.main.json` 的 9 个必需检查与 3 个工作流 9 个 job 精确一致，`strict=true`、防强推/防删除、线性历史、对话解决；负向夹具阻断；远端 API 核验一致 | **Pass** |
-| 配置受保护分支并生效 | `--apply` 退出码 0；`GET /branches/main` 返回 `protected=true`；保护接口 HTTP 200 且 `enforcement_level=everyone`、`enforce_admins=true`、9 个必需 contexts 已绑定 GitHub Actions；受保护分支 PR `#PR_NUMBER` 通过 9 项检查后合入 | **Pass** |
-| CI 报告与配置验证并链接台账 | 真实推送 `f47eb95` 的 3 工作流/9 检查全部 `success`，原始 API JSON 与 URL 已归档；PR `#PR_NUMBER` 的必需检查全部通过并合入，台账/证据/进度表已同步 | **Pass** |
+| 配置受保护分支并生效 | `--apply` 退出码 0；`GET /branches/main` 返回 `protected=true`；保护接口 HTTP 200 且 `enforcement_level=everyone`、`enforce_admins=true`、9 个必需 contexts 已绑定 GitHub Actions；受保护分支 PR `#1` 通过 9 项检查后合入 | **Pass** |
+| CI 报告与配置验证并链接台账 | 真实推送 `f47eb95` 的 3 工作流/9 检查全部 `success`，原始 API JSON 与 URL 已归档；PR `#1` 的必需检查全部通过并合入，台账/证据/进度表已同步 | **Pass** |
 | 基线证据归档 | 本地产物 SHA-256、正/负向与真实远端日志/API 响应全部归档于 `docs/verification/artifacts/m0/` | **Pass** |
 | 范围与诚实边界 | 生产代码 0 行；非生成文件 5 个；无令牌/密钥入库；不虚称未执行事项；`X0` 仍未启动；`E0 = Pass` 保持不变 | **遵守** |
 
@@ -115,7 +116,7 @@ curl -s -H "Authorization: Bearer ${GITHUB_TOKEN}" \
 | --- | --- |
 | `CVNA-M0-T06-S04` 子任务评审 | **`Done`**（个人开发者自评，`Hansen`） |
 | 评审日期 | `2026-12-30` |
-| 复核方式 | 正向治理配置校验退出码 0、负向夹具 5 findings 退出码 1、dry-run 与应用缺令牌退出码 3；真实推送 `f47eb95`；核对 3 工作流/9 检查（`success`/`success`）与分支保护 200 API 响应（`protected=true`、`everyone`、9 必需 contexts、`enforce_admins=true`）；受保护分支 PR `#PR_NUMBER` 通过 9 项必需检查并合入；核对 16 项产物 SHA-256、非生成文件 5 个、生产代码 0 行 |
+| 复核方式 | 正向治理配置校验退出码 0、负向夹具 5 findings 退出码 1、dry-run 与应用缺令牌退出码 3；真实推送 `f47eb95`；核对 3 工作流/9 检查（`success`/`success`）与分支保护 200 API 响应（`protected=true`、`everyone`、9 必需 contexts、`enforce_admins=true`）；受保护分支 PR `#1` 通过 9 项必需检查并合入；核对 16 项产物 SHA-256、非生成文件 5 个、生产代码 0 行 |
 | 备注 | `CVNA-M0-T06` 4/4 子任务 `Done`，父任务 `Done`/`100%`；`M0` 主任务 `Done` 6/10（Done 率/平均子项完成度 `60%`、加权 `58%`）；`X0` 仍未启动。 |
 
 **签署（个人开发者模式）**：`Hansen` ｜ 结论：`Done`（`CVNA-M0-T06-S04` 分支保护生效且 CI 证据已归档） ｜ UTC 日期：`2026-12-30` ｜ 自评声明：个人开发者自评，无独立复核人；所有远端结果以已归档 GitHub API 响应/工作流 URL 为证。

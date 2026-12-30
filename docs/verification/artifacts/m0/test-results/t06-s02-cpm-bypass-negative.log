@@ -1,0 +1,4 @@
+  Determining projects to restore...
+/home/dhz/proj/ImagingCloudVNC/tmp-cpm-fixture/CpmFixture.csproj : error NU1008: The following PackageReference items cannot define a value for Version: Newtonsoft.Json. Projects using Central Package Management must define a Version value on a PackageVersion item. For more information, visit https://aka.ms/nuget/cpm/gettingstarted
+  Failed to restore /home/dhz/proj/ImagingCloudVNC/tmp-cpm-fixture/CpmFixture.csproj (in 31 ms).
+RESTORE_RC:1

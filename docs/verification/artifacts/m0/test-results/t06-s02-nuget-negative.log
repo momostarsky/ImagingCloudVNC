@@ -1,0 +1,25 @@
+{
+  "tool": "nuget",
+  "totalFindings": 1,
+  "blockingFindings": 1,
+  "exceptedFindings": 0,
+  "nonBlockingFindings": 0,
+  "expiredExceptions": 0,
+  "blockSeverities": [
+    "critical",
+    "high"
+  ],
+  "result": "FAIL",
+  "blocking": [
+    {
+      "rule": "https://github.com/advisories/GHSA-5crp-9r3c-p9vr",
+      "subject": "Newtonsoft.Json@12.0.1",
+      "severity": "High",
+      "project": "/tmp/cvna-sec-vuln-fixture/fixture.csproj",
+      "framework": "net10.0"
+    }
+  ],
+  "excepted": [],
+  "nonBlocking": []
+}
+EVALUATOR_RC:1

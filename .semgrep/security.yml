@@ -1,0 +1,25 @@
+rules:
+  - id: cvna.csharp.sql-injection-concatenation
+    languages: [csharp]
+    severity: ERROR
+    message: 禁止用字符串拼接构造 NpgsqlCommand SQL；应使用常量 SQL 与 NpgsqlParameter。
+    patterns:
+      - pattern: new NpgsqlCommand($LEFT + $RIGHT, ...)
+
+  - id: cvna.csharp.insecure-deserialization
+    languages: [csharp]
+    severity: ERROR
+    message: 禁止使用 BinaryFormatter 进行反序列化，避免不安全类型反序列化风险。
+    pattern-either:
+      - pattern: new System.Runtime.Serialization.Formatters.Binary.BinaryFormatter()
+      - pattern: new BinaryFormatter()
+
+  - id: cvna.csharp.weak-hash
+    languages: [csharp]
+    severity: ERROR
+    message: 禁止使用 MD5/SHA1 作为安全散列；请使用 SHA-256 或更强算法。
+    pattern-either:
+      - pattern: System.Security.Cryptography.MD5.Create()
+      - pattern: System.Security.Cryptography.SHA1.Create()
+      - pattern: MD5.Create()
+      - pattern: SHA1.Create()

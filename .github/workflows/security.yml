@@ -1,0 +1,160 @@
+name: Security
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  CI: "true"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "true"
+  DOTNET_NOLOGO: "true"
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: "true"
+  NUGET_PACKAGES: ${{ github.workspace }}/.nuget/packages
+
+jobs:
+  secret-scan:
+    name: secret-scan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned Gitleaks v8.30.1
+        run: |
+          curl -sSfL -o gitleaks.tar.gz \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf gitleaks.tar.gz gitleaks
+          sudo mv gitleaks /usr/local/bin/gitleaks
+          gitleaks version
+
+      - name: Scan repository for secrets
+        run: |
+          mkdir -p security-reports
+          gitleaks dir . --config .gitleaks.toml --redact --no-banner --exit-code 0 \
+            --report-format json --report-path security-reports/gitleaks.json
+          python3 scripts/ci/evaluate-security-findings.py \
+            --tool gitleaks \
+            --report security-reports/gitleaks.json \
+            --exceptions .security/exceptions.json
+
+      - name: Upload secret scan report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-gitleaks-report
+          path: security-reports/gitleaks.json
+          if-no-files-found: error
+
+  sast:
+    name: sast
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Setup .NET SDK (global.json)
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+          cache: true
+          cache-dependency-path: "**/packages.lock.json"
+
+      - name: Restore locked dependencies
+        run: dotnet restore CloudVNA.sln --locked-mode --verbosity minimal
+
+      - name: Install pinned Semgrep 1.190.0
+        run: python -m pip install --disable-pip-version-check semgrep==1.190.0
+
+      - name: Run Semgrep SAST rules
+        run: |
+          mkdir -p security-reports
+          semgrep scan --config .semgrep/security.yml --json --metrics=off \
+            --disable-version-check --output security-reports/semgrep.json src tests
+          python3 scripts/ci/evaluate-security-findings.py \
+            --tool semgrep \
+            --report security-reports/semgrep.json \
+            --exceptions .security/exceptions.json
+
+      - name: Run Roslyn security analyzers as errors
+        run: |
+          set -o pipefail
+          dotnet build CloudVNA.sln -c Release --no-restore --verbosity minimal \
+            -p:AnalysisModeSecurity=All \
+            -p:TreatWarningsAsErrors=true \
+            -p:ContinuousIntegrationBuild=true 2>&1 | tee security-reports/sast.log
+
+      - name: Upload SAST reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-sast-reports
+          path: |
+            security-reports/semgrep.json
+            security-reports/sast.log
+          if-no-files-found: warn
+
+  dependency-vulnerability:
+    name: dependency-vulnerability
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Setup .NET SDK (global.json)
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+          cache: true
+          cache-dependency-path: "**/packages.lock.json"
+
+      - name: Restore locked dependencies (enforces CPM/locked mode)
+        run: dotnet restore CloudVNA.sln --locked-mode --verbosity minimal
+
+      - name: Audit NuGet direct and transitive vulnerabilities
+        run: |
+          mkdir -p security-reports
+          dotnet list CloudVNA.sln package --vulnerable --include-transitive --format json \
+            > security-reports/nuget-vulnerabilities.json
+          python3 scripts/ci/evaluate-security-findings.py \
+            --tool nuget \
+            --report security-reports/nuget-vulnerabilities.json \
+            --exceptions .security/exceptions.json \
+            --block-severities High,Critical
+
+      - name: Upload dependency audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-nuget-vulnerabilities-report
+          path: security-reports/nuget-vulnerabilities.json
+          if-no-files-found: error

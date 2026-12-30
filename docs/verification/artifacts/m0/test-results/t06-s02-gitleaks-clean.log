@@ -1,0 +1,17 @@
+[90m12:50PM[0m [32mINF[0m [1mscanned ~18762315 bytes (18.76 MB) in 867ms[0m
+[90m12:50PM[0m [32mINF[0m [1mno leaks found[0m
+SCAN_RC:0
+{
+  "tool": "gitleaks",
+  "totalFindings": 0,
+  "blockingFindings": 0,
+  "exceptedFindings": 0,
+  "nonBlockingFindings": 0,
+  "expiredExceptions": 0,
+  "blockSeverities": "all",
+  "result": "PASS",
+  "blocking": [],
+  "excepted": [],
+  "nonBlocking": []
+}
+EVALUATOR_RC:0

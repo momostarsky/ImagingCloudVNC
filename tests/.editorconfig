@@ -1,0 +1,7 @@
+root = false
+
+[*.cs]
+# 测试夹具中的动态 SQL 与确定性随机租户 ID 仅用于隔离测试，不接收外部输入；
+# 例外理由与复核要求见 docs/dev/security-exceptions.md。
+dotnet_diagnostic.CA2100.severity = none
+dotnet_diagnostic.CA5394.severity = none

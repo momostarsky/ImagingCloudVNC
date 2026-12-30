@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+# 仓库级密钥扫描配置：默认规则全部启用。
+# 不允许在此处添加跳过真实凭据的 path/regex allowlist；经审批的例外必须登记在
+# .security/exceptions.json（含 owner、approver、理由与到期日），由 CI 评估脚本校验。

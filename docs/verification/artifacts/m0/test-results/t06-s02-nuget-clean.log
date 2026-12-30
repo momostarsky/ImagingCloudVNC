@@ -1,0 +1,16 @@
+{
+  "tool": "nuget",
+  "totalFindings": 0,
+  "blockingFindings": 0,
+  "exceptedFindings": 0,
+  "nonBlockingFindings": 0,
+  "expiredExceptions": 0,
+  "blockSeverities": [
+    "critical",
+    "high"
+  ],
+  "result": "PASS",
+  "blocking": [],
+  "excepted": [],
+  "nonBlocking": []
+}

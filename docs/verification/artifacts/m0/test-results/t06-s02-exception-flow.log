@@ -1,0 +1,26 @@
+--- valid exception (today=2026-12-30) ---
+{
+  "tool": "gitleaks",
+  "totalFindings": 1,
+  "blockingFindings": 0,
+  "exceptedFindings": 1,
+  "nonBlockingFindings": 0,
+  "expiredExceptions": 0,
+  "blockSeverities": "all",
+  "result": "PASS",
+  "blocking": [],
+  "excepted": [
+    {
+      "rule": "private-key",
+      "subject": ".tmp-sec-secret-fixture/synthetic-secret.txt:private-key:3",
+      "file": ".tmp-sec-secret-fixture/synthetic-secret.txt",
+      "line": 3,
+      "exceptionExpiresOn": "2026-12-31"
+    }
+  ],
+  "nonBlocking": []
+}
+VALID_EXCEPTION_RC:0
+--- expired exception (today=2027-01-01) ---
+SECURITY_GATE_ERROR: 例外已过期: tool=gitleaks rule=private-key expiresOn=2026-12-31
+EXPIRED_EXCEPTION_RC:2

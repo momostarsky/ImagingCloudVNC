@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using CloudVNA.Infrastructure.Tenancy;
 using Microsoft.EntityFrameworkCore;
@@ -234,6 +235,8 @@ public sealed class OutboxDispatcher(
         return batch;
     }
 
+    [SuppressMessage("Security", "CA2100:Review SQL queries for security vulnerabilities",
+        Justification = "SQL 仅来自本类私有常量，所有外部输入均通过 NpgsqlParameter 传递。")]
     private static async Task<int> ExecuteAsync(
         CloudVnaDbContext context,
         string sql,

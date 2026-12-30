@@ -1,0 +1,204 @@
+{
+  "version": 1,
+  "parameters": "--vulnerable --include-transitive",
+  "sources": [
+    "https://api.nuget.org/v3/index.json"
+  ],
+  "projects": [
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/hosts/CloudVNA.ApiHost/CloudVNA.ApiHost.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/hosts/CloudVNA.IngestionHost/CloudVNA.IngestionHost.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/hosts/CloudVNA.DicomWebHost/CloudVNA.DicomWebHost.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/hosts/CloudVNA.DimseHost/CloudVNA.DimseHost.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/hosts/CloudVNA.WorkerHost/CloudVNA.WorkerHost.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Domain/CloudVNA.Modules.Tenancy.Domain.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Application/CloudVNA.Modules.Tenancy.Application.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Contracts/CloudVNA.Modules.Tenancy.Contracts.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Infrastructure/CloudVNA.Modules.Tenancy.Infrastructure.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/Identity/CloudVNA.Modules.Identity.Domain/CloudVNA.Modules.Identity.Domain.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/Identity/CloudVNA.Modules.Identity.Application/CloudVNA.Modules.Identity.Application.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/Identity/CloudVNA.Modules.Identity.Contracts/CloudVNA.Modules.Identity.Contracts.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/Identity/CloudVNA.Modules.Identity.Infrastructure/CloudVNA.Modules.Identity.Infrastructure.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/Gateways/CloudVNA.Modules.Gateways.Domain/CloudVNA.Modules.Gateways.Domain.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/Gateways/CloudVNA.Modules.Gateways.Application/CloudVNA.Modules.Gateways.Application.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/Gateways/CloudVNA.Modules.Gateways.Contracts/CloudVNA.Modules.Gateways.Contracts.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/Gateways/CloudVNA.Modules.Gateways.Infrastructure/CloudVNA.Modules.Gateways.Infrastructure.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Domain/CloudVNA.Modules.Storage.Domain.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Application/CloudVNA.Modules.Storage.Application.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Contracts/CloudVNA.Modules.Storage.Contracts.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Infrastructure/CloudVNA.Modules.Storage.Infrastructure.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/Ingestion/CloudVNA.Modules.Ingestion.Domain/CloudVNA.Modules.Ingestion.Domain.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/Ingestion/CloudVNA.Modules.Ingestion.Application/CloudVNA.Modules.Ingestion.Application.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/Ingestion/CloudVNA.Modules.Ingestion.Contracts/CloudVNA.Modules.Ingestion.Contracts.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/Ingestion/CloudVNA.Modules.Ingestion.Infrastructure/CloudVNA.Modules.Ingestion.Infrastructure.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/DicomMetadata/CloudVNA.Modules.DicomMetadata.Domain/CloudVNA.Modules.DicomMetadata.Domain.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/DicomMetadata/CloudVNA.Modules.DicomMetadata.Application/CloudVNA.Modules.DicomMetadata.Application.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/DicomMetadata/CloudVNA.Modules.DicomMetadata.Contracts/CloudVNA.Modules.DicomMetadata.Contracts.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/DicomMetadata/CloudVNA.Modules.DicomMetadata.Infrastructure/CloudVNA.Modules.DicomMetadata.Infrastructure.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Domain/CloudVNA.Modules.StorageCommitment.Domain.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Application/CloudVNA.Modules.StorageCommitment.Application.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Contracts/CloudVNA.Modules.StorageCommitment.Contracts.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Infrastructure/CloudVNA.Modules.StorageCommitment.Infrastructure.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/Manifest/CloudVNA.Modules.Manifest.Domain/CloudVNA.Modules.Manifest.Domain.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/Manifest/CloudVNA.Modules.Manifest.Application/CloudVNA.Modules.Manifest.Application.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/Manifest/CloudVNA.Modules.Manifest.Contracts/CloudVNA.Modules.Manifest.Contracts.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/Manifest/CloudVNA.Modules.Manifest.Infrastructure/CloudVNA.Modules.Manifest.Infrastructure.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/DicomWeb/CloudVNA.Modules.DicomWeb.Domain/CloudVNA.Modules.DicomWeb.Domain.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/DicomWeb/CloudVNA.Modules.DicomWeb.Application/CloudVNA.Modules.DicomWeb.Application.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/DicomWeb/CloudVNA.Modules.DicomWeb.Contracts/CloudVNA.Modules.DicomWeb.Contracts.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/DicomWeb/CloudVNA.Modules.DicomWeb.Infrastructure/CloudVNA.Modules.DicomWeb.Infrastructure.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/DicomQueryRetrieve/CloudVNA.Modules.DicomQueryRetrieve.Domain/CloudVNA.Modules.DicomQueryRetrieve.Domain.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/DicomQueryRetrieve/CloudVNA.Modules.DicomQueryRetrieve.Application/CloudVNA.Modules.DicomQueryRetrieve.Application.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/DicomQueryRetrieve/CloudVNA.Modules.DicomQueryRetrieve.Contracts/CloudVNA.Modules.DicomQueryRetrieve.Contracts.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/DicomQueryRetrieve/CloudVNA.Modules.DicomQueryRetrieve.Infrastructure/CloudVNA.Modules.DicomQueryRetrieve.Infrastructure.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/ResearchExport/CloudVNA.Modules.ResearchExport.Domain/CloudVNA.Modules.ResearchExport.Domain.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/ResearchExport/CloudVNA.Modules.ResearchExport.Application/CloudVNA.Modules.ResearchExport.Application.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/ResearchExport/CloudVNA.Modules.ResearchExport.Contracts/CloudVNA.Modules.ResearchExport.Contracts.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/ResearchExport/CloudVNA.Modules.ResearchExport.Infrastructure/CloudVNA.Modules.ResearchExport.Infrastructure.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/Lifecycle/CloudVNA.Modules.Lifecycle.Domain/CloudVNA.Modules.Lifecycle.Domain.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/Lifecycle/CloudVNA.Modules.Lifecycle.Application/CloudVNA.Modules.Lifecycle.Application.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/Lifecycle/CloudVNA.Modules.Lifecycle.Contracts/CloudVNA.Modules.Lifecycle.Contracts.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/Lifecycle/CloudVNA.Modules.Lifecycle.Infrastructure/CloudVNA.Modules.Lifecycle.Infrastructure.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/Audit/CloudVNA.Modules.Audit.Domain/CloudVNA.Modules.Audit.Domain.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/Audit/CloudVNA.Modules.Audit.Application/CloudVNA.Modules.Audit.Application.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/Audit/CloudVNA.Modules.Audit.Contracts/CloudVNA.Modules.Audit.Contracts.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/Audit/CloudVNA.Modules.Audit.Infrastructure/CloudVNA.Modules.Audit.Infrastructure.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/CloudVNA.Modules.BuildingBlocks.Domain.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Application/CloudVNA.Modules.BuildingBlocks.Application.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Contracts/CloudVNA.Modules.BuildingBlocks.Contracts.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Infrastructure/CloudVNA.Modules.BuildingBlocks.Infrastructure.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/tests/architecture/CloudVNA.ArchitectureTests/CloudVNA.ArchitectureTests.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/src/infrastructure/CloudVNA.Infrastructure/CloudVNA.Infrastructure.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/CloudVNA.RlsPrimitiveTests.csproj"
+    },
+    {
+      "path": "/home/dhz/proj/ImagingCloudVNC/tests/unit/CloudVNA.UnitTests/CloudVNA.UnitTests.csproj"
+    }
+  ]
+}

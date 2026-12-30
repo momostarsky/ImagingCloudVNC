@@ -1,0 +1,45 @@
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 173 files tracked by git with 3 Code rules:
+  Scanning 46 files with 3 csharp rules.
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 1 (1 blocking)
+ • Rules run: 3
+ • Targets scanned: 46
+ • Parsed lines: ~100.0%
+ • Scan skipped: 
+   ◦ Files matching .semgrepignore patterns: 28
+ • Scan was limited to files tracked by git
+ • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+Ran 3 rules on 46 files: 1 finding.
+SEMGREP_RC:0
+{
+  "tool": "semgrep",
+  "totalFindings": 1,
+  "blockingFindings": 1,
+  "exceptedFindings": 0,
+  "nonBlockingFindings": 0,
+  "expiredExceptions": 0,
+  "blockSeverities": "error",
+  "result": "FAIL",
+  "blocking": [
+    {
+      "rule": "semgrep.cvna.csharp.weak-hash",
+      "subject": "src/modules/Tenancy/CloudVNA.Modules.Tenancy.Domain/SecurityNegativeControl.cs:8",
+      "severity": "ERROR",
+      "file": "src/modules/Tenancy/CloudVNA.Modules.Tenancy.Domain/SecurityNegativeControl.cs",
+      "line": 8
+    }
+  ],
+  "excepted": [],
+  "nonBlocking": []
+}
+EVALUATOR_RC:1

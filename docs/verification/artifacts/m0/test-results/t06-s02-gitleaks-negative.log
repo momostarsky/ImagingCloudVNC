@@ -1,0 +1,24 @@
+[90m12:43PM[0m [32mINF[0m [1mscanned ~18532371 bytes (18.53 MB) in 909ms[0m
+[90m12:43PM[0m [33mWRN[0m [1mleaks found: 1[0m
+GITLEAKS_SCAN_RC:0
+{
+  "tool": "gitleaks",
+  "totalFindings": 1,
+  "blockingFindings": 1,
+  "exceptedFindings": 0,
+  "nonBlockingFindings": 0,
+  "expiredExceptions": 0,
+  "blockSeverities": "all",
+  "result": "FAIL",
+  "blocking": [
+    {
+      "rule": "private-key",
+      "subject": ".tmp-sec-secret-fixture/synthetic-secret.txt:private-key:3",
+      "file": ".tmp-sec-secret-fixture/synthetic-secret.txt",
+      "line": 3
+    }
+  ],
+  "excepted": [],
+  "nonBlocking": []
+}
+EVALUATOR_RC:1

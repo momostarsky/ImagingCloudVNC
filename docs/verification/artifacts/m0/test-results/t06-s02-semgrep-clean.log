@@ -1,0 +1,37 @@
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 172 files tracked by git with 3 Code rules:
+  Scanning 45 files with 3 csharp rules.
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 0 (0 blocking)
+ • Rules run: 3
+ • Targets scanned: 45
+ • Parsed lines: ~100.0%
+ • Scan skipped: 
+   ◦ Files matching .semgrepignore patterns: 28
+ • Scan was limited to files tracked by git
+ • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+Ran 3 rules on 45 files: 0 findings.
+SEMGREP_RC:0
+{
+  "tool": "semgrep",
+  "totalFindings": 0,
+  "blockingFindings": 0,
+  "exceptedFindings": 0,
+  "nonBlockingFindings": 0,
+  "expiredExceptions": 0,
+  "blockSeverities": "error",
+  "result": "PASS",
+  "blocking": [],
+  "excepted": [],
+  "nonBlocking": []
+}
+EVALUATOR_RC:0

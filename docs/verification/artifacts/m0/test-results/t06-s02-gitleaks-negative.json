@@ -1,0 +1,22 @@
+[
+ {
+  "RuleID": "private-key",
+  "Description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+  "StartLine": 3,
+  "EndLine": 5,
+  "StartColumn": 2,
+  "EndColumn": 30,
+  "Match": "REDACTED",
+  "Secret": "REDACTED",
+  "File": ".tmp-sec-secret-fixture/synthetic-secret.txt",
+  "SymlinkFile": "",
+  "Commit": "",
+  "Entropy": 4.030129,
+  "Author": "",
+  "Email": "",
+  "Date": "",
+  "Message": "",
+  "Tags": [],
+  "Fingerprint": ".tmp-sec-secret-fixture/synthetic-secret.txt:private-key:3"
+ }
+]

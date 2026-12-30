@@ -1,0 +1,16 @@
+# public API baseline probe (unauthenticated; read-only)
+$ curl -s https://api.github.com/repos/momostarsky/ImagingCloudVNC/branches/main
+{"name": "main", "protected": false, "commit": "e5a0c1426c50eac15a98e4a79572c8e694481975", "protection": {"enabled": false, "required_status_checks": {"enforcement_level": "off", "contexts": [], "checks": []}}}
+$ curl -s https://api.github.com/repos/momostarsky/ImagingCloudVNC/actions/workflows
+{"total_count": 0, "workflows": []}
+$ curl -s -w "HTTP_STATUS:%{http_code}" https://api.github.com/repos/momostarsky/ImagingCloudVNC/branches/main/protection
+{
+  "message": "Requires authentication",
+  "documentation_url": "https://docs.github.com/rest",
+  "status": "401"
+}
+HTTP_STATUS:401
+$ git status
+local_main=f2c6a57977e35a87b9bad13eecbfb589d8fc4b7f
+remote_main=e5a0c1426c50eac15a98e4a79572c8e694481975
+ahead=18

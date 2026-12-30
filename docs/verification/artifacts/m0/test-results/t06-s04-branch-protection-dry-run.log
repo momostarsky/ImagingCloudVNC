@@ -1,0 +1,7 @@
+$ bash scripts/ci/apply-branch-protection.sh --dry-run
+dry-run: no remote changes will be made
+PUT https://api.github.com/repos/momostarsky/ImagingCloudVNC/branches/main/protection
+payload: /home/dhz/proj/ImagingCloudVNC/.github/branch-protection.main.json
+required checks (9): build, format, unit-tests, architecture-tests, secret-scan, sast, dependency-vulnerability, sbom, contract-validation
+strict=True enforce_admins=True linear_history=True force_push=False deletions=False reviews=0
+exit_code=0

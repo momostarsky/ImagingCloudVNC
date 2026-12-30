@@ -1,0 +1,4 @@
+# CloudVNA code owners.
+# 个人开发者模式（04 §4.2）：仓库由 @momostarsky（Hansen）承担工程角色并逐角色帽权自评；
+# CODEOWNERS 仅用于评审路由提示，分支保护不强制 code owner 人数，避免单人作者无法自批。
+* @momostarsky

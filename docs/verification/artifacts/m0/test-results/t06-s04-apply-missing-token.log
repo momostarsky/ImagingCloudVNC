@@ -1,0 +1,3 @@
+$ env -u GITHUB_TOKEN bash scripts/ci/apply-branch-protection.sh --apply
+GITHUB_TOKEN is required for --apply; no remote changes made
+exit_code=3

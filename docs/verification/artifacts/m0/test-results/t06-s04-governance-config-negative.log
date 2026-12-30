@@ -1,0 +1,40 @@
+$ python3 scripts/ci/check-governance-config.py --policy /tmp/cvna-s04-negative/policy.json --template /tmp/cvna-s04-negative/template.md
+{
+  "tool": "governance-config-check",
+  "workflows": 3,
+  "workflowJobs": 9,
+  "requiredChecks": 9,
+  "prTemplateFields": 7,
+  "codeowners": [
+    "@momostarsky"
+  ],
+  "findings": [
+    {
+      "kind": "policy",
+      "file": "/tmp/cvna-s04-negative/policy.json",
+      "message": "required checks missing workflow jobs: ['contract-validation']"
+    },
+    {
+      "kind": "policy",
+      "file": "/tmp/cvna-s04-negative/policy.json",
+      "message": "required checks not backed by workflow jobs: ['ghost-check']"
+    },
+    {
+      "kind": "policy",
+      "file": "/tmp/cvna-s04-negative/policy.json",
+      "message": "allow_force_pushes must be False"
+    },
+    {
+      "kind": "pr-template",
+      "file": "/tmp/cvna-s04-negative/template.md",
+      "message": "missing required field heading: ## 7. 数据库迁移说明"
+    },
+    {
+      "kind": "pr-template",
+      "file": "/tmp/cvna-s04-negative/template.md",
+      "message": "missing required self-check token: 数据库迁移说明"
+    }
+  ],
+  "result": "FAIL"
+}
+exit_code=1

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "description": "SP0-A DICOM TLS test certificate fixture spec; keys are generated locally and never committed",
+  "key": {
+    "algorithm": "RSA",
+    "bits": 3072
+  },
+  "digest": "sha256",
+  "ca": {
+    "commonName": "CloudVNA SP0-A Test CA",
+    "organization": "CloudVNA Test",
+    "serialHex": "1001",
+    "days": 3650
+  },
+  "server": {
+    "commonName": "sp0a-scp.local",
+    "organization": "CloudVNA Test",
+    "serialHex": "1002",
+    "days": 825,
+    "sans": [
+      "DNS:localhost",
+      "DNS:sp0a-scp.local",
+      "IP:127.0.0.1"
+    ],
+    "extendedKeyUsage": "serverAuth"
+  },
+  "client": {
+    "commonName": "sp0a-scu-client",
+    "organization": "CloudVNA Test",
+    "serialHex": "1003",
+    "days": 825,
+    "extendedKeyUsage": "clientAuth"
+  }
+}

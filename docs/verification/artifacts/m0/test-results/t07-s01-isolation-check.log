@@ -1,0 +1,7 @@
+$ ./spikes/sp0-a-sc/scripts/verify-isolation.sh
+SP0A_ISOLATION=PASS solution_has_spike=false src_references_spike=0
+SP0A_DEPENDENCY=PASS package=fo-dicom version=5.2.6 central_management=true lock_file=spikes/sp0-a-sc/packages.lock.json
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+SP0A_LOCKED_RESTORE=PASS
+EXIT_CODE=0

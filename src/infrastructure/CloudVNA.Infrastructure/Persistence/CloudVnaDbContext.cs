@@ -1,4 +1,5 @@
 using System.Reflection;
+using CloudVNA.Infrastructure.Persistence.Audit;
 using CloudVNA.Infrastructure.Persistence.Events;
 using CloudVNA.Infrastructure.Tenancy;
 using CloudVNA.Modules.BuildingBlocks.Domain;
@@ -55,6 +56,8 @@ public sealed class CloudVnaDbContext : DbContext
     public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
 
     public DbSet<InboxMessage> InboxMessages => Set<InboxMessage>();
+
+    public DbSet<AuditLog> AuditLogs => Set<AuditLog>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

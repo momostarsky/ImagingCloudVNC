@@ -1,0 +1,304 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="ae58f027-df97-4a7c-91ba-2992801f8b7c" name="@hansenbook 2026-12-30 10:38:20" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-30T10:38:20.2519859+08:00" queuing="2026-12-30T10:38:20.2519862+08:00" start="2026-12-30T10:38:18.4872159+08:00" finish="2026-12-30T10:38:26.1649796+08:00" />
+  <TestSettings name="default" id="4b912b34-6156-4c6d-ac24-c896a281a9f3">
+    <Deployment runDeploymentRoot="_hansenbook_2026-12-30_10_38_20" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="1d064fc7-42c2-4acd-bf84-ce5ef3b5196e" testId="e8808eb7-138b-73f3-8cf1-d958270ab1b5" testName="CloudVNA.RlsPrimitiveTests.OutboxDispatchInboxTests.Crash_before_ack_redelivery_is_deduplicated_and_acked_without_repeating_side_effect" computerName="hansenbook" duration="00:00:00.1737931" startTime="2026-12-30T10:38:23.5917879+08:00" endTime="2026-12-30T10:38:23.7667089+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1d064fc7-42c2-4acd-bf84-ce5ef3b5196e">
+      <Output>
+        <StdOut>T05-S02 redelivery metrics: firstDispatched=1 handlerCallsAfterRedelivery=1 secondClaimed=1 secondDispatched=1 secondDuplicates=1 outboxStatus=Dispatched outboxAttemptCount=2 inboxRows=1 businessSideEffectRows=1</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="ca5f4377-22e8-42f9-ba90-395fda434a85" testId="992cbf92-1398-275e-88a4-a4446c287f9e" testName="CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.Append_only_permissions_and_triggers_reject_update_delete_truncate_for_all_roles" computerName="hansenbook" duration="00:00:00.1970598" startTime="2026-12-30T10:38:25.8841140+08:00" endTime="2026-12-30T10:38:26.0821237+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ca5f4377-22e8-42f9-ba90-395fda434a85">
+      <Output>
+        <StdOut>T05-S03 reject: role=cvna_app sql=UPDATE sqlState=42501 message=permission denied for table audit_log
+T05-S03 reject: role=cvna_app sql=DELETE sqlState=42501 message=permission denied for table audit_log
+T05-S03 reject: role=cvna_app sql=TRUNCATE sqlState=42501 message=permission denied for table audit_log
+T05-S03 reject: role=cvna_worker sql=UPDATE sqlState=42501 message=permission denied for table audit_log
+T05-S03 reject: role=cvna_worker sql=DELETE sqlState=42501 message=permission denied for table audit_log
+T05-S03 reject: role=cvna_worker sql=TRUNCATE sqlState=42501 message=permission denied for table audit_log
+T05-S03 reject: role=cvna_migrator sql=UPDATE sqlState=42501 message=audit.audit_log 是只追加表，禁止 UPDATE 操作
+T05-S03 reject: role=cvna_migrator sql=DELETE sqlState=42501 message=audit.audit_log 是只追加表，禁止 DELETE 操作
+T05-S03 reject: role=cvna_migrator sql=TRUNCATE sqlState=42501 message=audit.audit_log 是只追加表，禁止 TRUNCATE 操作
+T05-S03 reject: role=postgres sql=UPDATE sqlState=42501 message=audit.audit_log 是只追加表，禁止 UPDATE 操作
+T05-S03 reject: role=postgres sql=DELETE sqlState=42501 message=audit.audit_log 是只追加表，禁止 DELETE 操作
+T05-S03 reject: role=postgres sql=TRUNCATE sqlState=42501 message=audit.audit_log 是只追加表，禁止 TRUNCATE 操作
+T05-S03 reject metrics: rolesTested=4 operations=3 rejected=12 sqlState=42501 appDeniedByPrivilege=true migratorAndSuperuserDeniedByTrigger=true rowsAfterAttempts=1 actionUnchanged=true verifierValid=true</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="fa7f1dc9-376d-4b95-8554-090a818aa065" testId="88d78efc-d856-86c7-e84c-4588d7cacfb3" testName="CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_005_Session_level_set_is_blocked_and_next_borrow_has_zero_leak" computerName="hansenbook" duration="00:00:00.0895748" startTime="2026-12-30T10:38:23.0952426+08:00" endTime="2026-12-30T10:38:23.1851186+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fa7f1dc9-376d-4b95-8554-090a818aa065" />
+    <UnitTestResult executionId="0239e5e1-1ee5-48f9-9eb7-a275c01abb73" testId="c958ae41-4191-b941-b498-3e333f0933ab" testName="CloudVNA.RlsPrimitiveTests.TenantContextEnforcementTests.Accessor_MissingContextIsFailClosed_AndScopesRestorePrevious" computerName="hansenbook" duration="00:00:00.0073084" startTime="2026-12-30T10:38:18.8944229+08:00" endTime="2026-12-30T10:38:18.9043236+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0239e5e1-1ee5-48f9-9eb7-a275c01abb73" />
+    <UnitTestResult executionId="c0c91f53-621d-41a7-ba49-788e48589439" testId="e37f9016-9317-5047-1b49-e5ed68596705" testName="CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_006_Rls_blocks_cross_tenant_with_normal_ef_raw_sql_and_ignore_query_filters" computerName="hansenbook" duration="00:00:00.1086806" startTime="2026-12-30T10:38:22.9850871+08:00" endTime="2026-12-30T10:38:23.0948132+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c0c91f53-621d-41a7-ba49-788e48589439" />
+    <UnitTestResult executionId="333a8a8b-f017-4b44-b56e-ca1b581580f4" testId="41f00b8f-550a-7c76-d331-45faee4876c3" testName="CloudVNA.RlsPrimitiveTests.EventsOutboxPrimitiveTests.Writer_guards_transaction_and_tenant_and_events_are_rls_isolated" computerName="hansenbook" duration="00:00:00.1045312" startTime="2026-12-30T10:38:25.3185716+08:00" endTime="2026-12-30T10:38:25.4238952+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="333a8a8b-f017-4b44-b56e-ca1b581580f4">
+      <Output>
+        <StdOut>T05-S01 isolation metrics: noTransactionRejected=true crossTenantWriterRejected=true tenantBVisibleOutbox=0 tenantBVisibleInbox=0 crossTenantInsertSqlState=42501 noContextVisibleOutbox=0 noContextVisibleInbox=0 superuserOutboxRows=1</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="e7e01f8f-7db3-4b83-9c51-62d508631cbc" testId="7f79b2f8-6b90-2eb3-38e2-744682ef4839" testName="CloudVNA.RlsPrimitiveTests.MigrationRegressionTests.Empty_context_startup_passes_readiness_and_remains_fail_closed" computerName="hansenbook" duration="00:00:00.2668198" startTime="2026-12-30T10:38:24.7143955+08:00" endTime="2026-12-30T10:38:24.9820848+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e7e01f8f-7db3-4b83-9c51-62d508631cbc">
+      <Output>
+        <StdOut>S04 empty-context startup metrics: readinessHealthy=true failures=0 preSeedRows=0/0 seededRows=2/2 postSeedNoContextRows=0/0 deniedInserts=2 sqlStates=42501/42501 writes=0 efNoContextRows=0/0 freshStartupReadinessHealthy=true currentSetting=empty</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="d4f38b6a-6247-4866-b7e2-21981ced72a3" testId="55710cc9-36f7-928a-c52f-32ee76d2976f" testName="CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_004_Connection_pool_1000_switches_leave_zero_cross_tenant_residue" computerName="hansenbook" duration="00:00:00.6730106" startTime="2026-12-30T10:38:22.3113236+08:00" endTime="2026-12-30T10:38:22.9846759+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d4f38b6a-6247-4866-b7e2-21981ced72a3">
+      <Output>
+        <StdOut>TC-MT-004 metrics: loops=1000, distinctBackendPids=4, crossTenantRows=0, settingLeaks=0, postCommitVisibleRows=0, failures=0</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="620d39f9-9902-4cab-8aa0-19850dbc46c1" testId="015d23cb-5451-f277-7a78-e43e45dc460e" testName="CloudVNA.RlsPrimitiveTests.TenantContextEnforcementTests.HttpResolver_RejectsForgedHeaderTenant_WhenMembershipDoesNotMatch" computerName="hansenbook" duration="00:00:00.0046399" startTime="2026-12-30T10:38:19.2899896+08:00" endTime="2026-12-30T10:38:19.2943416+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="620d39f9-9902-4cab-8aa0-19850dbc46c1" />
+    <UnitTestResult executionId="e10c0049-5f7c-4004-848b-c6999bbe2ab2" testId="c091f5cb-c145-1005-15a5-3576eab5db2e" testName="CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_001_Any_violating_role_is_rejected_by_startup_self_check" computerName="hansenbook" duration="00:00:00.1539259" startTime="2026-12-30T10:38:21.7636017+08:00" endTime="2026-12-30T10:38:21.9185765+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e10c0049-5f7c-4004-848b-c6999bbe2ab2" />
+    <UnitTestResult executionId="226d3364-af55-4375-bf3f-395acaf8acc1" testId="99de2d12-806b-c5b9-4a31-321ae00bdbce" testName="CloudVNA.RlsPrimitiveTests.EventsOutboxPrimitiveTests.Business_write_and_outbox_inbox_commit_or_rollback_atomically_in_same_transaction" computerName="hansenbook" duration="00:00:00.1755014" startTime="2026-12-30T10:38:24.9826854+08:00" endTime="2026-12-30T10:38:25.1596187+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="226d3364-af55-4375-bf3f-395acaf8acc1">
+      <Output>
+        <StdOut>T05-S01 transaction metrics: committedBusinessRows=2 committedOutboxRows=1 committedInboxRows=1 payloadKind=IngestionCommitted status=Pending attemptCount=0 leaseFields=null rollbackBusinessDelta=0 rollbackOutboxDelta=0 rollbackInboxDelta=0</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="666b0b95-34f0-439a-8156-319baaf7cf76" testId="5f1a53b7-a335-9f2c-f08f-4e6e85b6e210" testName="CloudVNA.RlsPrimitiveTests.TenantContextPrimitiveTcTests.TC_MT_003_No_context_interceptor_fails_closed_for_queries_transactions_and_writes" computerName="hansenbook" duration="00:00:00.1408868" startTime="2026-12-30T10:38:21.4819740+08:00" endTime="2026-12-30T10:38:21.6240982+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="666b0b95-34f0-439a-8156-319baaf7cf76" />
+    <UnitTestResult executionId="b1f26230-24de-4dfa-90ba-f3857b4f9356" testId="388c3019-ae51-89e4-3a56-218d4c84a94c" testName="CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.Verifier_detects_tampered_metadata_and_deleted_middle_sequence_after_trigger_bypass" computerName="hansenbook" duration="00:00:00.2138129" startTime="2026-12-30T10:38:25.4244853+08:00" endTime="2026-12-30T10:38:25.6400890+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b1f26230-24de-4dfa-90ba-f3857b4f9356">
+      <Output>
+        <StdOut>T05-S03 tamper metrics: metadataTamperFailedSequence=2 metadataTamperDetected=true sequenceGapFailedSequence=2 sequenceGapDetected=true tenantBVisibleRows=2</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="e1a02ebe-b76c-4ac1-98f2-e4269fcc7463" testId="f0fd29cd-28fa-6494-2eb1-601d0eab913a" testName="CloudVNA.RlsPrimitiveTests.TenantContextPrimitiveTcTests.TC_MT_004_Interceptor_pool_1000_switches_leave_zero_cross_tenant_residue" computerName="hansenbook" duration="00:00:01.3647741" startTime="2026-12-30T10:38:19.9998648+08:00" endTime="2026-12-30T10:38:21.3657032+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e1a02ebe-b76c-4ac1-98f2-e4269fcc7463">
+      <Output>
+        <StdOut>TC-MT-004 interceptor metrics: loops=1000, distinctBackendPids=4, crossTenantRows=0, settingLeaks=0, postCommitVisibleRows=0, failures=0</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="8dbbf5f5-e14e-4f43-97f4-1af01525221c" testId="0bb220ce-8f76-51da-7e0f-adc5928b59cd" testName="CloudVNA.RlsPrimitiveTests.OutboxDispatchInboxTests.Expired_worker_lease_is_reclaimed_while_active_lease_is_not_double_claimed" computerName="hansenbook" duration="00:00:00.1975901" startTime="2026-12-30T10:38:23.7669449+08:00" endTime="2026-12-30T10:38:23.9655752+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8dbbf5f5-e14e-4f43-97f4-1af01525221c">
+      <Output>
+        <StdOut>T05-S02 lease metrics: expiredLeaseReclaimed=1 activeLeaseSkipped=1 otherTenantSkipped=1 processedEvents=2 otherTenantOutboxStatus=Pending inboxRows=2 sideEffectMembershipRows=4</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="7e53c828-a2da-4a42-b835-f0be0c80b8f5" testId="12d4b5cf-4a25-8994-fce8-5f537c12719f" testName="CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_001_Healthy_runtime_roles_pass_startup_self_check" computerName="hansenbook" duration="00:00:00.1193929" startTime="2026-12-30T10:38:21.6431496+08:00" endTime="2026-12-30T10:38:21.7632366+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7e53c828-a2da-4a42-b835-f0be0c80b8f5" />
+    <UnitTestResult executionId="f14b5209-302e-45ad-99a7-1aafb9f0efe6" testId="2ac4fc09-b1ec-2666-a096-b1f7e9842c9b" testName="CloudVNA.RlsPrimitiveTests.OutboxDispatchInboxTests.Dispatcher_restores_system_job_tenant_and_processes_outbox_with_inbox_side_effect" computerName="hansenbook" duration="00:00:00.2271330" startTime="2026-12-30T10:38:23.1880112+08:00" endTime="2026-12-30T10:38:23.4143744+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f14b5209-302e-45ad-99a7-1aafb9f0efe6">
+      <Output>
+        <StdOut>T05-S02 dispatch metrics: claimed=1 dispatched=1 duplicates=0 handlerCalls=1 restoredKind=System restoredPrincipal=SystemJob restoredUserId=null outboxStatus=Dispatched attemptCount=1 leaseCleared=true inboxRows=1 sideEffectRows=1</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="96388b68-c05f-4d2d-a5be-bf21c6fd735a" testId="48bb1b0c-eb6f-7ec4-ab02-8a31c55ec791" testName="CloudVNA.RlsPrimitiveTests.TenantContextEnforcementTests.PlatformResolver_RequiresApproval_AndRejectsSelfApproval" computerName="hansenbook" duration="00:00:00.0011647" startTime="2026-12-30T10:38:19.2946075+08:00" endTime="2026-12-30T10:38:19.2954853+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="96388b68-c05f-4d2d-a5be-bf21c6fd735a" />
+    <UnitTestResult executionId="b793468b-6760-4aa4-88c3-83f47690c858" testId="b220b575-19ba-94b9-f1da-f96ca5d357d0" testName="CloudVNA.RlsPrimitiveTests.TenantContextRlsIntegrationTests.SaveChanges_AutoTransactionAndQueryFilter_AreBackedByRlsAndFailClosed" computerName="hansenbook" duration="00:00:00.3560821" startTime="2026-12-30T10:38:19.6387188+08:00" endTime="2026-12-30T10:38:19.9981643+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b793468b-6760-4aa4-88c3-83f47690c858" />
+    <UnitTestResult executionId="7c246e81-9c38-48c9-9ddc-45b5fb9d5106" testId="95b4d8e3-2b84-7d35-2d53-3b1c246c003e" testName="CloudVNA.RlsPrimitiveTests.EventsOutboxPrimitiveTests.Migration_creates_events_tables_lease_fields_constraints_and_rls" computerName="hansenbook" duration="00:00:00.1573012" startTime="2026-12-30T10:38:25.1600668+08:00" endTime="2026-12-30T10:38:25.3181920+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7c246e81-9c38-48c9-9ddc-45b5fb9d5106">
+      <Output>
+        <StdOut>T05-S01 migration metrics: outboxColumns=15 inboxColumns=4 leaseFields=5 checkConstraints=3 rlsForcedTables=2 policies=2 indexes=2 invalidStatus=23514 invalidLease=23514 invalidAttempts=23514 insertsPersisted=0 readinessHealthy=true</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="567bbd1f-c687-41fa-ac1d-54e93872c1a0" testId="1b3fffd8-9a7e-61b9-5ba9-127146b44dda" testName="CloudVNA.RlsPrimitiveTests.TenantContextEnforcementTests.WorkerResolver_RequiresPersistedTenant_AndBuildsSystemIdentity" computerName="hansenbook" duration="00:00:00.0020924" startTime="2026-12-30T10:38:18.9150820+08:00" endTime="2026-12-30T10:38:18.9151172+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="567bbd1f-c687-41fa-ac1d-54e93872c1a0" />
+    <UnitTestResult executionId="314af1d4-5741-42dc-a306-cfb76bf51dc6" testId="08763e49-8d8d-8d3b-62ff-51cd704ad349" testName="CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.Audit_writer_builds_per_tenant_hash_chain_and_verifier_accepts_untampered_chain" computerName="hansenbook" duration="00:00:00.1364142" startTime="2026-12-30T10:38:25.7467624+08:00" endTime="2026-12-30T10:38:25.8837821+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="314af1d4-5741-42dc-a306-cfb76bf51dc6">
+      <Output>
+        <StdOut>T05-S03 chain metrics: tenantAEntries=3 tenantBEntries=1 sequencesA=1,2,3 sequenceB=1 genesisLinked=true verifierAValid=true verifierBValid=true noContextRows=0 crossTenantRejected=true noTransactionRejected=true superuserRows=4</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="f8956594-947d-4afa-bbe4-1e73d6ff9ea0" testId="e914dc1e-31f5-0450-7fb8-315a9045ae5f" testName="CloudVNA.RlsPrimitiveTests.TenantContextPrimitiveTcTests.TC_MT_005_Interceptor_blocks_session_setting_and_pool_reuse_has_zero_leak" computerName="hansenbook" duration="00:00:00.1148446" startTime="2026-12-30T10:38:21.3673950+08:00" endTime="2026-12-30T10:38:21.4816282+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f8956594-947d-4afa-bbe4-1e73d6ff9ea0" />
+    <UnitTestResult executionId="c3456794-0fc5-4211-bb1e-4b5480b5a7b3" testId="d3c3a3ee-12cd-6335-563c-58666706a005" testName="CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_002_All_tenant_tables_enable_force_rls_and_have_complete_policy" computerName="hansenbook" duration="00:00:00.0779395" startTime="2026-12-30T10:38:22.2315676+08:00" endTime="2026-12-30T10:38:22.3108989+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c3456794-0fc5-4211-bb1e-4b5480b5a7b3" />
+    <UnitTestResult executionId="c93b0f76-2445-4f60-a53f-0df352e710b6" testId="de4214ff-f93d-a85e-4683-3c569f7137d8" testName="CloudVNA.RlsPrimitiveTests.MigrationRegressionTests.Repeated_migrations_and_rollback_cycles_are_reversible_and_idempotent" computerName="hansenbook" duration="00:00:00.7463504" startTime="2026-12-30T10:38:23.9669396+08:00" endTime="2026-12-30T10:38:24.7139331+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c93b0f76-2445-4f60-a53f-0df352e710b6">
+      <Output>
+        <StdOut>S04 migration regression metrics: migrations=4 tenantTables=3 rlsForcedTables=2 policies=2 eventTables=2 eventRlsForcedTables=2 eventPolicies=2 compliantPolicies=2 eventCompliantPolicies=2 auditTables=1 auditRlsForcedTables=1 auditPolicies=1 auditTriggers=2 schemaUsage=true repeatedUpIdentical=true partialDownMigrations=1 partialDownPolicies=0 partialDownRlsForced=0 partialDownEventTables=0 partialDownAuditTables=0 zeroDownMigrations=0 zeroDownTenantTables=0 zeroDownEventTables=0 zeroDownAuditTables=0 reUpIdentical=true repeatedAfterCycleIdentical=true</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="bd189e57-b057-4ab5-b066-6936062190fd" testId="cf872029-590c-83fa-d02b-a1a7eb199111" testName="CloudVNA.RlsPrimitiveTests.TenantContextEnforcementTests.HttpResolver_RejectsForgedBodyTenant_AndConflictingCandidates" computerName="hansenbook" duration="00:00:00.0062884" startTime="2026-12-30T10:38:18.9147468+08:00" endTime="2026-12-30T10:38:18.9147974+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bd189e57-b057-4ab5-b066-6936062190fd" />
+    <UnitTestResult executionId="03202595-1200-4934-bd98-a09c110e7f5b" testId="051275c8-5914-a85f-59a0-a4f0259c8038" testName="CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_006_Rls_rejects_cross_tenant_modification_of_tenant_id" computerName="hansenbook" duration="00:00:00.1110435" startTime="2026-12-30T10:38:22.1213498+08:00" endTime="2026-12-30T10:38:22.2311016+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="03202595-1200-4934-bd98-a09c110e7f5b" />
+    <UnitTestResult executionId="6edd0b46-a479-4b0a-9a62-858de0879e4c" testId="0835135e-5a7d-1837-0a5c-f4d19be27995" testName="CloudVNA.RlsPrimitiveTests.TenantContextEnforcementTests.SaveChanges_MissingContextOrMismatchedTenant_IsRejectedBeforeDatabaseAccess" computerName="hansenbook" duration="00:00:00.3763211" startTime="2026-12-30T10:38:18.9152807+08:00" endTime="2026-12-30T10:38:19.2896376+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6edd0b46-a479-4b0a-9a62-858de0879e4c" />
+    <UnitTestResult executionId="31bd9f20-3a8d-47f5-8fa6-a1a7f3abf6e1" testId="9e27872f-374a-3774-f756-d708dbf3af1d" testName="CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.Migration_creates_append_only_audit_log_with_constraints_triggers_permissions_and_rls" computerName="hansenbook" duration="00:00:00.1047234" startTime="2026-12-30T10:38:25.6404460+08:00" endTime="2026-12-30T10:38:25.7463956+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="31bd9f20-3a8d-47f5-8fa6-a1a7f3abf6e1">
+      <Output>
+        <StdOut>T05-S03 schema metrics: columns=17 checks=4 rlsForced=1 policies=1 triggers=2 indexes=4 privileges=t:t:t:f:f:f:t:f:f:f:t:t</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="0420a6a2-8a91-45e1-ae78-38fbe22b829f" testId="77236b6a-d4fa-f5c9-7d58-32a131d75519" testName="CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_005_Source_scan_rejects_non_local_session_setting" computerName="hansenbook" duration="00:00:00.0181140" startTime="2026-12-30T10:38:21.6246318+08:00" endTime="2026-12-30T10:38:21.6427848+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0420a6a2-8a91-45e1-ae78-38fbe22b829f" />
+    <UnitTestResult executionId="2018c249-0ea0-4b68-abd6-f8ef8e96992c" testId="7326604a-7410-53de-58b0-8d9add66f33d" testName="CloudVNA.RlsPrimitiveTests.TenantContextEnforcementTests.HttpResolver_UsesVerifiedMembership_AndRejectsAmbiguity" computerName="hansenbook" duration="00:00:00.0003686" startTime="2026-12-30T10:38:18.9151860+08:00" endTime="2026-12-30T10:38:18.9152142+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2018c249-0ea0-4b68-abd6-f8ef8e96992c" />
+    <UnitTestResult executionId="a215b93c-e492-409d-930c-0149d0cea73a" testId="f0cb16bc-478f-d241-a6fa-12932dfe6832" testName="CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_002_New_tenant_table_drift_is_detected_and_blocks_self_check" computerName="hansenbook" duration="00:00:00.1020540" startTime="2026-12-30T10:38:21.9189157+08:00" endTime="2026-12-30T10:38:22.0222723+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a215b93c-e492-409d-930c-0149d0cea73a" />
+    <UnitTestResult executionId="0c70a0f2-ce7d-460a-84f5-73f657f57981" testId="436815dc-1639-d2bb-cee0-cd6b031bc58c" testName="CloudVNA.RlsPrimitiveTests.OutboxDispatchInboxTests.Handler_failure_backs_off_then_dead_letters_without_leaving_inbox_row" computerName="hansenbook" duration="00:00:00.1758905" startTime="2026-12-30T10:38:23.4147700+08:00" endTime="2026-12-30T10:38:23.5911565+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0c70a0f2-ce7d-460a-84f5-73f657f57981">
+      <Output>
+        <StdOut>T05-S02 failure metrics: firstFailed=1 backoffSeconds=30 earlyClaim=0 secondDeadLettered=1 handlerCalls=2 inboxRowsAfterFailure=0 businessRowsUnchanged=1</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="0502eb3b-753e-46d4-b727-e97ecaa4e392" testId="1620ddba-e9ec-e964-8b87-9e02dd24fa6f" testName="CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_003_No_context_select_returns_zero_and_insert_is_rejected" computerName="hansenbook" duration="00:00:00.0953820" startTime="2026-12-30T10:38:22.0226731+08:00" endTime="2026-12-30T10:38:22.1209799+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0502eb3b-753e-46d4-b727-e97ecaa4e392" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_003_No_context_select_returns_zero_and_insert_is_rejected" storage="/home/dhz/proj/imagingcloudvnc/tests/integration/cloudvna.rlsprimitivetests/bin/release/net10.0/cloudvna.rlsprimitivetests.dll" id="1620ddba-e9ec-e964-8b87-9e02dd24fa6f">
+      <Execution id="0502eb3b-753e-46d4-b727-e97ecaa4e392" />
+      <TestMethod codeBase="/home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests" name="TC_MT_003_No_context_select_returns_zero_and_insert_is_rejected" />
+    </UnitTest>
+    <UnitTest name="CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_005_Source_scan_rejects_non_local_session_setting" storage="/home/dhz/proj/imagingcloudvnc/tests/integration/cloudvna.rlsprimitivetests/bin/release/net10.0/cloudvna.rlsprimitivetests.dll" id="77236b6a-d4fa-f5c9-7d58-32a131d75519">
+      <Execution id="0420a6a2-8a91-45e1-ae78-38fbe22b829f" />
+      <TestMethod codeBase="/home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests" name="TC_MT_005_Source_scan_rejects_non_local_session_setting" />
+    </UnitTest>
+    <UnitTest name="CloudVNA.RlsPrimitiveTests.TenantContextEnforcementTests.HttpResolver_RejectsForgedBodyTenant_AndConflictingCandidates" storage="/home/dhz/proj/imagingcloudvnc/tests/integration/cloudvna.rlsprimitivetests/bin/release/net10.0/cloudvna.rlsprimitivetests.dll" id="cf872029-590c-83fa-d02b-a1a7eb199111">
+      <Execution id="bd189e57-b057-4ab5-b066-6936062190fd" />
+      <TestMethod codeBase="/home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CloudVNA.RlsPrimitiveTests.TenantContextEnforcementTests" name="HttpResolver_RejectsForgedBodyTenant_AndConflictingCandidates" />
+    </UnitTest>
+    <UnitTest name="CloudVNA.RlsPrimitiveTests.TenantContextEnforcementTests.PlatformResolver_RequiresApproval_AndRejectsSelfApproval" storage="/home/dhz/proj/imagingcloudvnc/tests/integration/cloudvna.rlsprimitivetests/bin/release/net10.0/cloudvna.rlsprimitivetests.dll" id="48bb1b0c-eb6f-7ec4-ab02-8a31c55ec791">
+      <Execution id="96388b68-c05f-4d2d-a5be-bf21c6fd735a" />
+      <TestMethod codeBase="/home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CloudVNA.RlsPrimitiveTests.TenantContextEnforcementTests" name="PlatformResolver_RequiresApproval_AndRejectsSelfApproval" />
+    </UnitTest>
+    <UnitTest name="CloudVNA.RlsPrimitiveTests.OutboxDispatchInboxTests.Handler_failure_backs_off_then_dead_letters_without_leaving_inbox_row" storage="/home/dhz/proj/imagingcloudvnc/tests/integration/cloudvna.rlsprimitivetests/bin/release/net10.0/cloudvna.rlsprimitivetests.dll" id="436815dc-1639-d2bb-cee0-cd6b031bc58c">
+      <Execution id="0c70a0f2-ce7d-460a-84f5-73f657f57981" />
+      <TestMethod codeBase="/home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CloudVNA.RlsPrimitiveTests.OutboxDispatchInboxTests" name="Handler_failure_backs_off_then_dead_letters_without_leaving_inbox_row" />
+    </UnitTest>
+    <UnitTest name="CloudVNA.RlsPrimitiveTests.TenantContextEnforcementTests.HttpResolver_RejectsForgedHeaderTenant_WhenMembershipDoesNotMatch" storage="/home/dhz/proj/imagingcloudvnc/tests/integration/cloudvna.rlsprimitivetests/bin/release/net10.0/cloudvna.rlsprimitivetests.dll" id="015d23cb-5451-f277-7a78-e43e45dc460e">
+      <Execution id="620d39f9-9902-4cab-8aa0-19850dbc46c1" />
+      <TestMethod codeBase="/home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CloudVNA.RlsPrimitiveTests.TenantContextEnforcementTests" name="HttpResolver_RejectsForgedHeaderTenant_WhenMembershipDoesNotMatch" />
+    </UnitTest>
+    <UnitTest name="CloudVNA.RlsPrimitiveTests.TenantContextPrimitiveTcTests.TC_MT_003_No_context_interceptor_fails_closed_for_queries_transactions_and_writes" storage="/home/dhz/proj/imagingcloudvnc/tests/integration/cloudvna.rlsprimitivetests/bin/release/net10.0/cloudvna.rlsprimitivetests.dll" id="5f1a53b7-a335-9f2c-f08f-4e6e85b6e210">
+      <Execution id="666b0b95-34f0-439a-8156-319baaf7cf76" />
+      <TestMethod codeBase="/home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CloudVNA.RlsPrimitiveTests.TenantContextPrimitiveTcTests" name="TC_MT_003_No_context_interceptor_fails_closed_for_queries_transactions_and_writes" />
+    </UnitTest>
+    <UnitTest name="CloudVNA.RlsPrimitiveTests.OutboxDispatchInboxTests.Dispatcher_restores_system_job_tenant_and_processes_outbox_with_inbox_side_effect" storage="/home/dhz/proj/imagingcloudvnc/tests/integration/cloudvna.rlsprimitivetests/bin/release/net10.0/cloudvna.rlsprimitivetests.dll" id="2ac4fc09-b1ec-2666-a096-b1f7e9842c9b">
+      <Execution id="f14b5209-302e-45ad-99a7-1aafb9f0efe6" />
+      <TestMethod codeBase="/home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CloudVNA.RlsPrimitiveTests.OutboxDispatchInboxTests" name="Dispatcher_restores_system_job_tenant_and_processes_outbox_with_inbox_side_effect" />
+    </UnitTest>
+    <UnitTest name="CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.Verifier_detects_tampered_metadata_and_deleted_middle_sequence_after_trigger_bypass" storage="/home/dhz/proj/imagingcloudvnc/tests/integration/cloudvna.rlsprimitivetests/bin/release/net10.0/cloudvna.rlsprimitivetests.dll" id="388c3019-ae51-89e4-3a56-218d4c84a94c">
+      <Execution id="b1f26230-24de-4dfa-90ba-f3857b4f9356" />
+      <TestMethod codeBase="/home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests" name="Verifier_detects_tampered_metadata_and_deleted_middle_sequence_after_trigger_bypass" />
+    </UnitTest>
+    <UnitTest name="CloudVNA.RlsPrimitiveTests.EventsOutboxPrimitiveTests.Migration_creates_events_tables_lease_fields_constraints_and_rls" storage="/home/dhz/proj/imagingcloudvnc/tests/integration/cloudvna.rlsprimitivetests/bin/release/net10.0/cloudvna.rlsprimitivetests.dll" id="95b4d8e3-2b84-7d35-2d53-3b1c246c003e">
+      <Execution id="7c246e81-9c38-48c9-9ddc-45b5fb9d5106" />
+      <TestMethod codeBase="/home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CloudVNA.RlsPrimitiveTests.EventsOutboxPrimitiveTests" name="Migration_creates_events_tables_lease_fields_constraints_and_rls" />
+    </UnitTest>
+    <UnitTest name="CloudVNA.RlsPrimitiveTests.OutboxDispatchInboxTests.Crash_before_ack_redelivery_is_deduplicated_and_acked_without_repeating_side_effect" storage="/home/dhz/proj/imagingcloudvnc/tests/integration/cloudvna.rlsprimitivetests/bin/release/net10.0/cloudvna.rlsprimitivetests.dll" id="e8808eb7-138b-73f3-8cf1-d958270ab1b5">
+      <Execution id="1d064fc7-42c2-4acd-bf84-ce5ef3b5196e" />
+      <TestMethod codeBase="/home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CloudVNA.RlsPrimitiveTests.OutboxDispatchInboxTests" name="Crash_before_ack_redelivery_is_deduplicated_and_acked_without_repeating_side_effect" />
+    </UnitTest>
+    <UnitTest name="CloudVNA.RlsPrimitiveTests.TenantContextEnforcementTests.SaveChanges_MissingContextOrMismatchedTenant_IsRejectedBeforeDatabaseAccess" storage="/home/dhz/proj/imagingcloudvnc/tests/integration/cloudvna.rlsprimitivetests/bin/release/net10.0/cloudvna.rlsprimitivetests.dll" id="0835135e-5a7d-1837-0a5c-f4d19be27995">
+      <Execution id="6edd0b46-a479-4b0a-9a62-858de0879e4c" />
+      <TestMethod codeBase="/home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CloudVNA.RlsPrimitiveTests.TenantContextEnforcementTests" name="SaveChanges_MissingContextOrMismatchedTenant_IsRejectedBeforeDatabaseAccess" />
+    </UnitTest>
+    <UnitTest name="CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_006_Rls_blocks_cross_tenant_with_normal_ef_raw_sql_and_ignore_query_filters" storage="/home/dhz/proj/imagingcloudvnc/tests/integration/cloudvna.rlsprimitivetests/bin/release/net10.0/cloudvna.rlsprimitivetests.dll" id="e37f9016-9317-5047-1b49-e5ed68596705">
+      <Execution id="c0c91f53-621d-41a7-ba49-788e48589439" />
+      <TestMethod codeBase="/home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests" name="TC_MT_006_Rls_blocks_cross_tenant_with_normal_ef_raw_sql_and_ignore_query_filters" />
+    </UnitTest>
+    <UnitTest name="CloudVNA.RlsPrimitiveTests.TenantContextEnforcementTests.HttpResolver_UsesVerifiedMembership_AndRejectsAmbiguity" storage="/home/dhz/proj/imagingcloudvnc/tests/integration/cloudvna.rlsprimitivetests/bin/release/net10.0/cloudvna.rlsprimitivetests.dll" id="7326604a-7410-53de-58b0-8d9add66f33d">
+      <Execution id="2018c249-0ea0-4b68-abd6-f8ef8e96992c" />
+      <TestMethod codeBase="/home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CloudVNA.RlsPrimitiveTests.TenantContextEnforcementTests" name="HttpResolver_UsesVerifiedMembership_AndRejectsAmbiguity" />
+    </UnitTest>
+    <UnitTest name="CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_004_Connection_pool_1000_switches_leave_zero_cross_tenant_residue" storage="/home/dhz/proj/imagingcloudvnc/tests/integration/cloudvna.rlsprimitivetests/bin/release/net10.0/cloudvna.rlsprimitivetests.dll" id="55710cc9-36f7-928a-c52f-32ee76d2976f">
+      <Execution id="d4f38b6a-6247-4866-b7e2-21981ced72a3" />
+      <TestMethod codeBase="/home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests" name="TC_MT_004_Connection_pool_1000_switches_leave_zero_cross_tenant_residue" />
+    </UnitTest>
+    <UnitTest name="CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.Migration_creates_append_only_audit_log_with_constraints_triggers_permissions_and_rls" storage="/home/dhz/proj/imagingcloudvnc/tests/integration/cloudvna.rlsprimitivetests/bin/release/net10.0/cloudvna.rlsprimitivetests.dll" id="9e27872f-374a-3774-f756-d708dbf3af1d">
+      <Execution id="31bd9f20-3a8d-47f5-8fa6-a1a7f3abf6e1" />
+      <TestMethod codeBase="/home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests" name="Migration_creates_append_only_audit_log_with_constraints_triggers_permissions_and_rls" />
+    </UnitTest>
+    <UnitTest name="CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_001_Any_violating_role_is_rejected_by_startup_self_check" storage="/home/dhz/proj/imagingcloudvnc/tests/integration/cloudvna.rlsprimitivetests/bin/release/net10.0/cloudvna.rlsprimitivetests.dll" id="c091f5cb-c145-1005-15a5-3576eab5db2e">
+      <Execution id="e10c0049-5f7c-4004-848b-c6999bbe2ab2" />
+      <TestMethod codeBase="/home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests" name="TC_MT_001_Any_violating_role_is_rejected_by_startup_self_check" />
+    </UnitTest>
+    <UnitTest name="CloudVNA.RlsPrimitiveTests.TenantContextEnforcementTests.WorkerResolver_RequiresPersistedTenant_AndBuildsSystemIdentity" storage="/home/dhz/proj/imagingcloudvnc/tests/integration/cloudvna.rlsprimitivetests/bin/release/net10.0/cloudvna.rlsprimitivetests.dll" id="1b3fffd8-9a7e-61b9-5ba9-127146b44dda">
+      <Execution id="567bbd1f-c687-41fa-ac1d-54e93872c1a0" />
+      <TestMethod codeBase="/home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CloudVNA.RlsPrimitiveTests.TenantContextEnforcementTests" name="WorkerResolver_RequiresPersistedTenant_AndBuildsSystemIdentity" />
+    </UnitTest>
+    <UnitTest name="CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_002_All_tenant_tables_enable_force_rls_and_have_complete_policy" storage="/home/dhz/proj/imagingcloudvnc/tests/integration/cloudvna.rlsprimitivetests/bin/release/net10.0/cloudvna.rlsprimitivetests.dll" id="d3c3a3ee-12cd-6335-563c-58666706a005">
+      <Execution id="c3456794-0fc5-4211-bb1e-4b5480b5a7b3" />
+      <TestMethod codeBase="/home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests" name="TC_MT_002_All_tenant_tables_enable_force_rls_and_have_complete_policy" />
+    </UnitTest>
+    <UnitTest name="CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_001_Healthy_runtime_roles_pass_startup_self_check" storage="/home/dhz/proj/imagingcloudvnc/tests/integration/cloudvna.rlsprimitivetests/bin/release/net10.0/cloudvna.rlsprimitivetests.dll" id="12d4b5cf-4a25-8994-fce8-5f537c12719f">
+      <Execution id="7e53c828-a2da-4a42-b835-f0be0c80b8f5" />
+      <TestMethod codeBase="/home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests" name="TC_MT_001_Healthy_runtime_roles_pass_startup_self_check" />
+    </UnitTest>
+    <UnitTest name="CloudVNA.RlsPrimitiveTests.EventsOutboxPrimitiveTests.Business_write_and_outbox_inbox_commit_or_rollback_atomically_in_same_transaction" storage="/home/dhz/proj/imagingcloudvnc/tests/integration/cloudvna.rlsprimitivetests/bin/release/net10.0/cloudvna.rlsprimitivetests.dll" id="99de2d12-806b-c5b9-4a31-321ae00bdbce">
+      <Execution id="226d3364-af55-4375-bf3f-395acaf8acc1" />
+      <TestMethod codeBase="/home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CloudVNA.RlsPrimitiveTests.EventsOutboxPrimitiveTests" name="Business_write_and_outbox_inbox_commit_or_rollback_atomically_in_same_transaction" />
+    </UnitTest>
+    <UnitTest name="CloudVNA.RlsPrimitiveTests.MigrationRegressionTests.Empty_context_startup_passes_readiness_and_remains_fail_closed" storage="/home/dhz/proj/imagingcloudvnc/tests/integration/cloudvna.rlsprimitivetests/bin/release/net10.0/cloudvna.rlsprimitivetests.dll" id="7f79b2f8-6b90-2eb3-38e2-744682ef4839">
+      <Execution id="e7e01f8f-7db3-4b83-9c51-62d508631cbc" />
+      <TestMethod codeBase="/home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CloudVNA.RlsPrimitiveTests.MigrationRegressionTests" name="Empty_context_startup_passes_readiness_and_remains_fail_closed" />
+    </UnitTest>
+    <UnitTest name="CloudVNA.RlsPrimitiveTests.TenantContextPrimitiveTcTests.TC_MT_005_Interceptor_blocks_session_setting_and_pool_reuse_has_zero_leak" storage="/home/dhz/proj/imagingcloudvnc/tests/integration/cloudvna.rlsprimitivetests/bin/release/net10.0/cloudvna.rlsprimitivetests.dll" id="e914dc1e-31f5-0450-7fb8-315a9045ae5f">
+      <Execution id="f8956594-947d-4afa-bbe4-1e73d6ff9ea0" />
+      <TestMethod codeBase="/home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CloudVNA.RlsPrimitiveTests.TenantContextPrimitiveTcTests" name="TC_MT_005_Interceptor_blocks_session_setting_and_pool_reuse_has_zero_leak" />
+    </UnitTest>
+    <UnitTest name="CloudVNA.RlsPrimitiveTests.TenantContextPrimitiveTcTests.TC_MT_004_Interceptor_pool_1000_switches_leave_zero_cross_tenant_residue" storage="/home/dhz/proj/imagingcloudvnc/tests/integration/cloudvna.rlsprimitivetests/bin/release/net10.0/cloudvna.rlsprimitivetests.dll" id="f0fd29cd-28fa-6494-2eb1-601d0eab913a">
+      <Execution id="e1a02ebe-b76c-4ac1-98f2-e4269fcc7463" />
+      <TestMethod codeBase="/home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CloudVNA.RlsPrimitiveTests.TenantContextPrimitiveTcTests" name="TC_MT_004_Interceptor_pool_1000_switches_leave_zero_cross_tenant_residue" />
+    </UnitTest>
+    <UnitTest name="CloudVNA.RlsPrimitiveTests.TenantContextRlsIntegrationTests.SaveChanges_AutoTransactionAndQueryFilter_AreBackedByRlsAndFailClosed" storage="/home/dhz/proj/imagingcloudvnc/tests/integration/cloudvna.rlsprimitivetests/bin/release/net10.0/cloudvna.rlsprimitivetests.dll" id="b220b575-19ba-94b9-f1da-f96ca5d357d0">
+      <Execution id="b793468b-6760-4aa4-88c3-83f47690c858" />
+      <TestMethod codeBase="/home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CloudVNA.RlsPrimitiveTests.TenantContextRlsIntegrationTests" name="SaveChanges_AutoTransactionAndQueryFilter_AreBackedByRlsAndFailClosed" />
+    </UnitTest>
+    <UnitTest name="CloudVNA.RlsPrimitiveTests.TenantContextEnforcementTests.Accessor_MissingContextIsFailClosed_AndScopesRestorePrevious" storage="/home/dhz/proj/imagingcloudvnc/tests/integration/cloudvna.rlsprimitivetests/bin/release/net10.0/cloudvna.rlsprimitivetests.dll" id="c958ae41-4191-b941-b498-3e333f0933ab">
+      <Execution id="0239e5e1-1ee5-48f9-9eb7-a275c01abb73" />
+      <TestMethod codeBase="/home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CloudVNA.RlsPrimitiveTests.TenantContextEnforcementTests" name="Accessor_MissingContextIsFailClosed_AndScopesRestorePrevious" />
+    </UnitTest>
+    <UnitTest name="CloudVNA.RlsPrimitiveTests.MigrationRegressionTests.Repeated_migrations_and_rollback_cycles_are_reversible_and_idempotent" storage="/home/dhz/proj/imagingcloudvnc/tests/integration/cloudvna.rlsprimitivetests/bin/release/net10.0/cloudvna.rlsprimitivetests.dll" id="de4214ff-f93d-a85e-4683-3c569f7137d8">
+      <Execution id="c93b0f76-2445-4f60-a53f-0df352e710b6" />
+      <TestMethod codeBase="/home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CloudVNA.RlsPrimitiveTests.MigrationRegressionTests" name="Repeated_migrations_and_rollback_cycles_are_reversible_and_idempotent" />
+    </UnitTest>
+    <UnitTest name="CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_006_Rls_rejects_cross_tenant_modification_of_tenant_id" storage="/home/dhz/proj/imagingcloudvnc/tests/integration/cloudvna.rlsprimitivetests/bin/release/net10.0/cloudvna.rlsprimitivetests.dll" id="051275c8-5914-a85f-59a0-a4f0259c8038">
+      <Execution id="03202595-1200-4934-bd98-a09c110e7f5b" />
+      <TestMethod codeBase="/home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests" name="TC_MT_006_Rls_rejects_cross_tenant_modification_of_tenant_id" />
+    </UnitTest>
+    <UnitTest name="CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_002_New_tenant_table_drift_is_detected_and_blocks_self_check" storage="/home/dhz/proj/imagingcloudvnc/tests/integration/cloudvna.rlsprimitivetests/bin/release/net10.0/cloudvna.rlsprimitivetests.dll" id="f0cb16bc-478f-d241-a6fa-12932dfe6832">
+      <Execution id="a215b93c-e492-409d-930c-0149d0cea73a" />
+      <TestMethod codeBase="/home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests" name="TC_MT_002_New_tenant_table_drift_is_detected_and_blocks_self_check" />
+    </UnitTest>
+    <UnitTest name="CloudVNA.RlsPrimitiveTests.OutboxDispatchInboxTests.Expired_worker_lease_is_reclaimed_while_active_lease_is_not_double_claimed" storage="/home/dhz/proj/imagingcloudvnc/tests/integration/cloudvna.rlsprimitivetests/bin/release/net10.0/cloudvna.rlsprimitivetests.dll" id="0bb220ce-8f76-51da-7e0f-adc5928b59cd">
+      <Execution id="8dbbf5f5-e14e-4f43-97f4-1af01525221c" />
+      <TestMethod codeBase="/home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CloudVNA.RlsPrimitiveTests.OutboxDispatchInboxTests" name="Expired_worker_lease_is_reclaimed_while_active_lease_is_not_double_claimed" />
+    </UnitTest>
+    <UnitTest name="CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.Audit_writer_builds_per_tenant_hash_chain_and_verifier_accepts_untampered_chain" storage="/home/dhz/proj/imagingcloudvnc/tests/integration/cloudvna.rlsprimitivetests/bin/release/net10.0/cloudvna.rlsprimitivetests.dll" id="08763e49-8d8d-8d3b-62ff-51cd704ad349">
+      <Execution id="314af1d4-5741-42dc-a306-cfb76bf51dc6" />
+      <TestMethod codeBase="/home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests" name="Audit_writer_builds_per_tenant_hash_chain_and_verifier_accepts_untampered_chain" />
+    </UnitTest>
+    <UnitTest name="CloudVNA.RlsPrimitiveTests.EventsOutboxPrimitiveTests.Writer_guards_transaction_and_tenant_and_events_are_rls_isolated" storage="/home/dhz/proj/imagingcloudvnc/tests/integration/cloudvna.rlsprimitivetests/bin/release/net10.0/cloudvna.rlsprimitivetests.dll" id="41f00b8f-550a-7c76-d331-45faee4876c3">
+      <Execution id="333a8a8b-f017-4b44-b56e-ca1b581580f4" />
+      <TestMethod codeBase="/home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CloudVNA.RlsPrimitiveTests.EventsOutboxPrimitiveTests" name="Writer_guards_transaction_and_tenant_and_events_are_rls_isolated" />
+    </UnitTest>
+    <UnitTest name="CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_005_Session_level_set_is_blocked_and_next_borrow_has_zero_leak" storage="/home/dhz/proj/imagingcloudvnc/tests/integration/cloudvna.rlsprimitivetests/bin/release/net10.0/cloudvna.rlsprimitivetests.dll" id="88d78efc-d856-86c7-e84c-4588d7cacfb3">
+      <Execution id="fa7f1dc9-376d-4b95-8554-090a818aa065" />
+      <TestMethod codeBase="/home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests" name="TC_MT_005_Session_level_set_is_blocked_and_next_borrow_has_zero_leak" />
+    </UnitTest>
+    <UnitTest name="CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.Append_only_permissions_and_triggers_reject_update_delete_truncate_for_all_roles" storage="/home/dhz/proj/imagingcloudvnc/tests/integration/cloudvna.rlsprimitivetests/bin/release/net10.0/cloudvna.rlsprimitivetests.dll" id="992cbf92-1398-275e-88a4-a4446c287f9e">
+      <Execution id="ca5f4377-22e8-42f9-ba90-395fda434a85" />
+      <TestMethod codeBase="/home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests" name="Append_only_permissions_and_triggers_reject_update_delete_truncate_for_all_roles" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="e8808eb7-138b-73f3-8cf1-d958270ab1b5" executionId="1d064fc7-42c2-4acd-bf84-ce5ef3b5196e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="992cbf92-1398-275e-88a4-a4446c287f9e" executionId="ca5f4377-22e8-42f9-ba90-395fda434a85" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="88d78efc-d856-86c7-e84c-4588d7cacfb3" executionId="fa7f1dc9-376d-4b95-8554-090a818aa065" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c958ae41-4191-b941-b498-3e333f0933ab" executionId="0239e5e1-1ee5-48f9-9eb7-a275c01abb73" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e37f9016-9317-5047-1b49-e5ed68596705" executionId="c0c91f53-621d-41a7-ba49-788e48589439" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="41f00b8f-550a-7c76-d331-45faee4876c3" executionId="333a8a8b-f017-4b44-b56e-ca1b581580f4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7f79b2f8-6b90-2eb3-38e2-744682ef4839" executionId="e7e01f8f-7db3-4b83-9c51-62d508631cbc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="55710cc9-36f7-928a-c52f-32ee76d2976f" executionId="d4f38b6a-6247-4866-b7e2-21981ced72a3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="015d23cb-5451-f277-7a78-e43e45dc460e" executionId="620d39f9-9902-4cab-8aa0-19850dbc46c1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c091f5cb-c145-1005-15a5-3576eab5db2e" executionId="e10c0049-5f7c-4004-848b-c6999bbe2ab2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="99de2d12-806b-c5b9-4a31-321ae00bdbce" executionId="226d3364-af55-4375-bf3f-395acaf8acc1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5f1a53b7-a335-9f2c-f08f-4e6e85b6e210" executionId="666b0b95-34f0-439a-8156-319baaf7cf76" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="388c3019-ae51-89e4-3a56-218d4c84a94c" executionId="b1f26230-24de-4dfa-90ba-f3857b4f9356" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f0fd29cd-28fa-6494-2eb1-601d0eab913a" executionId="e1a02ebe-b76c-4ac1-98f2-e4269fcc7463" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0bb220ce-8f76-51da-7e0f-adc5928b59cd" executionId="8dbbf5f5-e14e-4f43-97f4-1af01525221c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="12d4b5cf-4a25-8994-fce8-5f537c12719f" executionId="7e53c828-a2da-4a42-b835-f0be0c80b8f5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2ac4fc09-b1ec-2666-a096-b1f7e9842c9b" executionId="f14b5209-302e-45ad-99a7-1aafb9f0efe6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="48bb1b0c-eb6f-7ec4-ab02-8a31c55ec791" executionId="96388b68-c05f-4d2d-a5be-bf21c6fd735a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b220b575-19ba-94b9-f1da-f96ca5d357d0" executionId="b793468b-6760-4aa4-88c3-83f47690c858" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="95b4d8e3-2b84-7d35-2d53-3b1c246c003e" executionId="7c246e81-9c38-48c9-9ddc-45b5fb9d5106" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1b3fffd8-9a7e-61b9-5ba9-127146b44dda" executionId="567bbd1f-c687-41fa-ac1d-54e93872c1a0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="08763e49-8d8d-8d3b-62ff-51cd704ad349" executionId="314af1d4-5741-42dc-a306-cfb76bf51dc6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e914dc1e-31f5-0450-7fb8-315a9045ae5f" executionId="f8956594-947d-4afa-bbe4-1e73d6ff9ea0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d3c3a3ee-12cd-6335-563c-58666706a005" executionId="c3456794-0fc5-4211-bb1e-4b5480b5a7b3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="de4214ff-f93d-a85e-4683-3c569f7137d8" executionId="c93b0f76-2445-4f60-a53f-0df352e710b6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cf872029-590c-83fa-d02b-a1a7eb199111" executionId="bd189e57-b057-4ab5-b066-6936062190fd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="051275c8-5914-a85f-59a0-a4f0259c8038" executionId="03202595-1200-4934-bd98-a09c110e7f5b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0835135e-5a7d-1837-0a5c-f4d19be27995" executionId="6edd0b46-a479-4b0a-9a62-858de0879e4c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9e27872f-374a-3774-f756-d708dbf3af1d" executionId="31bd9f20-3a8d-47f5-8fa6-a1a7f3abf6e1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="77236b6a-d4fa-f5c9-7d58-32a131d75519" executionId="0420a6a2-8a91-45e1-ae78-38fbe22b829f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7326604a-7410-53de-58b0-8d9add66f33d" executionId="2018c249-0ea0-4b68-abd6-f8ef8e96992c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f0cb16bc-478f-d241-a6fa-12932dfe6832" executionId="a215b93c-e492-409d-930c-0149d0cea73a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="436815dc-1639-d2bb-cee0-cd6b031bc58c" executionId="0c70a0f2-ce7d-460a-84f5-73f657f57981" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1620ddba-e9ec-e964-8b87-9e02dd24fa6f" executionId="0502eb3b-753e-46d4-b727-e97ecaa4e392" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="34" executed="34" passed="34" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.16)
+[xUnit.net 00:00:00.06]   Discovering: CloudVNA.RlsPrimitiveTests
+[xUnit.net 00:00:00.11]   Discovered:  CloudVNA.RlsPrimitiveTests
+[xUnit.net 00:00:00.13]   Starting:    CloudVNA.RlsPrimitiveTests
+[xUnit.net 00:00:07.36]   Finished:    CloudVNA.RlsPrimitiveTests
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

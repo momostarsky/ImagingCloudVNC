@@ -1,0 +1,124 @@
+Test run for /home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.16)
+[xUnit.net 00:00:00.12]   Discovering: CloudVNA.RlsPrimitiveTests
+[xUnit.net 00:00:00.20]   Discovered:  CloudVNA.RlsPrimitiveTests
+[xUnit.net 00:00:00.24]   Starting:    CloudVNA.RlsPrimitiveTests
+[xUnit.net 00:00:02.51]     CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.Verifier_detects_tampered_metadata_and_deleted_middle_sequence_after_trigger_bypass [FAIL]
+[xUnit.net 00:00:02.51]       Assert.False() Failure
+[xUnit.net 00:00:02.51]       Expected: False
+[xUnit.net 00:00:02.51]       Actual:   True
+[xUnit.net 00:00:02.51]       Stack Trace:
+[xUnit.net 00:00:02.51]         /_/tests/integration/CloudVNA.RlsPrimitiveTests/AuditAppendOnlyTests.cs(242,0): at CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.<Verifier_detects_tampered_metadata_and_deleted_middle_sequence_after_trigger_bypass>b__12_0()
+[xUnit.net 00:00:02.51]         /_/tests/integration/CloudVNA.RlsPrimitiveTests/RlsTestFixture.cs(99,0): at CloudVNA.RlsPrimitiveTests.RlsDatabaseFixture.RunIsolatedAsync(Func`1 testBody)
+[xUnit.net 00:00:02.51]         /_/tests/integration/CloudVNA.RlsPrimitiveTests/RlsTestFixture.cs(103,0): at CloudVNA.RlsPrimitiveTests.RlsDatabaseFixture.RunIsolatedAsync(Func`1 testBody)
+[xUnit.net 00:00:02.51]         /_/tests/integration/CloudVNA.RlsPrimitiveTests/AuditAppendOnlyTests.cs(199,0): at CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.Verifier_detects_tampered_metadata_and_deleted_middle_sequence_after_trigger_bypass()
+[xUnit.net 00:00:02.51]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:02.66]     CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.Migration_creates_append_only_audit_log_with_constraints_triggers_permissions_and_rls [FAIL]
+[xUnit.net 00:00:02.66]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:02.66]                   ↓ (pos 1)
+[xUnit.net 00:00:02.66]       Expected: "true:true:true:false:false:false:true:fal"···
+[xUnit.net 00:00:02.66]       Actual:   "t:t:t:f:f:f:t:f:f:f:t:t"
+[xUnit.net 00:00:02.66]                   ↑ (pos 1)
+[xUnit.net 00:00:02.66]       Stack Trace:
+[xUnit.net 00:00:02.66]         /_/tests/integration/CloudVNA.RlsPrimitiveTests/AuditAppendOnlyTests.cs(113,0): at CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.<Migration_creates_append_only_audit_log_with_constraints_triggers_permissions_and_rls>b__10_0()
+[xUnit.net 00:00:02.66]         /_/tests/integration/CloudVNA.RlsPrimitiveTests/RlsTestFixture.cs(99,0): at CloudVNA.RlsPrimitiveTests.RlsDatabaseFixture.RunIsolatedAsync(Func`1 testBody)
+[xUnit.net 00:00:02.66]         /_/tests/integration/CloudVNA.RlsPrimitiveTests/RlsTestFixture.cs(103,0): at CloudVNA.RlsPrimitiveTests.RlsDatabaseFixture.RunIsolatedAsync(Func`1 testBody)
+[xUnit.net 00:00:02.66]         /_/tests/integration/CloudVNA.RlsPrimitiveTests/AuditAppendOnlyTests.cs(68,0): at CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.Migration_creates_append_only_audit_log_with_constraints_triggers_permissions_and_rls()
+[xUnit.net 00:00:02.66]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:02.79]     CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.Audit_writer_builds_per_tenant_hash_chain_and_verifier_accepts_untampered_chain [FAIL]
+[xUnit.net 00:00:02.79]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:02.79]       Expected: 3
+[xUnit.net 00:00:02.79]       Actual:   0
+[xUnit.net 00:00:02.79]       Stack Trace:
+[xUnit.net 00:00:02.79]         /_/tests/integration/CloudVNA.RlsPrimitiveTests/AuditAppendOnlyTests.cs(148,0): at CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.<Audit_writer_builds_per_tenant_hash_chain_and_verifier_accepts_untampered_chain>b__11_0()
+[xUnit.net 00:00:02.79]         /_/tests/integration/CloudVNA.RlsPrimitiveTests/AuditAppendOnlyTests.cs(153,0): at CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.<Audit_writer_builds_per_tenant_hash_chain_and_verifier_accepts_untampered_chain>b__11_0()
+[xUnit.net 00:00:02.79]         /_/tests/integration/CloudVNA.RlsPrimitiveTests/RlsTestFixture.cs(99,0): at CloudVNA.RlsPrimitiveTests.RlsDatabaseFixture.RunIsolatedAsync(Func`1 testBody)
+[xUnit.net 00:00:02.79]         /_/tests/integration/CloudVNA.RlsPrimitiveTests/RlsTestFixture.cs(103,0): at CloudVNA.RlsPrimitiveTests.RlsDatabaseFixture.RunIsolatedAsync(Func`1 testBody)
+[xUnit.net 00:00:02.79]         /_/tests/integration/CloudVNA.RlsPrimitiveTests/AuditAppendOnlyTests.cs(123,0): at CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.Audit_writer_builds_per_tenant_hash_chain_and_verifier_accepts_untampered_chain()
+[xUnit.net 00:00:02.79]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:02.95]     CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.Append_only_permissions_and_triggers_reject_update_delete_truncate_for_all_roles [FAIL]
+[xUnit.net 00:00:02.95]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:02.95]       Expected: typeof(Npgsql.PostgresException)
+[xUnit.net 00:00:02.95]       Stack Trace:
+[xUnit.net 00:00:02.95]         /_/tests/integration/CloudVNA.RlsPrimitiveTests/AuditAppendOnlyTests.cs(303,0): at CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.ExpectRejectedAsync(String role, String sql, Guid auditId, Boolean expectTriggerMessage)
+[xUnit.net 00:00:02.95]         /_/tests/integration/CloudVNA.RlsPrimitiveTests/AuditAppendOnlyTests.cs(309,0): at CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.ExpectRejectedAsync(String role, String sql, Guid auditId, Boolean expectTriggerMessage)
+[xUnit.net 00:00:02.95]         /_/tests/integration/CloudVNA.RlsPrimitiveTests/AuditAppendOnlyTests.cs(309,0): at CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.ExpectRejectedAsync(String role, String sql, Guid auditId, Boolean expectTriggerMessage)
+[xUnit.net 00:00:02.95]         /_/tests/integration/CloudVNA.RlsPrimitiveTests/AuditAppendOnlyTests.cs(267,0): at CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.<Append_only_permissions_and_triggers_reject_update_delete_truncate_for_all_roles>b__13_0()
+[xUnit.net 00:00:02.95]         /_/tests/integration/CloudVNA.RlsPrimitiveTests/RlsTestFixture.cs(99,0): at CloudVNA.RlsPrimitiveTests.RlsDatabaseFixture.RunIsolatedAsync(Func`1 testBody)
+[xUnit.net 00:00:02.95]         /_/tests/integration/CloudVNA.RlsPrimitiveTests/RlsTestFixture.cs(103,0): at CloudVNA.RlsPrimitiveTests.RlsDatabaseFixture.RunIsolatedAsync(Func`1 testBody)
+[xUnit.net 00:00:02.95]         /_/tests/integration/CloudVNA.RlsPrimitiveTests/AuditAppendOnlyTests.cs(257,0): at CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.Append_only_permissions_and_triggers_reject_update_delete_truncate_for_all_roles()
+[xUnit.net 00:00:02.95]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:02.95]       Output:
+[xUnit.net 00:00:02.95]         T05-S03 reject: role=cvna_app sql=UPDATE sqlState=42501 message=permission denied for table audit_log
+[xUnit.net 00:00:02.95]         T05-S03 reject: role=cvna_app sql=DELETE sqlState=42501 message=permission denied for table audit_log
+[xUnit.net 00:00:02.95]         T05-S03 reject: role=cvna_app sql=TRUNCATE sqlState=42501 message=permission denied for table audit_log
+[xUnit.net 00:00:02.95]         T05-S03 reject: role=cvna_worker sql=UPDATE sqlState=42501 message=permission denied for table audit_log
+[xUnit.net 00:00:02.95]         T05-S03 reject: role=cvna_worker sql=DELETE sqlState=42501 message=permission denied for table audit_log
+[xUnit.net 00:00:02.95]         T05-S03 reject: role=cvna_worker sql=TRUNCATE sqlState=42501 message=permission denied for table audit_log
+[xUnit.net 00:00:02.97]   Finished:    CloudVNA.RlsPrimitiveTests
+  Failed CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.Verifier_detects_tampered_metadata_and_deleted_middle_sequence_after_trigger_bypass [963 ms]
+  Error Message:
+   Assert.False() Failure
+Expected: False
+Actual:   True
+  Stack Trace:
+     at CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.<Verifier_detects_tampered_metadata_and_deleted_middle_sequence_after_trigger_bypass>b__12_0() in /_/tests/integration/CloudVNA.RlsPrimitiveTests/AuditAppendOnlyTests.cs:line 242
+   at CloudVNA.RlsPrimitiveTests.RlsDatabaseFixture.RunIsolatedAsync(Func`1 testBody) in /_/tests/integration/CloudVNA.RlsPrimitiveTests/RlsTestFixture.cs:line 99
+   at CloudVNA.RlsPrimitiveTests.RlsDatabaseFixture.RunIsolatedAsync(Func`1 testBody) in /_/tests/integration/CloudVNA.RlsPrimitiveTests/RlsTestFixture.cs:line 103
+   at CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.Verifier_detects_tampered_metadata_and_deleted_middle_sequence_after_trigger_bypass() in /_/tests/integration/CloudVNA.RlsPrimitiveTests/AuditAppendOnlyTests.cs:line 199
+--- End of stack trace from previous location ---
+  Failed CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.Migration_creates_append_only_audit_log_with_constraints_triggers_permissions_and_rls [140 ms]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+            ↓ (pos 1)
+Expected: "true:true:true:false:false:false:true:fal"···
+Actual:   "t:t:t:f:f:f:t:f:f:f:t:t"
+            ↑ (pos 1)
+  Stack Trace:
+     at CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.<Migration_creates_append_only_audit_log_with_constraints_triggers_permissions_and_rls>b__10_0() in /_/tests/integration/CloudVNA.RlsPrimitiveTests/AuditAppendOnlyTests.cs:line 113
+   at CloudVNA.RlsPrimitiveTests.RlsDatabaseFixture.RunIsolatedAsync(Func`1 testBody) in /_/tests/integration/CloudVNA.RlsPrimitiveTests/RlsTestFixture.cs:line 99
+   at CloudVNA.RlsPrimitiveTests.RlsDatabaseFixture.RunIsolatedAsync(Func`1 testBody) in /_/tests/integration/CloudVNA.RlsPrimitiveTests/RlsTestFixture.cs:line 103
+   at CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.Migration_creates_append_only_audit_log_with_constraints_triggers_permissions_and_rls() in /_/tests/integration/CloudVNA.RlsPrimitiveTests/AuditAppendOnlyTests.cs:line 68
+--- End of stack trace from previous location ---
+  Failed CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.Audit_writer_builds_per_tenant_hash_chain_and_verifier_accepts_untampered_chain [135 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 3
+Actual:   0
+  Stack Trace:
+     at CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.<Audit_writer_builds_per_tenant_hash_chain_and_verifier_accepts_untampered_chain>b__11_0() in /_/tests/integration/CloudVNA.RlsPrimitiveTests/AuditAppendOnlyTests.cs:line 148
+   at CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.<Audit_writer_builds_per_tenant_hash_chain_and_verifier_accepts_untampered_chain>b__11_0() in /_/tests/integration/CloudVNA.RlsPrimitiveTests/AuditAppendOnlyTests.cs:line 153
+   at CloudVNA.RlsPrimitiveTests.RlsDatabaseFixture.RunIsolatedAsync(Func`1 testBody) in /_/tests/integration/CloudVNA.RlsPrimitiveTests/RlsTestFixture.cs:line 99
+   at CloudVNA.RlsPrimitiveTests.RlsDatabaseFixture.RunIsolatedAsync(Func`1 testBody) in /_/tests/integration/CloudVNA.RlsPrimitiveTests/RlsTestFixture.cs:line 103
+   at CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.Audit_writer_builds_per_tenant_hash_chain_and_verifier_accepts_untampered_chain() in /_/tests/integration/CloudVNA.RlsPrimitiveTests/AuditAppendOnlyTests.cs:line 123
+--- End of stack trace from previous location ---
+  Failed CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.Append_only_permissions_and_triggers_reject_update_delete_truncate_for_all_roles [156 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(Npgsql.PostgresException)
+  Stack Trace:
+     at CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.ExpectRejectedAsync(String role, String sql, Guid auditId, Boolean expectTriggerMessage) in /_/tests/integration/CloudVNA.RlsPrimitiveTests/AuditAppendOnlyTests.cs:line 303
+   at CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.ExpectRejectedAsync(String role, String sql, Guid auditId, Boolean expectTriggerMessage) in /_/tests/integration/CloudVNA.RlsPrimitiveTests/AuditAppendOnlyTests.cs:line 309
+   at CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.ExpectRejectedAsync(String role, String sql, Guid auditId, Boolean expectTriggerMessage) in /_/tests/integration/CloudVNA.RlsPrimitiveTests/AuditAppendOnlyTests.cs:line 309
+   at CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.<Append_only_permissions_and_triggers_reject_update_delete_truncate_for_all_roles>b__13_0() in /_/tests/integration/CloudVNA.RlsPrimitiveTests/AuditAppendOnlyTests.cs:line 267
+   at CloudVNA.RlsPrimitiveTests.RlsDatabaseFixture.RunIsolatedAsync(Func`1 testBody) in /_/tests/integration/CloudVNA.RlsPrimitiveTests/RlsTestFixture.cs:line 99
+   at CloudVNA.RlsPrimitiveTests.RlsDatabaseFixture.RunIsolatedAsync(Func`1 testBody) in /_/tests/integration/CloudVNA.RlsPrimitiveTests/RlsTestFixture.cs:line 103
+   at CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.Append_only_permissions_and_triggers_reject_update_delete_truncate_for_all_roles() in /_/tests/integration/CloudVNA.RlsPrimitiveTests/AuditAppendOnlyTests.cs:line 257
+--- End of stack trace from previous location ---
+  Standard Output Messages:
+ T05-S03 reject: role=cvna_app sql=UPDATE sqlState=42501 message=permission denied for table audit_log
+ T05-S03 reject: role=cvna_app sql=DELETE sqlState=42501 message=permission denied for table audit_log
+ T05-S03 reject: role=cvna_app sql=TRUNCATE sqlState=42501 message=permission denied for table audit_log
+ T05-S03 reject: role=cvna_worker sql=UPDATE sqlState=42501 message=permission denied for table audit_log
+ T05-S03 reject: role=cvna_worker sql=DELETE sqlState=42501 message=permission denied for table audit_log
+ T05-S03 reject: role=cvna_worker sql=TRUNCATE sqlState=42501 message=permission denied for table audit_log
+
+
+WARNING: Overwriting results file: /home/dhz/proj/ImagingCloudVNC/docs/verification/artifacts/m0/test-results/t05-s03-second.trx
+Results File: /home/dhz/proj/ImagingCloudVNC/docs/verification/artifacts/m0/test-results/t05-s03-second.trx
+
+Test Run Failed.
+Total tests: 4
+     Failed: 4
+ Total time: 3.3270 Seconds

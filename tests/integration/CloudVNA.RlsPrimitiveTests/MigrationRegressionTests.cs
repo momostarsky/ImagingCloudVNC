@@ -21,6 +21,7 @@ public sealed class MigrationRegressionTests
     private const string BaselineMigration = "20261229120728_InitialTenancyBaseline";
     private const string RlsMigration = "20261229122143_AddTenantRlsPolicies";
     private const string EventsMigration = "20261229134016_AddEventsOutboxInbox";
+    private const string AuditMigration = "20261229142445_AddAuditLogAppendOnly";
 
     private readonly RlsDatabaseFixture _fixture;
     private readonly ITestOutputHelper _output;
@@ -43,10 +44,11 @@ public sealed class MigrationRegressionTests
         {
             await MigrateAsync(null);
             var initial = await SnapshotAsync();
-            Assert.Equal(3, initial.MigrationIds.Count);
+            Assert.Equal(4, initial.MigrationIds.Count);
             Assert.Contains(BaselineMigration, initial.MigrationIds);
             Assert.Contains(RlsMigration, initial.MigrationIds);
             Assert.Contains(EventsMigration, initial.MigrationIds);
+            Assert.Contains(AuditMigration, initial.MigrationIds);
             Assert.Equal(3, initial.TenantTables);
             Assert.Equal(2, initial.RlsForcedTables);
             Assert.Equal(2, initial.Policies);
@@ -58,6 +60,11 @@ public sealed class MigrationRegressionTests
             Assert.True(initial.EventSchemaUsage);
             Assert.Equal(2, initial.CompliantPolicyCount);
             Assert.Equal(2, initial.EventCompliantPolicyCount);
+            Assert.Equal(1, initial.AuditTables);
+            Assert.Equal(1, initial.AuditRlsForcedTables);
+            Assert.Equal(1, initial.AuditPolicies);
+            Assert.Equal(2, initial.AuditTriggers);
+            Assert.True(initial.AuditSchemaUsage);
 
             await MigrateAsync(null);
             var repeatedUp = await SnapshotAsync();
@@ -75,6 +82,11 @@ public sealed class MigrationRegressionTests
             Assert.Equal(0, partialDown.EventPolicies);
             Assert.False(partialDown.EventSchemaUsage);
             Assert.False(partialDown.AppSchemaUsage);
+            Assert.Equal(0, partialDown.AuditTables);
+            Assert.Equal(0, partialDown.AuditRlsForcedTables);
+            Assert.Equal(0, partialDown.AuditPolicies);
+            Assert.Equal(0, partialDown.AuditTriggers);
+            Assert.False(partialDown.AuditSchemaUsage);
 
             await MigrateAsync(null);
             var reUpAfterPartialDown = await SnapshotAsync();
@@ -91,6 +103,10 @@ public sealed class MigrationRegressionTests
             Assert.Equal(0, downToZero.EventPolicies);
             Assert.False(downToZero.EventSchemaUsage);
             Assert.False(downToZero.AppSchemaUsage);
+            Assert.Equal(0, downToZero.AuditTables);
+            Assert.Equal(0, downToZero.AuditPolicies);
+            Assert.Equal(0, downToZero.AuditTriggers);
+            Assert.False(downToZero.AuditSchemaUsage);
 
             await MigrateAsync(null);
             var reUpAfterZero = await SnapshotAsync();
@@ -101,12 +117,14 @@ public sealed class MigrationRegressionTests
             AssertSnapshotsEqual(initial, repeatedAfterCycle);
 
             _output.WriteLine(
-                "S04 migration regression metrics: migrations=3 tenantTables=3 rlsForcedTables=2 policies=2 " +
-                "eventTables=2 eventRlsForcedTables=2 eventPolicies=2 compliantPolicies=2 eventCompliantPolicies=2 " +
-                $"schemaUsage=true repeatedUpIdentical=true partialDownMigrations={partialDown.MigrationIds.Count} " +
+                $"S04 migration regression metrics: migrations=4 tenantTables=3 rlsForcedTables=2 policies=2 " +
+                $"eventTables=2 eventRlsForcedTables=2 eventPolicies=2 compliantPolicies=2 eventCompliantPolicies=2 " +
+                $"auditTables=1 auditRlsForcedTables=1 auditPolicies=1 auditTriggers=2 schemaUsage=true " +
+                $"repeatedUpIdentical=true partialDownMigrations={partialDown.MigrationIds.Count} " +
                 $"partialDownPolicies={partialDown.Policies} partialDownRlsForced={partialDown.RlsForcedTables} " +
-                $"partialDownEventTables={partialDown.EventTables} zeroDownMigrations={downToZero.MigrationIds.Count} " +
-                $"zeroDownTenantTables={downToZero.TenantTables} zeroDownEventTables={downToZero.EventTables} " +
+                $"partialDownEventTables={partialDown.EventTables} partialDownAuditTables={partialDown.AuditTables} " +
+                $"zeroDownMigrations={downToZero.MigrationIds.Count} zeroDownTenantTables={downToZero.TenantTables} " +
+                $"zeroDownEventTables={downToZero.EventTables} zeroDownAuditTables={downToZero.AuditTables} " +
                 "reUpIdentical=true repeatedAfterCycleIdentical=true");
         }
         finally
@@ -292,6 +310,27 @@ public sealed class MigrationRegressionTests
             connection,
             "SELECT CASE WHEN EXISTS (SELECT 1 FROM pg_namespace WHERE nspname = 'events') " +
             "THEN has_schema_privilege('cvna_app', 'events', 'USAGE') ELSE false END");
+        var auditTables = await ScalarLongAsync(
+            connection,
+            "SELECT count(*) FROM pg_tables WHERE schemaname = 'audit' AND tablename = 'audit_log'");
+        var auditRlsForcedTables = await ScalarLongAsync(
+            connection,
+            "SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace " +
+            "WHERE n.nspname = 'audit' AND c.relname = 'audit_log' " +
+            "AND c.relrowsecurity AND c.relforcerowsecurity");
+        var auditPolicies = await ScalarLongAsync(
+            connection,
+            "SELECT count(*) FROM pg_policies WHERE schemaname = 'audit' " +
+            "AND tablename = 'audit_log' AND policyname = 'tenant_isolation_policy'");
+        var auditTriggers = await ScalarLongAsync(
+            connection,
+            "SELECT count(*) FROM pg_trigger t JOIN pg_class c ON c.oid = t.tgrelid " +
+            "JOIN pg_namespace n ON n.oid = c.relnamespace " +
+            "WHERE n.nspname = 'audit' AND c.relname = 'audit_log' AND NOT t.tgisinternal");
+        var auditSchemaUsage = await RlsDatabaseFixture.ScalarAsync<bool>(
+            connection,
+            "SELECT CASE WHEN EXISTS (SELECT 1 FROM pg_namespace WHERE nspname = 'audit') " +
+            "THEN has_schema_privilege('cvna_app', 'audit', 'USAGE') ELSE false END");
 
         return new MigrationSnapshot(
             migrationIds,
@@ -306,7 +345,12 @@ public sealed class MigrationRegressionTests
             eventRlsForcedTables,
             eventPolicies,
             eventCompliantPolicyCount,
-            eventSchemaUsage);
+            eventSchemaUsage,
+            auditTables,
+            auditRlsForcedTables,
+            auditPolicies,
+            auditTriggers,
+            auditSchemaUsage);
     }
 
     private async Task SeedTempDatabaseAsync()
@@ -356,6 +400,11 @@ public sealed class MigrationRegressionTests
         Assert.Equal(expected.EventPolicies, actual.EventPolicies);
         Assert.Equal(expected.EventCompliantPolicyCount, actual.EventCompliantPolicyCount);
         Assert.Equal(expected.EventSchemaUsage, actual.EventSchemaUsage);
+        Assert.Equal(expected.AuditTables, actual.AuditTables);
+        Assert.Equal(expected.AuditRlsForcedTables, actual.AuditRlsForcedTables);
+        Assert.Equal(expected.AuditPolicies, actual.AuditPolicies);
+        Assert.Equal(expected.AuditTriggers, actual.AuditTriggers);
+        Assert.Equal(expected.AuditSchemaUsage, actual.AuditSchemaUsage);
     }
 
     private async Task CreateTempDatabaseAsync()
@@ -396,5 +445,10 @@ public sealed class MigrationRegressionTests
         long EventRlsForcedTables,
         long EventPolicies,
         long EventCompliantPolicyCount,
-        bool EventSchemaUsage);
+        bool EventSchemaUsage,
+        long AuditTables,
+        long AuditRlsForcedTables,
+        long AuditPolicies,
+        long AuditTriggers,
+        bool AuditSchemaUsage);
 }

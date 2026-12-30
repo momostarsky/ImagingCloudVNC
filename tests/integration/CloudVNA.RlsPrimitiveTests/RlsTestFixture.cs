@@ -110,6 +110,11 @@ public sealed class RlsDatabaseFixture : IAsyncLifetime
         await using var connection = await OpenAsync("postgres");
         await using var command = connection.CreateCommand();
         command.CommandText = """
+            ALTER TABLE audit.audit_log DISABLE TRIGGER trg_audit_log_no_update_delete;
+            ALTER TABLE audit.audit_log DISABLE TRIGGER trg_audit_log_no_truncate;
+            TRUNCATE audit.audit_log;
+            ALTER TABLE audit.audit_log ENABLE TRIGGER trg_audit_log_no_update_delete;
+            ALTER TABLE audit.audit_log ENABLE TRIGGER trg_audit_log_no_truncate;
             DELETE FROM events.inbox_message;
             DELETE FROM events.outbox_message;
             DELETE FROM tenancy.role_assignment;

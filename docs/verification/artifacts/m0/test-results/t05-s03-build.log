@@ -1,0 +1,13 @@
+  CloudVNA.Modules.BuildingBlocks.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/bin/Release/net10.0/CloudVNA.Modules.BuildingBlocks.Domain.dll
+  CloudVNA.Modules.Tenancy.Contracts -> /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Contracts/bin/Release/net10.0/CloudVNA.Modules.Tenancy.Contracts.dll
+  CloudVNA.Modules.Tenancy.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Domain/bin/Release/net10.0/CloudVNA.Modules.Tenancy.Domain.dll
+  CloudVNA.Modules.Tenancy.Application -> /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Application/bin/Release/net10.0/CloudVNA.Modules.Tenancy.Application.dll
+  CloudVNA.Modules.Tenancy.Infrastructure -> /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Infrastructure/bin/Release/net10.0/CloudVNA.Modules.Tenancy.Infrastructure.dll
+  CloudVNA.Infrastructure -> /home/dhz/proj/ImagingCloudVNC/src/infrastructure/CloudVNA.Infrastructure/bin/Release/net10.0/CloudVNA.Infrastructure.dll
+  CloudVNA.RlsPrimitiveTests -> /home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.35

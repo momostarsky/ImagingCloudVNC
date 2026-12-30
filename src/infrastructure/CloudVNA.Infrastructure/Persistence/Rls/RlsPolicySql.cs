@@ -29,6 +29,15 @@ internal static class RlsPolicySql
         GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE "{schema}"."{table}" TO {Roles};
         """;
 
+    public static string EnableAppendOnlyForTenantTable(string schema, string table) =>
+        GrantSchemaUsage(schema)
+        + EnableForTenantTable(schema, table)
+        + $"""
+
+        REVOKE ALL ON TABLE "{schema}"."{table}" FROM PUBLIC;
+        REVOKE UPDATE, DELETE, TRUNCATE ON TABLE "{schema}"."{table}" FROM {Roles};
+        """;
+
     public static string DisableForTenantTable(string schema, string table) =>
         $"""
         REVOKE SELECT, INSERT, UPDATE, DELETE ON TABLE "{schema}"."{table}" FROM {Roles};

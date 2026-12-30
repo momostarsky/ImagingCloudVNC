@@ -22,6 +22,119 @@ namespace CloudVNA.Infrastructure.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("CloudVNA.Infrastructure.Persistence.Audit.AuditLog", b =>
+                {
+                    b.Property<Guid>("AuditId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("audit_id");
+
+                    b.Property<string>("Action")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)")
+                        .HasColumnName("action");
+
+                    b.Property<Guid>("CorrelationId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("correlation_id");
+
+                    b.Property<string>("CredentialFingerprint")
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)")
+                        .HasColumnName("credential_fingerprint");
+
+                    b.Property<string>("EntryHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("entry_hash");
+
+                    b.Property<string>("IpHash")
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)")
+                        .HasColumnName("ip_hash");
+
+                    b.Property<string>("MetadataJson")
+                        .IsRequired()
+                        .HasColumnType("json")
+                        .HasColumnName("metadata");
+
+                    b.Property<DateTimeOffset>("OccurredAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("occurred_at");
+
+                    b.Property<string>("Outcome")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)")
+                        .HasColumnName("outcome");
+
+                    b.Property<string>("PreviousHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("previous_hash");
+
+                    b.Property<Guid?>("PrincipalId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("principal_id");
+
+                    b.Property<string>("PrincipalType")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("principal_type");
+
+                    b.Property<string>("ReasonCode")
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)")
+                        .HasColumnName("reason_code");
+
+                    b.Property<long>("SequenceNo")
+                        .HasColumnType("bigint")
+                        .HasColumnName("sequence_no");
+
+                    b.Property<string>("TargetId")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)")
+                        .HasColumnName("target_id");
+
+                    b.Property<string>("TargetType")
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)")
+                        .HasColumnName("target_type");
+
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("tenant_id");
+
+                    b.HasKey("AuditId");
+
+                    b.HasIndex("TenantId", "Action")
+                        .HasDatabaseName("ix_audit_log_tenant_action");
+
+                    b.HasIndex("TenantId", "OccurredAt")
+                        .HasDatabaseName("ix_audit_log_tenant_occurred_at");
+
+                    b.HasIndex("TenantId", "SequenceNo")
+                        .IsUnique()
+                        .HasDatabaseName("ux_audit_log_tenant_sequence_no");
+
+                    b.HasIndex("TenantId", "PrincipalType", "PrincipalId", "OccurredAt")
+                        .HasDatabaseName("ix_audit_log_principal_occurred_at");
+
+                    b.ToTable("audit_log", "audit", t =>
+                        {
+                            t.HasCheckConstraint("ck_audit_log_hashes", "\"previous_hash\" ~ '^[0-9a-f]{64}$' AND \"entry_hash\" ~ '^[0-9a-f]{64}$'");
+
+                            t.HasCheckConstraint("ck_audit_log_metadata_object", "json_typeof(\"metadata\") = 'object'");
+
+                            t.HasCheckConstraint("ck_audit_log_outcome", "\"outcome\" IN ('Success', 'Denied', 'Failure')");
+
+                            t.HasCheckConstraint("ck_audit_log_sequence_no", "\"sequence_no\" > 0");
+                        });
+                });
+
             modelBuilder.Entity("CloudVNA.Infrastructure.Persistence.Events.InboxMessage", b =>
                 {
                     b.Property<string>("ConsumerName")

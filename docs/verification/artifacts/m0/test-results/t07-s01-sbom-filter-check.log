@@ -1,0 +1,10 @@
+$ python3 scripts/ci/verify-sbom.py --cyclonedx docs/verification/artifacts/m0/test-results/t06-s03-cyclonedx.json --spdx docs/verification/artifacts/m0/test-results/t06-s03-spdx.json --lock-root .
+{
+  "tool": "sbom-verify",
+  "lockPackages": 47,
+  "cyclonedxPackages": 47,
+  "spdxPackages": 47,
+  "findings": [],
+  "result": "PASS"
+}
+EXIT_CODE=0

@@ -1,0 +1,7 @@
+$ cp -r spikes/sp0-a-sc/.tls-fixtures /tmp/cvna-sp0a-tls-negative && cp .../server.crt .../client.crt  # 负向篡改：客户端证书替换为服务端证书
+$ ./spikes/sp0-a-sc/scripts/generate-tls-fixtures.sh --out /tmp/cvna-sp0a-tls-negative --verify-only
+TLS_FIXTURE_GENERATE mode=verify-only dir=/tmp/cvna-sp0a-tls-negative
+O = CloudVNA Test, CN = sp0a-scp.local
+error 26 at 0 depth lookup: unsupported certificate purpose
+error /tmp/cvna-sp0a-tls-negative/client.crt: verification failed
+EXIT_CODE=2

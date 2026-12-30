@@ -31,10 +31,11 @@ def load_json(path: Path) -> dict:
 def load_lock_packages(lock_root: Path) -> set[tuple[str, str]]:
     if not lock_root.is_dir():
         fail(f"锁文件根目录不存在: {lock_root}")
+    # 隔离 Spike 工程不进入主解决方案 SBOM，其锁文件仅用于本地/分项复现。
     lock_files = sorted(
         path
         for path in lock_root.rglob("packages.lock.json")
-        if not any(part in {".git", "bin", "obj"} for part in path.parts)
+        if not any(part in {".git", "bin", "obj", "spikes"} for part in path.relative_to(lock_root).parts)
     )
     if not lock_files:
         fail(f"未找到 packages.lock.json: {lock_root}")

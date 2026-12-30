@@ -1,0 +1,79 @@
+using System.Text.Json;
+using System.Xml.Linq;
+using Xunit;
+
+namespace CloudVNA.ArchitectureTests;
+
+public sealed class SpikeIsolationTests
+{
+    [Fact]
+    public void Spike_projects_are_isolated_from_solution_and_src_references()
+    {
+        var spikesRoot = Path.Combine(RepoLayout.Root, "spikes");
+        Assert.True(Directory.Exists(spikesRoot));
+        var spikeProjects = Directory
+            .EnumerateFiles(spikesRoot, "*.csproj", SearchOption.AllDirectories)
+            .Select(Path.GetFullPath)
+            .ToArray();
+        Assert.NotEmpty(spikeProjects);
+        Assert.True(File.Exists(Path.Combine(spikesRoot, "sp0-a-sc", "Sp0A.Spike.csproj")));
+
+        var solutionLines = File.ReadAllLines(Path.Combine(RepoLayout.Root, "CloudVNA.sln"));
+        Assert.DoesNotContain(solutionLines, line => line.Contains("spikes", StringComparison.OrdinalIgnoreCase));
+
+        var srcRoot = Path.Combine(RepoLayout.Root, "src");
+        foreach (var project in Directory.EnumerateFiles(srcRoot, "*.csproj", SearchOption.AllDirectories))
+        {
+            var document = XDocument.Load(project);
+            foreach (var element in document.Descendants())
+            {
+                var include = element.Attribute("Include")?.Value;
+                if (include is null)
+                {
+                    continue;
+                }
+
+                Assert.DoesNotContain("spikes", include.Replace('\\', '/'), StringComparison.OrdinalIgnoreCase);
+                if (element.Name.LocalName == "ProjectReference")
+                {
+                    var resolved = Path.GetFullPath(
+                        Path.Combine(Path.GetDirectoryName(project)!, include.Replace('\\', Path.DirectorySeparatorChar)));
+                    var relative = Path.GetRelativePath(RepoLayout.Root, resolved).Replace('\\', '/');
+                    Assert.DoesNotContain("spikes", relative, StringComparison.OrdinalIgnoreCase);
+                }
+            }
+        }
+    }
+
+    [Fact]
+    public void Sp0A_spike_uses_central_fo_dicom_version_and_matching_lock_file()
+    {
+        var projectPath = Path.Combine(RepoLayout.Root, "spikes", "sp0-a-sc", "Sp0A.Spike.csproj");
+        Assert.True(File.Exists(projectPath));
+
+        var project = XDocument.Load(projectPath);
+        var package = Assert.Single(
+            project.Descendants("PackageReference"),
+            element => element.Attribute("Include")?.Value == "fo-dicom");
+        Assert.Null(package.Attribute("Version"));
+
+        var props = XDocument.Load(Path.Combine(RepoLayout.Root, "Directory.Packages.props"));
+        var expectedVersion = Assert.Single(
+                props.Descendants("PackageVersion"),
+                element => element.Attribute("Include")?.Value == "fo-dicom")
+            .Attribute("Version")?.Value;
+        Assert.False(string.IsNullOrWhiteSpace(expectedVersion));
+
+        var lockPath = Path.Combine(Path.GetDirectoryName(projectPath)!, "packages.lock.json");
+        Assert.True(File.Exists(lockPath));
+        using var lockJson = JsonDocument.Parse(File.ReadAllText(lockPath));
+        var resolvedVersions = lockJson.RootElement
+            .GetProperty("dependencies")
+            .EnumerateObject()
+            .Select(framework => framework.Value.TryGetProperty("fo-dicom", out var entry) ? entry.GetProperty("resolved").GetString() : null)
+            .Where(version => version is not null)
+            .Distinct()
+            .ToArray();
+        Assert.Equal(new[] { expectedVersion }, resolvedVersions);
+    }
+}

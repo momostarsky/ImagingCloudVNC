@@ -1,0 +1,17 @@
+$ dotnet restore spikes/sp0-a-sc/Sp0A.Spike.csproj --locked-mode --nologo --verbosity minimal
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+$ dotnet build spikes/sp0-a-sc/Sp0A.Spike.csproj --no-restore --nologo
+  Sp0A.Spike -> /home/dhz/proj/ImagingCloudVNC/spikes/sp0-a-sc/bin/Debug/net10.0/CloudVNA.Spike.Sp0A.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.36
+$ dotnet run --project spikes/sp0-a-sc/Sp0A.Spike.csproj --no-build
+spike=sp0-a-sc
+fo-dicom-assembly-version=5.2.6.0
+fo-dicom-informational-version=5.2.6+fb8beee64a38290160c4a966a630a6724a5d54d7
+dicom-dataset-type=FellowOakDicom.DicomDataset
+EXIT_CODE=0

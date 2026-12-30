@@ -1,0 +1,6 @@
+$ 临时在 src/hosts/CloudVNA.ApiHost/CloudVNA.ApiHost.csproj 注入 ../../spikes/sp0-a-sc/Sp0A.Spike.csproj 引用（负向夹具，运行后立即恢复）
+$ ./spikes/sp0-a-sc/scripts/verify-isolation.sh
+SP0A_ISOLATION=FAIL
+ - src references spike: src/hosts/CloudVNA.ApiHost/CloudVNA.ApiHost.csproj
+ - src project Include references spikes: src/hosts/CloudVNA.ApiHost/CloudVNA.ApiHost.csproj -> ../../spikes/sp0-a-sc/Sp0A.Spike.csproj
+EXIT_CODE=1

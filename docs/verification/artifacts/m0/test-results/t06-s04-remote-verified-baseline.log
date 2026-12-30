@@ -1,0 +1,86 @@
+$ curl -s https://api.github.com/repos/momostarsky/ImagingCloudVNC/branches/main
+{
+  "name": "main",
+  "protected": true,
+  "commit": "f47eb95b53786c44f1158ff87b3626f2a4baf0dd",
+  "protection": {
+    "enabled": true,
+    "required_status_checks": {
+      "enforcement_level": "everyone",
+      "contexts": [
+        "build",
+        "format",
+        "unit-tests",
+        "architecture-tests",
+        "secret-scan",
+        "sast",
+        "dependency-vulnerability",
+        "sbom",
+        "contract-validation"
+      ],
+      "checks": [
+        {
+          "context": "build",
+          "app_id": 15368
+        },
+        {
+          "context": "format",
+          "app_id": 15368
+        },
+        {
+          "context": "unit-tests",
+          "app_id": 15368
+        },
+        {
+          "context": "architecture-tests",
+          "app_id": 15368
+        },
+        {
+          "context": "secret-scan",
+          "app_id": 15368
+        },
+        {
+          "context": "sast",
+          "app_id": 15368
+        },
+        {
+          "context": "dependency-vulnerability",
+          "app_id": 15368
+        },
+        {
+          "context": "sbom",
+          "app_id": 15368
+        },
+        {
+          "context": "contract-validation",
+          "app_id": 15368
+        }
+      ]
+    }
+  }
+}
+$ curl -s https://api.github.com/repos/momostarsky/ImagingCloudVNC/actions/workflows
+{
+  "total_count": 3,
+  "workflows": [
+    {
+      "name": "CI",
+      "path": ".github/workflows/ci.yml",
+      "state": "active"
+    },
+    {
+      "name": "SBOM and Contracts",
+      "path": ".github/workflows/sbom-contracts.yml",
+      "state": "active"
+    },
+    {
+      "name": "Security",
+      "path": ".github/workflows/security.yml",
+      "state": "active"
+    }
+  ]
+}
+$ git rev-parse HEAD
+f47eb95b53786c44f1158ff87b3626f2a4baf0dd
+$ git rev-parse origin/main
+f47eb95b53786c44f1158ff87b3626f2a4baf0dd

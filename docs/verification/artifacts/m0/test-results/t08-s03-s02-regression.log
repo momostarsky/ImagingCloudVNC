@@ -1,0 +1,22 @@
+SP0B_SPIKE=sp0-b-s3 aws_sdk_s3=1.0.0+dd35feb7e7eca553575d167244ae908a3691f457
+SP0B_DIGEST_SELFTEST=PASS valid_cases=2 invalid_cases=6 total=8
+SP0B_MINIO_IMAGE=cvna-sp0b-minio:release-2025-07-23t15-54-02z id=sha256:cbefcb479b0653c82bcafd1ff742b0ac45e0f48bf5daa683f999c1cc23ffaedb
+SP0B_MINIO_VERSION=minio version RELEASE.2025-07-23T15-54-02Z (commit-id=7ced9663e6a791fef9dc6be798ff24cda9c730ac)
+SP0B_MINIO_HEALTH=PASS endpoint=http://127.0.0.1:55039/minio/health/live
+SP0B_CREDENTIAL_SOURCE=env_injection values_printed=0
+SP0B_SPIKE=sp0-b-s3 aws_sdk_s3=1.0.0+dd35feb7e7eca553575d167244ae908a3691f457
+SP0B_ENV backend=minio endpoint=http://127.0.0.1:55039 region=us-east-1 bucket=cvna-sp0b-s02-297078f9 access_key_present=true secret_key_present=true session_token_present=False credential_source=env
+SP0B_S02_ENV backend=minio bucket=cvna-sp0b-s02-297078f9 object_size_mib=100 part_size_mib=8
+SP0B_DIGEST_PARSE=PASS algorithm=sha-256 bytes=32 header_roundtrip=true header=sha-256=:H4TBE8efWUeh183z5r3mpOUNXIlMpy9+ia++9f4Nehk=:
+SP0B_MULTIPART_UPLOAD=PASS object_key=sp0b-s02/20fec30b03024fd593213de909b50b1c/success.bin object_size_bytes=104857600 part_size_bytes=8388608 parts=13 expected_parts=13 etag="798d48a752deffa8db9431586dc86848-13"
+SP0B_SHA256_MATCH=PASS header_vs_stream=equal stream_vs_stored=equal stored_size_bytes=104857600 consistency=1/1 uploads_remaining=0
+SP0B_ETAG_NOTE multipart_etag_is_content_sha256=false etag="798d48a752deffa8db9431586dc86848-13" sha256_base64=H4TBE8efWUeh183z5r3mpOUNXIlMpy9+ia++9f4Nehk=
+SP0B_ABORT_PARTIAL=PASS parts_uploaded=2 uploads_remaining=0 object_present=false
+SP0B_DIGEST_MISMATCH_ABORT=PASS error=ING_DIGEST_MISMATCH uploads_remaining=0 object_present=false parts_uploaded=2
+SP0B_RSS_BASELINE_MIB=72.37
+SP0B_RSS_PEAK_MIB=109.89
+SP0B_RSS_DELTA_MIB=37.52 threshold_mib=256
+SP0B_RSS_CHECK=PASS delta_mib=37.52 threshold_mib=256
+SP0B_S02_STREAMING=PASS
+SP0B_SECRET_REDACTION=PASS generated_secret_found_in_output=false
+SP0B_S02_RESULT=PASS

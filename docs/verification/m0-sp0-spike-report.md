@@ -1,10 +1,10 @@
 # CloudVNA M0 SP0 技术 Spike 报告
 
 - **架构基线：** `CVNA-ARCH-1.2.1`
-- **报告版本：** `V0.1.0`（仅 `SP0-A` 分项；`SP0-B`–`SP0-D` 未执行）
+- **报告版本：** `V0.2.0`（`SP0-A`、`SP0-B` 分项；`SP0-C`–`SP0-D` 未执行）
 - **生成日期：** `2026-12-30`（UTC）
-- **执行基态：** `main` = `e68aca4634d35391cc63057757c278ff0f0fc6dd`（`CVNA-M0-T07-S03` squash 合并提交）
-- **范围说明：** 本报告按 [03 §4.1](../dev/03_里程碑产物验证与输出文档规范.md) 与 [08](../dev/08_里程碑子任务分解与依赖关系.md) 要求建立。当前仅 `SP0-A`（`CVNA-M0-T07`）完成；`SP0-B`、`SP0-C`、`SP0-D` 尚未开始，本报告不预填其结果。`SP0` 技术门禁与 `X0` 准出评审均未举行，不预填其结论与签署。
+- **执行基态：** `main` = `1310fab7a4beb9138ca0acbe7498503576649160`（`CVNA-M0-T08-S03` squash 合并提交）
+- **范围说明：** 本报告按 [03 §4.1](../dev/03_里程碑产物验证与输出文档规范.md) 与 [08](../dev/08_里程碑子任务分解与依赖关系.md) 要求建立。当前 `SP0-A`（`CVNA-M0-T07`）与 `SP0-B`（`CVNA-M0-T08`）完成；`SP0-C`、`SP0-D` 尚未开始，本报告不预填其结果。`SP0-B` 的 AWS 真实桶/AWS KMS 因无账号凭据按 `03` 留待 `M1 E1`（`SP0B-L01`），不得以 MinIO 冒充 AWS。`SP0` 技术门禁与 `X0` 准出评审均未举行，不预填其结论与签署。
 - **事实与签署声明：** 个人开发者模式，执行与自评签署均为 `Hansen`（按角色帽权自评，无第二人独立复核）；所有结论均基于仓库内真实命令输出与可复核日志。
 
 ---
@@ -14,12 +14,13 @@
 | 子 Spike | 关联任务 | 完成度 | 分项结论 | 数据支撑 | 证据 |
 |---|---|---|---|---|---|
 | `SP0-A` fo-dicom SC 与反向 Association/TLS PoC | `CVNA-M0-T07` | `4/4` `Done` | **`Go`（`Pass`）** | 6/6 组 PDU 断言通过；反射核对 18/18；S02/S03 负向控制通过；隔离/架构回归通过 | [t07-s01-sp0a-isolation-deps-tls-fixtures.md](artifacts/m0/t07-s01-sp0a-isolation-deps-tls-fixtures.md)、[t07-s02-positive-association-role-naction.md](artifacts/m0/t07-s02-positive-association-role-naction.md)、[t07-s03-reverse-role-nevent.md](artifacts/m0/t07-s03-reverse-role-nevent.md)、[t07-s04-sp0a-conclusion-report.md](artifacts/m0/t07-s04-sp0a-conclusion-report.md) |
-| `SP0-B` S3 流式 Multipart/SHA-256/信封加密与 KMS PoC | `CVNA-M0-T08` | `0/4` 未开始 | 未评估 | — | — |
+| `SP0-B` S3 流式 Multipart/SHA-256/信封加密与 KMS PoC | `CVNA-M0-T08` | `4/4` `Done` | **`Go`（带环境限制）** | MinIO 真实容器 100 MiB + 1 GiB（128×8 MiB 分片）流式上传、SHA-256 一致率 1/1、RSS 增量 42.11 MiB < 256 MiB、Abort 双场景零残留、AAD 篡改/跨对象搬运 5/5 拒绝、条件写 412 防覆盖、版本固定读取 2 版本、SSE-KMS 往返通过；AWS 真实桶/KMS 因无凭据按 `SP0B-L01` 留待 `M1 E1` | [t08-s01-sp0b-isolation-s3-fixtures.md](artifacts/m0/t08-s01-sp0b-isolation-s3-fixtures.md)、[t08-s02-streaming-multipart.md](artifacts/m0/t08-s02-streaming-multipart.md)、[t08-s03-envelope-conditional.md](artifacts/m0/t08-s03-envelope-conditional.md)、[t08-s04-sp0b-conclusion-report.md](artifacts/m0/t08-s04-sp0b-conclusion-report.md) |
 | `SP0-C` OHIF 版本与 DICOMweb 兼容 PoC | `CVNA-M0-T09` | `0/4` 未开始 | 未评估 | — | — |
 | `SP0-D` Q/R over DICOM TLS 与桌面客户端 User Identity 调研 | `CVNA-M0-T09` | `0/4` 未开始 | 未评估 | — | — |
 
-- **门禁状态：** `E0 = Pass`（2026-12-29，不变）；`SP0 = 未启动/未举行`（`SP0-A` 分项已完成，`SP0-B`–`SP0-D` 未执行，不预填 `SP0` 汇总结论）；`X0 = 未启动`。
+- **门禁状态：** `E0 = Pass`（2026-12-29，不变）；`SP0 = 未启动/未举行`（`SP0-A`、`SP0-B` 分项已完成，`SP0-C`–`SP0-D` 未执行，不预填 `SP0` 汇总结论）；`X0 = 未启动`。
 - **`SP0-A` 分项结论：** **`Go`**。fo-dicom 5.2.6 在隔离 PoC 中通过 6 组 PDU 断言，未触发 `No-Go/Rework`，无需启用替代协议栈或降级安全基线。
+- **`SP0-B` 分项结论：** **`Go`（带环境限制）**。MinIO 真实容器上 100 MiB 与 1 GiB 流式 Multipart、SHA-256、Abort、信封 AAD、条件写、版本固定读取与 SSE-KMS 均实测通过；AWS 真实桶/AWS KMS 未实测（`SP0B-L01`，`M1 E1` 硬门禁前必须复测），不以 MinIO 冒充 AWS。
 
 ---
 
@@ -98,19 +99,62 @@
 
 ---
 
-## 6. 证据清单
+## 6. SP0-B 验证范围、差异适配与 Go/No-Go 结论
+
+### 6.1 验证范围与方法
+
+- **隔离边界：** 全部代码与依赖位于 `spikes/sp0-b-s3/`，生产 `src/` 改动 `0` 行；`AWSSDK.S3` 版本 `4.1.100.2` 由根 `Directory.Packages.props` 统一管理，`packages.lock.json` 锁定 restore，`verify-isolation.sh` 通过密钥/依赖/构建检查。
+- **后端实测口径：** MinIO 使用真实容器镜像 `cvna-sp0b-minio:release-2025-07-23t15-54-02z`（镜像 ID `sha256:cbefcb479b0653c82bcafd1ff742b0ac45e0f48bf5daa683f999c1cc23ffaedb`，二进制版本 `RELEASE.2025-07-23T15-54-02Z`，commit `7ced9663e6a791fef9dc6be798ff24cda9c730ac`）；AWS 分支保留真实 SDK 调用入口，但无 AWS 账号/凭据时仅执行环境变量门控，输出 `SKIPPED_NO_CREDENTIALS`，不伪造成功。
+- **验证链路：**
+  1. `S01`：隔离、`AWSSDK.S3` 依赖锁定、MinIO 真实连通、AWS 无凭据负向门控。
+  2. `S02`：`100 MiB` 确定模式流 + 8 MiB 复用缓冲 + 13 分片流式上传；RFC 9530 `Digest` 解析自测 `8/8`；边界计算 SHA-256 并下载复算；显式 Abort 与摘要不匹配 Abort；`/proc/self/status` `VmRSS` 20 ms 采样。
+  3. `S03`：本地 KMS 信封加密（每对象随机 256 位 DEK、AES-256-GCM、长度前缀 AAD 绑定 `tenantId/storageProfileId/objectId`、KEK 包裹并绑定上下文）；AAD 篡改与跨对象搬运 5 类负向验证；MinIO `MINIO_KMS_SECRET_KEY` SSE-KMS 往返；`If-None-Match:*` 条件写；版本控制下 `objectVersionId` 固定读取。
+  4. `S04`：补充真实 MinIO `1 GiB`（`128 × 8 MiB` 分片）流式验证，汇总 `S01`–`S04` 证据哈希与关键输出，并将双后端差异适配结论写入本报告。
+
+### 6.2 双后端差异与适配结论
+
+| 维度 | MinIO 实测（真实日志） | AWS S3/KMS 口径 | 适配结论 |
+|---|---|---|---|
+| **ETag 与内容哈希差异** | `100 MiB` 多分片 ETag 为 `"798d48a752deffa8db9431586dc86848-13"`，`1 GiB` 为 `"51c857d8883325bd8706fd0fc73c5280-128"`，`SP0B_ETAG_NOTE multipart_etag_is_content_sha256=false` | AWS 真实桶未实测（`SP0B-L01`）；AWS S3 Multipart ETag 同样不是内容 SHA-256（形式为不透明摘要加 `-N` 分片后缀） | 两种后端均**禁止将 ETag 当内容摘要**；对象完整性以应用层流式 SHA-256 + RFC 9530 `Digest` 为准，下载落盘后必须复算比对。
+| 流式内存与对象规模 | `100 MiB` RSS 增量 `38.54 MiB`；`1 GiB` RSS 增量 `42.11 MiB`，均 `<256 MiB` | AWS 真实桶未实测；流式实现与后端无关，仍按同阈值验证 | 适配层固定有界缓冲（8 MiB part + 1 MiB 下载校验），不得整文件入内存；`1 GiB` 与并发宿主级 RSS 继续在后续里程碑复测。
+| 版本控制与 `objectVersionId` | 桶版本控制 `Enabled`；写入产生不同版本 ID；按 `VersionId` 固定读取 v1/v2 均正确、最新等于 v2、`ListVersions` 列出两版本、metadata 长度正确 | AWS S3 版本控制语义一致但未实测；版本 ID 格式视为不透明字符串 | 适配层必须持久化 Put/Complete 返回的 `objectVersionId`，固定读取时显式传入 `VersionId`；若版本固定配置开启而响应缺失版本 ID，应失败关闭，不解析版本字符串。
+| 条件写头差异 | `If-None-Match:*` 首次写入 200；覆盖写入返回 412 `PreconditionFailed`，原始内容保持不变 | AWS S3 条件写（`If-None-Match`）文档语义为 412，真实 AWS 未实测；`If-Match` 未在本 Spike 覆盖 | 适配层将 412 映射为对象已存在/并发冲突，禁止盲目重试或回退为非条件覆盖；新对象写入默认使用 `If-None-Match:*`，`If-Match` 使用前需在 `M1 E1` 补测。
+| SSE-KMS/信封加密与 keyId | `MINIO_KMS_SECRET_KEY` 下 `aws:kms` 往返通过，响应将键名规范化为 `arn:aws:kms:sp0b-kms`；本地信封 AAD 篡改/跨对象搬运 `5/5` 拒绝 | 真实 AWS KMS 密钥策略/ARN 未实测（`SP0B-L01`） | 适配层将 KMS keyId 视为不透明标识（接受后端规范化 ARN），校验响应加密方式与 keyId 非空而非精确字符串；业务对象先做本地信封 AAD 再做服务端 SSE-KMS，双后端不降级 AAD 绑定。
+| Abort 与残留清理 | 显式 Abort 与 `ING_DIGEST_MISMATCH` 自动 Abort 后 `uploads_remaining=0`、`object_present=false` | AWS 真实桶未实测；适配层保持相同状态机 | 摘要不匹配/校验失败时在 Complete 之前 Abort，并校验无未完成 Multipart 与对象残留；禁止“先完成再校验”。
+| `Digest`/错误语义 | RFC 9530 解析自测 `8/8`（2 合法/6 非法）；非法映射 `ING_DIGEST_INVALID`，不匹配映射 `ING_DIGEST_MISMATCH` | 后端无关，AWS 侧复用同一客户端校验 | 在校验通过前不发起安全放行；错误码保持领域层稳定，不直接透传后端异常文本。
+
+### 6.3 Go/No-Go 与回退路径
+
+- **分项结论：** `SP0-B = Go（带环境限制）`。`4/4` 子任务完成；MinIO 真实容器上的流式 Multipart、1 GiB RSS、SHA-256 一致率、Abort、信封 AAD、条件写、版本固定读取与 SSE-KMS 均有真实日志和 SHA-256 归档；`SP0B-L01`（AWS 真实桶/AWS KMS）按 `03` 留待 `M1 E1`，在进入 `M1 E1` 硬门禁前必须补测并归档，不得以 MinIO 结果替代。
+- **默认路径：** 采用“流式 Multipart + 应用层 SHA-256/Digest + 本地信封 AAD + `If-None-Match` 条件写 + `objectVersionId` 固定读取”的主存储适配基线；任何后端差异仅影响 keyId/版本 ID 的格式处理，不改变完整性、防覆盖与加密边界。
+- **回退路径：** 若 `M1 E1` 真实 AWS S3/KMS 暴露与 MinIO 不同的行为，优先在存储适配层做兼容映射并补充证据；不得回退到“ETag 当哈希、无条件覆盖写、无 AAD 信封、缺失版本 ID 仍固定读取”等不安全降级；确需调整基线时按 `CR-Interface`/ADR 变更流程处理。
+- **未决限制：** `SP0B-L01` AWS 真实桶/KMS 未实测（`M1 E1`）；`SP0B-L02` MinIO 镜像由官方二进制本地构建而非 Docker Hub 拉取；`SP0B-L05` 并发/宿主级 RSS 与 `1 GiB` 的跨后端复测；`SP0B-L06` 本地 KMS 提供者为进程内 KEK，不具备 HSM/轮换/审计能力。上述限制均已在 S01–S04 证据文档登记，不阻碍 `SP0-B` 分项在环境限制下给出 `Go`，但不得据此宣称 `SP0` 总门禁通过。
+
+---
+
+## 7. 证据清单
+
+### SP0-A
 
 - **S01：** [t07-s01-sp0a-isolation-deps-tls-fixtures.md](artifacts/m0/t07-s01-sp0a-isolation-deps-tls-fixtures.md)、[t07-s01-isolation-check.log](artifacts/m0/test-results/t07-s01-isolation-check.log)、[t07-s01-tls-fixtures.log](artifacts/m0/test-results/t07-s01-tls-fixtures.log)
 - **S02：** [t07-s02-positive-association-role-naction.md](artifacts/m0/t07-s02-positive-association-role-naction.md)、[t07-s02-wire-poc.log](artifacts/m0/test-results/t07-s02-wire-poc.log)
 - **S03：** [t07-s03-reverse-role-nevent.md](artifacts/m0/t07-s03-reverse-role-nevent.md)、[t07-s03-wire-poc.log](artifacts/m0/test-results/t07-s03-wire-poc.log)
 - **S04：** [t07-s04-sp0a-conclusion-report.md](artifacts/m0/t07-s04-sp0a-conclusion-report.md)、[t07-s04-six-assertion-summary.log](artifacts/m0/test-results/t07-s04-six-assertion-summary.log)、[t07-s04-reflection.log](artifacts/m0/test-results/t07-s04-reflection.log)、[t07-s04-isolation-check.log](artifacts/m0/test-results/t07-s04-isolation-check.log)、[t07-s04-architecture-tests.log](artifacts/m0/test-results/t07-s04-architecture-tests.log)
 
+### SP0-B
+
+- **S01：** [t08-s01-sp0b-isolation-s3-fixtures.md](artifacts/m0/t08-s01-sp0b-isolation-s3-fixtures.md)、[t08-s01-isolation-check.log](artifacts/m0/test-results/t08-s01-isolation-check.log)、[t08-s01-minio-connectivity.log](artifacts/m0/test-results/t08-s01-minio-connectivity.log)、[t08-s01-aws-fixture.log](artifacts/m0/test-results/t08-s01-aws-fixture.log)
+- **S02：** [t08-s02-streaming-multipart.md](artifacts/m0/t08-s02-streaming-multipart.md)、[t08-s02-streaming-multipart.log](artifacts/m0/test-results/t08-s02-streaming-multipart.log)、[t08-s02-isolation-check.log](artifacts/m0/test-results/t08-s02-isolation-check.log)、[t08-s02-s01-regression.log](artifacts/m0/test-results/t08-s02-s01-regression.log)、[t08-s02-architecture-tests.log](artifacts/m0/test-results/t08-s02-architecture-tests.log)
+- **S03：** [t08-s03-envelope-conditional.md](artifacts/m0/t08-s03-envelope-conditional.md)、[t08-s03-envelope-conditional.log](artifacts/m0/test-results/t08-s03-envelope-conditional.log)、[t08-s03-isolation-check.log](artifacts/m0/test-results/t08-s03-isolation-check.log)、[t08-s03-s02-regression.log](artifacts/m0/test-results/t08-s03-s02-regression.log)、[t08-s03-architecture-tests.log](artifacts/m0/test-results/t08-s03-architecture-tests.log)
+- **S04：** [t08-s04-sp0b-conclusion-report.md](artifacts/m0/t08-s04-sp0b-conclusion-report.md)、[t08-s04-minio-1gib-streaming.log](artifacts/m0/test-results/t08-s04-minio-1gib-streaming.log)、[t08-s04-aws-fixture.log](artifacts/m0/test-results/t08-s04-aws-fixture.log)、[t08-s04-diff-summary.log](artifacts/m0/test-results/t08-s04-diff-summary.log)、[t08-s04-isolation-check.log](artifacts/m0/test-results/t08-s04-isolation-check.log)、[t08-s04-architecture-tests.log](artifacts/m0/test-results/t08-s04-architecture-tests.log)
+
 ---
 
-## 7. 签署
+## 8. 签署
 
 | 角色 | 姓名/代号 | 结论 | 日期（UTC） | 范围与意见 |
 |---|---|---|---|---|
 | 个人开发者（架构/协议/QA/安全按帽权自评） | `Hansen` | `Go`（仅 `SP0-A` 分项） | `2026-12-30` | 6/6 组 PDU 断言通过、18/18 反射断言通过、负向控制与隔离/架构回归通过；未决项 SP0A-L01–L06 已登记，不预填 `SP0`/`X0` 结论与签署 |
+| 个人开发者（存储/安全按帽权自评） | `Hansen` | `Go`（仅 `SP0-B` 分项，带环境限制） | `2026-12-30` | MinIO 真实容器 100 MiB/1 GiB 流式、SHA-256、Abort、AAD 篡改/跨对象 5/5 拒绝、条件写 412、版本固定读取、SSE-KMS 通过；AWS 真实桶/KMS 按 `SP0B-L01` 留待 `M1 E1`，未决项 SP0B-L01/L02/L05/L06 已登记，不预填 `SP0`/`X0` 结论与签署 |
 
 > 个人开发者模式声明：本签署为一人多岗自评，**无第二人独立复核**；外部角色（Gateway 维护者代表、院方代表）不在本报告代签。

@@ -47,7 +47,7 @@
 | E0-R04 | `XGW-001`/`XGW-002` 外部确认未完成 | Gateway 本地仓文档仅笼统提及 Cloud VNA，未检索到 `XGW-001`/`XGW-002` 确认记录；外部确认状态保持“未确认” | 属 `M0` 外部协同项，由 `R27` 对接 Gateway 维护者确认；不是 `E0` 准入条件，不阻断 E0；未确认前不声称已对齐 |
 | E0-R05 | 外部角色签署留白 | `R27`（Gateway 维护者代表）、`R28`（院方代表）未登记真实姓名 | 按设计 E0 只登记角色与联络机制；跨仓会签与 `G-SC-SITE`/试点由外部本人签署，不代签 |
 | E0-R06 | `stgcmts` 未安装 | `DCMTK 3.6.6` 不含 `stgcmts` 可执行文件 | 基线已如实记录；`SP0-A` 使用 fo-dicom 反射/原型验证，不依赖 `stgcmts`；若后续需要按 `SP0-A` 结论另行评估，不在 E0 伪造可用性 |
-| E0-R07 | `SP0` 尚未执行 | `SP0-A` 已完成（`CVNA-M0-T07-S01`、`S02`、`S03`、`S04` `Done`，4/4，隔离工程/依赖锁/TLS 夹具、正向 Association/Role Selection/N-ACTION、反向新关联 Role Selection `(0,1)`/N-EVENT-REPORT/TLS 证书指纹证据已归档，[m0-sp0-spike-report.md](m0-sp0-spike-report.md) 已记录 6/6 断言与 `SP0-A = Go`）；`SP0-B`–`SP0-D` 未开始，`SP0` 总门禁尚未举行，`X0` 未评审 | 按 `08` 顺序在 E0 后执行 `M0-T08/T09` 等后续任务；`SP0=Pass` 与 `X0=Pass` 前禁止业务功能编码与 `M1` 代码进入 `main` |
+| E0-R07 | `SP0` 尚未执行 | `SP0-A` 已完成（`CVNA-M0-T07-S01`、`S02`、`S03`、`S04` `Done`，4/4，隔离工程/依赖锁/TLS 夹具、正向 Association/Role Selection/N-ACTION、反向新关联 Role Selection `(0,1)`/N-EVENT-REPORT/TLS 证书指纹证据已归档，[m0-sp0-spike-report.md](m0-sp0-spike-report.md) 已记录 6/6 断言与 `SP0-A = Go`）；`SP0-B` 已启动（`CVNA-M0-T08-S01` `Done`，1/4，MinIO 真实连通与 AWS 夹具就绪；真实 AWS 桶按 `03` 留待 `M1 E1`）；`SP0-C`、`SP0-D` 未开始，`SP0` 总门禁尚未举行，`X0` 未评审 | 按 `08` 顺序在 E0 后执行 `M0-T08/T09` 等后续任务；`SP0=Pass` 与 `X0=Pass` 前禁止业务功能编码与 `M1` 代码进入 `main` |
 
 ### 1.4 E0 签署记录（锚点：`#e0-signoff`）
 
@@ -68,7 +68,7 @@
 
 ## 2. SP0 技术 Spike 门禁（尚未举行）
 
-- **状态**：`未启动`（未举行）；`SP0-A` 的 4 个子任务 `S01`–`S04` 已完成（4/4），分项报告已写入 [m0-sp0-spike-report.md](m0-sp0-spike-report.md) 并记录 `SP0-A = Go`（6/6 PDU 断言通过、`SP0A-L01`–`L06` 未决项）；`SP0-B`、`SP0-C`、`SP0-D` 未执行，**`SP0` 总门禁尚未举行，本文件不预填 SP0 结论与签署**。
+- **状态**：`未启动`（未举行）；`SP0-A` 的 4 个子任务 `S01`–`S04` 已完成（4/4），分项报告已写入 [m0-sp0-spike-report.md](m0-sp0-spike-report.md) 并记录 `SP0-A = Go`（6/6 PDU 断言通过、`SP0A-L01`–`L06` 未决项）；`SP0-B` 已启动（`CVNA-M0-T08-S01` `Done`，1/4；`S02`–`S04` 未开始）；`SP0-C`、`SP0-D` 未执行，**`SP0` 总门禁尚未举行，本文件不预填 SP0 结论与签署**。
 - **计划输出**：`docs/verification/m0-sp0-spike-report.md`（含四个子 Spike 分项结论与未决风险；当前仅 `SP0-A` 分项已建立，`SP0-B`–`SP0-D` 章节仍待后续任务写入），以及 `docs/verification/artifacts/m0/sp0/` 下的原始日志/实测命令记录。
 - **判定规则**：按 [03 §4.1](../dev/03_里程碑产物验证与输出文档规范.md#L162-L168) 执行；`SP0-A` 必须 `Pass`，其余子项若有未决项须有批准的替代方案。
 
@@ -76,5 +76,5 @@
 
 ## 3. X0 准出评审（尚未举行）
 
-- **状态**：`未启动`；`M0` 的 10 项主任务中 `CVNA-M0-T01`、`CVNA-M0-T02`、`CVNA-M0-T03`、`CVNA-M0-T04`、`CVNA-M0-T05`、`CVNA-M0-T06`、`CVNA-M0-T07` 已完成（`S01`–`S04` 全部完成，各 4/4）；`CVNA-M0-T08`–`CVNA-M0-T10` 未开始；`SP0-A` 分项报告已建立（`Go`），`SP0-B`–`SP0-D` 未执行，`SP0` 总门禁未举行，**本文件不预填 X0 结论与签署**。
+- **状态**：`未启动`；`M0` 的 10 项主任务中 `CVNA-M0-T01`、`CVNA-M0-T02`、`CVNA-M0-T03`、`CVNA-M0-T04`、`CVNA-M0-T05`、`CVNA-M0-T06`、`CVNA-M0-T07` 已完成（`S01`–`S04` 全部完成，各 4/4）；`CVNA-M0-T08` 进行中（`S01` 完成，1/4）；`CVNA-M0-T09`–`CVNA-M0-T10` 未开始；`SP0-A` 分项报告已建立（`Go`），`SP0-B`–`SP0-D` 未执行/未完成，`SP0` 总门禁未举行，**本文件不预填 X0 结论与签署**。
 - **计划输出**：届时补齐 [03 §4.1 ④](../dev/03_里程碑产物验证与输出文档规范.md#L187-L208) `X0` 准出核对表与签署表；`docs/dcs/dicomweb-capabilities-draft.json`、`m0-evidence-manifest.json`、`docs/verification/artifacts/m0/SHA256SUMS` 按 `03` 规范生成。

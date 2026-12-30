@@ -1,0 +1,5 @@
+SP0B_SPIKE=sp0-b-s3 aws_sdk_s3=1.0.0+44cf61e32fe44e7376790106fed53bb0a3b98fa7
+SP0B_AWS_REAL=SKIPPED_NO_CREDENTIALS required_env=AWS_ACCESS_KEY_ID,AWS_SECRET_ACCESS_KEY note=no_aws_test_account_at_E0
+SP0B_AWS_CREDENTIALS_PRESENT=0
+SP0B_AWS_NEGATIVE_CONTROL=PASS missing_credentials_rejected=true
+SP0B_AWS_FIXTURE=PASS env_gated=true real_connectivity=SKIPPED_NO_CREDENTIALS deferred_to=M1_E1 rule=docs/dev/03_里程碑产物验证与输出文档规范.md

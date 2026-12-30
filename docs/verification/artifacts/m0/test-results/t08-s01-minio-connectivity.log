@@ -1,0 +1,12 @@
+SP0B_MINIO_IMAGE=cvna-sp0b-minio:release-2025-07-23t15-54-02z id=sha256:cbefcb479b0653c82bcafd1ff742b0ac45e0f48bf5daa683f999c1cc23ffaedb
+SP0B_MINIO_VERSION=minio version RELEASE.2025-07-23T15-54-02Z (commit-id=7ced9663e6a791fef9dc6be798ff24cda9c730ac)
+SP0B_MINIO_HEALTH=PASS endpoint=http://127.0.0.1:52323/minio/health/live
+SP0B_CREDENTIAL_SOURCE=env_injection values_printed=0
+SP0B_SPIKE=sp0-b-s3 aws_sdk_s3=1.0.0+44cf61e32fe44e7376790106fed53bb0a3b98fa7
+SP0B_CONNECT=FAIL reason=missing_env_credentials required_env=AWS_ACCESS_KEY_ID,AWS_SECRET_ACCESS_KEY
+SP0B_NEGATIVE_CONTROL=PASS missing_env_credentials_rejected=true
+SP0B_SPIKE=sp0-b-s3 aws_sdk_s3=1.0.0+44cf61e32fe44e7376790106fed53bb0a3b98fa7
+SP0B_ENV backend=minio endpoint=http://127.0.0.1:52323 region=us-east-1 bucket=cvna-sp0b-fixture-e14f0fbd access_key_present=true secret_key_present=true session_token_present=False credential_source=env
+SP0B_CONNECT=PASS backend=minio buckets_visible=0 bucket=cvna-sp0b-fixture-e14f0fbd bucket_present=true
+SP0B_SECRET_REDACTION=PASS generated_secret_found_in_output=false
+SP0B_MINIO_CONNECT=PASS env_injected_credentials=accepted bucket_created=true

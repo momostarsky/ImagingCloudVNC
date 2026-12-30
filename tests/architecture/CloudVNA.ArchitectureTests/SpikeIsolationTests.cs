@@ -76,4 +76,36 @@ public sealed class SpikeIsolationTests
             .ToArray();
         Assert.Equal(new[] { expectedVersion }, resolvedVersions);
     }
+
+    [Fact]
+    public void Sp0B_spike_uses_central_aws_sdk_s3_version_and_matching_lock_file()
+    {
+        var projectPath = Path.Combine(RepoLayout.Root, "spikes", "sp0-b-s3", "Sp0B.Spike.csproj");
+        Assert.True(File.Exists(projectPath));
+
+        var project = XDocument.Load(projectPath);
+        var package = Assert.Single(
+            project.Descendants("PackageReference"),
+            element => element.Attribute("Include")?.Value == "AWSSDK.S3");
+        Assert.Null(package.Attribute("Version"));
+
+        var props = XDocument.Load(Path.Combine(RepoLayout.Root, "Directory.Packages.props"));
+        var expectedVersion = Assert.Single(
+                props.Descendants("PackageVersion"),
+                element => element.Attribute("Include")?.Value == "AWSSDK.S3")
+            .Attribute("Version")?.Value;
+        Assert.False(string.IsNullOrWhiteSpace(expectedVersion));
+
+        var lockPath = Path.Combine(Path.GetDirectoryName(projectPath)!, "packages.lock.json");
+        Assert.True(File.Exists(lockPath));
+        using var lockJson = JsonDocument.Parse(File.ReadAllText(lockPath));
+        var resolvedVersions = lockJson.RootElement
+            .GetProperty("dependencies")
+            .EnumerateObject()
+            .Select(framework => framework.Value.TryGetProperty("AWSSDK.S3", out var entry) ? entry.GetProperty("resolved").GetString() : null)
+            .Where(version => version is not null)
+            .Distinct()
+            .ToArray();
+        Assert.Equal(new[] { expectedVersion }, resolvedVersions);
+    }
 }

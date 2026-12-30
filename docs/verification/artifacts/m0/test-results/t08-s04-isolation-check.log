@@ -1,0 +1,14 @@
+SP0B_ISOLATION=PASS solution_has_spike=false src_references_spike=0
+SP0B_SECRET_SCAN=PASS committed_credentials=0 forbidden_credential_files=0
+SP0B_DEPENDENCY=PASS package=AWSSDK.S3 version=4.1.100.2 central_management=true lock_file=spikes/sp0-b-s3/packages.lock.json
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+SP0B_LOCKED_RESTORE=PASS
+  Sp0B.Spike -> /home/dhz/proj/ImagingCloudVNC/spikes/sp0-b-s3/bin/Debug/net10.0/CloudVNA.Spike.Sp0B.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.32
+SP0B_BUILD=PASS warnings=0 errors=0

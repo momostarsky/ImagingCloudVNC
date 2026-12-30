@@ -1,0 +1,11 @@
+EVIDENCE_LOG path=t08-s01-isolation-check.log sha256=e1415f75a9be32405e8646c542da6de9eb417b68f83e21cfd65fa2800c054478 integrity=PASS
+EVIDENCE_LOG path=t08-s02-streaming-multipart.log sha256=5178b588f63d8cf609249c0e7cd91d7163a868663afa30bb3b3bc9a58c65c39d integrity=PASS
+EVIDENCE_LOG path=t08-s03-envelope-conditional.log sha256=19051696bf68e6972ce79d42ff334a46c16cb79959cc459414fd43601cefb38c integrity=PASS
+EVIDENCE_LOG path=t08-s04-minio-1gib-streaming.log sha256=220333e678392bd5b38cde8cd08a9635cb304187696368305728252f44509e08 integrity=PASS
+EVIDENCE_LOG path=t08-s04-aws-fixture.log sha256=b8efee2525ca5529c1fdec9e9b8eec3c0e05e97d652f46056407c05854731a98 integrity=PASS
+GROUP_1_RESULT=PASS checks=5/5 name=S01 隔离、依赖锁定与无密钥入库 evidence=t08-s01-isolation-check.log
+GROUP_2_RESULT=PASS checks=12/12 name=流式 Multipart、Digest/SHA-256 与 Abort（100 MiB + 1 GiB） evidence=t08-s02-streaming-multipart.log, t08-s04-minio-1gib-streaming.log
+GROUP_3_RESULT=PASS checks=8/8 name=信封加密 AAD、条件写与版本固定读取 evidence=t08-s03-envelope-conditional.log
+GROUP_4_RESULT=PASS checks=8/8 name=AWS 环境门控与双后端差异适配结论写入报告 evidence=t08-s04-aws-fixture.log, m0-sp0-spike-report.md
+SP0B_BACKEND_NOTE minio=real_measured aws=SKIPPED_NO_CREDENTIALS deferred_to=M1_E1
+SP0B_SUMMARY=4/4 PASS

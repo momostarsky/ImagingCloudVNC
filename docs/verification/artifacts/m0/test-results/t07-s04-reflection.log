@@ -1,0 +1,77 @@
+FO_DICOM_ASSEMBLY=fo-dicom.core
+FO_DICOM_VERSION=5.2.6.0
+FO_DICOM_INFORMATIONAL=5.2.6+fb8beee64a38290160c4a966a630a6724a5d54d7
+DICUOMUID_FIELD name=StorageCommitmentPushModel found=True type=FellowOakDicom.DicomUID value=Storage Commitment Push Model SOP Class [1.2.840.10008.1.20.1]
+DICUOMUID_FIELD name=StorageCommitmentPushModelInstance found=True type=FellowOakDicom.DicomUID value=Storage Commitment Push Model SOP Instance [1.2.840.10008.1.20.1.1]
+INTERFACE=FellowOakDicom.Network.IDicomServiceProvider namespace=FellowOakDicom.Network assembly=fo-dicom.core
+  METHOD System.Threading.Tasks.Task OnReceiveAssociationReleaseRequestAsync()
+  METHOD System.Threading.Tasks.Task OnReceiveAssociationRequestAsync(FellowOakDicom.Network.DicomAssociation association)
+INTERFACE=FellowOakDicom.Network.IDicomNServiceProvider namespace=FellowOakDicom.Network assembly=fo-dicom.core
+  METHOD System.Threading.Tasks.Task`1[[FellowOakDicom.Network.DicomNActionResponse, fo-dicom.core, Version=5.2.6.0, Culture=neutral, PublicKeyToken=3a13f649e28eb09a]] OnNActionRequestAsync(FellowOakDicom.Network.DicomNActionRequest request)
+  METHOD System.Threading.Tasks.Task`1[[FellowOakDicom.Network.DicomNCreateResponse, fo-dicom.core, Version=5.2.6.0, Culture=neutral, PublicKeyToken=3a13f649e28eb09a]] OnNCreateRequestAsync(FellowOakDicom.Network.DicomNCreateRequest request)
+  METHOD System.Threading.Tasks.Task`1[[FellowOakDicom.Network.DicomNDeleteResponse, fo-dicom.core, Version=5.2.6.0, Culture=neutral, PublicKeyToken=3a13f649e28eb09a]] OnNDeleteRequestAsync(FellowOakDicom.Network.DicomNDeleteRequest request)
+  METHOD System.Threading.Tasks.Task`1[[FellowOakDicom.Network.DicomNEventReportResponse, fo-dicom.core, Version=5.2.6.0, Culture=neutral, PublicKeyToken=3a13f649e28eb09a]] OnNEventReportRequestAsync(FellowOakDicom.Network.DicomNEventReportRequest request)
+  METHOD System.Threading.Tasks.Task`1[[FellowOakDicom.Network.DicomNGetResponse, fo-dicom.core, Version=5.2.6.0, Culture=neutral, PublicKeyToken=3a13f649e28eb09a]] OnNGetRequestAsync(FellowOakDicom.Network.DicomNGetRequest request)
+  METHOD System.Threading.Tasks.Task`1[[FellowOakDicom.Network.DicomNSetResponse, fo-dicom.core, Version=5.2.6.0, Culture=neutral, PublicKeyToken=3a13f649e28eb09a]] OnNSetRequestAsync(FellowOakDicom.Network.DicomNSetRequest request)
+PRESENTATION_CONTEXT_PROPERTY name=UserRole type=System.Nullable`1[[System.Boolean, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]] getterPublic=True setterPublic=False setterAccessibility=internal
+PRESENTATION_CONTEXT_PROPERTY name=ProviderRole type=System.Nullable`1[[System.Boolean, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]] getterPublic=True setterPublic=False setterAccessibility=internal
+TYPE=FellowOakDicom.Network.DicomNActionRequest
+  CTOR(FellowOakDicom.DicomDataset command)
+  CTOR(FellowOakDicom.DicomUID requestedClassUid, FellowOakDicom.DicomUID requestedInstanceUid, System.UInt16 actionTypeId)
+TYPE=FellowOakDicom.Network.DicomNEventReportRequest
+  CTOR(FellowOakDicom.DicomDataset command)
+  CTOR(FellowOakDicom.DicomUID affectedClassUid, FellowOakDicom.DicomUID affectedInstanceUid, System.UInt16 eventTypeId)
+TYPE=FellowOakDicom.Network.DicomNEventReportResponse
+  CTOR(FellowOakDicom.DicomDataset command)
+  CTOR(FellowOakDicom.Network.DicomNEventReportRequest request, FellowOakDicom.Network.DicomStatus status)
+TYPE=FellowOakDicom.Network.DicomNActionResponse
+  CTOR(FellowOakDicom.DicomDataset command)
+  CTOR(FellowOakDicom.Network.DicomNActionRequest request, FellowOakDicom.Network.DicomStatus status)
+TYPE=FellowOakDicom.Network.DicomServerFactory
+  METHOD FellowOakDicom.Network.IDicomServer Create<T>(System.Int32 port, FellowOakDicom.Network.Tls.ITlsAcceptor tlsAcceptor, System.Text.Encoding fallbackEncoding, Microsoft.Extensions.Logging.ILogger logger, System.Object userState, System.Action`1[[FellowOakDicom.Network.DicomServerOptions, fo-dicom.core, Version=5.2.6.0, Culture=neutral, PublicKeyToken=3a13f649e28eb09a]] configure)
+  METHOD FellowOakDicom.Network.IDicomServer Create<T>(System.String ipAddress, System.Int32 port, FellowOakDicom.Network.Tls.ITlsAcceptor tlsAcceptor, System.Text.Encoding fallbackEncoding, Microsoft.Extensions.Logging.ILogger logger, System.Object userState, System.Action`1[[FellowOakDicom.Network.DicomServerOptions, fo-dicom.core, Version=5.2.6.0, Culture=neutral, PublicKeyToken=3a13f649e28eb09a]] configure)
+  METHOD FellowOakDicom.Network.IDicomServer Create<T,TServer>(System.String ipAddress, System.Int32 port, System.Object userState, FellowOakDicom.Network.Tls.ITlsAcceptor tlsAcceptor, System.Text.Encoding fallbackEncoding, Microsoft.Extensions.Logging.ILogger logger, System.Action`1[[FellowOakDicom.Network.DicomServerOptions, fo-dicom.core, Version=5.2.6.0, Culture=neutral, PublicKeyToken=3a13f649e28eb09a]] configure)
+  METHOD System.Boolean Equals(System.Object obj)
+  METHOD System.Int32 GetHashCode()
+  METHOD System.Type GetType()
+  METHOD System.String ToString()
+TYPE=FellowOakDicom.Network.Client.DicomClientFactory
+  METHOD FellowOakDicom.Network.Client.IDicomClient Create(System.String host, System.Int32 port, System.Boolean useTls, System.String callingAe, System.String calledAe)
+  METHOD FellowOakDicom.Network.Client.IDicomClient Create(System.String host, System.Int32 port, FellowOakDicom.Network.Tls.ITlsInitiator tlsInitiator, System.String callingAe, System.String calledAe)
+  METHOD System.Boolean Equals(System.Object obj)
+  METHOD System.Int32 GetHashCode()
+  METHOD System.Type GetType()
+  METHOD System.String ToString()
+TYPE=FellowOakDicom.Network.Client.Advanced.Connection.IAdvancedDicomClientConnectionFactory isInterface=True
+  METHOD System.Threading.Tasks.Task`1[[FellowOakDicom.Network.Client.Advanced.Connection.IAdvancedDicomClientConnection, fo-dicom.core, Version=5.2.6.0, Culture=neutral, PublicKeyToken=3a13f649e28eb09a]] OpenConnectionAsync(FellowOakDicom.Network.Client.Advanced.Connection.AdvancedDicomClientConnectionRequest request, System.Threading.CancellationToken cancellationToken)
+TYPE=FellowOakDicom.Network.Client.Advanced.Connection.IAdvancedDicomClientConnection isInterface=True
+  METHOD System.Threading.Tasks.Task`1[[FellowOakDicom.Network.Client.Advanced.Association.IAdvancedDicomClientAssociation, fo-dicom.core, Version=5.2.6.0, Culture=neutral, PublicKeyToken=3a13f649e28eb09a]] OpenAssociationAsync(FellowOakDicom.Network.Client.Advanced.Association.AdvancedDicomClientAssociationRequest request, System.Threading.CancellationToken cancellationToken)
+TYPE=FellowOakDicom.Network.Client.Advanced.Association.IAdvancedDicomClientAssociation isInterface=True
+  METHOD System.Threading.Tasks.ValueTask AbortAsync(System.Threading.CancellationToken cancellationToken)
+  METHOD System.Threading.Tasks.ValueTask ReleaseAsync(System.Threading.CancellationToken cancellationToken)
+  METHOD System.Collections.Generic.IAsyncEnumerable`1[[FellowOakDicom.Network.DicomResponse, fo-dicom.core, Version=5.2.6.0, Culture=neutral, PublicKeyToken=3a13f649e28eb09a]] SendRequestAsync(FellowOakDicom.Network.DicomRequest dicomRequest, System.Threading.CancellationToken cancellationToken)
+  METHOD FellowOakDicom.Network.DicomAssociation get_Association()
+  METHOD System.Boolean get_IsDisposed()
+TYPE=FellowOakDicom.Network.Tls.ITlsAcceptor isInterface=True
+  METHOD System.IO.Stream AcceptTls(System.IO.Stream encryptedStream, System.String remoteAddress, System.Int32 localPort)
+TYPE=FellowOakDicom.Network.Tls.ITlsInitiator isInterface=True
+  METHOD System.IO.Stream InitiateTls(System.IO.Stream plainStream, System.String remoteAddress, System.Int32 remotePort)
+ASSERT reflection assembly-name=PASS
+ASSERT reflection assembly-version=PASS
+ASSERT reflection uid-field-StorageCommitmentPushModel=PASS
+ASSERT reflection uid-field-StorageCommitmentPushModelInstance=PASS
+ASSERT reflection interface-IDicomNServiceProvider-OnNActionRequestAsync=PASS
+ASSERT reflection interface-IDicomNServiceProvider-OnNEventReportRequestAsync=PASS
+ASSERT reflection presentation-context-UserRole-setter-internal=PASS
+ASSERT reflection presentation-context-ProviderRole-setter-internal=PASS
+ASSERT reflection ctor-DicomNEventReportRequest-3arg=PASS
+ASSERT reflection ctor-DicomNEventReportResponse-request-status=PASS
+ASSERT reflection factory-DicomServerFactory-Create-with-ITlsAcceptor=PASS
+ASSERT reflection factory-DicomClientFactory-Create-with-ITlsInitiator=PASS
+ASSERT reflection advanced-connection-OpenAssociationAsync=PASS
+ASSERT reflection advanced-association-SendRequestAsync=PASS
+ASSERT reflection advanced-association-ReleaseAsync=PASS
+ASSERT reflection tls-ITlsAcceptor-AcceptTls=PASS
+ASSERT reflection tls-ITlsInitiator-InitiateTls=PASS
+ASSERT reflection dicom-status-success=PASS
+SP04_REFLECTION=PASS assertions=18 failed=0

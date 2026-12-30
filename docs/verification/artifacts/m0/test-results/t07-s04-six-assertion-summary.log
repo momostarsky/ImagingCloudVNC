@@ -1,0 +1,11 @@
+EVIDENCE_LOG path=t07-s01-tls-fixtures.log sha256=a078c483b430ece2c32c2ff67652cc83d99858ea04e6596f5d96fdf67a29bc31 integrity=PASS
+EVIDENCE_LOG path=t07-s02-wire-poc.log sha256=21a403ea31c1c2bbcae56b225cfed9d5d750f7841f06fc98c41c3980ec5672c1 integrity=PASS
+EVIDENCE_LOG path=t07-s03-wire-poc.log sha256=788f37808c60d42187810ed6a9bf119ec416e6748c09c7ecbed4701ded40868f integrity=PASS
+GROUP_1_RESULT=PASS checks=5/5 name=SOP Class / Presentation Context 接受 evidence=t07-s02-wire-poc.log
+GROUP_2_RESULT=PASS checks=4/4 name=Extended Negotiation 不请求/不接受 evidence=t07-s02-wire-poc.log
+GROUP_3_RESULT=PASS checks=5/5 name=正向 Role Selection RQ/AC (1,0) evidence=t07-s02-wire-poc.log
+GROUP_4_RESULT=PASS checks=11/11 name=N-ACTION 0x0130 参数解析与 0x8130 RSP evidence=t07-s02-wire-poc.log
+GROUP_5_RESULT=PASS checks=25/25 name=反向新关联 Role Selection (0,1) / N-EVENT-REPORT 0x0100 / RSP 0x8100 及 AC 门禁 evidence=t07-s03-wire-poc.log
+GROUP_6_RESULT=PASS checks=11/11 name=DICOM TLS 双向握手与证书指纹读取/匹配 evidence=t07-s01-tls-fixtures.log, t07-s03-wire-poc.log
+GROUP_4_WIRE_NOTE rqCommandDataSetType=0x0202 designRule=accept-any-non-0x0101 rspCommandDataSetType=0x0101
+SP0A_ASSERTION_SUMMARY=6/6 PASS

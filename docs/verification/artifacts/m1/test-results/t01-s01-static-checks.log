@@ -1,0 +1,10 @@
+JSON_SCHEMA_PARSE=OK
+ADDITIONAL_PROPERTIES_FALSE= True
+FORBIDDEN_PLAINTEXT_PROPERTY_HITS= 0 []
+REQUIRED_FIELDS= storageProfileId,tenantId,name,providerType,endpoint,region,bucketName,keyPrefix,credentialSecretRef,encryptionMode,encryptionKeyRef,defaultForNewObjects,readEnabled,writeEnabled,lifecycleClass,status
+PROPERTY_COUNT= 18
+PLAINTEXT_CREDENTIAL_MEMBER_HITS= 0 []
+REFERENCE_FIELDS_ONLY= True
+SCRIPT_MENTIONS_RAW_SECRET_PROPERTIES= False
+PRODUCTION_LINES= 226
+STATIC_CHECKS_PASS= True

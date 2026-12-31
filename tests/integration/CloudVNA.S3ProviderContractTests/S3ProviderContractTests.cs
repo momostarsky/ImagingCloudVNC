@@ -49,6 +49,14 @@ public sealed class S3ContractFixture : IAsyncLifetime
 
     public Task DisposeAsync() => Task.CompletedTask;
 
+    public AmazonS3Client CreateClient() => new(new BasicAWSCredentials(AccessKey, SecretKey), new AmazonS3Config
+    {
+        ServiceURL = Endpoint,
+        ForcePathStyle = true,
+        AuthenticationRegion = Region,
+        UseHttp = Endpoint.StartsWith("http://", StringComparison.OrdinalIgnoreCase),
+    });
+
     private static string RequireEnvironment(string name) =>
         Environment.GetEnvironmentVariable(name) is { Length: > 0 } value
             ? value

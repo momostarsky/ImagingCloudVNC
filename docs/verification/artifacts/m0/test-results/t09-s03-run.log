@@ -1,0 +1,223 @@
+SP0D_S03_RUN_BEGIN fixtures=/home/dhz/proj/ImagingCloudVNC/spikes/sp0-d-qr/.tls-fixtures qrPort=11112 scPort=11113 uiRequiredPort=11114
+=== 1. enough toolchain probe ===
+=== 2. generate TLS fixtures ===
+TLS_FIXTURE_GENERATE mode=generate dir=/home/dhz/proj/ImagingCloudVNC/spikes/sp0-d-qr/.tls-fixtures
+TLS_CERT_CHAIN=PASS ca=server=registered_client verified=true rogue_trusted=false
+TLS_FIXTURE_MANIFEST registeredFp=32251414562FF542... unregisteredFp=0EC4DADF183E3561...
+TLS_FIXTURE_READY dir=/home/dhz/proj/ImagingCloudVNC/spikes/sp0-d-qr/.tls-fixtures
+=== 3. build spikes ===
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Sp0D.Spike -> /home/dhz/proj/ImagingCloudVNC/spikes/sp0-d-qr/bin/Release/net10.0/CloudVNA.Spike.Sp0D.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.45
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Sp0A.Spike -> /home/dhz/proj/ImagingCloudVNC/spikes/sp0-a-sc/bin/Release/net10.0/CloudVNA.Spike.Sp0A.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.47
+=== 4. fo-dicom runtime/API probe ===
+spike=sp0-d-qr
+fo-dicom-assembly-version=5.2.6.0
+fo-dicom-informational-version=5.2.6+fb8beee64a38290160c4a966a630a6724a5d54d7
+fo-dicom-user-identity-types=Username,UsernameAndPasscode,Kerberos,Saml,Jwt
+=== 5. start Q/R TLS SCP and SC SCP concurrently ===
+=== 6. port parallelism check (QR:11112 + SC:11113) ===
+PARALLEL_CHECK_BEGIN qrPort=11112 scPort=11113
+listener_qr_ready=1
+listener_sc_ready=1
+--- ss_before ---
+LISTEN 0      4096            127.0.0.1:11113      0.0.0.0:*          
+LISTEN 0      4096            127.0.0.1:11112      0.0.0.0:*          
+--- sc_client ---
+CLIENT_CASE=positive expectation=status=0x0000 associationRejected=false rejection=(none) responseStatus=0x0000 error=none result=PASS
+PARALLEL_SC_CLIENT_EXIT=0
+--- qr_tls_client ---
+SP0D_CLIENT_CASE scenario=echo-baseline expected=accept observed=echo-success result=PASS detail=accepted=True rejected=False echoStatus=Success errorType=none rejectDetail=
+PARALLEL_QR_CLIENT_EXIT=0
+--- ss_during ---
+LISTEN 0      4096            127.0.0.1:11113      0.0.0.0:*          
+LISTEN 0      4096            127.0.0.1:11112      0.0.0.0:*          
+PARALLEL_QR_PROCESS_ALIVE=true
+PARALLEL_SC_PROCESS_ALIVE=true
+PARALLEL_CHECK_END
+=== 7. fo-dicom client scenarios against Q/R TLS SCP ===
+SP0D_CLIENT_BEGIN scenario=echo-baseline
+SP0D_CLIENT_CASE scenario=echo-baseline expected=accept observed=echo-success result=PASS detail=accepted=True rejected=False echoStatus=Success errorType=none rejectDetail=
+SP0D_CLIENT_EXIT scenario=echo-baseline exit=0
+SP0D_CLIENT_BEGIN scenario=echo-wrong-ae
+SP0D_CLIENT_CASE scenario=echo-wrong-ae expected=reject observed=association-rejected result=PASS detail=accepted=False rejected=True echoStatus=none errorType=DicomAssociationRejectedException rejectDetail=result=Permanent source=ServiceUser reason=NoReasonGiven
+SP0D_CLIENT_EXIT scenario=echo-wrong-ae exit=0
+SP0D_CLIENT_BEGIN scenario=echo-unregistered-cert
+SP0D_CLIENT_CASE scenario=echo-unregistered-cert expected=reject observed=association-rejected result=PASS detail=accepted=False rejected=True echoStatus=none errorType=DicomAssociationRejectedException rejectDetail=result=Permanent source=ServiceUser reason=NoReasonGiven
+SP0D_CLIENT_EXIT scenario=echo-unregistered-cert exit=0
+SP0D_CLIENT_BEGIN scenario=echo-untrusted-cert
+SP0D_CLIENT_CASE scenario=echo-untrusted-cert expected=reject observed=client-error:DicomNetworkException result=PASS detail=accepted=False rejected=False echoStatus=none errorType=DicomNetworkException rejectDetail=
+SP0D_CLIENT_EXIT scenario=echo-untrusted-cert exit=0
+SP0D_CLIENT_BEGIN scenario=echo-no-client-cert
+SP0D_CLIENT_CASE scenario=echo-no-client-cert expected=reject observed=client-error:DicomNetworkException result=PASS detail=accepted=False rejected=False echoStatus=none errorType=DicomNetworkException rejectDetail=
+SP0D_CLIENT_EXIT scenario=echo-no-client-cert exit=0
+SP0D_CLIENT_BEGIN scenario=plain-probe
+SP0D_CLIENT_CASE scenario=plain-probe expected=reject observed=plaintext-rejected:DicomNetworkException result=PASS detail=errorType=DicomNetworkException
+SP0D_CLIENT_EXIT scenario=plain-probe exit=0
+SP0D_CLIENT_BEGIN scenario=ui-username
+SP0D_CLIENT_CASE scenario=ui-username expected=reject observed=association-rejected result=PASS detail=accepted=False rejected=True echoStatus=none errorType=DicomAssociationRejectedException rejectDetail=result=Permanent source=ServiceUser reason=NoReasonGiven
+SP0D_CLIENT_EXIT scenario=ui-username exit=0
+SP0D_CLIENT_BEGIN scenario=ui-username-passcode-valid
+SP0D_CLIENT_CASE scenario=ui-username-passcode-valid expected=accept observed=echo-success result=PASS detail=accepted=True rejected=False echoStatus=Success errorType=none rejectDetail=
+SP0D_CLIENT_EXIT scenario=ui-username-passcode-valid exit=0
+SP0D_CLIENT_BEGIN scenario=ui-username-passcode-invalid
+SP0D_CLIENT_CASE scenario=ui-username-passcode-invalid expected=reject observed=association-rejected result=PASS detail=accepted=False rejected=True echoStatus=none errorType=DicomAssociationRejectedException rejectDetail=result=Permanent source=ServiceUser reason=NoReasonGiven
+SP0D_CLIENT_EXIT scenario=ui-username-passcode-invalid exit=0
+SP0D_CLIENT_BEGIN scenario=ui-kerberos
+SP0D_CLIENT_CASE scenario=ui-kerberos expected=reject observed=association-rejected result=PASS detail=accepted=False rejected=True echoStatus=none errorType=DicomAssociationRejectedException rejectDetail=result=Permanent source=ServiceUser reason=NoReasonGiven
+SP0D_CLIENT_EXIT scenario=ui-kerberos exit=0
+SP0D_CLIENT_BEGIN scenario=ui-saml
+SP0D_CLIENT_CASE scenario=ui-saml expected=reject observed=association-rejected result=PASS detail=accepted=False rejected=True echoStatus=none errorType=DicomAssociationRejectedException rejectDetail=result=Permanent source=ServiceUser reason=NoReasonGiven
+SP0D_CLIENT_EXIT scenario=ui-saml exit=0
+SP0D_CLIENT_BEGIN scenario=ui-jwt-valid
+SP0D_CLIENT_CASE scenario=ui-jwt-valid expected=accept observed=echo-success result=PASS detail=accepted=True rejected=False echoStatus=Success errorType=none rejectDetail=
+SP0D_CLIENT_EXIT scenario=ui-jwt-valid exit=0
+SP0D_CLIENT_BEGIN scenario=ui-jwt-invalid
+SP0D_CLIENT_CASE scenario=ui-jwt-invalid expected=reject observed=association-rejected result=PASS detail=accepted=False rejected=True echoStatus=none errorType=DicomAssociationRejectedException rejectDetail=result=Permanent source=ServiceUser reason=NoReasonGiven
+SP0D_CLIENT_EXIT scenario=ui-jwt-invalid exit=0
+SP0D_CLIENT_BEGIN scenario=find-study
+SP0D_CLIENT_CASE scenario=find-study expected=accept observed=c-find-success result=PASS detail=accepted=True matches=1 statuses=Pending,Success studyUids=1.2.826.0.1.3680043.10.999.3.1.1
+SP0D_CLIENT_EXIT scenario=find-study exit=0
+SP0D_CLIENT_BEGIN scenario=get-study
+SP0D_CLIENT_CASE scenario=get-study expected=accept observed=c-get-success result=PASS detail=accepted=True stored=2 completed=2 statuses=Pending,Pending,Pending,Success errorType=none
+SP0D_CLIENT_EXIT scenario=get-study exit=0
+=== 8. DCMTK 3.6.6 TLS cross-check ===
+DCMTK_CROSSCHECK_BEGIN
+dcmtk_echoscu=/usr/bin/echoscu
+dcmtk_findscu=/usr/bin/findscu
+dcmtk_getscu=/usr/bin/getscu
+$dcmtk: echoscu v3.6.6 2021-01-14 $
+
+echoscu: DICOM verification (C-ECHO) SCU
+--- echoscu_tls ---
+DCMTK_ECHOSCU_TLS_EXIT=0
+--- findscu_tls ---
+W: DIMSE Warning: (SP0D_SCU_01,CVNA_QR_SCP): findUser: Pending with statusDetail, ignoring detail
+I: ---------------------------
+I: Find Response: 1 (Pending)
+I: 
+I: # Dicom-Data-Set
+I: # Used TransferSyntax: Little Endian Explicit
+I: (0008,0005) CS [ISO_IR 100]                             #  10, 1 SpecificCharacterSet
+I: (0008,0020) DA [20261231]                               #   8, 1 StudyDate
+I: (0008,0030) TM [120000]                                 #   6, 1 StudyTime
+I: (0008,0050) SH [SP0D-ACC-001]                           #  12, 1 AccessionNumber
+I: (0008,0052) CS [STUDY ]                                 #   6, 1 QueryRetrieveLevel
+I: (0008,0061) CS [CT]                                     #   2, 1 ModalitiesInStudy
+I: (0008,1030) LO [CT SP0D synthetic study ]               #  24, 1 StudyDescription
+I: (0010,0010) PN [SP0D^CT^SYNTHETIC ]                     #  18, 1 PatientName
+I: (0010,0020) LO [SP0D-P001 ]                             #  10, 1 PatientID
+I: (0010,0030) DA [19900101]                               #   8, 1 PatientBirthDate
+I: (0010,0040) CS [O ]                                     #   2, 1 PatientSex
+I: (0020,000d) UI [1.2.826.0.1.3680043.10.999.3.1.1]       #  32, 1 StudyInstanceUID
+I: (0020,0010) SH [SP0D]                                   #   4, 1 StudyID
+I: (0020,1206) IS [1 ]                                     #   2, 1 NumberOfStudyRelatedSeries
+I: (0020,1208) IS [2 ]                                     #   2, 1 NumberOfStudyRelatedInstances
+I: 
+DCMTK_FINDSCU_TLS_EXIT=0
+--- getscu_tls_support_probe ---
+getscu_help_tls_matches=0
+$dcmtk: getscu v3.6.6 2021-01-14 $
+
+getscu: DICOM retrieve (C-GET) SCU
+error: Unknown option +tls
+DCMTK_GETSCU_TLS_EXIT=1
+DCMTK_CROSSCHECK_END
+=== 9. require-user-identity server negative check ===
+SP0D_CLIENT_CASE scenario=ui-required-absent expected=reject observed=association-rejected result=PASS detail=accepted=False rejected=True echoStatus=none errorType=DicomAssociationRejectedException rejectDetail=result=Permanent source=ServiceUser reason=NoReasonGiven
+SP0D_UI_REQUIRED_CLIENT_EXIT=0
+=== 10. verify S03 logs and generate support matrix ===
+SP0D_S03_CHECK evidence_files_present=PASS detail=missing=none
+SP0D_S03_CHECK fod_com_version_5_2_6=PASS detail=assembly=5.2.6.0
+SP0D_S03_CHECK fod_com_user_identity_enum_exact=PASS detail=enum=Username,UsernameAndPasscode,Kerberos,Saml,Jwt
+SP0D_S03_CHECK fod_com_no_anonymous_enum=PASS detail=anonymousEnumPresent=false
+SP0D_S03_CHECK manifest_fingerprints_sha256=PASS detail=length=64
+SP0D_S03_CHECK server_ready_cert_fingerprints_match_manifest=PASS detail=readyEvents=1
+SP0D_S03_CHECK tls13_handshake_with_registered_client=PASS detail=success=15
+SP0D_S03_CHECK tls_all_success_clients_trusted=PASS detail=count=15
+SP0D_S03_CHECK tls_rogue_cert_rejected_at_handshake=PASS detail=untrustedHandshakes=1
+SP0D_S03_CHECK tls_missing_client_cert_rejected=PASS detail=missingCertHandshakes=1
+SP0D_S03_CHECK tls_plaintext_probe_failed_handshake=PASS detail=failedHandshakes=1
+SP0D_S03_CHECK tls_never_trusts_untrusted_rq=PASS detail=rqObserved=15
+SP0D_S03_CHECK client_scenarios_all_present=PASS detail=count=16 missing=none
+SP0D_S03_CHECK client_echo_baseline=PASS detail=cases=2 observed=echo-success
+SP0D_S03_CHECK client_echo_wrong_ae=PASS detail=cases=1 observed=association-rejected
+SP0D_S03_CHECK client_echo_unregistered_cert=PASS detail=cases=1 observed=association-rejected
+SP0D_S03_CHECK client_echo_untrusted_cert=PASS detail=cases=1 observed=client-error:DicomNetworkException
+SP0D_S03_CHECK client_echo_no_client_cert=PASS detail=cases=1 observed=client-error:DicomNetworkException
+SP0D_S03_CHECK client_plain_probe=PASS detail=cases=1 observed=plaintext-rejected:DicomNetworkException
+SP0D_S03_CHECK client_ui_username=PASS detail=cases=1 observed=association-rejected
+SP0D_S03_CHECK client_ui_username_passcode_valid=PASS detail=cases=1 observed=echo-success
+SP0D_S03_CHECK client_ui_username_passcode_invalid=PASS detail=cases=1 observed=association-rejected
+SP0D_S03_CHECK client_ui_kerberos=PASS detail=cases=1 observed=association-rejected
+SP0D_S03_CHECK client_ui_saml=PASS detail=cases=1 observed=association-rejected
+SP0D_S03_CHECK client_ui_jwt_valid=PASS detail=cases=1 observed=echo-success
+SP0D_S03_CHECK client_ui_jwt_invalid=PASS detail=cases=1 observed=association-rejected
+SP0D_S03_CHECK client_ui_required_absent=PASS detail=cases=1 observed=association-rejected
+SP0D_S03_CHECK client_find_study=PASS detail=cases=1 observed=c-find-success
+SP0D_S03_CHECK client_get_study=PASS detail=cases=1 observed=c-get-success
+SP0D_S03_CHECK main_client_exits_zero=PASS detail=parsedExits=15
+SP0D_S03_CHECK ui_required_client_exit_zero=PASS detail=exit=0
+SP0D_S03_CHECK binding_device_cert_baseline_accepted=PASS detail=acceptedBaseline=6
+SP0D_S03_CHECK binding_principal_tenant_recorded=PASS detail=principalId=sp0d-doctor-01 tenantId=tenant-sp0d
+SP0D_S03_CHECK binding_wrong_calling_ae_rejected=PASS detail=events=1
+SP0D_S03_CHECK binding_unregistered_cert_rejected=PASS detail=events=1
+SP0D_S03_CHECK binding_rejection_order_cert_then_ae=PASS detail=unregistered cert never reaches AE match
+SP0D_S03_CHECK ui_username_received_then_rejected_by_policy=PASS detail=events=1
+SP0D_S03_CHECK ui_username_passcode_received=PASS detail=events=2
+SP0D_S03_CHECK ui_username_passcode_valid_accepted=PASS detail=principal=sp0d-doctor
+SP0D_S03_CHECK ui_username_passcode_invalid_rejected=PASS detail=reason=username-passcode-invalid
+SP0D_S03_CHECK ui_positive_response_server_response_set=PASS detail=serverResponseSet=true
+SP0D_S03_CHECK ui_kerberos_received_not_supported=PASS detail=received=true validation=not-implemented policy=reject
+SP0D_S03_CHECK ui_saml_received_not_supported=PASS detail=received=true validation=not-implemented policy=reject
+SP0D_S03_CHECK ui_jwt_valid_accepted=PASS detail=subject=sp0d-jwt-doctor
+SP0D_S03_CHECK ui_jwt_invalid_rejected=PASS detail=reason=jwt-signature-invalid
+SP0D_S03_CHECK ui_policy_allowed_types_and_keys_only=PASS detail=allowed=['UsernameAndPasscode', 'Jwt']
+SP0D_S03_CHECK ui_plaintext_credentials_not_logged=PASS detail=passcode/jwt key never in logs
+SP0D_S03_CHECK ui_required_server_flag_ready=PASS detail=ready=1
+SP0D_S03_CHECK ui_required_absent_rejected=PASS detail=rejected=1
+SP0D_S03_CHECK c_echo_success_over_tls=PASS detail=echoRequests=5
+SP0D_S03_CHECK c_find_success_over_tls=PASS detail=findRequests=2 completed=2
+SP0D_S03_CHECK c_find_presentation_context_accepted=PASS detail=StudyRootFind
+SP0D_S03_CHECK c_get_request_matched_two_instances=PASS detail=getRequests=1
+SP0D_S03_CHECK c_get_presentation_context_accepted=PASS detail=StudyRootGet
+SP0D_S03_CHECK c_get_storage_pc_reverse_role=PASS detail=SCU=false SCP=true
+SP0D_S03_CHECK c_get_completed_two_queued=PASS detail=getCompleted=1
+SP0D_S03_CHECK c_get_store_subops_success=PASS detail=successSubops=2
+SP0D_S03_CHECK c_get_client_received_two_stores=PASS detail=stored=2
+SP0D_S03_CHECK c_find_client_received_one_match=PASS detail=matches=1
+SP0D_S03_CHECK dcmtk_echoscu_tls_exit_zero=PASS detail=echoscu +tls +cf
+SP0D_S03_CHECK dcmtk_findscu_tls_exit_zero=PASS detail=findscu +tls +cf
+SP0D_S03_CHECK dcmtk_findscu_tls_returned_study=PASS detail=PatientID+StudyInstanceUID returned
+SP0D_S03_CHECK dcmtk_getscu_tls_absent_recorded_honestly=PASS detail=getscu build 3.6.6 has no TLS option; C-GET over TLS verified with fo-dicom client
+SP0D_S03_CHECK dcmtk_tls_clients_hit_registered_fingerprint=PASS detail=registeredHandshakes=14
+SP0D_S03_CHECK port_parallel_markers=PASS detail=qrPort=11112 scPort=11113
+SP0D_S03_CHECK port_parallel_both_listeners_observed=PASS detail=ss shows both
+SP0D_S03_CHECK port_parallel_sc_client_pass=PASS detail=SC positive
+SP0D_S03_CHECK port_parallel_qr_tls_client_pass=PASS detail=Q/R TLS echo
+SP0D_S03_CHECK port_parallel_both_procs_alive=PASS detail=alive=true
+SP0D_S03_CHECK desktop_clients_env_unavailable_recorded=PASS detail=RadiAnt/MicroDicom/wine absent; Linux headless
+SP0D_S03_CHECK no_private_keys_in_evidence=PASS detail=keyFiles=none
+SP0D_S03_CHECK no_secrets_in_evidence=PASS detail=hits=none
+SP0D_S03_CHECK fixture_manifest_copied_matches=PASS detail=certCount=raw-ca+server+3clients
+SP0D_S03_CHECK support_matrix_has_no_runtime_secrets=PASS detail=hits=0
+SP0D_S03_CHECK support_matrix_contains_m7_and_templates=PASS detail=desktop statuses honestly unverified
+SP0D_S03_CHECKS=75/75
+SP0D_S03_RESULT=PASS
+SP0D_S03_VERIFY_EXIT=0
+SP0D_S03_CLIENT_FAIL=0
+SP0D_S03_RUN=PASS

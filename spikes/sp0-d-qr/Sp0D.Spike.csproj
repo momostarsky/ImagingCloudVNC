@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>CloudVNA.Spike.Sp0D</AssemblyName>
+    <RootNamespace>CloudVNA.Spike.Sp0D</RootNamespace>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 版本由根 Directory.Packages.props 统一锁定（与 SP0-A 相同 fo-dicom 5.2.6） -->
+    <PackageReference Include="fo-dicom" />
+  </ItemGroup>
+</Project>

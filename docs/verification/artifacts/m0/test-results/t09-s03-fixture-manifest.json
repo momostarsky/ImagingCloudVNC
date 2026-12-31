@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "generatedAtUtc": "2026-12-31T04:47:02Z",
+  "caSha256": "5C0A5E9A7AE0072CA9BFEFB43EA5976E1A29F13BFB2EA6E3EA83E2A925AC1E57",
+  "serverCertSha256": "D3FDA58FDFAEAEDDCB93571413344F76E867ACE403354E278E85FF8330DBEF36",
+  "registeredClientCertSha256": "32251414562FF542582FC1180BE4D7803D2995852D1EFC03B22D331F5901DFD4",
+  "unregisteredClientCertSha256": "0EC4DADF183E35613A08B8A747D5B7BDB1148CF7DD5DE787D12681A4F3420DF3",
+  "rogueClientCertSha256": "E64C25BEE2119B051A9B27A3AAD5022F744B86DE3050AD0486DB12A7EE55C4ED",
+  "registeredClientSubject": "O = CloudVNA Test, CN = sp0d-scu-registered",
+  "unregisteredClientSubject": "O = CloudVNA Test, CN = sp0d-scu-unregistered",
+  "bindingsFile": "bindings.json",
+  "userIdentityPolicyFile": "user-identity-policy.json"
+}

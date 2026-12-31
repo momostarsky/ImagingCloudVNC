@@ -1,0 +1,11 @@
+[SCP] SERVER_LISTEN host=127.0.0.1 port=11113 ae=CVNA_SC_SCP
+[SCP] ASSOC_RQ callingAE=SP0A_SCU calledAE=CVNA_SC_SCP remote=127.0.0.1:34146 pcs=1 extendedNegotiations=0
+[SCP] RQ_PC id=1 abstract=1.2.840.10008.1.20.1 transferSyntaxes=[Explicit VR Little Endian [1.2.840.10008.1.2.1],Implicit VR Little Endian: Default Transfer Syntax for DICOM [1.2.840.10008.1.2]] userRole=1 providerRole=0
+[SCP] ROLE_SELECTION_CHECK abstract=1.2.840.10008.1.20.1 rqScuRole=1 rqScpRole=0 expected=(1,0) result=PASS
+[SCP] PC_DECISION id=1 result=Accept acceptedTransferSyntax=1.2.840.10008.1.2.1 acRole=(1,0)
+[SCP] EXTENDED_NEGOTIATION_DECISION received=0 accepted=0
+[SCP] ASSOC_DECISION=accept
+[SCP] NACTION_RQ messageId=1 requestedSopClass=1.2.840.10008.1.20.1 requestedSopInstance=1.2.840.10008.1.20.1.1 actionTypeId=1 commandField=0x0130 commandDataSetType=0x0202 hasDataset=True
+[SCP] NACTION_VALIDATION status=0x0000 detail=transactionUid=1.2.826.0.1.3680043.10.9999.1.1 sopCount=2 items=[1.2.840.10008.5.1.4.1.1.2|1.2.826.0.1.3680043.10.9999.2.1,1.2.840.10008.5.1.4.1.1.2|1.2.826.0.1.3680043.10.9999.2.2]
+[SCP] NACTION_RSP_CONSTRUCTED libraryEmittedActionTypeId=True afterRemovalContainsActionTypeId=False commandField=0x8130 messageIdRespondedTo=1 status=0x0000 commandDataSetType=0x0101 hasDataset=False
+[SCP] CONNECTION_CLOSED error=none

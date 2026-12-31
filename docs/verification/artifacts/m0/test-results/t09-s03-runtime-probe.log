@@ -1,0 +1,4 @@
+spike=sp0-d-qr
+fo-dicom-assembly-version=5.2.6.0
+fo-dicom-informational-version=5.2.6+fb8beee64a38290160c4a966a630a6724a5d54d7
+fo-dicom-user-identity-types=Username,UsernameAndPasscode,Kerberos,Saml,Jwt

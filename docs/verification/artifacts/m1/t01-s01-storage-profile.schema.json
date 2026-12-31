@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cloudvna.internal/design/m1/t01-s01/storage-profile.schema.json",
+  "title": "StorageProfile Design Draft (CVNA-M1-T01-S01)",
+  "description": "M1 StorageProfile 设计草稿，仅用于模型/schema 设计评审与校验规则验证，不是已发布 API 契约（formality 契约变更走后续子任务）。不允许任何明文凭据或密钥字段。",
+  "type": "object",
+  "additionalProperties": false,
+  "$comment": "DRAFT-DESIGN-ONLY / local-equivalent-safe / no-plaintext-secrets",
+  "required": [
+    "storageProfileId",
+    "tenantId",
+    "name",
+    "providerType",
+    "endpoint",
+    "region",
+    "bucketName",
+    "keyPrefix",
+    "credentialSecretRef",
+    "encryptionMode",
+    "encryptionKeyRef",
+    "defaultForNewObjects",
+    "readEnabled",
+    "writeEnabled",
+    "lifecycleClass",
+    "status"
+  ],
+  "properties": {
+    "storageProfileId": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+      "description": "服务端生成的 Profile 主键，非空 GUID，与 tenantId 组成复合主键。"
+    },
+    "tenantId": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+      "description": "所属唯一 Tenant；服务端认证上下文提供，不接受请求体自行指定跨租户归属。"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^\\S(?:.*\\S)?$",
+      "description": "租户内唯一显示名；首尾空白在落库前 trim，拒绝控制字符。"
+    },
+    "providerType": {
+      "type": "string",
+      "enum": ["S3", "AzureBlob", "Gcs"],
+      "description": "V1.0 业务创建/更新仅允许 S3；AzureBlob/Gcs 为接口预留枚举，不允许被 V1.0 API 接受。"
+    },
+    "endpoint": {
+      "type": "string",
+      "maxLength": 2048,
+      "pattern": "^https://[^\\s/?#@]+(?::[0-9]{1,5})?/?$|^http://(?:localhost|127\\.0\\.0\\.1|\\[::1\\])(?::[0-9]{1,5})?/?$",
+      "description": "AWS 官方或 S3 兼容端点；非回环必须 https；禁止 userinfo/query/fragment/路径。落库规范化为 authority。"
+    },
+    "region": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$"
+    },
+    "bucketName": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 63,
+      "pattern": "^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$",
+      "not": { "pattern": "\\.\\.|^(?:\\d{1,3}\\.){3}\\d{1,3}$" },
+      "description": "S3/MinIO Bucket 命名规则；拒绝连续点、IP 形态；业务层同时校验首尾字符。"
+    },
+    "keyPrefix": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^$|^[A-Za-z0-9][A-Za-z0-9/_-]*/$",
+      "not": { "pattern": "\\.\\.|//" },
+      "description": "profileKeyPrefix；空字符串或安全字符集且以单个 / 结尾，拒绝 ..、//、前导 /、反斜杠、控制字符。"
+    },
+    "credentialSecretRef": {
+      "type": "string",
+      "maxLength": 512,
+      "pattern": "^(?:vault|secret|env)://[^\\s?#@]+$",
+      "description": "外部 Secret Store/Vault/环境变量引用；禁止原始 AccessKey/SecretKey/Password/Token。env:// 仅本地/测试注入，生产由外部 Secret Store 提供。"
+    },
+    "encryptionMode": {
+      "type": "string",
+      "enum": ["SseKms", "EnvelopeAesGcm"],
+      "description": "M1 必须显式选择的加密模式；不允许空或 None。"
+    },
+    "encryptionKeyRef": {
+      "type": "string",
+      "maxLength": 512,
+      "pattern": "^(?:arn:aws:kms:[a-z0-9-]+:[0-9]{12}:(?:key/[0-9a-fA-F-]{36}|alias/[A-Za-z0-9/_-]{1,128})|alias/[A-Za-z0-9/_-]{1,128}|local-kek://[A-Za-z0-9._-]{1,128})$",
+      "description": "KMS/别名引用；local-kek:// 仅用于 CR-Gate-2026-0001 批准的本地等价环境，不得宣称真实 AWS KMS。"
+    },
+    "defaultForNewObjects": {
+      "type": "boolean",
+      "description": "默认新对象 Profile；每个 Tenant 最多一个 Active 默认 Profile（DB 部分唯一索引强制）。为 true 时必须 writeEnabled=true。"
+    },
+    "readEnabled": { "type": "boolean" },
+    "writeEnabled": { "type": "boolean" },
+    "lifecycleClass": {
+      "type": "string",
+      "enum": ["Standard", "InfrequentAccess", "Archive"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["Active", "Disabled"]
+    },
+    "capacityLimitBytes": {
+      "type": ["integer", "null"],
+      "exclusiveMinimum": 0,
+      "maximum": 9223372036854775807,
+      "description": "可选 Profile 容量上限（字节）；null 表示仅受 Tenant 配额约束，实际生效取 min(Profile 上限, Tenant 配额)。"
+    },
+    "objectCountLimit": {
+      "type": ["integer", "null"],
+      "exclusiveMinimum": 0,
+      "maximum": 9223372036854775807,
+      "description": "可选 Profile 对象数上限；null 表示仅受 Tenant 配额约束。"
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "defaultForNewObjects": { "const": true } }, "required": ["defaultForNewObjects"] },
+      "then": {
+        "properties": { "status": { "const": "Active" }, "writeEnabled": { "const": true } }
+      }
+    },
+    {
+      "if": { "properties": { "status": { "const": "Active" } }, "required": ["status"] },
+      "then": {
+        "anyOf": [
+          { "properties": { "readEnabled": { "const": true } } },
+          { "properties": { "writeEnabled": { "const": true } } }
+        ]
+      }
+    }
+  ],
+  "not": {
+    "anyOf": [
+      { "required": ["accessKey"] },
+      { "required": ["accessKeyId"] },
+      { "required": ["secretKey"] },
+      { "required": ["secretAccessKey"] },
+      { "required": ["password"] },
+      { "required": ["sessionToken"] },
+      { "required": ["credentialJson"] },
+      { "required": ["credentialBlob"] },
+      { "required": ["encryptionKey"] },
+      { "required": ["plaintextKey"] },
+      { "required": ["kmsPlaintext"] }
+    ]
+  },
+  "x-forbidden-plaintext-field-names": [
+    "accessKey",
+    "accessKeyId",
+    "secretKey",
+    "secretAccessKey",
+    "password",
+    "sessionToken",
+    "credentialJson",
+    "credentialBlob",
+    "encryptionKey",
+    "plaintextKey",
+    "kmsPlaintext"
+  ]
+}

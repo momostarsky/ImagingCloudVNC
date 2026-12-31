@@ -89,6 +89,12 @@
       },
       "cloudvna.modules.buildingblocks.domain": {
         "type": "Project"
+      },
+      "cloudvna.modules.storage.domain": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.BuildingBlocks.Domain": "[1.0.0, )"
+        }
       }
     }
   }

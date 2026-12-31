@@ -12,5 +12,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\src\modules\BuildingBlocks\CloudVNA.Modules.BuildingBlocks.Domain\CloudVNA.Modules.BuildingBlocks.Domain.csproj" />
+    <ProjectReference Include="..\..\..\src\modules\Storage\CloudVNA.Modules.Storage.Domain\CloudVNA.Modules.Storage.Domain.csproj" />
   </ItemGroup>
 </Project>

@@ -194,12 +194,38 @@
       "cloudvna.infrastructure": {
         "type": "Project",
         "dependencies": {
+          "CloudVNA.Modules.Storage.Infrastructure": "[1.0.0, )",
           "CloudVNA.Modules.Tenancy.Infrastructure": "[1.0.0, )",
           "Npgsql.EntityFrameworkCore.PostgreSQL": "[10.0.4, )"
         }
       },
       "cloudvna.modules.buildingblocks.domain": {
         "type": "Project"
+      },
+      "cloudvna.modules.storage.application": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.Storage.Contracts": "[1.0.0, )",
+          "CloudVNA.Modules.Storage.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.storage.contracts": {
+        "type": "Project"
+      },
+      "cloudvna.modules.storage.domain": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.BuildingBlocks.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.storage.infrastructure": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.Storage.Application": "[1.0.0, )",
+          "CloudVNA.Modules.Storage.Domain": "[1.0.0, )",
+          "Microsoft.EntityFrameworkCore": "[10.0.16, )",
+          "Microsoft.EntityFrameworkCore.Relational": "[10.0.16, )"
+        }
       },
       "cloudvna.modules.tenancy.application": {
         "type": "Project",

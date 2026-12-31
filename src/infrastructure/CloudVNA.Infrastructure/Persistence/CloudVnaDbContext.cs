@@ -4,6 +4,8 @@ using CloudVNA.Infrastructure.Persistence.Events;
 using CloudVNA.Infrastructure.Tenancy;
 using CloudVNA.Modules.BuildingBlocks.Domain;
 using CloudVNA.Modules.Tenancy.Domain;
+using CloudVNA.Modules.Storage.Domain;
+using CloudVNA.Modules.Storage.Infrastructure.Persistence.Configurations;
 using CloudVNA.Modules.Tenancy.Infrastructure.Persistence.Configurations;
 using Microsoft.EntityFrameworkCore;
 
@@ -14,6 +16,7 @@ public sealed class CloudVnaDbContext : DbContext
     private static readonly Assembly[] ModuleConfigurationAssemblies =
     [
         typeof(TenantConfiguration).Assembly,
+        typeof(StorageProfileConfiguration).Assembly,
         typeof(CloudVnaDbContext).Assembly,
     ];
 
@@ -52,6 +55,8 @@ public sealed class CloudVnaDbContext : DbContext
     public DbSet<Membership> Memberships => Set<Membership>();
 
     public DbSet<RoleAssignment> RoleAssignments => Set<RoleAssignment>();
+
+    public DbSet<StorageProfile> StorageProfiles => Set<StorageProfile>();
 
     public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
 

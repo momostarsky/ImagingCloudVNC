@@ -22,6 +22,7 @@ public sealed class MigrationRegressionTests
     private const string RlsMigration = "20261229122143_AddTenantRlsPolicies";
     private const string EventsMigration = "20261229134016_AddEventsOutboxInbox";
     private const string AuditMigration = "20261229142445_AddAuditLogAppendOnly";
+    private const string StorageMigration = "20261231120003_AddStorageProfile";
 
     private readonly RlsDatabaseFixture _fixture;
     private readonly ITestOutputHelper _output;
@@ -44,11 +45,12 @@ public sealed class MigrationRegressionTests
         {
             await MigrateAsync(null);
             var initial = await SnapshotAsync();
-            Assert.Equal(4, initial.MigrationIds.Count);
+            Assert.Equal(5, initial.MigrationIds.Count);
             Assert.Contains(BaselineMigration, initial.MigrationIds);
             Assert.Contains(RlsMigration, initial.MigrationIds);
             Assert.Contains(EventsMigration, initial.MigrationIds);
             Assert.Contains(AuditMigration, initial.MigrationIds);
+            Assert.Contains(StorageMigration, initial.MigrationIds);
             Assert.Equal(3, initial.TenantTables);
             Assert.Equal(2, initial.RlsForcedTables);
             Assert.Equal(2, initial.Policies);
@@ -65,6 +67,11 @@ public sealed class MigrationRegressionTests
             Assert.Equal(1, initial.AuditPolicies);
             Assert.Equal(2, initial.AuditTriggers);
             Assert.True(initial.AuditSchemaUsage);
+            Assert.Equal(1, await StorageMetricAsync("tables"));
+            Assert.Equal(1, await StorageMetricAsync("rls_forced"));
+            Assert.Equal(1, await StorageMetricAsync("policies"));
+            Assert.Equal(1, await StorageMetricAsync("fk_tenant"));
+            Assert.True(await StorageSchemaUsageAsync());
 
             await MigrateAsync(null);
             var repeatedUp = await SnapshotAsync();
@@ -87,6 +94,9 @@ public sealed class MigrationRegressionTests
             Assert.Equal(0, partialDown.AuditPolicies);
             Assert.Equal(0, partialDown.AuditTriggers);
             Assert.False(partialDown.AuditSchemaUsage);
+            Assert.Equal(0, await StorageMetricAsync("tables"));
+            Assert.Equal(0, await StorageMetricAsync("policies"));
+            Assert.False(await StorageSchemaUsageAsync());
 
             await MigrateAsync(null);
             var reUpAfterPartialDown = await SnapshotAsync();
@@ -107,6 +117,9 @@ public sealed class MigrationRegressionTests
             Assert.Equal(0, downToZero.AuditPolicies);
             Assert.Equal(0, downToZero.AuditTriggers);
             Assert.False(downToZero.AuditSchemaUsage);
+            Assert.Equal(0, await StorageMetricAsync("tables"));
+            Assert.Equal(0, await StorageMetricAsync("policies"));
+            Assert.False(await StorageSchemaUsageAsync());
 
             await MigrateAsync(null);
             var reUpAfterZero = await SnapshotAsync();
@@ -117,7 +130,7 @@ public sealed class MigrationRegressionTests
             AssertSnapshotsEqual(initial, repeatedAfterCycle);
 
             _output.WriteLine(
-                $"S04 migration regression metrics: migrations=4 tenantTables=3 rlsForcedTables=2 policies=2 " +
+                $"Migration regression metrics: migrations=5 tenantTables=3 rlsForcedTables=2 policies=2 storageTables=1 storageRlsForced=1 " +
                 $"eventTables=2 eventRlsForcedTables=2 eventPolicies=2 compliantPolicies=2 eventCompliantPolicies=2 " +
                 $"auditTables=1 auditRlsForcedTables=1 auditPolicies=1 auditTriggers=2 schemaUsage=true " +
                 $"repeatedUpIdentical=true partialDownMigrations={partialDown.MigrationIds.Count} " +
@@ -375,6 +388,31 @@ public sealed class MigrationRegressionTests
 
     private async Task<NpgsqlConnection> OpenTempAsync(string username) =>
         await _fixture.OpenAsync(username, builder => builder.Database = TempDatabaseName);
+
+    private async Task<long> StorageMetricAsync(string metric)
+    {
+        await using var connection = await OpenTempAsync("postgres");
+        var sql = metric switch
+        {
+            "tables" => "SELECT count(*) FROM pg_tables WHERE schemaname = 'storage' AND tablename = 'storage_profile'",
+            "rls_forced" => "SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace " +
+                            "WHERE n.nspname = 'storage' AND c.relname = 'storage_profile' AND c.relrowsecurity AND c.relforcerowsecurity",
+            "policies" => "SELECT count(*) FROM pg_policies WHERE schemaname = 'storage' AND tablename = 'storage_profile' " +
+                          "AND policyname = 'tenant_isolation_policy' AND qual LIKE '%app.tenant_id%' AND with_check LIKE '%app.tenant_id%'",
+            "fk_tenant" => "SELECT count(*) FROM pg_constraint WHERE conname = 'fk_storage_profile_tenant' AND contype = 'f'",
+            _ => throw new ArgumentOutOfRangeException(nameof(metric)),
+        };
+        return await ScalarLongAsync(connection, sql);
+    }
+
+    private async Task<bool> StorageSchemaUsageAsync()
+    {
+        await using var connection = await OpenTempAsync("postgres");
+        return await RlsDatabaseFixture.ScalarAsync<bool>(
+            connection,
+            "SELECT CASE WHEN EXISTS (SELECT 1 FROM pg_namespace WHERE nspname = 'storage') " +
+            "THEN has_schema_privilege('cvna_app', 'storage', 'USAGE') ELSE false END");
+    }
 
     private static async Task<long> ScalarLongAsync(NpgsqlConnection connection, string sql) =>
         await RlsDatabaseFixture.ScalarAsync<long>(connection, sql);

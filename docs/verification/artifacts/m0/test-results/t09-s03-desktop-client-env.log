@@ -1,0 +1,7 @@
+os=Linux kernel=6.8.0-163-generic arch=x86_64
+desktop_client_binary_RadiAnt=absent
+desktop_client_binary_radiAnt=absent
+desktop_client_binary_microdicom=absent
+desktop_client_binary_MicroDicom=absent
+desktop_client_binary_wine=absent
+desktop_gui_env=linux-headless-no-windows-runtime

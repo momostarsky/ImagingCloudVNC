@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "description": "SP0-D DICOM TLS and Calling AE binding fixture spec; private keys are generated locally under .tls-fixtures/ and never committed",
+  "key": {
+    "algorithm": "RSA",
+    "bits": 3072
+  },
+  "digest": "sha256",
+  "ca": {
+    "commonName": "CloudVNA SP0-D Test CA",
+    "organization": "CloudVNA Test",
+    "serialHex": "2001",
+    "days": 3650
+  },
+  "server": {
+    "commonName": "sp0d-qr.local",
+    "organization": "CloudVNA Test",
+    "serialHex": "2002",
+    "days": 825,
+    "sans": [
+      "DNS:localhost",
+      "DNS:sp0d-qr.local",
+      "IP:127.0.0.1"
+    ],
+    "extendedKeyUsage": "serverAuth"
+  },
+  "clients": [
+    {
+      "id": "registered",
+      "commonName": "sp0d-scu-registered",
+      "organization": "CloudVNA Test",
+      "serialHex": "2003",
+      "days": 825,
+      "extendedKeyUsage": "clientAuth"
+    },
+    {
+      "id": "unregistered",
+      "commonName": "sp0d-scu-unregistered",
+      "organization": "CloudVNA Test",
+      "serialHex": "2004",
+      "days": 825,
+      "extendedKeyUsage": "clientAuth"
+    }
+  ],
+  "rogueCa": {
+    "commonName": "Untrusted Rogue CA",
+    "organization": "Untrusted Test",
+    "serialHex": "2101",
+    "days": 3650
+  },
+  "rogueClient": {
+    "commonName": "sp0d-scu-rogue",
+    "organization": "Untrusted Test",
+    "serialHex": "2102",
+    "days": 825,
+    "extendedKeyUsage": "clientAuth"
+  }
+}

@@ -1,0 +1,18 @@
+PARALLEL_CHECK_BEGIN qrPort=11112 scPort=11113
+listener_qr_ready=1
+listener_sc_ready=1
+--- ss_before ---
+LISTEN 0      4096            127.0.0.1:11113      0.0.0.0:*          
+LISTEN 0      4096            127.0.0.1:11112      0.0.0.0:*          
+--- sc_client ---
+CLIENT_CASE=positive expectation=status=0x0000 associationRejected=false rejection=(none) responseStatus=0x0000 error=none result=PASS
+PARALLEL_SC_CLIENT_EXIT=0
+--- qr_tls_client ---
+SP0D_CLIENT_CASE scenario=echo-baseline expected=accept observed=echo-success result=PASS detail=accepted=True rejected=False echoStatus=Success errorType=none rejectDetail=
+PARALLEL_QR_CLIENT_EXIT=0
+--- ss_during ---
+LISTEN 0      4096            127.0.0.1:11113      0.0.0.0:*          
+LISTEN 0      4096            127.0.0.1:11112      0.0.0.0:*          
+PARALLEL_QR_PROCESS_ALIVE=true
+PARALLEL_SC_PROCESS_ALIVE=true
+PARALLEL_CHECK_END

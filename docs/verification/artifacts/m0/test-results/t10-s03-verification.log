@@ -1,0 +1,22 @@
+# CVNA-M0-T10-S03 SP0 汇总与 ADR-011~021 签署材料自检
+BASE_COMMIT=086f518400b92dbfd2e287ecd9bf947740596d99
+
+# 1. SP0 总门禁汇总结论与门禁评审单
+SP0_SUMMARY_AND_GATE=PASS
+
+# 2. ADR 状态闭集与签署一致性
+PRD_ADR_STATUS=PASS accepted=11/11
+PLAN_ADR_STATUS=PASS accepted=11/11
+ADR_DECISION_FILES=PASS count=11 links=ok signatures=present blanks=0
+NO_PROXY_SIGN_STATEMENT=PASS external_R27=not_signed
+REDLINE_NO_SHARE_GRANT=PASS
+
+# 3. ADR 关联证据与独立记录文件存在性
+ADR_ADJUDICATION_TABLE=PASS rows=11 signatures=present commit=086f518400b92dbfd2e287ecd9bf947740596d99
+SP0_DOCS_ADR_REFERENCES=PASS
+
+# 4. 生产 src/ 变更检查
+SRC_CHANGE_FILES=0
+SRC_ZERO_CHANGE=PASS
+
+TC_T10_S03_VERIFICATION=PASS sp0=Pass_with_conditions adrs=11/11_Accepted internal_signatures=present external_R27=not_signed src_changes=0

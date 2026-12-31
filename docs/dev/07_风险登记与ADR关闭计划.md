@@ -7,7 +7,7 @@
 - 适用阶段：CloudVNA 全生命周期（重点约束 `M0` 的 `E0` 准入、`SP0` 验证、`ADR-011`～`ADR-021` 签署与 `X0` 准出，以及跨仓差异与全周期风险治理）
 - 关联文档：[PRD](../ImagingFlow_Cloud_VNA_Architecture_PRD_V1.2.0.md)（§3 ADR 总表、§16 准出 DoD）、[Roadmap](../CloudVNA_Development_Roadmap_V1.3.0.md)（M0 章节、`E0`/`X0`、§13.3 Upgrade Guide 差异）、[MT](../CloudVNA_MultiTenant_Implementation_Plan_V1.2.0.md)、[ING](../CloudVNA_DICOM_Ingestion_Implementation_Plan_V1.2.0.md)、[SC](../CloudVNA_Storage_Commitment_Design_V1.2.0.md)、[01 研发总体计划](01_研发总体计划与工程规范.md)、[02 测试与验证总体计划](02_测试与验证总体计划.md)、[03 里程碑产物验证与输出文档规范](03_里程碑产物验证与输出文档规范.md)、[04 工作台账与任务分解](04_工作台账与任务分解.md)、[05 进度跟踪与变更控制](05_进度跟踪与变更控制.md)、[06 缺陷管理与 BUG 修复流程](06_缺陷管理与BUG修复流程.md)
 
-> **纯设计与不伪造事实声明**：本次只做设计，不写任何业务代码、不预建任何未来产物目录或占位文件，**不修改外部参考快照 `ImagingFlowGateway_V1.1.0_Upgrade_Guide.md`**。本文件中风险台账的 21 项条目是**基于当前架构设计与外部依赖识别出的真实潜在风险（尚未发生），初始状态全部为 `Open`**——风险 `Open` 不代表已经发生缺陷；缺陷当前真实登记数为 `0`（见 [06 §3.3](06_缺陷管理与BUG修复流程.md)），两者口径完全自洽。`ADR-001`～`ADR-010` 保持 PRD 已声明的 `Accepted` / `Accepted（细化）`；`ADR-011`～`ADR-021` 保持 `Proposed（本基线默认方案，待 M0 准入评审签署）`，**本次设计绝不预先替评审人把 Proposed 改成 Accepted，绝不代签任何姓名**。
+> **纯设计与不伪造事实声明**：本次只做设计，不写任何业务代码、不预建任何未来产物目录或占位文件，**不修改外部参考快照 `ImagingFlowGateway_V1.1.0_Upgrade_Guide.md`**。本文件中风险台账的 21 项条目是**基于当前架构设计与外部依赖识别出的真实潜在风险（尚未发生），初始状态全部为 `Open`**——风险 `Open` 不代表已经发生缺陷；缺陷当前真实登记数为 `0`（见 [06 §3.3](06_缺陷管理与BUG修复流程.md)），两者口径完全自洽。`ADR-001`～`ADR-010` 保持 PRD 已声明的 `Accepted` / `Accepted（细化）`；`ADR-011`～`ADR-021` 保持 `Proposed（本基线默认方案，待 M0 准入评审签署）`，**本次设计绝不预先替评审人把 Proposed 改成 Accepted，绝不代签任何姓名**。（上述为 E0 前纯设计阶段事实；2026-12-31 `CVNA-M0-T10-S03` 实际评审后，`ADR-011`～`ADR-021` 已由各角色本人签署裁决为 `Accepted`，当前状态以 §4.3、§4.6 与 PRD §3 为准；独立决策记录见 `docs/decisions/ADR-011`～`ADR-021`。）
 
 ---
 
@@ -158,16 +158,16 @@
 
 ### 4.2 每项 ADR 评审材料包“八件套”通用核对清单（`E0` 前备齐框架，`X0` 前填满证据）
 
-在 `E0` 评审时，每项 ADR 材料核对前 4 项（决策问题与选项已明确成文）是否就绪；在 `X0` 准出前，以下 8 项必须全部实质填满并附真实证据（本文件 §4.3 已完成第 1、2、3、4 项与第 5/6 项的要求定义——本次设计提供完整评审依据，但**第 5 项“实测证据链接”当前为空待 M0 实测，严禁预填伪造实验结果**）：
+在 `E0` 评审时，每项 ADR 材料核对前 4 项（决策问题与选项已明确成文）是否就绪；在 `X0` 准出前，以下 8 项必须全部实质填满并附真实证据（本文件 §4.3 已完成第 1、2、3、4 项与第 5/6 项的要求定义——本次设计提供完整评审依据；设计阶段第 5 项为空白，严禁预填伪造实验结果，现已于 2026-12-31 `CVNA-M0-T10-S03` 按真实证据归档（见 §4.6 与 `t10-s03-sp0-adr-signoff.md`））：
 
 1. **背景与约束边界**：来自 PRD/Roadmap/法规与 DICOM 标准的硬约束（哪些不可谈判，哪些可选）。
 2. **默认推荐方案（方案 A）与依据**：PRD 当前默认结论、适用的标准条款（如 DICOM PS3.4/PS3.15/PS3.18）与工程收益。
 3. **备选方案（方案 B/C…）与对比矩阵**：至少列 1 个非默认备选方案，从安全性、标准符合性、实现复杂度、运维成本、对 Gateway 改动要求、长期演进（V1.x）六个维度对比（桌面评审类可给定性对比，Spike 类必须有定量判据）。
 4. **威胁建模与影响分析**：STRIDE 简表或滥用场景分析（假冒身份、篡改、抵赖、信息泄露、拒绝服务、权限提升）+ 对 MoSCoW 范围与里程碑的影响。
-5. **验证证据附件（`X0` 前必填，当前未生成）**：`SP0` 报告路径/章节、wire dump 脱敏哈希、压测原始指标或 DB 自检脚本输出、代码/契约 PR 链接与 commit SHA（写入 `Evidence Manifest` 或附件清单并算 SHA-256）。**PoC 结果只作 Spike 与 ADR 证据，不得冒充正式里程碑 `TC-*` 通过证据**（`02` §2.2）。
+5. **验证证据附件（`X0` 前必填；2026-12-31 `CVNA-M0-T10-S03` 已归档首批真实证据，见 §4.6）**：`SP0` 报告路径/章节、wire dump 脱敏哈希、压测原始指标或 DB 自检脚本输出、代码/契约 PR 链接与 commit SHA（写入 `Evidence Manifest` 或附件清单并算 SHA-256）。**PoC 结果只作 Spike 与 ADR 证据，不得冒充正式里程碑 `TC-*` 通过证据**（`02` §2.2）。
 6. **对既有基线与跨仓契约的影响判定**：是否影响 `contracts/openapi/v1/`、`contracts/asyncapi/`、SC/Q/R DCS、`XGW-*` 外部任务或 Gateway 维护者契约；若影响，列出对应 `CR-Interface`/`CR-ADR` 编号与外部会签人。
 7. **残余风险与回退/迁移路径**：采纳后剩余哪些风险（在 §5 登记对应 `R-*` 编号）、后续在哪个里程碑任务/TC 持续验证、若上线后发现不可行如何回退。
-8. **空白签署栏**：结论勾选框（`[ ] 采纳为 Accepted`、`[ ] 有条件采纳并附条件说明`、`[ ] 不采纳并记录替代决策（须填替代 ADR/CR 编号）`）+ 主签与各会签角色栏（姓名、签名、真实签署日期 UTC 均留白 `____` 由本人填写）。
+8. **空白签署栏**：结论勾选框（`[ ] 采纳为 Accepted`、`[ ] 有条件采纳并附条件说明`、`[ ] 不采纳并记录替代决策（须填替代 ADR/CR 编号）`）+ 主签与各会签角色栏（设计阶段留白 `____` 由本人填写；2026-12-31 `CVNA-M0-T10-S03` 实际签署记录见 §4.6 与各独立决策记录，无空白待签项）。
 
 ### 4.3 `ADR-011`～`ADR-021` 逐项评审卡
 
@@ -175,7 +175,8 @@
 
 #### ADR-011 跨医院共享（V1.0 移出实现）
 
-- **当前 `status`**：`Proposed（本基线默认方案，待 M0 准入评审签署）`
+- **当前 `status`**：`Accepted`
+- **reviewProgress**：`已签署`（2026-12-31 `CVNA-M0-T10-S03`；裁决记录见 §4.6 与 `docs/decisions/` 独立决策记录）
 - **默认方案（方案 A）**：V1.0 **不建 `ShareGrant` 表、不开放共享 API、不改 RLS 放行跨租户**；未来如重启跨院共享，必须经独立 ADR 修订 + 完整威胁建模 + 合规/隐私评审批准。
 - **备选方案**：方案 B——V1.0 提前实现基于 `ShareGrant` 的跨租户读授权（含跨租户 RLS 策略放宽、共享撤销与审计）；方案 C——仅做“管理员导出离线包再人工传递”的体外流程（不改平台权限模型，也不构成平台内跨院共享功能）。
 - **必须评审回答的核心问题**：①V1.0 试点业务闭环（本院 Gateway → Cloud VNA → 本院医生/科研受控导出）是否确实不需要平台内跨院共享？②一旦建 `ShareGrant` 表或跨租户 RLS 例外策略，会对 ADR-014 强制 RLS（`SET LOCAL app.tenant_id`）的哪个不变量造成结构性破坏（`FORCE RLS` 策略是否被迫引入跨租户 OR 分支而放大误写风险）？③是否有任何合规/业务方口头提出过 V1.0 跨院共享需求而未走 `CR-Scope`？
@@ -186,7 +187,8 @@
 
 #### ADR-012 医疗级合规表述与 PHI 边界
 
-- **当前 `status`**：`Proposed（本基线默认方案，待 M0 准入评审签署）`
+- **当前 `status`**：`Accepted`
+- **reviewProgress**：`已签署`（2026-12-31 `CVNA-M0-T10-S03`；裁决记录见 §4.6 与 `docs/decisions/` 独立决策记录）
 - **默认方案（方案 A）**：产品与设计文档**不声明 HIPAA 认证或“绝对匿名/零风险去标识”**；指标标签（Prometheus label）与普通应用日志**严禁出现 PHI**；审计记录**只追加（Append-only）**不可篡改删除；去标识能力声明严格限定为 **DICOM PS3.15 指定 Profile 与显式列出的 Option 组合**，并保留 Burned-in PHI Fail-Closed 人工复核与已声明限制。
 - **备选方案**：方案 B——宣称产品级 HIPAA 合规/认证或“完全匿名化保证”（**法律与技术上均不可支撑，直接排除**，不得作为正式备选）；方案 C——允许普通日志在 Debug 级别打印完整 DICOM Dataset 以便排障（仅允许在隔离离线 PoC 中使用**纯合成数据**且输出不出 `spikes/` 目录，任何共享/联调/准出环境一律禁止 PHI 入普通日志）。
 - **必须评审回答的核心问题**：①现有 PRD、DCS 草稿与《已知限制》草稿中是否仍有“匿名化完成即可任意分发”“符合 HIPAA 认证”等绝对化措辞（若有须列入文档修正清单，本次设计基线已收敛，M0 复核落地）？②PS3.15 具体选定哪些 Profile（如 Basic Application Level Confidentiality Profile）与哪些 Option，Option 未选时哪些 UID/日期/身份字段会残留，是否已在 DCS/导出说明中向用户明示？③审计只追加如何在 PG 层面防应用角色 `UPDATE`/`DELETE`（表权限 `REVOKE` + 专用写入角色 + 防绕过触发器）？
@@ -197,7 +199,8 @@
 
 #### ADR-013 5 薄 Host + 14 模块模块化单体
 
-- **当前 `status`**：`Proposed（本基线默认方案，待 M0 准入评审签署）`
+- **当前 `status`**：`Accepted`
+- **reviewProgress**：`已签署`（2026-12-31 `CVNA-M0-T10-S03`；裁决记录见 §4.6 与 `docs/decisions/` 独立决策记录）
 - **默认方案（方案 A）**：5 个薄 Host（`CloudVNA.ApiHost`、`CloudVNA.IngestionHost`、`CloudVNA.DicomWebHost`、`CloudVNA.DimseHost`、`CloudVNA.WorkerHost`，独立进程与端口）+ **14 个模块目录 = 13 个业务模块 + `BuildingBlocks` 共享内核**；`Events` **不是**第 15 个模块项目（`events` 仅是 PG 基础设施 schema，集成事件契约在各发布方模块 `.Contracts`，信封接口在 `CloudVNA.Modules.BuildingBlocks.Contracts`）；OHIF 静态产物由边缘层提供，**不设 `ViewerHost`**；模块间禁跨层引用与跨表直改（只能通过对方 `.Contracts` 公开接口或经 Outbox 集成事件协作）。程序集/命名空间根名 `CloudVNA.Modules.<Module>.<Layer>`。
 - **备选方案**：方案 B——合并为更少 Host（例如全部 HTTP+DIMSE 合一进程），节省少量部署连接数但耦合扩缩容与故障爆炸半径；方案 C——直接拆成微服务（每模块独立 DB schema 独立部署 + 网络 RPC），显著放大 V1.0 分布式事务与运维复杂度（与 ADR-015 纯 PG Outbox 单体事务基线冲突，不推荐 V1.0 采纳）。
 - **必须评审回答的核心问题**：①5 个 Host 的监听端口、职责边界与故障隔离矩阵是否明确（如 `DimseHost` 卡死是否影响 `ApiHost`/`IngestionHost` 普通管理面）？②共享同一个 PG 实例时，“模块化单体不跨模块直改表”如何由架构测试（`tests/architecture/`）与 DbContext/仓储依赖可见性强制落地，而不是靠自觉？③`SP0-A` 若发现 fo-dicom 事件循环模型要求 `DimseHost` 特定宿主生命周期，是否与薄 Host 边界冲突（`SP0-A` 重点输入）？
@@ -208,7 +211,8 @@
 
 #### ADR-014 共享 PostgreSQL + 强制 RLS + 分型上下文
 
-- **当前 `status`**：`Proposed（本基线默认方案，待 M0 准入评审签署）`
+- **当前 `status`**：`Accepted`
+- **reviewProgress**：`已签署`（2026-12-31 `CVNA-M0-T10-S03`；裁决记录见 §4.6 与 `docs/decisions/` 独立决策记录）
 - **默认方案（方案 A）**：共享 PostgreSQL 16 数据库、按模块划分独立 schema 与表前缀（权威 schema 名如 `tenancy`、`identity`、`gateways`、`storage`、`ingestion`、`dicom_meta`、`sc`、`manifest`、`export`、`lifecycle`、`audit`、`qr` 等，事件基础设施表在 `events` schema 由基础设施迁移统一管理）；所有含 `tenant_id` 的业务表强制 `ENABLE ROW LEVEL SECURITY` + **`FORCE ROW LEVEL SECURITY`**；应用数据库角色**非表 owner 且无 `BYPASSRLS`**；请求/任务内使用参数化 `SET LOCAL app.tenant_id`（事务级 `SET LOCAL` 防连接池跨请求残留）+ EF Core 全局查询过滤器双保险；上下文分 **User（`UserTenantContext`）/ Gateway（`GatewayTenantContext`）/ Platform（`PlatformTenantContext`）** 三类分型；平台跨租户运维须工单/审批 + 独立 DB 角色 + 双人审批与独立审计。
 - **备选方案**：方案 B——每租户独立 PG 数据库/schema（隔离更强但跨租户平台运维、迁移与连接池管理复杂，与 ADR-001 共享云平台控制面集中模型不符）；方案 C——仅靠应用层代码 `WHERE tenant_id = ?` 不加 RLS（任何一次漏写 WHERE 就跨租户泄露，不满足医疗多租户纵深防御，**明确不推荐且不得作为默认替代**）。
 - **必须评审回答的核心问题**：①PgBouncer/ADO.NET 连接池在复用物理连接时，`SET LOCAL`（事务结束自动复位）与 `DISCARD ALL`/复位钩子配合能否保证零跨租户残留（关联 `TC-MT-004` 连接池切换 1000 次零残留场景）？②平台跨租户上下文（`PlatformTenantContext`）走独立非 `BYPASSRLS` 通配策略还是专用受控 DB 角色 + 会话审批令牌，如何防普通应用角色伪造 `app.is_platform` GUC 变量？（关键设计点：**绝不能用普通用户可自行 `SET` 的自定义 GUC 字符串作为唯一放行条件**——应结合 DB 角色成员关系 `pg_has_role` / 独立受限角色 / 数据库端校验函数，使普通应用连接即使执行 `SET app.tenant_id='...'` 也只能在自身有权角色与已验证上下文内工作，平台跨租户必须切换受审计的数据库角色/独立连接串与审批票据）；③EF 全局过滤器对原生 SQL / Dapper / 存储过程查询是否可能漏过滤（要求原生 SQL 仍受 RLS 强制兜底）？
@@ -219,7 +223,8 @@
 
 #### ADR-015 纯 PostgreSQL Outbox（无消息 Broker）
 
-- **当前 `status`**：`Proposed（本基线默认方案，待 M0 准入评审签署）`
+- **当前 `status`**：`Accepted`
+- **reviewProgress**：`已签署`（2026-12-31 `CVNA-M0-T10-S03`；裁决记录见 §4.6 与 `docs/decisions/` 独立决策记录）
 - **默认方案（方案 A）**：V1.0 业务表写入与 Outbox 事件写入（`events.outbox_message`）在**同一个 PG 本地事务**提交，不引入 RabbitMQ/Kafka 作为 V1.0 必需消息 Broker；Worker 通过轮询 + 行级抢占锁（如 `FOR UPDATE SKIP LOCKED`）或受控分发器拉取投递，消费者侧实现 **Inbox 幂等（`events.inbox_message` 或消费者去重表）**与失败重试、**DLQ（死信队列/死信表）**与人工重放入口；未来若业务量级或拓扑需要引入 Broker 必须另立独立 ADR 评审。
 - **备选方案**：方案 B——V1.0 直接引入 RabbitMQ / Kafka 承担跨模块异步事件（需解决“业务 DB 事务与 Broker 发送双写一致性”，仍需 Outbox 或事务消息组件，增加部署运维组件与许可/安全维护面）；方案 C——不用 Outbox 表，业务提交后直接内存 `Channel`/进程内事件总线分发（进程重启即丢事件、多副本不保证消费一次，**违反数据不丢底线，明确排除**）。
 - **必须评审回答的核心问题**：①`SKIP LOCKED` 轮询在多 Worker 并发下的吞吐上限与轮询间隔/空转 CPU 成本是否满足 SC 验证、索引、通知等任务的吞吐与延迟目标（NFR-06 等）？②事件严格顺序需求（如同一 `sessionId`/`instanceId` 的 `InstanceObjectStored` 与 `StudyTransferClosed` 先后顺序）如何保证——单条事件投递无序时由聚合投影按状态机幂等收敛还是按聚合键分区串行消费？③DLQ 与“至少一次投递”语义下消费者副作用（发 SC 反向连接、写 BYOS Manifest、发外部 Webhook）如何做到幂等不重复触发？
@@ -230,7 +235,8 @@
 
 #### ADR-016 Canonical Part 10 字节与 RFC 9530 Digest
 
-- **当前 `status`**：`Proposed（本基线默认方案，待 M0 准入评审签署）`
+- **当前 `status`**：`Accepted`
+- **reviewProgress**：`已签署`（2026-12-31 `CVNA-M0-T10-S03`；裁决记录见 §4.6 与 `docs/decisions/` 独立决策记录）
 - **默认方案（方案 A）**：Gateway 落盘 Spool 时**一次性生成规范 PS3.10（Part 10）字节**（含 128 字节前导 + `DICM` 前缀与文件元数据集，保留私有属性与像素原始传输语法不二次解压重编码），SHA-256 对该最终落盘字节计算；HTTP 请求携带符合 **RFC 9530** 的 `Digest: sha-256=:<base64>:` 头；云端**不改写业务对象字节流**（接收时按流式边读边算 SHA-256 与声明字节数核对，存储与后续 WADO 按字节返回 Canonical 字节，确保 Gateway 哈希、云端存储哈希、WADO 下载哈希三方可对拍；ETag 是 S3/BYOS 对象版本/存储不透明标识，**绝不把 S3 ETag 当成文件 SHA-256 使用**）。
 - **备选方案**：方案 B——云端接收原始 Dataset 后由云端重新序列化为 PS3.10 再算哈希（云端重序列化会改变字节布局、私有标签写法或传输语法，导致 Gateway 端 Spool 字节哈希与云端对象哈希永远对不上，**破坏可核验性与 WADO 字节一致性，明确排除**）；方案 C——使用 HTTP `Content-MD5` 或自定义 `X-Content-SHA256` 头代替 RFC 9530 `Digest`（`Content-MD5` 算法弱且非 RFC 9530 现代标准，`X-*` 私有头无标准通用性；自定义头仅可作内部追踪不作权威契约，故不作为默认）。
 - **必须评审回答的核心问题**：①反向代理（Nginx/YARP）、网关或 HTTP 客户端在请求途中是否会做透明解压/分块重编码或剥离 `Digest` 头导致签名/校验不一致（配置禁改请求体编码）？②`Digest` 正则 `^sha-256=:[A-Za-z0-9+/]{43}=:$`（标准 32 字节 SHA-256 的 Base64 固定以 1 个 `=` 结尾，冒号包夹格式严格校验）遇到非法 Base64、错误算法名（如 `sha-512`）或前后空白时的 HTTP 400 错误码枚举映射是否已在 OpenAPI 冻结？③SHA-256 正确但声明 `byteSize` 差 1 字节、或文件 A 内容塞文件 B 的哈希等交叉不匹配场景（`TC-ING-008`/`009`）是否都在解析边界 fail-closed 拒收且不产生可用对象？
@@ -241,7 +247,8 @@
 
 #### ADR-017 两阶段流式上传（DB 事务不包对象写入）
 
-- **当前 `status`**：`Proposed（本基线默认方案，待 M0 准入评审签署）`
+- **当前 `status`**：`Accepted`
+- **reviewProgress**：`已签署`（2026-12-31 `CVNA-M0-T10-S03`；裁决记录见 §4.6 与 `docs/decisions/` 独立决策记录）
 - **默认方案（方案 A）**：严格三阶段——**TX1 短事务**在 PG 内完成幂等键检查与 `objectId`/上传占位记录登记后提交；**阶段②（无 DB 长事务）**在事务外将流式字节写入 BYOS（Multipart 或流式 Put）并核对 SHA-256/字节数/对象元数据；**TX2 短事务**在 PG 内原子写入 `StorageObject`/实例引用与 Outbox 记录并推进可索引状态。禁止持有数据库事务/连接跨越 S3 HTTP 对象写入；异常中断或 TX2 失败遗留的 BYOS 孤儿对象/未完成 Multipart 由 **Orphan GC（宽限期 + DB 引用差集核对）**安全回收，宽限期内绝不误删刚上传尚未落 TX2 的在途对象。
 - **备选方案**：方案 B——把整个 S3 上传包在 PG 事务/连接锁内直到上传完成再 commit（上传大文件或客户端慢传时长期占着数据库连接、锁与 `Snapshot`，连接池瞬间耗尽并产生锁级联，**明确排除**）；方案 C——先写 BYOS 成功后再写 DB 占位（无预登记则并发重试与配额扣减无法事前防超，孤儿识别窗口也难以区分“正在上传”与“垃圾残留”）。
 - **必须评审回答的核心问题**：①三阶段之间进程被 `SIGKILL -9` 强杀（如 `TC-ING-018` 在 TX1 提交后、Multipart 上传 50% 时、TX2 开始前三个断点强杀）后的恢复路径与客户端重试幂等回执语义分别是什么（能否安全接管租约或安全重传而不产生双份可用对象）？②Orphan GC 的“宽限期”取值与对象创建时间/心跳续约机制如何保证绝不回收正在被另一慢速上传进程引用的 Multipart 对象（`objectId`/UploadId 登记时刻与引用状态核对逻辑）？③配额预留/扣减在哪一阶段记账，失败/Abort 时如何释放而不出现“配额被永久吃光”或“未确认先释放导致超卖”（`BYOS Head 未确认删除成功不得扣减配额` 红线的对称约束）？
@@ -252,7 +259,8 @@
 
 #### ADR-018 跨仓契约唯一真源与消费方式
 
-- **当前 `status`**：`Proposed（本基线默认方案，待 M0 准入评审签署）`
+- **当前 `status`**：`Accepted`
+- **reviewProgress**：`已签署`（2026-12-31 `CVNA-M0-T10-S03`；裁决记录见 §4.6 与 `docs/decisions/` 独立决策记录）
 - **默认方案（方案 A）**：OpenAPI / JSON Schema / AsyncAPI / DCS 快照存 Cloud VNA 仓 `contracts/` 目录并发布带哈希的**不可变契约包**（tag 格式 `contracts/v<MAJOR>.<MINOR>.<PATCH>`，如 M3 `contracts/v1.0.0`，后续兼容变更升 MINOR 发新 tag，**已发布 tag 永不原地覆盖**，详见 [05 §5](05_进度跟踪与变更控制.md) 与 [01 §7.2](01_研发总体计划与工程规范.md)）；Gateway 按明确 `tag` + `commitSha` + `contractSha256` 消费，跨仓接口以 HTTP/JSON 与 DIMSE 线级协议对齐；**严禁跨仓共享内部 C# `Domain`/`Entity`/内部 DTO NuGet 包**（避免内部实现重构直接编译绑架外部仓）。
 - **备选方案**：方案 B——两仓共建共享 `CloudVNA.Contracts` NuGet 程序集包并通过内部 NuGet 源分发（Gateway 与云端技术栈当前虽同生态但版本发布节奏不同，NuGet 隐式传递依赖与内部 DTO 耦合易引发跨仓编译破坏，且 DIMSE DCS/线级细节无法靠 C# DTO 表达）；方案 C——不建 `contracts/` 目录，接口只写在 Word/Markdown 表格里人工照抄实现（无机器可校验 Schema、无契约测试基准、漂移无法被 CI 拦截，**明确排除**）。
 - **必须评审回答的核心问题**：①契约包的不可变发布由谁打 tag（本仓维护者）、Gateway 维护者如何在 PR 中锁定版本（tag + SHA-256 双重固定）？②Schema `additionalProperties: false` 收紧规则下，请求新增可选字段与响应新增字段各自何时算破坏变更（见 [01](01_研发总体计划与工程规范.md) L253–256 与 [05 §5.2](05_进度跟踪与变更控制.md)），如何与 Gateway 端反序列化配置（如 System.Text.Json 默认忽略未知字段 vs 严格模式）实测对齐？③跨仓契约冲突裁决中“外部 Gateway 维护者本人会签”（`CR-Interface`）如何在跨仓流程执行，谁有权代表 Gateway 签署（本仓绝不代签外部维护者姓名）？
@@ -263,7 +271,8 @@
 
 #### ADR-019 SC 反向关联与 `G-SC-SITE` 站点门禁
 
-- **当前 `status`**：`Proposed（本基线默认方案，待 M0 准入评审签署）`
+- **当前 `status`**：`Accepted`
+- **reviewProgress**：`已签署`（2026-12-31 `CVNA-M0-T10-S03`；裁决记录见 §4.6 与 `docs/decisions/` 独立决策记录）
 - **默认方案（方案 A）**：V1.0 固定采用**新反向 Association**（Cloud VNA 作为新 Requestor/SCU，Gateway 作为 Acceptor/SCP）发送 `N-EVENT-REPORT`；Role Selection 正向 Gateway 请求 `RQ (SCU-role=1, SCP-role=0)`/`AC (1,0)`，反向 Cloud VNA 请求 `RQ (SCU-role=0, SCP-role=1)`，**仅当 Gateway AC 明确回 `SCP-role=1` 即 `(0,1)` 时**云端才发送 N-EVENT-REPORT；反向 Calling AE == 原正向 Called AE（默认 `CVNA_SC_SCP`），Called AE == 预登记 `callbackAeTitle`；反向目标网络地址只来自预登记 `GatewayCallbackProfile` 白名单（防 SSRF）；云→院网络路径必须端到端 **DICOM TLS**（PS3.15，与 HTTPS mTLS 分离校验）；技术闭环在 `M4` 验收（`X4`），**生产站点启用 SC 必须通过逐站点独立 `G-SC-SITE`**（`M6` 正式执行规则核验、`X6` 统一核验，过全部 11 项核验 + 五项签署才可置 `SiteStorageCommitmentEnabled=true`，未过站点强制 `false` + `rehearsalOnly=true` 并显示预演横幅；单一申请站点未过不阻塞 `X6` MVP，所有试点目标站点必须在 `X9` 前通过）。
 - **备选方案**：方案 B——复用正向已释放前的同一 Association 发 N-EVENT-REPORT（需长挂关联、跨 NAT/会话边界超时管理复杂，且违反基线已确定的“正向关联先释放、结果经新反向关联送达”规则；且若复用正向关联则无法做到正向释放后 Gateway 重启/重连下独立可靠通知）；方案 C——用 HTTPS Webhook 回调或 Gateway 定时 HTTPS GET 轮询替代 N-EVENT-REPORT（**违反 PS3.4 Push Model 标准与 ADR-009**，HTTPS 拉取只能作为只读运维镜像 `forOperationalReconciliationOnly=true`，绝不驱动 Gateway 侧唯一写点 `Committed`）；方案 D——放开 `G-SC-SITE` 让全部站点自动开启 SC（跨院反向网络/证书/AE 配置未逐站核验即开 SC 将导致大规模通知失败与误 `Committed` 风险，**明确禁止**）。
 - **必须评审回答的核心问题**：①`SP0-A` 能否在锁定 fo-dicom 版本下精确控制 Role Selection AC 位与反向 Command Set（`0x0100` N-EVENT-REPORT-RQ，`0x8100` RSP `0x0000`），在 AC `SCP-role=0` 时**0 帧 N-EVENT-REPORT PDU 发出**？②PS3.4 字段细节（`1198`/`1199` Type 1C：EventType 2 成功=0 时 `1199` 整个属性省略；Failure Reason VR `US` 仅 5 值 `0x0110/0x0112/0x0213/0x0122/0x0119`；`0x0122` 只属于 Failure Reason 绝不作 RSP `Status`；恒省略 `0008,0054`/`0088,0130`/`0088,0140`；结果集冻结落库一次决定由 DB Trigger 禁改）在 fo-dicom 构造器中是否可完全显式控制？③目标站点医院内网→云端可达容易但**云→院内网反向 DICOM TLS 连接**的网络通路方案（专线/VPN/受控反向隧道与防火墙 ACL）是否有现实可行路径（关联 `R-009` 与 `XGW-010`）？④冻结落库后的 `NotificationAttempt` 重试与迟到 `0x0000` 收敛（`outboundMessageId` 匹配迟到成功可从 `NotifyRetrying` 收敛 `Reported`，状态机**无 `Acknowledged`**）在协议状态机层面是否自洽？
@@ -274,7 +283,8 @@
 
 #### ADR-020 DICOMweb 完整声明与受控 STOW
 
-- **当前 `status`**：`Proposed（本基线默认方案，待 M0 准入评审签署）`
+- **当前 `status`**：`Accepted`
+- **reviewProgress**：`已签署`（2026-12-31 `CVNA-M0-T10-S03`；裁决记录见 §4.6 与 `docs/decisions/` 独立决策记录）
 - **默认方案（方案 A）**：按 DICOM PS3.18 **`2026e`** 版本声明覆盖 Retrieve M 项（含 Rendered 四资源与 §8.7.4 声明媒体类型矩阵）与 QIDO 6 个 M 资源及必选媒体类型（`application/dicom+json` 顶层数组、XML multipart 等），`OPTIONS {BaseURI}` Capabilities 只声明实际实现并验证过的能力；WADO Retrieve 按 BYOS Canonical 字节（非转码路径）返回且支持声明的 multipart 媒体类型；**STOW-RS 默认关闭且不作为主入库路径**（主入库路径固定为 Gateway 两阶段流式上传 + SC）；认证 Token/Bearer **绝不放入 URL 查询参数**（防代理日志与浏览器历史泄露），走 Header 与受控 BFF 令牌注入。
 - **备选方案**：方案 B——为适配 OHIF 方便而开放 STOW-RS 作为主上传入口（破坏 Gateway 机器身份 mTLS + Canonical `Digest` + 会话 `close` 期望集冻结的统一入库信任链，**不作为主路径开放**；确需保留调试受控开关时默认 `false` 且非 `Must` 声明项，在 M0 评审明确边界）；方案 C——裁剪 QIDO/Rendered 的部分 M 资源声明以减少 M6 工作量（违反 PS3.18 M 项完整性承诺与 `MVP` DoD 对 DICOMweb 声明的要求；若经实测某具体非 M 可选项不支持可不声明，但 **M 项不得虚报也不得随意缩水**，`SP0-C` 负责验证 OHIF 所需资源恰好落在声明矩阵内）。
 - **必须评审回答的核心问题**：①锁定 OHIF 版本默认发起的数据源请求（QIDO 参数、`includefield`、WADO multipart 类型、Rendered 或 frames 参数）是否 **100% 落在 PRD §11.3–11.4 声明矩阵内**（`SP0-C` 硬判据）？若超出，需要哪些 `dataSource` 定制配置裁剪点？②`application/dicom+json` 返回体在顶层是数组、空结果返回 `204` 等 PS3.18 语义与 OHIF 解析是否一致？③Rendered 的 `image/jpeg`、`text/plain`（若有对应项，严格按 PRD/SC 声明矩阵）等 §8.7.4 声明媒体类型与 `URI`/`REST` 路由区分如何避免“声明支持却返回 406/500”（对应 `TC-DWEB-012`/`013`）？
@@ -286,7 +296,8 @@
 
 #### ADR-021 Q/R 机器主体与受控 Retrieve 目标
 
-- **当前 `status`**：`Proposed（本基线默认方案，待 M0 准入评审签署）`
+- **当前 `status`**：`Accepted`
+- **reviewProgress**：`已签署`（2026-12-31 `CVNA-M0-T10-S03`；裁决记录见 §4.6 与 `docs/decisions/` 独立决策记录）
 - **默认方案（方案 A）**：桌面 viewer 默认使用独立 **DICOM TLS 设备证书主体**（审计记录 `principal_type=Device`，证书指纹精确匹配有效凭证），并要求 **Calling AE 与证书主体绑定校验**（AE/IP 单独不构成认证）；User Identity Negotiation 作为补充按 `SP0-D` 实测支持模式逐项声明；归属 **Q/R 机器主体授权策略（`DicomClientPrincipal`）与 `RetrieveDestination` 目标策略表在 `DicomQueryRetrieve` 模块（`qr` schema，权限 `qr-destination:manage`）**，不在 `Gateways` 模块；C-ECHO/C-FIND/C-GET 为 `Must`；C-MOVE 仅允许发往**同 Tenant 预登记且经该机器主体授权**的 `RetrieveDestination`（严格 SSRF 防护，拒绝私网未授权地址与云元数据地址如 `169.254.169.254`）；Q/R SCP 监听独立端口 **`:11112` / AE `CVNA_QR_SCP`**（SC 为 `:11113`/`CVNA_SC_SCP`，互不混用）；证书吊销主动断开存量连接。
 - **备选方案**：方案 B——开放“受信任内网 IP 段 + AE Title 白名单”免证书直连 Q/R 端口（AE 可任意伪造、IP 可伪造/内网横向移动即越权拉取全院影像，**明确违反 ADR-004/008 安全红线，不作为默认方案；仅限极端受限场景按 `SP0-D` 与 `M7` 规定走 `CR-Gate` 例外审批 + 安全负责人书面批准，且绝不开放匿名无证书端口作为默认**）；方案 C——Q/R 也走云端 HTTPS 封装而不是原生 DIMSE SCP（违背 ADR-004 桌面客户端直连 DIMSE SCP 既定架构与医院 PACS 桌面工作流习惯）；方案 D——把 `RetrieveDestination` 放在 `Gateways` 表下复用回调表（混淆 Gateway 入站代理机器与 Q/R 取回目标策略职责，破坏模块边界——本基线明确归 `DicomQueryRetrieve`）。
 - **必须评审回答的核心问题**：①锁定 fo-dicom 版本作为 Q/R SCP 时支持哪些 User Identity Negotiation 模式（`SP0-D` 明确“不凭空假定”），这些模式与“TLS 设备证书指纹 + Calling AE”默认底座如何组合与并存？②RadiAnt 与 MicroDicom 目标版本对 DICOM TLS 证书校验和 User Identity 的实测支持矩阵如何（`SP0-D` 第③项），若某客户端不支持证书将如何在 DCS 与《已知限制》中诚实声明？③C-GET（同关联 C-STORE 回传，SCU/SCP Role Selection 协调）与受控 C-MOVE（关联到 `RetrieveDestination` 独立外发连接）并发、超时与 C-CANCEL 资源清理是否互不串会话？④`RetrieveDestination` 的目标地址策略如何防“操作员把目标配成内网敏感服务端口再借 Q/R SCP 触发 DICOM 连接”的 SSRF（出站端口/协议限制为合法 DICOM 目标、网段 ACL、禁云元数据与环回地址）？
@@ -310,6 +321,30 @@
 每份 ADR 最终裁决记录（写入独立 ADR 文件签署节与 M0 ADR 评审纪要）包含：`adrId`、标题、裁决后 `status`（如 `Accepted` 或 `Rejected`）、关联详细 ADR 文件路径与 SHA-256、验证证据文件路径与 SHA-256（Spike 报告/自检报告/commit SHA）、采纳/不采纳理由摘要、遗留条件或后续落地核验里程碑门禁、PRD §3 是否已同步更新的勾选确认、签署人列表（角色、真实姓名、本人签名、UTC 日期时间——**姓名与签名必须由签署人本人填写，未签前一律 `____`/`待定`，未签齐不能计入 `X0` 的 ADR 已关闭数**）。
 
 ---
+
+### 4.6 `ADR-011`～`ADR-021` M0 裁决签署纪要（2026-12-31，`CVNA-M0-T10-S03`）
+
+- **评审基线 commit**：`086f518400b92dbfd2e287ecd9bf947740596d99`（`CVNA-M0-T10-S02` 合并提交；本纪要及独立决策记录作为 `CVNA-M0-T10-S03` 材料合入 `main`）
+- **评审结论**：11/11 项由 `Proposed` 裁决为 `Accepted`（全部采纳原 PRD 默认方案，未修改核心结论，未触碰 §4.4 红线，因此按 §3.1 第 4 条一次性批量签署，无需另开 11 张 `CR-ADR`）。
+- **签署方式**：个人开发者 `Hansen` 按 `04 §4.2` 各角色帽权本人电子签署（无第二人独立复核、无代签；外部 R27/R28 不在本纪要代签）；每项签署字段（`adrId`、标题、裁决状态、独立文档路径与 SHA-256、证据链接、理由、遗留条件、PRD §3 同步确认、签署人/日期/commit）见下表与 `docs/decisions/`，并汇总于 `docs/verification/artifacts/m0/t10-s03-sp0-adr-signoff.md`。
+- **PRD §3 同步**：11 项状态均已同步为 `Accepted`。
+
+| ADR | 裁决后 `status` | 独立决策记录（路径 / SHA-256） | 签署角色（均为 Hansen） | 采纳理由摘要 | 遗留条件与后续门禁 |
+|---|---|---|---|---|---|
+| `ADR-011` | `Accepted` | [`docs/decisions/ADR-011-no-cross-hospital-sharing.md`](../../docs/decisions/ADR-011-no-cross-hospital-sharing.md) / `c46302ad410dc3bae6fef41d06dec76ce5996a30299c5783ea9d357bddee3807` | R01、R08、R25 | 采纳默认方案，不建 `ShareGrant`/共享 API、不放宽 RLS 跨租户；未来重启须另立 ADR 与威胁建模 | 无 |
+| `ADR-012` | `Accepted` | [`docs/decisions/ADR-012-compliance-and-phi-boundary.md`](../../docs/decisions/ADR-012-compliance-and-phi-boundary.md) / `2c6a7c7e75eaf84efea5f68eeb70dda9508b8868c77897e59e3cf5208bfeef79` | R24、R08、R01 | 不宣称 HIPAA 认证/绝对匿名；日志指标禁 PHI、审计只追加、去标识限定 PS3.15 Profile/Option | `M5`/`M8` 落地继续核验 |
+| `ADR-013` | `Accepted` | [`docs/decisions/ADR-013-hosts-and-modular-monolith.md`](../../docs/decisions/ADR-013-hosts-and-modular-monolith.md) / `39e9d699baf1168a3a3e9a015fca5127208ff08fe327ef9c2abfa7345d40d03b` | R02、R01、R22 | 5 薄 Host + 14 模块模块化单体、无 ViewerHost；模块边界由架构测试强制 | 变更 Host 数须 `CR-ADR` |
+| `ADR-014` | `Accepted` | [`docs/decisions/ADR-014-postgresql-rls-tenant-context.md`](../../docs/decisions/ADR-014-postgresql-rls-tenant-context.md) / `1c241614f34d639634e388ef90b8b42397b87ff331ea484fc6f7b0fa86bd3331` | R02、R08、R01、R22 | 共享 PG + FORCE RLS + 非 owner/非 BYPASSRLS 应用角色 + `SET LOCAL app.tenant_id` + EF 过滤双保险 | `M2` 双人审批、`M8` 生命周期联动继续核验 |
+| `ADR-015` | `Accepted` | [`docs/decisions/ADR-015-postgresql-outbox.md`](../../docs/decisions/ADR-015-postgresql-outbox.md) / `9b95a5f5883acf4c14b3e48dc6cfa4ca9dc67406d0cf198f69bbce49484bb13d` | R02、R01、R20、R22 | 纯 PostgreSQL Outbox/Inbox/DLQ 事务一致，无必选 Broker；引入 Broker 须单独 ADR | 后续业务模块须使用原语 |
+| `ADR-016` | `Accepted` | [`docs/decisions/ADR-016-canonical-part10-digest.md`](../../docs/decisions/ADR-016-canonical-part10-digest.md) / `c2682a075626d6c61ca72750b6fffc7d8d71ebd5409137063db0f1d734b6119f` | R09、R04、R01、R08 | Gateway 一次生成规范 PS3.10 字节（保留私有属性/像素原编码）；SHA-256 对最终字节计算，HTTP 用 RFC 9530 Digest；云端不改写 | 真实 AWS/KMS 与契约细节在 `M1 E1`/`M3` 验证 |
+| `ADR-017` | `Accepted` | [`docs/decisions/ADR-017-two-phase-streaming-upload.md`](../../docs/decisions/ADR-017-two-phase-streaming-upload.md) / `53e41808f9ce8bab718bebf29962c43081fbb5d86d0d7b119e3037c11fa99d36` | R09、R04、R01、R03 | 短事务预登记 → 事务外流式写 + 校验 → 短事务原子落库；禁长事务写 S3，孤儿宽限 GC 回收 | `M1` 孤儿 GC、`M3` 状态机与崩溃恢复 |
+| `ADR-018` | `Accepted` | [`docs/decisions/ADR-018-cross-repo-contract-truth.md`](../../docs/decisions/ADR-018-cross-repo-contract-truth.md) / `3fed106fff13b0640b2868c6f6a9f6f1d0db2d1122658dbea60ad6c5cb39c9d6` | R01、R02、R22 | `contracts/` 为唯一真源、带哈希不可变契约包、Gateway 按 tag/digest 消费；禁共享内部 C# DTO/Entity NuGet | 外部 Gateway 维护者 R27 跨仓确认待本人填写，本仓不代签（`T10S03-L01`）；`S04` 补契约快照，外部 `XGW-*` 跟进 |
+| `ADR-019` | `Accepted` | [`docs/decisions/ADR-019-sc-reverse-association-g-sc-site.md`](../../docs/decisions/ADR-019-sc-reverse-association-g-sc-site.md) / `34c97e2e301d3a3f117ca86229311b47a06eb2247714a7caf8feb6934b41155d` | R11、R08、R20、R01、R22 | 固定新反向 Association N-EVENT-REPORT（SCU-role=0/SCP-role=1）+ 云→院端到端 DICOM TLS + `G-SC-SITE`；HTTPS 查询仅运维镜像 | `M4` `TC-SC-*` 闭环与逐站点 `G-SC-SITE` 核验 |
+| `ADR-020` | `Accepted` | [`docs/decisions/ADR-020-dicomweb-declaration-controlled-stow.md`](../../docs/decisions/ADR-020-dicomweb-declaration-controlled-stow.md) / `96c8ea5f528d3c2404928367fea48dba4aa3fef7b2f2a0bc89da10abce7d9d45` | R15、R01、R22、R08 | 按 PS3.18 `2026e` 诚实声明 Retrieve/QIDO 必选项与媒体类型；STOW 默认关闭非主入库；Token 不入 URL | `SP0C-A01`–`A06` 与剩余 14 项声明留待 `M6`；`S04` 冻结基线/capabilities 草案 |
+| `ADR-021` | `Accepted` | [`docs/decisions/ADR-021-qr-machine-principal-retrieve-target.md`](../../docs/decisions/ADR-021-qr-machine-principal-retrieve-target.md) / `713c16a7c32ed68adfad4a72e328c9dfdbda1536365cb8f6ae82e8d2b5d6244f` | R17、R07、R08、R01 | 默认 TLS 设备证书主体（审计 `Device`）；C-MOVE 仅允许同 Tenant 预登记授权 `RetrieveDestination`；匿名无证书端口零开放 | RadiAnt/MicroDicom 未实测 `unverified`（`SP0D-L01`）留待 `M7/E7` 补测 |
+
+> 外部会签说明：`ADR-018` 的跨仓消费侧确认栏由外部 Gateway 维护者代表（R27）本人填写，当前无外部自然人到位，**不代签**；该项作为本仓 `Accepted` 的遗留限制 `T10S03-L01` 保留，未伪装为外部已确认。
+
 
 ## 5. 当前真实风险台账（`R-001`～`R-021`，共 21 项，初始状态全部 `Open`）
 

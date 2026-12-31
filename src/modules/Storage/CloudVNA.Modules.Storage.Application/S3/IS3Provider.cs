@@ -41,7 +41,10 @@ public interface IS3Provider : IAsyncDisposable
 /// <summary>按 StorageProfile 创建隔离的 S3 Provider；实现不得共享或缓存客户端实例。</summary>
 public interface IS3ProviderFactory
 {
-    IS3Provider Create(StorageProfile profile, S3ProviderCredentials credentials);
+    IS3Provider Create(
+        StorageProfile profile,
+        S3ProviderCredentials credentials,
+        S3ProviderOptions? options = null);
 }
 
 /// <summary>

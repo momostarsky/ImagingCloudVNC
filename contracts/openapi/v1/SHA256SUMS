@@ -1,0 +1,6 @@
+6e32922c6058f30da5a7f0881e05106657a6371e289929c59cfbd60c4a32141f  ../../json-schema/v1/README.md
+def93cbd19d9dac7221f5e313a07b02be2098297dba7d64ea45dadaa0cb4fb43  ../../json-schema/v1/dicom-uid.schema.json
+087814a5db64efbe13f5a350dc31c5fe8fb9d5f0d79695fe39c4ca01fcb605f9  ../../json-schema/v1/error-problem.schema.json
+36cd762e069c4b90ed191591c8bbeb5c43aae48d4b37f1145f493f248fefeb9a  ../../json-schema/v1/pagination-envelope.schema.json
+bb28b5e5d39ea2731518cf8acd604228e2017a943bb95ade20d0b489f1082c28  README.md
+b9ac9eeba11948dbf3fffd26a6907f5bb58ad185eeff7568909ee7231aba9367  openapi.yaml

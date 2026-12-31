@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cloudvna.invalid/contracts/json-schema/v1/error-problem.schema.json",
+  "title": "CloudVNA RFC 9457 Problem Details",
+  "description": "M0 internal contract skeleton for application/problem+json error bodies.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["type", "title", "status", "code", "correlationId", "retryable"],
+  "properties": {
+    "type": {
+      "type": "string",
+      "format": "uri"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "integer",
+      "minimum": 400,
+      "maximum": 599
+    },
+    "detail": {
+      "type": "string"
+    },
+    "code": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]{2,63}$"
+    },
+    "correlationId": {
+      "type": "string",
+      "minLength": 16,
+      "maxLength": 128
+    },
+    "retryable": {
+      "type": "boolean"
+    },
+    "subCode": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]{2,63}$"
+    }
+  }
+}

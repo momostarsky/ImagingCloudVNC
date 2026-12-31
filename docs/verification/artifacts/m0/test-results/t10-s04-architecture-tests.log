@@ -1,0 +1,24 @@
+# CVNA-M0-T10-S04 架构依赖测试
+$ dotnet test tests/architecture/CloudVNA.ArchitectureTests/CloudVNA.ArchitectureTests.csproj -c Release --no-restore --logger "console;verbosity=minimal" --results-directory docs/verification/artifacts/m0/test-results --logger "trx;LogFileName=t10-s04-architecture-tests.trx"
+  CloudVNA.Modules.BuildingBlocks.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/bin/Release/net10.0/CloudVNA.Modules.BuildingBlocks.Domain.dll
+  CloudVNA.Modules.ResearchExport.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/ResearchExport/CloudVNA.Modules.ResearchExport.Domain/bin/Release/net10.0/CloudVNA.Modules.ResearchExport.Domain.dll
+  CloudVNA.Modules.Lifecycle.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/Lifecycle/CloudVNA.Modules.Lifecycle.Domain/bin/Release/net10.0/CloudVNA.Modules.Lifecycle.Domain.dll
+  CloudVNA.Modules.Identity.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/Identity/CloudVNA.Modules.Identity.Domain/bin/Release/net10.0/CloudVNA.Modules.Identity.Domain.dll
+  CloudVNA.Modules.DicomQueryRetrieve.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/DicomQueryRetrieve/CloudVNA.Modules.DicomQueryRetrieve.Domain/bin/Release/net10.0/CloudVNA.Modules.DicomQueryRetrieve.Domain.dll
+  CloudVNA.Modules.Gateways.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/Gateways/CloudVNA.Modules.Gateways.Domain/bin/Release/net10.0/CloudVNA.Modules.Gateways.Domain.dll
+  CloudVNA.Modules.Manifest.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/Manifest/CloudVNA.Modules.Manifest.Domain/bin/Release/net10.0/CloudVNA.Modules.Manifest.Domain.dll
+  CloudVNA.Modules.Ingestion.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/Ingestion/CloudVNA.Modules.Ingestion.Domain/bin/Release/net10.0/CloudVNA.Modules.Ingestion.Domain.dll
+  CloudVNA.Modules.DicomMetadata.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/DicomMetadata/CloudVNA.Modules.DicomMetadata.Domain/bin/Release/net10.0/CloudVNA.Modules.DicomMetadata.Domain.dll
+  CloudVNA.Modules.DicomWeb.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/DicomWeb/CloudVNA.Modules.DicomWeb.Domain/bin/Release/net10.0/CloudVNA.Modules.DicomWeb.Domain.dll
+  CloudVNA.Modules.Storage.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Domain/bin/Release/net10.0/CloudVNA.Modules.Storage.Domain.dll
+  CloudVNA.Modules.StorageCommitment.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Domain/bin/Release/net10.0/CloudVNA.Modules.StorageCommitment.Domain.dll
+  CloudVNA.Modules.Audit.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/Audit/CloudVNA.Modules.Audit.Domain/bin/Release/net10.0/CloudVNA.Modules.Audit.Domain.dll
+  CloudVNA.Modules.Tenancy.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Domain/bin/Release/net10.0/CloudVNA.Modules.Tenancy.Domain.dll
+  CloudVNA.ArchitectureTests -> /home/dhz/proj/ImagingCloudVNC/tests/architecture/CloudVNA.ArchitectureTests/bin/Release/net10.0/CloudVNA.ArchitectureTests.dll
+Test run for /home/dhz/proj/ImagingCloudVNC/tests/architecture/CloudVNA.ArchitectureTests/bin/Release/net10.0/CloudVNA.ArchitectureTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    52, Skipped:     0, Total:    52, Duration: 68 ms - CloudVNA.ArchitectureTests.dll (net10.0)
+WARNING: Overwriting results file: /home/dhz/proj/ImagingCloudVNC/docs/verification/artifacts/m0/test-results/t10-s04-architecture-tests.trx
+Results File: /home/dhz/proj/ImagingCloudVNC/docs/verification/artifacts/m0/test-results/t10-s04-architecture-tests.trx
+ARCH_TEST_EXIT=0

@@ -1,0 +1,26 @@
+# CVNA-M0-T10-S04 Domain/Application 覆盖率工具探针（非正式覆盖率报告）
+# 目的：核实 M0 阶段是否可用宿主缓存 coverlet.collector 6.0.4 在 .NET 10 上生成覆盖率数据
+# 结论口径：仅作为覆盖率适用性证据；即使生成非空数据也不替代 02 §17 的正式覆盖率门禁报告
+
+$ dotnet --version
+10.0.405
+
+$ find src/modules -path "*Domain*" -name "*.cs" -not -path "*/obj/*" | wc -l
+9
+$ find src/modules -path "*Application*" -name "*.cs" -not -path "*/obj/*" | wc -l
+0
+
+$ dotnet test tests/unit/CloudVNA.UnitTests/CloudVNA.UnitTests.csproj -c Release --no-build --test-adapter-path $HOME/.nuget/packages/coverlet.collector/6.0.4/build/netstandard2.0 --collect "XPlat Code Coverage" --results-directory /tmp/cvna-s04-cov-probe
+Test run for /home/dhz/proj/ImagingCloudVNC/tests/unit/CloudVNA.UnitTests/bin/Release/net10.0/CloudVNA.UnitTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:     3, Skipped:     0, Total:     3, Duration: 13 ms - CloudVNA.UnitTests.dll (net10.0)
+
+Attachments:
+  /tmp/cvna-s04-cov-probe/d71b7b1a-0e17-4291-a04b-4a225737b669/coverage.cobertura.xml
+
+$ grep -h "<coverage " /tmp/cvna-s04-cov-probe/*/coverage.cobertura.xml
+  <coverage line-rate="0" branch-rate="0" version="1.9" timestamp="1798712501" lines-covered="0" lines-valid="0" branches-covered="0" branches-valid="0">
+
+COVERAGE_PROBE_RESULT=EMPTY_MODULE_SET_NOT_USED_AS_OFFICIAL_COVERAGE
+OFFICIAL_COVERAGE_REPORT=NOT_GENERATED_IN_M0

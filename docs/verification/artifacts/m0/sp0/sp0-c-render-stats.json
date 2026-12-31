@@ -1,0 +1,138 @@
+{
+  "generatedAt": "runtime",
+  "studies": {
+    "ct": {
+      "studyUid": "1.2.826.0.1.3680043.10.999.2.1",
+      "screenshotSha256": {
+        "firstScreen": "84c41dafa5af2e53c3a7b7d58475bbd54edddd72d412a96134880b34f74ea89c",
+        "afterWindowLevel": "6e961c243b6ae6c4a6a545bebdaf5e50a79c083ed7b53e8986e482ed187bea95"
+      },
+      "viewportCanvasRect": {
+        "x": 287,
+        "y": 51,
+        "width": 1115.0625,
+        "height": 842,
+        "clientWidth": 1115,
+        "clientHeight": 842
+      },
+      "firstScreen": {
+        "width": 1115,
+        "height": 842,
+        "totalPixels": 938830,
+        "nonBlackPixels": 321259,
+        "nonBlackFraction": 0.3422,
+        "distinctLuminance": 256,
+        "meanLuminance": 74.42,
+        "stdLuminance": 107.23,
+        "minLuminance": 0,
+        "maxLuminance": 255,
+        "histogramSha256": "c5c9240892e932fca48a5ccc7289653c040963ec2ee4921b83a569c0b9687b87"
+      },
+      "firstScreenCenterCrop": {
+        "width": 559,
+        "height": 422,
+        "totalPixels": 235898,
+        "nonBlackPixels": 230442,
+        "nonBlackFraction": 0.9769,
+        "distinctLuminance": 187,
+        "meanLuminance": 211.86,
+        "stdLuminance": 56.92,
+        "minLuminance": 0,
+        "maxLuminance": 255,
+        "histogramSha256": "80018ad77f5b30d29919be2d8eec22a01bdb4f660347be2077bc44d94cb624af"
+      },
+      "afterWindowLevel": {
+        "width": 1115,
+        "height": 842,
+        "totalPixels": 938830,
+        "nonBlackPixels": 320993,
+        "nonBlackFraction": 0.3419,
+        "distinctLuminance": 256,
+        "meanLuminance": 60.34,
+        "stdLuminance": 92.04,
+        "minLuminance": 0,
+        "maxLuminance": 255,
+        "histogramSha256": "b179e8d56b9d9484d322a86af4ebd992f3262d592e08f2938a269b90a5b91567"
+      },
+      "windowLevelDiff": {
+        "regionWidth": 1115,
+        "regionHeight": 842,
+        "threshold": 4,
+        "changedPixels": 218477,
+        "changedFraction": 0.2327,
+        "maxLuminanceDelta": 197
+      },
+      "requestsDuringWindowLevel": 0,
+      "dismissedOverlays": [
+        "Confirm and hide",
+        "Skip all"
+      ],
+      "elapsedMs": 14890
+    },
+    "mr": {
+      "studyUid": "1.2.826.0.1.3680043.10.999.2.2",
+      "screenshotSha256": {
+        "firstScreen": "34d240c235375a9231279f723566db2025e1b8f60f6085a886b123e4fabd8cd9",
+        "afterWindowLevel": "a26fe1baba6bbcac3f026c45e15e8182f44979033e78502bbe0eb0112bb7441d"
+      },
+      "viewportCanvasRect": {
+        "x": 287,
+        "y": 51,
+        "width": 1115.0625,
+        "height": 842,
+        "clientWidth": 1115,
+        "clientHeight": 842
+      },
+      "firstScreen": {
+        "width": 1115,
+        "height": 842,
+        "totalPixels": 938830,
+        "nonBlackPixels": 715593,
+        "nonBlackFraction": 0.7622,
+        "distinctLuminance": 201,
+        "meanLuminance": 38.64,
+        "stdLuminance": 52.1,
+        "minLuminance": 0,
+        "maxLuminance": 238,
+        "histogramSha256": "8ca45d35852886478a16d40f944cd51b23c4311d1334401f3e4d983f82ce6cf4"
+      },
+      "firstScreenCenterCrop": {
+        "width": 559,
+        "height": 422,
+        "totalPixels": 235898,
+        "nonBlackPixels": 235898,
+        "nonBlackFraction": 1.0,
+        "distinctLuminance": 175,
+        "meanLuminance": 100.89,
+        "stdLuminance": 42.43,
+        "minLuminance": 9,
+        "maxLuminance": 183,
+        "histogramSha256": "07ff42787143b27f393128de71255c32759c6ef57769aecd3b66d271f162b329"
+      },
+      "afterWindowLevel": {
+        "width": 1115,
+        "height": 842,
+        "totalPixels": 938830,
+        "nonBlackPixels": 377795,
+        "nonBlackFraction": 0.4024,
+        "distinctLuminance": 201,
+        "meanLuminance": 35.55,
+        "stdLuminance": 49.22,
+        "minLuminance": 0,
+        "maxLuminance": 238,
+        "histogramSha256": "d72e4fa024585d915fd95893ccc6f655c13e1790f82a4f7208fe08ed95ecda64"
+      },
+      "windowLevelDiff": {
+        "regionWidth": 1115,
+        "regionHeight": 842,
+        "threshold": 4,
+        "changedPixels": 208409,
+        "changedFraction": 0.222,
+        "maxLuminanceDelta": 197
+      },
+      "requestsDuringWindowLevel": 0,
+      "dismissedOverlays": [],
+      "elapsedMs": 13117
+    }
+  }
+}

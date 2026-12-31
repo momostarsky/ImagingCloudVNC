@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "dicomweb-capabilities-draft",
+  "status": "draft",
+  "generatedAtUtc": "2026-12-31T10:09:34Z",
+  "baseline": {
+    "architectureBaseline": "CVNA-ARCH-1.2.1",
+    "prdBaseline": "PRD V1.2.1 §11.3-§11.4",
+    "dicomStandard": "PS3.18 2026e"
+  },
+  "service": {
+    "name": "CloudVNA DICOMweb",
+    "baseUri": "/dicomweb"
+  },
+  "scopeNote": "M0 初始草案快照：仅登记经 SP0-C 实测确认（HTTP 200 且响应断言通过）的 4 个资源模板/5 个请求形态；PRD §11.3-§11.4 其余未实测项不在本草案中预置，待 M6 逐项实测并按 CR/发布流程补入；本草案不构成对未实测路由、媒体类型或 OPTIONS Capabilities 的声明。",
+  "coverage": {
+    "confirmedResourceTemplates": 4,
+    "confirmedRequestPatterns": 5,
+    "prdDeclaredMatrixItems": 18,
+    "confirmedMatrixItems": 4,
+    "remainingUnverifiedItems": 14,
+    "remainingUnverifiedPolicy": "not-declared-in-draft; tracked by SP0-C evidence and M6 adaptation/verification"
+  },
+  "resources": [
+    {
+      "id": "qido-studies",
+      "prdReference": "PRD §11.3 QIDO-1",
+      "category": "qido-rs",
+      "method": "GET",
+      "pathTemplate": "/dicomweb/studies",
+      "requirement": "M",
+      "status": "spike-confirmed-pending-m6",
+      "mediaTypes": ["application/dicom+json"],
+      "confirmedQueryPatterns": [
+        {
+          "keys": ["00100020", "fuzzymatching", "includefield", "limit", "offset"],
+          "observedStatus": 200,
+          "sampleQuery": "00100020=<patientId>&limit=101&offset=0&fuzzymatching=false&includefield=00081030,00080061,00080090,00100030"
+        },
+        {
+          "keys": ["StudyInstanceUID", "fuzzymatching", "includefield", "limit", "offset"],
+          "observedStatus": 200,
+          "sampleQuery": "limit=101&offset=0&fuzzymatching=false&includefield=00081030,00080061,00080090,00100030&StudyInstanceUID=<studyUid>"
+        }
+      ],
+      "adaptationIds": ["SP0C-A02", "SP0C-A03", "SP0C-A04", "SP0C-A05"],
+      "evidenceRef": "docs/verification/artifacts/m0/sp0/sp0-c-request-matrix.json"
+    },
+    {
+      "id": "qido-study-series",
+      "prdReference": "PRD §11.3 QIDO-4",
+      "category": "qido-rs",
+      "method": "GET",
+      "pathTemplate": "/dicomweb/studies/{study}/series",
+      "requirement": "M",
+      "status": "spike-confirmed-pending-m6",
+      "mediaTypes": ["application/dicom+json"],
+      "confirmedQueryPatterns": [
+        {
+          "keys": ["includefield"],
+          "observedStatus": 200,
+          "sampleQuery": "includefield=00080021,00080031,0008103E,00200011"
+        }
+      ],
+      "adaptationIds": ["SP0C-A04"],
+      "evidenceRef": "docs/verification/artifacts/m0/sp0/sp0-c-request-matrix.json"
+    },
+    {
+      "id": "wado-series-metadata",
+      "prdReference": "PRD §11.4 Series Metadata",
+      "category": "wado-rs-metadata",
+      "method": "GET",
+      "pathTemplate": "/dicomweb/studies/{study}/series/{series}/metadata",
+      "requirement": "M",
+      "status": "spike-confirmed-pending-m6",
+      "mediaTypes": ["application/dicom+json"],
+      "confirmedQueryPatterns": [
+        {
+          "keys": [],
+          "observedStatus": 200
+        }
+      ],
+      "adaptationIds": [],
+      "evidenceRef": "docs/verification/artifacts/m0/sp0/sp0-c-request-matrix.json"
+    },
+    {
+      "id": "wado-frames",
+      "prdReference": "PRD §11.4 Frames",
+      "category": "wado-rs-frames",
+      "method": "GET",
+      "pathTemplate": "/dicomweb/studies/{study}/series/{series}/instances/{instance}/frames/{frames}",
+      "requirement": "M",
+      "status": "spike-confirmed-pending-m6",
+      "mediaTypes": ["multipart/related; type=application/octet-stream; transfer-syntax=*"],
+      "confirmedQueryPatterns": [
+        {
+          "keys": [],
+          "accept": "multipart/related; type=application/octet-stream; transfer-syntax=*",
+          "observedStatus": 200
+        }
+      ],
+      "adaptationIds": ["SP0C-A06"],
+      "evidenceRef": "docs/verification/artifacts/m0/sp0/sp0-c-request-matrix.json"
+    }
+  ]
+}

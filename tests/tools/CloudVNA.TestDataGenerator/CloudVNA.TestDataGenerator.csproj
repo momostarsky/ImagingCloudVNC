@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>CloudVNA.TestDataGenerator</AssemblyName>
+    <RootNamespace>CloudVNA.TestDataGenerator</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>false</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 版本由根 Directory.Packages.props 统一锁定（与 SP0-A/SP0-D 相同 fo-dicom 5.2.6） -->
+    <PackageReference Include="fo-dicom" />
+  </ItemGroup>
+</Project>

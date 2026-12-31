@@ -1,0 +1,537 @@
+# CVNA-M0-T10-S02 合成 DICOM 生成器自检
+$ dotnet run --project tests/tools/CloudVNA.TestDataGenerator -c Release -- --seed 20261231 --output docs/verification/artifacts/m0/test-results/t10-s02-samples
+SYNTHETIC_DICOM_GENERATOR=PASS
+GENERATOR_VERSION=1.0.0
+SEED=20261231
+SAMPLES=7
+KNOWN_HASH_CHECK=PASS
+SAMPLE name=ct-single-frame file=ct-single-frame.dcm bytes=9440 sha256=90fcf73958eaf42544e7bb16d493d35b2ea86dbc0389f9d188295ada06b983bb modality=CT frames=1 burnedIn=NO privateTag=false nestedPrivateTag=false knownHashVerified=true
+SAMPLE name=ct-multiframe file=ct-multiframe.dcm bytes=34342 sha256=63b5b586f0d0d1e9cc301669a4c437fa8e7666a947e88e7d713364ef61357c32 modality=CT frames=4 burnedIn=NO privateTag=false nestedPrivateTag=false knownHashVerified=true
+SAMPLE name=mr-multiframe file=mr-multiframe.dcm bytes=26066 sha256=74ff65b269e9b881a75d3f08dbba5d4bda4aaf41cc7ac681eb46c84b119ab429 modality=MR frames=3 burnedIn=NO privateTag=false nestedPrivateTag=false knownHashVerified=true
+SAMPLE name=private-tag-nested file=private-tag-nested.dcm bytes=9724 sha256=930734380df1d269f2ae757a2732692d57f6f07741825c3c9d9fa61be4364bce modality=CT frames=1 burnedIn=NO privateTag=true nestedPrivateTag=true knownHashVerified=true
+SAMPLE name=burned-in-yes file=burned-in-yes.dcm bytes=9464 sha256=ef0c12fbd87e4dfe59287ad20d3cd1a2ba15bf6636f4511fcb531b14abcbc88a modality=CR frames=1 burnedIn=YES privateTag=false nestedPrivateTag=false knownHashVerified=true
+SAMPLE name=burned-in-no file=burned-in-no.dcm bytes=9432 sha256=e00e9f4804286d4d29ea89f73d90cf03275a110d296a0ececc1d72307a8d3e57 modality=CT frames=1 burnedIn=NO privateTag=false nestedPrivateTag=false knownHashVerified=true
+SAMPLE name=burned-in-missing file=burned-in-missing.dcm bytes=9412 sha256=4f96097672aa2e16b3a1a04e7109af3390b2e7c54a4321f0e8e76cd00c3ee4dd modality=CR frames=1 burnedIn=MISSING privateTag=false nestedPrivateTag=false knownHashVerified=true
+MANIFEST=/home/dhz/proj/ImagingCloudVNC/docs/verification/artifacts/m0/test-results/t10-s02-samples/index.json
+SYNTHETIC_DICOM_SELF_CHECK=PASS
+KNOWN_HASH_VERIFY_ALL=PASS
+GENERATOR_SELF_CHECK=PASS
+
+# 固定种子三次独立生成字节级复现
+$ dotnet run --project tests/tools/CloudVNA.TestDataGenerator -c Release --no-build -- --seed 20261231 --output <tmp>/run2
+SYNTHETIC_DICOM_GENERATOR=PASS
+SEED=20261231
+SAMPLES=7
+KNOWN_HASH_CHECK=PASS
+SYNTHETIC_DICOM_SELF_CHECK=PASS
+$ dotnet run --project tests/tools/CloudVNA.TestDataGenerator -c Release --no-build -- --seed 20261231 --output <tmp>/run3
+SYNTHETIC_DICOM_GENERATOR=PASS
+SEED=20261231
+SAMPLES=7
+KNOWN_HASH_CHECK=PASS
+SYNTHETIC_DICOM_SELF_CHECK=PASS
+REPRO_RUN1_VS_RUN2_ZERO_DIFF=PASS
+REPRO_RUN2_VS_RUN3_ZERO_DIFF=PASS
+
+# 种子敏感性
+SEED_SENSITIVITY=PASS seed=20261232_bytes_differ_from_20261231
+
+# dcmdump 独立解析与 Tag 断言
+DCMDUMP_PARSE file=burned-in-missing.dcm result=PASS
+
+# Dicom-File-Format
+
+# Dicom-Meta-Information-Header
+# Used TransferSyntax: Little Endian Explicit
+(0002,0000) UL 178                                      #   4, 1 FileMetaInformationGroupLength
+(0002,0001) OB 00\01                                    #   2, 1 FileMetaInformationVersion
+(0002,0002) UI =ComputedRadiographyImageStorage         #  26, 1 MediaStorageSOPClassUID
+(0002,0003) UI [2.25.13272803885350581822090198017672726199] #  44, 1 MediaStorageSOPInstanceUID
+(0002,0010) UI =LittleEndianExplicit                    #  20, 1 TransferSyntaxUID
+(0002,0012) UI [1.3.6.1.4.1.30071.8]                    #  20, 1 ImplementationClassUID
+(0002,0013) SH [fo-dicom 5.2.6]                         #  14, 1 ImplementationVersionName
+
+# Dicom-Data-Set
+# Used TransferSyntax: Little Endian Explicit
+(0008,0005) CS [ISO_IR 192]                             #  10, 1 SpecificCharacterSet
+(0008,0008) CS [ORIGINAL\PRIMARY]                       #  16, 2 ImageType
+(0008,0016) UI =ComputedRadiographyImageStorage         #  26, 1 SOPClassUID
+(0008,0018) UI [2.25.13272803885350581822090198017672726199] #  44, 1 SOPInstanceUID
+(0008,0020) DA [20260101]                               #   8, 1 StudyDate
+(0008,0021) DA [20260101]                               #   8, 1 SeriesDate
+(0008,0023) DA [20260101]                               #   8, 1 ContentDate
+(0008,002a) DT [20260101120000]                         #  14, 1 AcquisitionDateTime
+(0008,0030) TM [120000]                                 #   6, 1 StudyTime
+(0008,0031) TM [120000]                                 #   6, 1 SeriesTime
+(0008,0033) TM [120000]                                 #   6, 1 ContentTime
+(0008,0050) SH [SYNACC_S02_0007]                        #  16, 1 AccessionNumber
+(0008,0060) CS [CR]                                     #   2, 1 Modality
+(0008,0070) LO [CloudVNA SYNTHETIC]                     #  18, 1 Manufacturer
+(0008,0080) LO [SYNTHETIC_TEST_INSTITUTION]             #  26, 1 InstitutionName
+(0008,0090) PN [SYNTHETIC_REFERRER^S02]                 #  22, 1 ReferringPhysicianName
+(0008,1030) LO [SYNTHETIC S02 burned-in-missing]        #  32, 1 StudyDescription
+(0008,103e) LO [SYNTHETIC S02 burned-in-missing]        #  32, 1 SeriesDescription
+(0010,0010) PN [SYNTHETIC_PATIENT_XYZ^D_07]             #  26, 1 PatientName
+(0010,0020) LO [SYNTHPID_T01_0007]                      #  18, 1 PatientID
+(0010,0030) DA [19700101]                               #   8, 1 PatientBirthDate
+(0010,0040) CS [O]                                      #   2, 1 PatientSex
+(0010,4000) LT [SYNTHETIC_PHI_MARKER_S02_COMMENT]       #  32, 1 PatientComments
+(0018,0050) DS [1.0]                                    #   4, 1 SliceThickness
+(0020,000d) UI [2.25.93605926159756039407392229332260541878] #  44, 1 StudyInstanceUID
+(0020,000e) UI [2.25.82937811126692146737905270784725565711] #  44, 1 SeriesInstanceUID
+(0020,0010) SH [S02]                                    #   4, 1 StudyID
+(0020,0011) IS [1]                                      #   2, 1 SeriesNumber
+(0020,0013) IS [1]                                      #   2, 1 InstanceNumber
+(0020,0052) UI [2.25.277407135566099414087658425185068030469] #  44, 1 FrameOfReferenceUID
+(0028,0002) US 1                                        #   2, 1 SamplesPerPixel
+(0028,0004) CS [MONOCHROME2]                            #  12, 1 PhotometricInterpretation
+(0028,0008) IS [1]                                      #   2, 1 NumberOfFrames
+(0028,0010) US 64                                       #   2, 1 Rows
+(0028,0011) US 64                                       #   2, 1 Columns
+(0028,0030) DS [0.5\0.5]                                #   8, 2 PixelSpacing
+(0028,0100) US 16                                       #   2, 1 BitsAllocated
+(0028,0101) US 16                                       #   2, 1 BitsStored
+(0028,0102) US 15                                       #   2, 1 HighBit
+(0028,0103) US 0                                        #   2, 1 PixelRepresentation
+(7fe0,0010) OW 01de\0131\088c\07da\00cf\062d\061a\05e2\01e8\045d\0256\0930\0322... # 8192, 1 PixelData
+DCMDUMP_PARSE file=burned-in-no.dcm result=PASS
+
+# Dicom-File-Format
+
+# Dicom-Meta-Information-Header
+# Used TransferSyntax: Little Endian Explicit
+(0002,0000) UL 178                                      #   4, 1 FileMetaInformationGroupLength
+(0002,0001) OB 00\01                                    #   2, 1 FileMetaInformationVersion
+(0002,0002) UI =CTImageStorage                          #  26, 1 MediaStorageSOPClassUID
+(0002,0003) UI [2.25.82118497185911714910198100483832159930] #  44, 1 MediaStorageSOPInstanceUID
+(0002,0010) UI =LittleEndianExplicit                    #  20, 1 TransferSyntaxUID
+(0002,0012) UI [1.3.6.1.4.1.30071.8]                    #  20, 1 ImplementationClassUID
+(0002,0013) SH [fo-dicom 5.2.6]                         #  14, 1 ImplementationVersionName
+
+# Dicom-Data-Set
+# Used TransferSyntax: Little Endian Explicit
+(0008,0005) CS [ISO_IR 192]                             #  10, 1 SpecificCharacterSet
+(0008,0008) CS [ORIGINAL\PRIMARY]                       #  16, 2 ImageType
+(0008,0016) UI =CTImageStorage                          #  26, 1 SOPClassUID
+(0008,0018) UI [2.25.82118497185911714910198100483832159930] #  44, 1 SOPInstanceUID
+(0008,0020) DA [20260101]                               #   8, 1 StudyDate
+(0008,0021) DA [20260101]                               #   8, 1 SeriesDate
+(0008,0023) DA [20260101]                               #   8, 1 ContentDate
+(0008,002a) DT [20260101120000]                         #  14, 1 AcquisitionDateTime
+(0008,0030) TM [120000]                                 #   6, 1 StudyTime
+(0008,0031) TM [120000]                                 #   6, 1 SeriesTime
+(0008,0033) TM [120000]                                 #   6, 1 ContentTime
+(0008,0050) SH [SYNACC_S02_0006]                        #  16, 1 AccessionNumber
+(0008,0060) CS [CT]                                     #   2, 1 Modality
+(0008,0070) LO [CloudVNA SYNTHETIC]                     #  18, 1 Manufacturer
+(0008,0080) LO [SYNTHETIC_TEST_INSTITUTION]             #  26, 1 InstitutionName
+(0008,0090) PN [SYNTHETIC_REFERRER^S02]                 #  22, 1 ReferringPhysicianName
+(0008,1030) LO [SYNTHETIC S02 burned-in-no]             #  26, 1 StudyDescription
+(0008,103e) LO [SYNTHETIC S02 burned-in-no]             #  26, 1 SeriesDescription
+(0010,0010) PN [SYNTHETIC_PATIENT_XYZ^D_06]             #  26, 1 PatientName
+(0010,0020) LO [SYNTHPID_T01_0006]                      #  18, 1 PatientID
+(0010,0030) DA [19700101]                               #   8, 1 PatientBirthDate
+(0010,0040) CS [O]                                      #   2, 1 PatientSex
+(0010,4000) LT [SYNTHETIC_PHI_MARKER_S02_COMMENT]       #  32, 1 PatientComments
+(0012,0030) SH [NO]                                     #   2, 1 ClinicalTrialSiteID
+(0018,0050) DS [1.0]                                    #   4, 1 SliceThickness
+(0018,0060) DS [120]                                    #   4, 1 KVP
+(0020,000d) UI [2.25.127789399377531785492279065403130568206] #  44, 1 StudyInstanceUID
+(0020,000e) UI [2.25.97273943794159793408129658039046528016] #  44, 1 SeriesInstanceUID
+(0020,0010) SH [S02]                                    #   4, 1 StudyID
+(0020,0011) IS [1]                                      #   2, 1 SeriesNumber
+(0020,0013) IS [1]                                      #   2, 1 InstanceNumber
+(0020,0052) UI [2.25.216449696335270145475347472284692401286] #  44, 1 FrameOfReferenceUID
+(0028,0002) US 1                                        #   2, 1 SamplesPerPixel
+(0028,0004) CS [MONOCHROME2]                            #  12, 1 PhotometricInterpretation
+(0028,0008) IS [1]                                      #   2, 1 NumberOfFrames
+(0028,0010) US 64                                       #   2, 1 Rows
+(0028,0011) US 64                                       #   2, 1 Columns
+(0028,0030) DS [0.5\0.5]                                #   8, 2 PixelSpacing
+(0028,0100) US 16                                       #   2, 1 BitsAllocated
+(0028,0101) US 16                                       #   2, 1 BitsStored
+(0028,0102) US 15                                       #   2, 1 HighBit
+(0028,0103) US 0                                        #   2, 1 PixelRepresentation
+(0028,0301) CS [NO]                                     #   2, 1 BurnedInAnnotation
+(7fe0,0010) OW 0374\043e\0298\0470\0f33\0072\0082\0a54\0b77\040d\042c\07bb\0aab... # 8192, 1 PixelData
+DCMDUMP_PARSE file=burned-in-yes.dcm result=PASS
+
+# Dicom-File-Format
+
+# Dicom-Meta-Information-Header
+# Used TransferSyntax: Little Endian Explicit
+(0002,0000) UL 178                                      #   4, 1 FileMetaInformationGroupLength
+(0002,0001) OB 00\01                                    #   2, 1 FileMetaInformationVersion
+(0002,0002) UI =ComputedRadiographyImageStorage         #  26, 1 MediaStorageSOPClassUID
+(0002,0003) UI [2.25.320797392733337207202628197051191443779] #  44, 1 MediaStorageSOPInstanceUID
+(0002,0010) UI =LittleEndianExplicit                    #  20, 1 TransferSyntaxUID
+(0002,0012) UI [1.3.6.1.4.1.30071.8]                    #  20, 1 ImplementationClassUID
+(0002,0013) SH [fo-dicom 5.2.6]                         #  14, 1 ImplementationVersionName
+
+# Dicom-Data-Set
+# Used TransferSyntax: Little Endian Explicit
+(0008,0005) CS [ISO_IR 192]                             #  10, 1 SpecificCharacterSet
+(0008,0008) CS [ORIGINAL\PRIMARY]                       #  16, 2 ImageType
+(0008,0016) UI =ComputedRadiographyImageStorage         #  26, 1 SOPClassUID
+(0008,0018) UI [2.25.320797392733337207202628197051191443779] #  44, 1 SOPInstanceUID
+(0008,0020) DA [20260101]                               #   8, 1 StudyDate
+(0008,0021) DA [20260101]                               #   8, 1 SeriesDate
+(0008,0023) DA [20260101]                               #   8, 1 ContentDate
+(0008,002a) DT [20260101120000]                         #  14, 1 AcquisitionDateTime
+(0008,0030) TM [120000]                                 #   6, 1 StudyTime
+(0008,0031) TM [120000]                                 #   6, 1 SeriesTime
+(0008,0033) TM [120000]                                 #   6, 1 ContentTime
+(0008,0050) SH [SYNACC_S02_0005]                        #  16, 1 AccessionNumber
+(0008,0060) CS [CR]                                     #   2, 1 Modality
+(0008,0070) LO [CloudVNA SYNTHETIC]                     #  18, 1 Manufacturer
+(0008,0080) LO [SYNTHETIC_TEST_INSTITUTION]             #  26, 1 InstitutionName
+(0008,0090) PN [SYNTHETIC_REFERRER^S02]                 #  22, 1 ReferringPhysicianName
+(0008,1030) LO [SYNTHETIC S02 burned-in-yes]            #  28, 1 StudyDescription
+(0008,103e) LO [SYNTHETIC S02 burned-in-yes]            #  28, 1 SeriesDescription
+(0010,0010) PN [SYNTHETIC_PATIENT_XYZ^D_05]             #  26, 1 PatientName
+(0010,0020) LO [SYNTHPID_T01_0005]                      #  18, 1 PatientID
+(0010,0030) DA [19700101]                               #   8, 1 PatientBirthDate
+(0010,0040) CS [O]                                      #   2, 1 PatientSex
+(0010,4000) LT [SYNTHETIC_PHI_MARKER_S02_COMMENT]       #  32, 1 PatientComments
+(0012,0030) SH [YES]                                    #   4, 1 ClinicalTrialSiteID
+(0018,0050) DS [1.0]                                    #   4, 1 SliceThickness
+(0020,000d) UI [2.25.125227048514345993092735619374790524407] #  44, 1 StudyInstanceUID
+(0020,000e) UI [2.25.154979955390792823756096100341897814094] #  44, 1 SeriesInstanceUID
+(0020,0010) SH [S02]                                    #   4, 1 StudyID
+(0020,0011) IS [1]                                      #   2, 1 SeriesNumber
+(0020,0013) IS [1]                                      #   2, 1 InstanceNumber
+(0020,0052) UI [2.25.243317739403577942469033931878241536537] #  44, 1 FrameOfReferenceUID
+(0020,4000) LT [SYNTHETIC_BURNED_IN_TEXT_S02]           #  28, 1 ImageComments
+(0028,0002) US 1                                        #   2, 1 SamplesPerPixel
+(0028,0004) CS [MONOCHROME2]                            #  12, 1 PhotometricInterpretation
+(0028,0008) IS [1]                                      #   2, 1 NumberOfFrames
+(0028,0010) US 64                                       #   2, 1 Rows
+(0028,0011) US 64                                       #   2, 1 Columns
+(0028,0030) DS [0.5\0.5]                                #   8, 2 PixelSpacing
+(0028,0100) US 16                                       #   2, 1 BitsAllocated
+(0028,0101) US 16                                       #   2, 1 BitsStored
+(0028,0102) US 15                                       #   2, 1 HighBit
+(0028,0103) US 0                                        #   2, 1 PixelRepresentation
+(0028,0301) CS [YES]                                    #   4, 1 BurnedInAnnotation
+(7fe0,0010) OW 0027\024d\0b8e\0404\0e71\019f\02a9\0a13\098a\03c8\047d\0331\0a64... # 8192, 1 PixelData
+DCMDUMP_PARSE file=ct-multiframe.dcm result=PASS
+
+# Dicom-File-Format
+
+# Dicom-Meta-Information-Header
+# Used TransferSyntax: Little Endian Explicit
+(0002,0000) UL 180                                      #   4, 1 FileMetaInformationGroupLength
+(0002,0001) OB 00\01                                    #   2, 1 FileMetaInformationVersion
+(0002,0002) UI =EnhancedCTImageStorage                  #  28, 1 MediaStorageSOPClassUID
+(0002,0003) UI [2.25.58515186202582428395313482885399268720] #  44, 1 MediaStorageSOPInstanceUID
+(0002,0010) UI =LittleEndianExplicit                    #  20, 1 TransferSyntaxUID
+(0002,0012) UI [1.3.6.1.4.1.30071.8]                    #  20, 1 ImplementationClassUID
+(0002,0013) SH [fo-dicom 5.2.6]                         #  14, 1 ImplementationVersionName
+
+# Dicom-Data-Set
+# Used TransferSyntax: Little Endian Explicit
+(0008,0005) CS [ISO_IR 192]                             #  10, 1 SpecificCharacterSet
+(0008,0008) CS [ORIGINAL\PRIMARY]                       #  16, 2 ImageType
+(0008,0016) UI =EnhancedCTImageStorage                  #  28, 1 SOPClassUID
+(0008,0018) UI [2.25.58515186202582428395313482885399268720] #  44, 1 SOPInstanceUID
+(0008,0020) DA [20260101]                               #   8, 1 StudyDate
+(0008,0021) DA [20260101]                               #   8, 1 SeriesDate
+(0008,0023) DA [20260101]                               #   8, 1 ContentDate
+(0008,002a) DT [20260101120000]                         #  14, 1 AcquisitionDateTime
+(0008,0030) TM [120000]                                 #   6, 1 StudyTime
+(0008,0031) TM [120000]                                 #   6, 1 SeriesTime
+(0008,0033) TM [120000]                                 #   6, 1 ContentTime
+(0008,0050) SH [SYNACC_S02_0002]                        #  16, 1 AccessionNumber
+(0008,0060) CS [CT]                                     #   2, 1 Modality
+(0008,0070) LO [CloudVNA SYNTHETIC]                     #  18, 1 Manufacturer
+(0008,0080) LO [SYNTHETIC_TEST_INSTITUTION]             #  26, 1 InstitutionName
+(0008,0090) PN [SYNTHETIC_REFERRER^S02]                 #  22, 1 ReferringPhysicianName
+(0008,1030) LO [SYNTHETIC S02 ct-multiframe]            #  28, 1 StudyDescription
+(0008,103e) LO [SYNTHETIC S02 ct-multiframe]            #  28, 1 SeriesDescription
+(0010,0010) PN [SYNTHETIC_PATIENT_XYZ^D_02]             #  26, 1 PatientName
+(0010,0020) LO [SYNTHPID_T01_0002]                      #  18, 1 PatientID
+(0010,0030) DA [19700101]                               #   8, 1 PatientBirthDate
+(0010,0040) CS [O]                                      #   2, 1 PatientSex
+(0010,4000) LT [SYNTHETIC_PHI_MARKER_S02_COMMENT]       #  32, 1 PatientComments
+(0012,0030) SH [NO]                                     #   2, 1 ClinicalTrialSiteID
+(0018,0050) DS [1.0]                                    #   4, 1 SliceThickness
+(0018,0060) DS [120]                                    #   4, 1 KVP
+(0018,1063) DS [100]                                    #   4, 1 FrameTime
+(0020,000d) UI [2.25.196569765863974856032187066670454628152] #  44, 1 StudyInstanceUID
+(0020,000e) UI [2.25.149002591057966994567227561262841153371] #  44, 1 SeriesInstanceUID
+(0020,0010) SH [S02]                                    #   4, 1 StudyID
+(0020,0011) IS [1]                                      #   2, 1 SeriesNumber
+(0020,0013) IS [1]                                      #   2, 1 InstanceNumber
+(0020,0052) UI [2.25.5420690923585490655538453701799048799] #  42, 1 FrameOfReferenceUID
+(0028,0002) US 1                                        #   2, 1 SamplesPerPixel
+(0028,0004) CS [MONOCHROME2]                            #  12, 1 PhotometricInterpretation
+(0028,0008) IS [4]                                      #   2, 1 NumberOfFrames
+(0028,0010) US 64                                       #   2, 1 Rows
+(0028,0011) US 64                                       #   2, 1 Columns
+(0028,0030) DS [0.5\0.5]                                #   8, 2 PixelSpacing
+(0028,0100) US 16                                       #   2, 1 BitsAllocated
+(0028,0101) US 16                                       #   2, 1 BitsStored
+(0028,0102) US 15                                       #   2, 1 HighBit
+(0028,0103) US 0                                        #   2, 1 PixelRepresentation
+(0028,0301) CS [NO]                                     #   2, 1 BurnedInAnnotation
+(5200,9230) SQ (Sequence with undefined length #=4)     # u/l, 1 PerFrameFunctionalGroupsSequence
+  (fffe,e000) na (Item with undefined length #=1)         # u/l, 1 Item
+    (0020,9111) SQ (Sequence with undefined length #=1)     # u/l, 1 FrameContentSequence
+      (fffe,e000) na (Item with undefined length #=2)         # u/l, 1 Item
+        (0020,9156) US 1                                        #   2, 1 FrameAcquisitionNumber
+        (0020,9157) UL 1                                        #   4, 1 DimensionIndexValues
+      (fffe,e00d) na (ItemDelimitationItem)                   #   0, 0 ItemDelimitationItem
+    (fffe,e0dd) na (SequenceDelimitationItem)               #   0, 0 SequenceDelimitationItem
+  (fffe,e00d) na (ItemDelimitationItem)                   #   0, 0 ItemDelimitationItem
+  (fffe,e000) na (Item with undefined length #=1)         # u/l, 1 Item
+    (0020,9111) SQ (Sequence with undefined length #=1)     # u/l, 1 FrameContentSequence
+      (fffe,e000) na (Item with undefined length #=2)         # u/l, 1 Item
+        (0020,9156) US 2                                        #   2, 1 FrameAcquisitionNumber
+        (0020,9157) UL 2                                        #   4, 1 DimensionIndexValues
+      (fffe,e00d) na (ItemDelimitationItem)                   #   0, 0 ItemDelimitationItem
+    (fffe,e0dd) na (SequenceDelimitationItem)               #   0, 0 SequenceDelimitationItem
+  (fffe,e00d) na (ItemDelimitationItem)                   #   0, 0 ItemDelimitationItem
+  (fffe,e000) na (Item with undefined length #=1)         # u/l, 1 Item
+    (0020,9111) SQ (Sequence with undefined length #=1)     # u/l, 1 FrameContentSequence
+      (fffe,e000) na (Item with undefined length #=2)         # u/l, 1 Item
+        (0020,9156) US 3                                        #   2, 1 FrameAcquisitionNumber
+        (0020,9157) UL 3                                        #   4, 1 DimensionIndexValues
+      (fffe,e00d) na (ItemDelimitationItem)                   #   0, 0 ItemDelimitationItem
+    (fffe,e0dd) na (SequenceDelimitationItem)               #   0, 0 SequenceDelimitationItem
+  (fffe,e00d) na (ItemDelimitationItem)                   #   0, 0 ItemDelimitationItem
+  (fffe,e000) na (Item with undefined length #=1)         # u/l, 1 Item
+    (0020,9111) SQ (Sequence with undefined length #=1)     # u/l, 1 FrameContentSequence
+      (fffe,e000) na (Item with undefined length #=2)         # u/l, 1 Item
+        (0020,9156) US 4                                        #   2, 1 FrameAcquisitionNumber
+        (0020,9157) UL 4                                        #   4, 1 DimensionIndexValues
+      (fffe,e00d) na (ItemDelimitationItem)                   #   0, 0 ItemDelimitationItem
+    (fffe,e0dd) na (SequenceDelimitationItem)               #   0, 0 SequenceDelimitationItem
+  (fffe,e00d) na (ItemDelimitationItem)                   #   0, 0 ItemDelimitationItem
+(fffe,e0dd) na (SequenceDelimitationItem)               #   0, 0 SequenceDelimitationItem
+(7fe0,0010) OW 0622\0965\0ebd\0fc4\05fc\06e1\0c41\0385\0e25\0dd8\03fd\0c0b\0655... # 32768, 1 PixelData
+DCMDUMP_PARSE file=ct-single-frame.dcm result=PASS
+
+# Dicom-File-Format
+
+# Dicom-Meta-Information-Header
+# Used TransferSyntax: Little Endian Explicit
+(0002,0000) UL 178                                      #   4, 1 FileMetaInformationGroupLength
+(0002,0001) OB 00\01                                    #   2, 1 FileMetaInformationVersion
+(0002,0002) UI =CTImageStorage                          #  26, 1 MediaStorageSOPClassUID
+(0002,0003) UI [2.25.219884875569385883369308298438133095692] #  44, 1 MediaStorageSOPInstanceUID
+(0002,0010) UI =LittleEndianExplicit                    #  20, 1 TransferSyntaxUID
+(0002,0012) UI [1.3.6.1.4.1.30071.8]                    #  20, 1 ImplementationClassUID
+(0002,0013) SH [fo-dicom 5.2.6]                         #  14, 1 ImplementationVersionName
+
+# Dicom-Data-Set
+# Used TransferSyntax: Little Endian Explicit
+(0008,0005) CS [ISO_IR 192]                             #  10, 1 SpecificCharacterSet
+(0008,0008) CS [ORIGINAL\PRIMARY]                       #  16, 2 ImageType
+(0008,0016) UI =CTImageStorage                          #  26, 1 SOPClassUID
+(0008,0018) UI [2.25.219884875569385883369308298438133095692] #  44, 1 SOPInstanceUID
+(0008,0020) DA [20260101]                               #   8, 1 StudyDate
+(0008,0021) DA [20260101]                               #   8, 1 SeriesDate
+(0008,0023) DA [20260101]                               #   8, 1 ContentDate
+(0008,002a) DT [20260101120000]                         #  14, 1 AcquisitionDateTime
+(0008,0030) TM [120000]                                 #   6, 1 StudyTime
+(0008,0031) TM [120000]                                 #   6, 1 SeriesTime
+(0008,0033) TM [120000]                                 #   6, 1 ContentTime
+(0008,0050) SH [SYNACC_S02_0001]                        #  16, 1 AccessionNumber
+(0008,0060) CS [CT]                                     #   2, 1 Modality
+(0008,0070) LO [CloudVNA SYNTHETIC]                     #  18, 1 Manufacturer
+(0008,0080) LO [SYNTHETIC_TEST_INSTITUTION]             #  26, 1 InstitutionName
+(0008,0090) PN [SYNTHETIC_REFERRER^S02]                 #  22, 1 ReferringPhysicianName
+(0008,1030) LO [SYNTHETIC S02 ct-single-frame]          #  30, 1 StudyDescription
+(0008,103e) LO [SYNTHETIC S02 ct-single-frame]          #  30, 1 SeriesDescription
+(0010,0010) PN [SYNTHETIC_PATIENT_XYZ^D_01]             #  26, 1 PatientName
+(0010,0020) LO [SYNTHPID_T01_0001]                      #  18, 1 PatientID
+(0010,0030) DA [19700101]                               #   8, 1 PatientBirthDate
+(0010,0040) CS [O]                                      #   2, 1 PatientSex
+(0010,4000) LT [SYNTHETIC_PHI_MARKER_S02_COMMENT]       #  32, 1 PatientComments
+(0012,0030) SH [NO]                                     #   2, 1 ClinicalTrialSiteID
+(0018,0050) DS [1.0]                                    #   4, 1 SliceThickness
+(0018,0060) DS [120]                                    #   4, 1 KVP
+(0020,000d) UI [2.25.68487993773055966075892906057845118952] #  44, 1 StudyInstanceUID
+(0020,000e) UI [2.25.153207671129677196660201869850573889453] #  44, 1 SeriesInstanceUID
+(0020,0010) SH [S02]                                    #   4, 1 StudyID
+(0020,0011) IS [1]                                      #   2, 1 SeriesNumber
+(0020,0013) IS [1]                                      #   2, 1 InstanceNumber
+(0020,0052) UI [2.25.187744870796553354286052638061629587573] #  44, 1 FrameOfReferenceUID
+(0028,0002) US 1                                        #   2, 1 SamplesPerPixel
+(0028,0004) CS [MONOCHROME2]                            #  12, 1 PhotometricInterpretation
+(0028,0008) IS [1]                                      #   2, 1 NumberOfFrames
+(0028,0010) US 64                                       #   2, 1 Rows
+(0028,0011) US 64                                       #   2, 1 Columns
+(0028,0030) DS [0.5\0.5]                                #   8, 2 PixelSpacing
+(0028,0100) US 16                                       #   2, 1 BitsAllocated
+(0028,0101) US 16                                       #   2, 1 BitsStored
+(0028,0102) US 15                                       #   2, 1 HighBit
+(0028,0103) US 0                                        #   2, 1 PixelRepresentation
+(0028,0301) CS [NO]                                     #   2, 1 BurnedInAnnotation
+(7fe0,0010) OW 0fbd\0d5c\0371\06d7\0fa1\0b27\06ea\0c11\084d\0b94\0981\0e9f\0c2d... # 8192, 1 PixelData
+DCMDUMP_PARSE file=mr-multiframe.dcm result=PASS
+
+# Dicom-File-Format
+
+# Dicom-Meta-Information-Header
+# Used TransferSyntax: Little Endian Explicit
+(0002,0000) UL 180                                      #   4, 1 FileMetaInformationGroupLength
+(0002,0001) OB 00\01                                    #   2, 1 FileMetaInformationVersion
+(0002,0002) UI =EnhancedMRImageStorage                  #  28, 1 MediaStorageSOPClassUID
+(0002,0003) UI [2.25.84845658416284554274175896589810980488] #  44, 1 MediaStorageSOPInstanceUID
+(0002,0010) UI =LittleEndianExplicit                    #  20, 1 TransferSyntaxUID
+(0002,0012) UI [1.3.6.1.4.1.30071.8]                    #  20, 1 ImplementationClassUID
+(0002,0013) SH [fo-dicom 5.2.6]                         #  14, 1 ImplementationVersionName
+
+# Dicom-Data-Set
+# Used TransferSyntax: Little Endian Explicit
+(0008,0005) CS [ISO_IR 192]                             #  10, 1 SpecificCharacterSet
+(0008,0008) CS [ORIGINAL\PRIMARY]                       #  16, 2 ImageType
+(0008,0016) UI =EnhancedMRImageStorage                  #  28, 1 SOPClassUID
+(0008,0018) UI [2.25.84845658416284554274175896589810980488] #  44, 1 SOPInstanceUID
+(0008,0020) DA [20260101]                               #   8, 1 StudyDate
+(0008,0021) DA [20260101]                               #   8, 1 SeriesDate
+(0008,0023) DA [20260101]                               #   8, 1 ContentDate
+(0008,002a) DT [20260101120000]                         #  14, 1 AcquisitionDateTime
+(0008,0030) TM [120000]                                 #   6, 1 StudyTime
+(0008,0031) TM [120000]                                 #   6, 1 SeriesTime
+(0008,0033) TM [120000]                                 #   6, 1 ContentTime
+(0008,0050) SH [SYNACC_S02_0003]                        #  16, 1 AccessionNumber
+(0008,0060) CS [MR]                                     #   2, 1 Modality
+(0008,0070) LO [CloudVNA SYNTHETIC]                     #  18, 1 Manufacturer
+(0008,0080) LO [SYNTHETIC_TEST_INSTITUTION]             #  26, 1 InstitutionName
+(0008,0090) PN [SYNTHETIC_REFERRER^S02]                 #  22, 1 ReferringPhysicianName
+(0008,1030) LO [SYNTHETIC S02 mr-multiframe]            #  28, 1 StudyDescription
+(0008,103e) LO [SYNTHETIC S02 mr-multiframe]            #  28, 1 SeriesDescription
+(0010,0010) PN [SYNTHETIC_PATIENT_XYZ^D_03]             #  26, 1 PatientName
+(0010,0020) LO [SYNTHPID_T01_0003]                      #  18, 1 PatientID
+(0010,0030) DA [19700101]                               #   8, 1 PatientBirthDate
+(0010,0040) CS [O]                                      #   2, 1 PatientSex
+(0010,4000) LT [SYNTHETIC_PHI_MARKER_S02_COMMENT]       #  32, 1 PatientComments
+(0012,0030) SH [NO]                                     #   2, 1 ClinicalTrialSiteID
+(0018,0050) DS [1.0]                                    #   4, 1 SliceThickness
+(0018,1063) DS [100]                                    #   4, 1 FrameTime
+(0020,000d) UI [2.25.179375372369334201983882177672769980518] #  44, 1 StudyInstanceUID
+(0020,000e) UI [2.25.308937257570517729596146911837015638420] #  44, 1 SeriesInstanceUID
+(0020,0010) SH [S02]                                    #   4, 1 StudyID
+(0020,0011) IS [1]                                      #   2, 1 SeriesNumber
+(0020,0013) IS [1]                                      #   2, 1 InstanceNumber
+(0020,0052) UI [2.25.53704735269497333469082154435976299471] #  44, 1 FrameOfReferenceUID
+(0028,0002) US 1                                        #   2, 1 SamplesPerPixel
+(0028,0004) CS [MONOCHROME2]                            #  12, 1 PhotometricInterpretation
+(0028,0008) IS [3]                                      #   2, 1 NumberOfFrames
+(0028,0010) US 64                                       #   2, 1 Rows
+(0028,0011) US 64                                       #   2, 1 Columns
+(0028,0030) DS [0.5\0.5]                                #   8, 2 PixelSpacing
+(0028,0100) US 16                                       #   2, 1 BitsAllocated
+(0028,0101) US 16                                       #   2, 1 BitsStored
+(0028,0102) US 15                                       #   2, 1 HighBit
+(0028,0103) US 0                                        #   2, 1 PixelRepresentation
+(0028,0301) CS [NO]                                     #   2, 1 BurnedInAnnotation
+(5200,9230) SQ (Sequence with undefined length #=3)     # u/l, 1 PerFrameFunctionalGroupsSequence
+  (fffe,e000) na (Item with undefined length #=1)         # u/l, 1 Item
+    (0020,9111) SQ (Sequence with undefined length #=1)     # u/l, 1 FrameContentSequence
+      (fffe,e000) na (Item with undefined length #=2)         # u/l, 1 Item
+        (0020,9156) US 1                                        #   2, 1 FrameAcquisitionNumber
+        (0020,9157) UL 1                                        #   4, 1 DimensionIndexValues
+      (fffe,e00d) na (ItemDelimitationItem)                   #   0, 0 ItemDelimitationItem
+    (fffe,e0dd) na (SequenceDelimitationItem)               #   0, 0 SequenceDelimitationItem
+  (fffe,e00d) na (ItemDelimitationItem)                   #   0, 0 ItemDelimitationItem
+  (fffe,e000) na (Item with undefined length #=1)         # u/l, 1 Item
+    (0020,9111) SQ (Sequence with undefined length #=1)     # u/l, 1 FrameContentSequence
+      (fffe,e000) na (Item with undefined length #=2)         # u/l, 1 Item
+        (0020,9156) US 2                                        #   2, 1 FrameAcquisitionNumber
+        (0020,9157) UL 2                                        #   4, 1 DimensionIndexValues
+      (fffe,e00d) na (ItemDelimitationItem)                   #   0, 0 ItemDelimitationItem
+    (fffe,e0dd) na (SequenceDelimitationItem)               #   0, 0 SequenceDelimitationItem
+  (fffe,e00d) na (ItemDelimitationItem)                   #   0, 0 ItemDelimitationItem
+  (fffe,e000) na (Item with undefined length #=1)         # u/l, 1 Item
+    (0020,9111) SQ (Sequence with undefined length #=1)     # u/l, 1 FrameContentSequence
+      (fffe,e000) na (Item with undefined length #=2)         # u/l, 1 Item
+        (0020,9156) US 3                                        #   2, 1 FrameAcquisitionNumber
+        (0020,9157) UL 3                                        #   4, 1 DimensionIndexValues
+      (fffe,e00d) na (ItemDelimitationItem)                   #   0, 0 ItemDelimitationItem
+    (fffe,e0dd) na (SequenceDelimitationItem)               #   0, 0 SequenceDelimitationItem
+  (fffe,e00d) na (ItemDelimitationItem)                   #   0, 0 ItemDelimitationItem
+(fffe,e0dd) na (SequenceDelimitationItem)               #   0, 0 SequenceDelimitationItem
+(7fe0,0010) OW 0dd0\088f\034b\0126\0cad\0e76\05cd\0ca6\0fe9\0b81\0507\057e\0276... # 24576, 1 PixelData
+DCMDUMP_PARSE file=private-tag-nested.dcm result=PASS
+
+# Dicom-File-Format
+
+# Dicom-Meta-Information-Header
+# Used TransferSyntax: Little Endian Explicit
+(0002,0000) UL 178                                      #   4, 1 FileMetaInformationGroupLength
+(0002,0001) OB 00\01                                    #   2, 1 FileMetaInformationVersion
+(0002,0002) UI =CTImageStorage                          #  26, 1 MediaStorageSOPClassUID
+(0002,0003) UI [2.25.68956824392906318148972259251798861999] #  44, 1 MediaStorageSOPInstanceUID
+(0002,0010) UI =LittleEndianExplicit                    #  20, 1 TransferSyntaxUID
+(0002,0012) UI [1.3.6.1.4.1.30071.8]                    #  20, 1 ImplementationClassUID
+(0002,0013) SH [fo-dicom 5.2.6]                         #  14, 1 ImplementationVersionName
+
+# Dicom-Data-Set
+# Used TransferSyntax: Little Endian Explicit
+(0008,0005) CS [ISO_IR 192]                             #  10, 1 SpecificCharacterSet
+(0008,0008) CS [ORIGINAL\PRIMARY]                       #  16, 2 ImageType
+(0008,0016) UI =CTImageStorage                          #  26, 1 SOPClassUID
+(0008,0018) UI [2.25.68956824392906318148972259251798861999] #  44, 1 SOPInstanceUID
+(0008,0020) DA [20260101]                               #   8, 1 StudyDate
+(0008,0021) DA [20260101]                               #   8, 1 SeriesDate
+(0008,0023) DA [20260101]                               #   8, 1 ContentDate
+(0008,002a) DT [20260101120000]                         #  14, 1 AcquisitionDateTime
+(0008,0030) TM [120000]                                 #   6, 1 StudyTime
+(0008,0031) TM [120000]                                 #   6, 1 SeriesTime
+(0008,0033) TM [120000]                                 #   6, 1 ContentTime
+(0008,0050) SH [SYNACC_S02_0004]                        #  16, 1 AccessionNumber
+(0008,0060) CS [CT]                                     #   2, 1 Modality
+(0008,0070) LO [CloudVNA SYNTHETIC]                     #  18, 1 Manufacturer
+(0008,0080) LO [SYNTHETIC_TEST_INSTITUTION]             #  26, 1 InstitutionName
+(0008,0090) PN [SYNTHETIC_REFERRER^S02]                 #  22, 1 ReferringPhysicianName
+(0008,1030) LO [SYNTHETIC S02 private-tag-nested]       #  32, 1 StudyDescription
+(0008,103e) LO [SYNTHETIC S02 private-tag-nested]       #  32, 1 SeriesDescription
+(0010,0010) PN [SYNTHETIC_PATIENT_XYZ^D_04]             #  26, 1 PatientName
+(0010,0020) LO [SYNTHPID_T01_0004]                      #  18, 1 PatientID
+(0010,0030) DA [19700101]                               #   8, 1 PatientBirthDate
+(0010,0040) CS [O]                                      #   2, 1 PatientSex
+(0010,4000) LT [SYNTHETIC_PHI_MARKER_S02_COMMENT]       #  32, 1 PatientComments
+(0011,0010) LO [CLOUDVNA_S02_TEST]                      #  18, 1 PrivateCreator
+(0011,1001) LO [SYNTHETIC_PHI_MARKER_S02_PRIVATE]       #  32, 1 Unknown Tag & Data
+(0012,0030) SH [NO]                                     #   2, 1 ClinicalTrialSiteID
+(0018,0050) DS [1.0]                                    #   4, 1 SliceThickness
+(0018,0060) DS [120]                                    #   4, 1 KVP
+(0020,000d) UI [2.25.122866463325774433139512029765046025035] #  44, 1 StudyInstanceUID
+(0020,000e) UI [2.25.173016593535601338886050300955650851960] #  44, 1 SeriesInstanceUID
+(0020,0010) SH [S02]                                    #   4, 1 StudyID
+(0020,0011) IS [1]                                      #   2, 1 SeriesNumber
+(0020,0013) IS [1]                                      #   2, 1 InstanceNumber
+(0020,0052) UI [2.25.202164933824860712368879935914742005691] #  44, 1 FrameOfReferenceUID
+(0028,0002) US 1                                        #   2, 1 SamplesPerPixel
+(0028,0004) CS [MONOCHROME2]                            #  12, 1 PhotometricInterpretation
+(0028,0008) IS [1]                                      #   2, 1 NumberOfFrames
+(0028,0010) US 64                                       #   2, 1 Rows
+(0028,0011) US 64                                       #   2, 1 Columns
+(0028,0030) DS [0.5\0.5]                                #   8, 2 PixelSpacing
+(0028,0100) US 16                                       #   2, 1 BitsAllocated
+(0028,0101) US 16                                       #   2, 1 BitsStored
+(0028,0102) US 15                                       #   2, 1 HighBit
+(0028,0103) US 0                                        #   2, 1 PixelRepresentation
+(0028,0301) CS [NO]                                     #   2, 1 BurnedInAnnotation
+(0040,0275) SQ (Sequence with undefined length #=1)     # u/l, 1 RequestAttributesSequence
+  (fffe,e000) na (Item with undefined length #=5)         # u/l, 1 Item
+    (0008,0050) SH [SYNACC_S02_0004]                        #  16, 1 AccessionNumber
+    (0008,1150) UI =CTImageStorage                          #  26, 1 ReferencedSOPClassUID
+    (0008,1155) UI [2.25.199442991317886606835151971880193689561] #  44, 1 ReferencedSOPInstanceUID
+    (0013,0010) LO [CLOUDVNA_S02_NESTED]                    #  20, 1 PrivateCreator
+    (0013,1001) LO [SYNTHETIC_PHI_MARKER_NESTED_S02]        #  32, 1 Unknown Tag & Data
+  (fffe,e00d) na (ItemDelimitationItem)                   #   0, 0 ItemDelimitationItem
+(fffe,e0dd) na (SequenceDelimitationItem)               #   0, 0 SequenceDelimitationItem
+(7fe0,0010) OW 0f5f\0736\0a93\0f42\0d9e\0a11\02e8\01fc\0b64\0715\05ba\0abf\0c34... # 8192, 1 PixelData
+SAMPLE_SHA256 file=burned-in-missing.dcm sha256=4f96097672aa2e16b3a1a04e7109af3390b2e7c54a4321f0e8e76cd00c3ee4dd
+SAMPLE_SHA256 file=burned-in-no.dcm sha256=e00e9f4804286d4d29ea89f73d90cf03275a110d296a0ececc1d72307a8d3e57
+SAMPLE_SHA256 file=burned-in-yes.dcm sha256=ef0c12fbd87e4dfe59287ad20d3cd1a2ba15bf6636f4511fcb531b14abcbc88a
+SAMPLE_SHA256 file=ct-multiframe.dcm sha256=63b5b586f0d0d1e9cc301669a4c437fa8e7666a947e88e7d713364ef61357c32
+SAMPLE_SHA256 file=ct-single-frame.dcm sha256=90fcf73958eaf42544e7bb16d493d35b2ea86dbc0389f9d188295ada06b983bb
+SAMPLE_SHA256 file=mr-multiframe.dcm sha256=74ff65b269e9b881a75d3f08dbba5d4bda4aaf41cc7ac681eb46c84b119ab429
+SAMPLE_SHA256 file=private-tag-nested.dcm sha256=930734380df1d269f2ae757a2732692d57f6f07741825c3c9d9fa61be4364bce
+MANIFEST_SHA256 file=index.json sha256=6c648bdc143a4cb52a4779673d6e02400c795a9ef79ca1aa14410bbf48a72423
+TC_T10_S02_VERIFICATION=PASS samples=7 seeds=20261231 dcmdump=PASS reproducible=PASS known_hashes=PASS

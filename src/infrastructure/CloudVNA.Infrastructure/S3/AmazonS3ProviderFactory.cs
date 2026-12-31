@@ -11,11 +11,14 @@ namespace CloudVNA.Infrastructure.S3;
 /// <summary>按 StorageProfile 创建独立 AmazonS3Client 的工厂；不缓存客户端或凭据。</summary>
 public sealed class AmazonS3ProviderFactory : IS3ProviderFactory
 {
-    public IS3Provider Create(StorageProfile profile, S3ProviderCredentials credentials)
+    public IS3Provider Create(
+        StorageProfile profile,
+        S3ProviderCredentials credentials,
+        S3ProviderOptions? options = null)
     {
         ArgumentNullException.ThrowIfNull(profile);
         ArgumentNullException.ThrowIfNull(credentials);
-        return new AmazonS3Provider(profile, credentials);
+        return new AmazonS3Provider(profile, credentials, options ?? S3ProviderOptions.Default);
     }
 }
 
@@ -24,15 +27,20 @@ internal sealed class AmazonS3Provider : IS3Provider
     private const int MaxObjectKeyBytes = 1024;
     private readonly IAmazonS3 _client;
     private readonly string _keyPrefix;
+    private readonly S3ProviderOptions _options;
 
-    public AmazonS3Provider(StorageProfile profile, S3ProviderCredentials credentials)
+    public AmazonS3Provider(StorageProfile profile, S3ProviderCredentials credentials, S3ProviderOptions options)
     {
+        ArgumentNullException.ThrowIfNull(options);
+        _options = options;
         var config = new AmazonS3Config
         {
             ServiceURL = profile.Endpoint,
             ForcePathStyle = true,
             AuthenticationRegion = profile.Region,
             UseHttp = profile.Endpoint.StartsWith("http://", StringComparison.OrdinalIgnoreCase),
+            MaxErrorRetry = 0,
+            Timeout = options.OperationTimeout + TimeSpan.FromSeconds(1),
         };
         AWSCredentials awsCredentials = credentials.SessionToken is null
             ? new BasicAWSCredentials(credentials.AccessKey, credentials.SecretKey)
@@ -67,61 +75,89 @@ internal sealed class AmazonS3Provider : IS3Provider
             sdkRequest.Metadata[pair.Key] = pair.Value;
         }
 
-        var response = await _client.PutObjectAsync(sdkRequest, cancellationToken);
+        var response = await ExecuteAsync(
+            "PutObject",
+            retrySafe: false,
+            (_, token) => _client.PutObjectAsync(sdkRequest, token),
+            cancellationToken);
         return new S3PutResult(key, request.ContentLength, NormalizeETag(response.ETag), NullIfWhiteSpace(response.VersionId));
     }
 
     public async Task<S3ObjectContent?> GetAsync(string objectKey, CancellationToken cancellationToken = default)
     {
         var key = ResolveKey(objectKey);
-        try
-        {
-            var response = await _client.GetObjectAsync(new GetObjectRequest
+        var response = await ExecuteAsync(
+            "GetObject",
+            retrySafe: true,
+            async (_, token) =>
             {
-                BucketName = BucketName,
-                Key = key,
-            }, cancellationToken);
-            var info = new S3ObjectInfo(
-                key,
-                response.Headers.ContentLength,
-                NormalizeETag(response.ETag),
-                NullIfWhiteSpace(response.Headers.ContentType),
-                NullIfWhiteSpace(response.VersionId),
-                CopyMetadata(response.Metadata));
-            return new S3ObjectContent(info, response.ResponseStream, () =>
-            {
-                response.Dispose();
-                return ValueTask.CompletedTask;
-            });
-        }
-        catch (AmazonS3Exception ex) when (IsNotFound(ex))
+                try
+                {
+                    return await _client.GetObjectAsync(new GetObjectRequest
+                    {
+                        BucketName = BucketName,
+                        Key = key,
+                    }, token);
+                }
+                catch (AmazonS3Exception ex) when (IsNotFound(ex))
+                {
+                    return null;
+                }
+            },
+            cancellationToken);
+        if (response is null)
         {
             return null;
         }
+
+        var info = new S3ObjectInfo(
+            key,
+            response.Headers.ContentLength,
+            NormalizeETag(response.ETag),
+            NullIfWhiteSpace(response.Headers.ContentType),
+            NullIfWhiteSpace(response.VersionId),
+            CopyMetadata(response.Metadata));
+        return new S3ObjectContent(info, response.ResponseStream, () =>
+        {
+            response.Dispose();
+            return ValueTask.CompletedTask;
+        });
     }
 
     public async Task<S3ObjectInfo?> HeadAsync(string objectKey, CancellationToken cancellationToken = default)
     {
         var key = ResolveKey(objectKey);
-        try
-        {
-            var response = await _client.GetObjectMetadataAsync(new GetObjectMetadataRequest
+        var response = await ExecuteAsync(
+            "HeadObject",
+            retrySafe: true,
+            async (_, token) =>
             {
-                BucketName = BucketName,
-                Key = key,
-            }, cancellationToken);
-            return new S3ObjectInfo(
-                key,
-                response.Headers.ContentLength,
-                NormalizeETag(response.ETag),
-                NullIfWhiteSpace(response.Headers.ContentType),
-                NullIfWhiteSpace(response.VersionId),
-                CopyMetadata(response.Metadata));
-        }
-        catch (AmazonS3Exception ex) when (IsNotFound(ex))
+                try
+                {
+                    return await _client.GetObjectMetadataAsync(new GetObjectMetadataRequest
+                    {
+                        BucketName = BucketName,
+                        Key = key,
+                    }, token);
+                }
+                catch (AmazonS3Exception ex) when (IsNotFound(ex))
+                {
+                    return null;
+                }
+            },
+            cancellationToken);
+        if (response is null)
         {
             return null;
         }
+
+        return new S3ObjectInfo(
+            key,
+            response.Headers.ContentLength,
+            NormalizeETag(response.ETag),
+            NullIfWhiteSpace(response.Headers.ContentType),
+            NullIfWhiteSpace(response.VersionId),
+            CopyMetadata(response.Metadata));
     }
 
     public async Task<bool> ExistsAsync(string objectKey, CancellationToken cancellationToken = default) =>
@@ -144,7 +180,11 @@ internal sealed class AmazonS3Provider : IS3Provider
             sdkRequest.Metadata[pair.Key] = pair.Value;
         }
 
-        var response = await _client.InitiateMultipartUploadAsync(sdkRequest, cancellationToken);
+        var response = await ExecuteAsync(
+            "InitiateMultipartUpload",
+            retrySafe: false,
+            (_, token) => _client.InitiateMultipartUploadAsync(sdkRequest, token),
+            cancellationToken);
         return new S3MultipartUpload(key, response.UploadId);
     }
 
@@ -154,20 +194,33 @@ internal sealed class AmazonS3Provider : IS3Provider
     {
         ArgumentNullException.ThrowIfNull(request);
         var key = ResolveKey(request.ObjectKey);
-        var stream = request.ContentLength == 0
-            ? new MemoryStream([], writable: false)
-            : request.Content;
-        var sdkRequest = new UploadPartRequest
-        {
-            BucketName = BucketName,
-            Key = key,
-            UploadId = request.UploadId,
-            PartNumber = request.PartNumber,
-            PartSize = request.ContentLength,
-            InputStream = stream,
-            UseChunkEncoding = true,
-        };
-        var response = await _client.UploadPartAsync(sdkRequest, cancellationToken);
+        var emptyPart = request.ContentLength == 0;
+        var initialPosition = emptyPart ? 0 : request.Content.Position;
+        var response = await ExecuteAsync(
+            "UploadPart",
+            retrySafe: true,
+            (attempt, token) =>
+            {
+                if (!emptyPart && attempt > 1)
+                {
+                    request.Content.Position = initialPosition;
+                }
+
+                var stream = emptyPart
+                    ? new MemoryStream([], writable: false)
+                    : request.Content;
+                return _client.UploadPartAsync(new UploadPartRequest
+                {
+                    BucketName = BucketName,
+                    Key = key,
+                    UploadId = request.UploadId,
+                    PartNumber = request.PartNumber,
+                    PartSize = request.ContentLength,
+                    InputStream = stream,
+                    UseChunkEncoding = true,
+                }, token);
+            },
+            cancellationToken);
         var etag = NormalizeETag(response.ETag)
             ?? throw new InvalidOperationException("UploadPart 响应缺少 ETag。");
         return new S3UploadedPart(request.PartNumber, etag);
@@ -188,7 +241,11 @@ internal sealed class AmazonS3Provider : IS3Provider
                 .Select(part => new PartETag(part.PartNumber, QuoteETag(part.ETag)))
                 .ToList(),
         };
-        var response = await _client.CompleteMultipartUploadAsync(sdkRequest, cancellationToken);
+        var response = await ExecuteAsync(
+            "CompleteMultipartUpload",
+            retrySafe: false,
+            (_, token) => _client.CompleteMultipartUploadAsync(sdkRequest, token),
+            cancellationToken);
         var head = await HeadAsync(request.ObjectKey, cancellationToken)
             ?? throw new InvalidOperationException("Multipart 完成后的对象不存在。");
         return new S3PutResult(
@@ -205,18 +262,27 @@ internal sealed class AmazonS3Provider : IS3Provider
     {
         var key = ResolveKey(objectKey);
         if (string.IsNullOrWhiteSpace(uploadId)) throw new ArgumentException("UploadId 不能为空。", nameof(uploadId));
-        try
-        {
-            await _client.AbortMultipartUploadAsync(new AbortMultipartUploadRequest
+        await ExecuteAsync(
+            "AbortMultipartUpload",
+            retrySafe: true,
+            async (_, token) =>
             {
-                BucketName = BucketName,
-                Key = key,
-                UploadId = uploadId,
-            }, cancellationToken);
-        }
-        catch (AmazonS3Exception ex) when (IsNotFound(ex) || string.Equals(ex.ErrorCode, "NoSuchUpload", StringComparison.OrdinalIgnoreCase))
-        {
-        }
+                try
+                {
+                    await _client.AbortMultipartUploadAsync(new AbortMultipartUploadRequest
+                    {
+                        BucketName = BucketName,
+                        Key = key,
+                        UploadId = uploadId,
+                    }, token);
+                }
+                catch (AmazonS3Exception ex) when (IsNotFound(ex) || string.Equals(ex.ErrorCode, "NoSuchUpload", StringComparison.OrdinalIgnoreCase))
+                {
+                }
+
+                return true;
+            },
+            cancellationToken);
     }
 
     public async Task<S3PutResult> PutMultipartAsync(
@@ -293,6 +359,76 @@ internal sealed class AmazonS3Provider : IS3Provider
     {
         _client.Dispose();
         return ValueTask.CompletedTask;
+    }
+
+    private async Task<T> ExecuteAsync<T>(
+        string operation,
+        bool retrySafe,
+        Func<int, CancellationToken, Task<T>> action,
+        CancellationToken cancellationToken)
+    {
+        var maxAttempts = retrySafe ? _options.MaxRetries + 1 : 1;
+        for (var attempt = 1; ; attempt++)
+        {
+            using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            timeoutCts.CancelAfter(_options.OperationTimeout);
+            try
+            {
+                return await action(attempt, timeoutCts.Token);
+            }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+                throw;
+            }
+            catch (Exception) when (cancellationToken.IsCancellationRequested)
+            {
+                throw new OperationCanceledException(cancellationToken);
+            }
+            catch (Exception exception) when (timeoutCts.IsCancellationRequested)
+            {
+                var timeoutException = new S3ProviderException(
+                    operation,
+                    S3ErrorCategory.Timeout,
+                    isRetryable: true,
+                    attempt,
+                    innerException: exception);
+                if (!retrySafe || attempt >= maxAttempts)
+                {
+                    throw timeoutException;
+                }
+
+                var timeoutDelay = GetRetryDelay(attempt);
+                if (timeoutDelay > TimeSpan.Zero)
+                {
+                    await Task.Delay(timeoutDelay, cancellationToken);
+                }
+            }
+            catch (Exception exception) when (S3ErrorMapper.TryMap(operation, exception, attempt, out var mapped))
+            {
+                if (!retrySafe || !mapped.IsRetryable || attempt >= maxAttempts)
+                {
+                    throw mapped;
+                }
+
+                var delay = GetRetryDelay(attempt);
+                if (delay > TimeSpan.Zero)
+                {
+                    await Task.Delay(delay, cancellationToken);
+                }
+            }
+        }
+    }
+
+    private TimeSpan GetRetryDelay(int failedAttempt)
+    {
+        var baseMilliseconds = _options.RetryBaseDelay.TotalMilliseconds;
+        if (baseMilliseconds <= 0)
+        {
+            return TimeSpan.Zero;
+        }
+
+        var delay = Math.Min(baseMilliseconds * Math.Pow(2, failedAttempt - 1), 30_000);
+        return TimeSpan.FromMilliseconds(delay);
     }
 
     private string ResolveKey(string objectKey)

@@ -1,0 +1,26 @@
+# CVNA-M0-T09-S04 隔离检查（SP0-C 9 项 + SP0-D 11 项）
+## SP0-C verify-isolation.sh
+ISO_CHECK src_unchanged=PASS srcDiffLines=0
+ISO_CHECK src_no_sp0c_refs=PASS matches=0
+ISO_CHECK mock_and_static_only_in_spikes=PASS files=2 path=spikes/sp0-c-ohif
+ISO_CHECK vendor_ignored=PASS vendor/ ignored=true
+ISO_CHECK vendor_not_tracked=PASS tracked=0
+ISO_CHECK spike_no_large_tracked_files=PASS threshold=200k hits=0
+ISO_CHECK version_lock=PASS package=@ohif/app version=3.14.0 gitCommit=3d8d09ec78f62426782da4d8f1f7d3e9595dcdb4 sha256=4e68a6d1008198b1... errors=none
+ISO_CHECK no_secret_literals=PASS matches=0
+ISO_CHECK architecture_test_guard=PASS SpikeIsolationTests.cs contains Sp0C_ohif_version_lock_is_pinned
+SP0C_S01_ISOLATION=PASS checks=9
+## SP0-D verify-isolation.sh
+ISO_CHECK src_unchanged=PASS srcDiffLines=0
+ISO_CHECK src_no_sp0d_refs=PASS matches=0
+ISO_CHECK sp0d_sources_only_in_spikes=PASS files=4 path=spikes/sp0-d-qr
+ISO_CHECK tls_fixtures_ignored=PASS tls-fixtures/ ignored=true
+ISO_CHECK tls_fixtures_not_tracked=PASS tracked=0
+ISO_CHECK build_outputs_and_runtime_files_excluded=PASS badCandidates=0
+ISO_CHECK spike_no_large_files=PASS threshold=200k hits=0
+ISO_CHECK no_secret_literals=PASS matches=0
+ISO_CHECK fixture_spec_no_private_key=PASS files=1 keyBits=3072
+ISO_CHECK spike_isolated_and_versions_locked=PASS projectRefs=0 lockDiff=0
+ISO_CHECK spike_not_in_solution=PASS solutionHits=0
+SP0D_S03_ISOLATION=PASS checks=11
+T09_S04_ISOLATION_COMBINED=PASS

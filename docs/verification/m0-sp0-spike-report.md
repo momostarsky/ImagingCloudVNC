@@ -1,11 +1,11 @@
 # CloudVNA M0 SP0 技术 Spike 报告
 
 - **架构基线：** `CVNA-ARCH-1.2.1`
-- **报告版本：** `V0.2.0`（`SP0-A`、`SP0-B` 分项；`SP0-C`–`SP0-D` 未执行）
-- **生成日期：** `2026-12-30`（UTC）
-- **执行基态：** `main` = `1310fab7a4beb9138ca0acbe7498503576649160`（`CVNA-M0-T08-S03` squash 合并提交）
-- **范围说明：** 本报告按 [03 §4.1](../dev/03_里程碑产物验证与输出文档规范.md) 与 [08](../dev/08_里程碑子任务分解与依赖关系.md) 要求建立。当前 `SP0-A`（`CVNA-M0-T07`）与 `SP0-B`（`CVNA-M0-T08`）完成；`SP0-C`、`SP0-D` 尚未开始，本报告不预填其结果。`SP0-B` 的 AWS 真实桶/AWS KMS 因无账号凭据按 `03` 留待 `M1 E1`（`SP0B-L01`），不得以 MinIO 冒充 AWS。`SP0` 技术门禁与 `X0` 准出评审均未举行，不预填其结论与签署。
-- **事实与签署声明：** 个人开发者模式，执行与自评签署均为 `Hansen`（按角色帽权自评，无第二人独立复核）；所有结论均基于仓库内真实命令输出与可复核日志。
+- **报告版本：** `V0.3.0`（`SP0-A`–`SP0-D` 四个子 Spike 分项结论汇总；`SP0` 总门禁与 `X0` 评审未举行/未启动）
+- **生成日期：** `2026-12-31`（UTC）
+- **执行基态：** `main` = `bbb4296555194cc98830d12072d20df308b15450`（`CVNA-M0-T09-S03` squash 合并提交）
+- **范围说明：** 本报告按 [03 §4.1](../dev/03_里程碑产物验证与输出文档规范.md) 与 [08](../dev/08_里程碑子任务分解与依赖关系.md) 要求建立。当前 `SP0-A`（`CVNA-M0-T07`）、`SP0-B`（`CVNA-M0-T08`）与本报告 §7–§8 汇总的 `SP0-C`/`SP0-D`（`CVNA-M0-T09`）四个子 Spike 分项结论均已建立；`SP0` 技术门禁与 `X0` 准出评审均未举行，本报告不预填其结论与签署；`ADR-020`/`ADR-021` 仍为 `Proposed`，最终 `Accepted` 裁决与 `ADR-011`–`ADR-021` 签署由 `CVNA-M0-T10-S03` 按流程完成。`SP0-B` 的 AWS 真实桶/AWS KMS 因无账号凭据按 `03` 留待 `M1 E1`（`SP0B-L01`），不得以 MinIO 冒充 AWS；`SP0-D` 的桌面客户端实测留待 `M7/E7`（`SP0D-L01`）。
+- **事实与签署声明：** 个人开发者模式，执行与自评签署均为 `Hansen`（按角色帽权自评，无第二人独立复核）；所有结论均基于仓库内真实命令输出与可复核日志，未实测项均明确标注为 `unverified` 或留待后续任务。
 
 ---
 
@@ -15,12 +15,14 @@
 |---|---|---|---|---|---|
 | `SP0-A` fo-dicom SC 与反向 Association/TLS PoC | `CVNA-M0-T07` | `4/4` `Done` | **`Go`（`Pass`）** | 6/6 组 PDU 断言通过；反射核对 18/18；S02/S03 负向控制通过；隔离/架构回归通过 | [t07-s01-sp0a-isolation-deps-tls-fixtures.md](artifacts/m0/t07-s01-sp0a-isolation-deps-tls-fixtures.md)、[t07-s02-positive-association-role-naction.md](artifacts/m0/t07-s02-positive-association-role-naction.md)、[t07-s03-reverse-role-nevent.md](artifacts/m0/t07-s03-reverse-role-nevent.md)、[t07-s04-sp0a-conclusion-report.md](artifacts/m0/t07-s04-sp0a-conclusion-report.md) |
 | `SP0-B` S3 流式 Multipart/SHA-256/信封加密与 KMS PoC | `CVNA-M0-T08` | `4/4` `Done` | **`Go`（带环境限制）** | MinIO 真实容器 100 MiB + 1 GiB（128×8 MiB 分片）流式上传、SHA-256 一致率 1/1、RSS 增量 42.11 MiB < 256 MiB、Abort 双场景零残留、AAD 篡改/跨对象搬运 5/5 拒绝、条件写 412 防覆盖、版本固定读取 2 版本、SSE-KMS 往返通过；AWS 真实桶/KMS 因无凭据按 `SP0B-L01` 留待 `M1 E1` | [t08-s01-sp0b-isolation-s3-fixtures.md](artifacts/m0/t08-s01-sp0b-isolation-s3-fixtures.md)、[t08-s02-streaming-multipart.md](artifacts/m0/t08-s02-streaming-multipart.md)、[t08-s03-envelope-conditional.md](artifacts/m0/t08-s03-envelope-conditional.md)、[t08-s04-sp0b-conclusion-report.md](artifacts/m0/t08-s04-sp0b-conclusion-report.md) |
-| `SP0-C` OHIF 版本与 DICOMweb 兼容 PoC | `CVNA-M0-T09` | `0/4` 未开始 | 未评估 | — | — |
-| `SP0-D` Q/R over DICOM TLS 与桌面客户端 User Identity 调研 | `CVNA-M0-T09` | `0/4` 未开始 | 未评估 | — | — |
+| `SP0-C` OHIF 版本与 DICOMweb 兼容 PoC | `CVNA-M0-T09` | `4/4` `Done` | **`Go`（带适配条件）** | `@ohif/app@3.14.0` 版本/tarball/`dist` 树哈希二次复算一致；CT/MR 首屏真实渲染非空像素（CT `0.3422`/中心 `0.9769`，MR `0.7622`/中心 `1.0`）；窗宽窗位改变像素且拖拽期 0 请求；16 条 DICOMweb 请求全部同源、浏览器无 `Authorization`、无外部请求；5 组在声明矩阵内全部 `200`，1 组越界 `/thumbnail`（`404`，2 次）；14 项声明首屏未触发并形成 `SP0C-A01`–`A06` 适配清单 | [t09-s01-sp0c-isolation-static-mock.md](artifacts/m0/t09-s01-sp0c-isolation-static-mock.md)、[t09-s02-sp0c-datasource-request-matrix.md](artifacts/m0/t09-s02-sp0c-datasource-request-matrix.md)、[t09-s04-sp0cd-conclusion-report.md](artifacts/m0/t09-s04-sp0cd-conclusion-report.md) |
+| `SP0-D` Q/R over DICOM TLS 与桌面客户端 User Identity 调研 | `CVNA-M0-T09` | `4/4` `Done` | **`Go`（带环境限制）** | fo-dicom 5.2.6 真实 TLS 1.3 双向认证（15 次可信握手、rogue/无证书/明文拒绝）；错误 Calling AE/未登记证书拒绝；C-ECHO/C-FIND/C-GET（2/2 `C-STORE` 子操作 `Success`）；设备证书 SHA-256 指纹 + Calling AE 绑定；User Identity 7 模式矩阵与 7 行 M7 身份模式矩阵；SC `:11113`/Q-R `:11112` 并行；DCMTK `echoscu/findscu` 交叉通过；RadiAnt/MicroDicom 因 Linux headless 未实测（`unverified`），模板留待 `M7/E7` | [t09-s03-sp0d-qr-tls-user-identity.md](artifacts/m0/t09-s03-sp0d-qr-tls-user-identity.md)、[t09-s04-sp0cd-conclusion-report.md](artifacts/m0/t09-s04-sp0cd-conclusion-report.md) |
 
-- **门禁状态：** `E0 = Pass`（2026-12-29，不变）；`SP0 = 未启动/未举行`（`SP0-A`、`SP0-B` 分项已完成，`SP0-C`–`SP0-D` 未执行，不预填 `SP0` 汇总结论）；`X0 = 未启动`。
+- **门禁状态：** `E0 = Pass`（2026-12-29，不变）；`SP0 = 未举行`（`SP0-A`–`SP0-D` 四个子 Spike 分项结论均已建立，`SP0` 技术门禁与 ADR 最终签署仍由 `CVNA-M0-T10` 按流程汇总，不预填 `SP0` 总门禁结论）；`X0 = 未启动`。
 - **`SP0-A` 分项结论：** **`Go`**。fo-dicom 5.2.6 在隔离 PoC 中通过 6 组 PDU 断言，未触发 `No-Go/Rework`，无需启用替代协议栈或降级安全基线。
 - **`SP0-B` 分项结论：** **`Go`（带环境限制）**。MinIO 真实容器上 100 MiB 与 1 GiB 流式 Multipart、SHA-256、Abort、信封 AAD、条件写、版本固定读取与 SSE-KMS 均实测通过；AWS 真实桶/AWS KMS 未实测（`SP0B-L01`，`M1 E1` 硬门禁前必须复测），不以 MinIO 冒充 AWS。
+- **`SP0-C` 分项结论：** **`Go`（带适配条件）**。OHIF `@ohif/app@3.14.0` 锁定可复现，CT/MR 首屏渲染与窗宽窗位交互通过，请求同源且无令牌泄露；但仅触发 `4/18` 声明矩阵、存在 1 组 `/thumbnail` 越界，M6 必须落地 `SP0C-A01`–`A06` 适配并在 `TC-DWEB-*` 补测剩余 14 项声明后方可退出门禁，不得宣称矩阵全覆盖（详见 §7）。
+- **`SP0-D` 分项结论：** **`Go`（带环境限制）**。TLS 1.3 双向认证、设备证书指纹 + Calling AE 绑定、C-ECHO/C-FIND/C-GET、SC/Q-R 端口并行、DCMTK 交叉与 User Identity 7 模式矩阵实测通过；`RadiAnt`/`MicroDicom` 因 Linux headless 未实测（`SP0D-L01`）留待 `M7/E7`，不得虚构支持结论（详见 §8）。
 
 ---
 
@@ -132,7 +134,148 @@
 
 ---
 
-## 7. 证据清单
+## 7. SP0-C 验证范围、版本锁定与兼容性结论
+
+### 7.1 验证范围与方法
+
+- **隔离边界：** 全部脚本与配置位于 `spikes/sp0-c-ohif/`，生产 `src/` 变更 `0` 行、`CloudVNA.sln` 无引用、OHIF 预构建产物位于 gitignore 的 `vendor/` 不入库；隔离检查 `9/9`、架构测试 `52/52`。
+- **版本获取：** `spikes/sp0-c-ohif/scripts/fetch-ohif.sh` 仅按 `version.lock.json` 下载 `@ohif/app@3.14.0` 官方 npm tarball，校验 SHA-256/SHA-1/字节数/npm `sha512` integrity 与 tar 路径安全；正式运行强制二次真实下载并复算 tarball 哈希与 `dist/` 树摘要，二者完全一致。
+- **渲染与抓取：** `static_server.py`（`127.0.0.1`）托管 OHIF 预构建 `dist/` 并通过 `--app-config` 指向本机 `mock_dicomweb.py --profile s02`（BFF 代理注入 Bearer，浏览器无令牌）；Chrome Headless（CDP）加载合成 CT/MR（各 2 实例 128×128 16-bit）首屏、统计 canvas 非空像素、模拟窗宽窗位拖拽后再截图，并抓取全部 DICOMweb 请求与响应。
+- **mock 边界：** `mock_dicomweb.py` 是 Spike 传输层桩，不是 DICOMweb 符合性实现；CT/MR 像素由确定性函数生成（非患者数据），不能替代业务 `TC-DWEB-*` 证据。
+
+### 7.2 版本与构建方式锁定（可复现）
+
+| 字段 | 锁定值 |
+|---|---|
+| npm 包 / 版本 | `@ohif/app` `3.14.0`（npm `latest`；GitHub `v3.14.0` 为最新正式 release，`3.15.0-beta.1` 不采用） |
+| Git tag / commit | `v3.14.0` → `3d8d09ec78f62426782da4d8f1f7d3e9595dcdb4` |
+| Tarball | `https://registry.npmjs.org/@ohif/app/-/app-3.14.0.tgz`；字节数 `51208202` |
+| Tarball SHA-256 | `4e68a6d1008198b144131c1816d9747a278e2504f767bd46c98cc72aa6dce396`（二次下载复算一致） |
+| `dist` 文件数 / 树摘要 SHA-256 | `292` / `069dcefb4f6f1ce74db597aa26d296d41f37a9c93aecbcf3bd7c60a1dbaf57c3`（二次解包复算一致） |
+| 构建方式 | `official-prebuilt-dist-in-npm-tarball`（官方预构建 `dist/`，不改 OHIF 源码、不源码重构建；生产源码可重复构建边界见 `SP0C-L01`） |
+| 运行工具链 | Node `v24.24.0`、npm `11.21.3`（满足 `engines.node >= 24`） |
+| 事实源 | [version.lock.json](../../spikes/sp0-c-ohif/version.lock.json)；S01 证据 [t09-s01-sp0c-isolation-static-mock.md](artifacts/m0/t09-s01-sp0c-isolation-static-mock.md) |
+
+### 7.3 兼容性实测结论
+
+1. **首屏渲染（实测通过）：** CT 首屏 canvas `nonBlackFraction=0.3422`、中心裁剪 `0.9769`、`distinctLuminance=256`、范围 `0–255`；MR `nonBlackFraction=0.7622`、中心裁剪 `1.0`、`distinctLuminance=201`、范围 `0–238`；两张截图哈希不同，证明两个模态均真实解码并渲染非空像素。
+2. **窗宽窗位交互（实测通过）：** 视口内拖拽后 CT 改变 `218477` 像素（`changedFraction=0.2327`，最大亮度差 `197`），MR 改变 `208409` 像素（`0.222`，最大亮度差 `197`）；拖拽期间 DICOMweb 请求数均为 `0`；overlay 显示 CT `W:400 L:40`、MR `W:1600 L:800`，与合成夹具一致。
+3. **网络与安全边界（实测通过）：** 浏览器 CDP 抓取 `16` 条 DICOMweb 请求（CT 8 + MR 8），与 mock 侧 `16` 条一一对应；全部同源、浏览器侧 `Authorization` 出现 `0` 次、无外部请求、无失败请求、无未捕获异常（`exceptionCount=0`）；mock 侧全部 `authorizationPresent=true/authorized=true/tokenRedacted=true`，BFF 代理注入令牌不落日志。
+4. **声明矩阵比对（部分覆盖，如实披露）：** PRD §11.3–§11.4 共声明 `18` 项；本次首屏流程实际触发 `4` 个声明模板（`/dicomweb/studies`、`/studies/{study}/series`、`/studies/{study}/series/{series}/metadata`、`.../frames/{frames}`；`5` 组观测模式）且全部 `200`，`matrix_in_matrix_all_status_200=PASS`；**仍有 `14` 项声明资源未被首屏触发**（含全部 `rendered`、`OPTIONS /dicomweb` Capabilities、全局 QIDO series/instances、部分 metadata 等），本报告不宣称“OHIF 请求 100% 覆盖声明矩阵”。
+5. **越界请求（实测发现）：** 观测到 `1` 组超出声明矩阵的请求：`GET /dicomweb/studies/{uid}/series/{uid}/instances/{uid}/thumbnail?viewport=256,256`（`Accept: image/jpeg`，返回 `404`，每模态 1 次、共 `2` 次），由 OHIF 默认 `thumbnailRendering='thumbnail'` 触发；不影响主视口渲染，但构成 1 项待 M6 适配的越界。
+
+### 7.4 超出矩阵与参数适配清单（`SP0C-A01`–`SP0C-A06`）
+
+| 编号 | 观测 | 适配建议（待 M6 与 `CVNA-M0-T10-S03` 确认落地） |
+|---|---|---|
+| `SP0C-A01` | 越界资源 `/thumbnail`（2 次，`404`） | 优先在 M6 OHIF `app-config` 将 `thumbnailRendering` 设为 `rendered` 或 `wadors`，使请求落入已声明矩阵；若保留默认，则 DICOMwebHost 必须对该路径显式返回 `404` 且不扩大路由白名单，并在 DCS/Capabilities 如实声明不支持 |
+| `SP0C-A02` | `fuzzymatching=false` | 接受 `false` 并在 DCS/Capabilities 声明；`true` 行为在 M6 契约测试固定（不做跨租户模糊匹配） |
+| `SP0C-A03` | 以 8 位 DICOM 标签作查询键（如 `00100020`） | 在 DCS 声明可查询属性白名单与键名形式，并将标签键纳入契约测试；必须叠加租户/RBAC 隔离 |
+| `SP0C-A04` | `includefield` 逗号列表（studies/series） | 实现逗号列表解析并补充样例标签（`00081030,00080061,00080090,00100030`；`00080021,00080031,0008103E,00200011`）契约测试 |
+| `SP0C-A05` | 分页默认 `limit=101` | 在 DCS 声明默认/最大 `limit` 策略并覆盖契约测试 |
+| `SP0C-A06` | `frames` 请求 `Accept: multipart/related; type=application/octet-stream; transfer-syntax=*`（4 次 `200`） | 将该媒体类型协商形态纳入 M6 DICOMweb 契约测试与 DCS 声明 |
+
+### 7.5 Go/No-Go 与回退路径
+
+- **`SP0-C = Go（带适配条件）`**。`4/4` 子任务完成；版本/产物哈希可复现锁定，OHIF 首屏 CT/MR 真实渲染与窗宽窗位交互通过，浏览器网络同源且无令牌泄露，首屏触发的声明资源全部 `200`，越界仅 `/thumbnail` 且已形成 `SP0C-A01`–`A06` 明确适配清单。
+- **条件（不满足前不得进入 M6 退出门禁）：** `SP0C-A01` 必须在 M6 选定并落地（`rendered`/`wadors` 或显式声明不支持）；`SP0C-A02`–`A06` 参数/媒体类型行为在 DCS 与契约测试固定；`14` 项未触发声明在 M6 `TC-DWEB-*` 逐个补测，不得以本次首屏结果宣称全覆盖。
+- **默认路径：** 固定 `@ohif/app@3.14.0` 预构建产物 + 版本锁文件 + 同源 BFF 注入令牌 + 仅声明矩阵内的 QIDO/WADO-RS 资源；生产前补齐可重复源码构建与 SBOM（`SP0C-L01`）。
+- **回退路径：** 若 M6 发现 OHIF 无法仅通过 `app-config` 收敛到声明矩阵，按 `CR-Interface`/`CR-Baseline` 变更 DCS 与 PRD 矩阵并补充契约测试；不得默认放开未声明资源、不得在浏览器侧暴露令牌、不得使用 `*` CORS，也不得以预构建产物版本漂移替代版本锁定。
+
+### 7.6 限制、失败项与留痕
+
+| 编号 | 限制/失败项 | 影响 | 关闭计划 |
+|---|---|---|---|
+| `SP0C-L01` | 仅使用 npm tarball 内 `official-prebuilt-dist-in-npm-tarball`，未源码重构建 | 生产可重复源码构建尚未验证 | M6 在容器化锁定环境完成源码构建与 SBOM，并登记 `m0-conformance-baseline.md` |
+| `SP0C-L02` | 首屏流程仅触发 `4/18` 声明资源；`14` 项未触发 | 不能宣称矩阵全覆盖 | M6 `TC-DWEB-*` 逐项补测；其他 OHIF 视图/交互触发结果回填 |
+| `SP0C-L03` | `/thumbnail` 越界（`404`，2 次）且 `SP0C-A01`–`A06` 未定稿 | 越界与参数行为尚未在生产 DICOMwebHost/OHIF 配置固定 | S04 汇总并移交 M6；M6 落地后补回归证据 |
+| `SP0C-L04` | mock 为传输层桩、合成为主；验证仅在本机 Chrome Headless + SwiftShader 软件 WebGL 环境 | 不代表真实临床数据/压缩传输/硬件 GPU/其他浏览器表现，不能替代 `TC-DWEB-*` | 生产实现与 M6 使用真实夹具与浏览器矩阵复验 |
+| 失败留痕 | S01 首跑/二跑失败（网络停滞、mock CLI 缺陷）及 S02 三次失败（直方图序列化、矩阵归一化、适配生成语法） | 均为 Spike 脚本自身缺陷，已修复并重跑真实 `PASS` | 全部 attempt 日志保留未删除：`t09-s01-static-mock.attempt1-network-stall.log`、`attempt2-mock-cli-bug.log`；`t09-s02-run.attempt1-verify-bug.log`、`attempt2-matrix-bug.log`、`attempt3-adaptation-bug.log` |
+
+---
+
+## 8. SP0-D 验证范围、TLS/Q-R 与 M7 身份模式矩阵
+
+### 8.1 验证范围与方法
+
+- **隔离边界：** 全部代码与脚本位于 `spikes/sp0-d-qr/`，生产 `src/` 变更 `0` 行、`CloudVNA.sln` 无引用；隔离检查 `11/11`、架构测试 `52/52`；证书、私钥、测试口令与 JWT 密钥仅在本地夹具目录生成且不入库（`.tls-fixtures/` 已 gitignore）。
+- **协议与环境：** `.NET SDK` `net10.0` + `fo-dicom 5.2.6`（程序集 `5.2.6.0`）；真实 `SslStream` 双向 TLS（自签 CA、服务器证书、注册/未注册/rogue 客户端证书）；SC SCP 监听 `:11113` 与 Q/R SCP 监听 `:11112` 并行验证；DCMTK `3.6.6` 客户端交叉校验。
+- **验证链路：** `S01`（隔离与 TLS 夹具）、`S02`（`C-ECHO`、`C-FIND` Study Root、`C-GET` + `C-STORE` 子操作与负向控制）、`S03`（端口并行、User Identity 7 模式、DCMTK 交叉、桌面客户端环境探测、支持矩阵与模板）；`S04` 汇总并写入本报告。
+
+### 8.2 版本锁定与关键行为发现
+
+| 项目 | 实测锁定值 |
+|---|---|
+| fo-dicom | `5.2.6`（assembly `5.2.6.0`，informational `5.2.6+fb8beee...`） |
+| `DicomUserIdentityType` 枚举 | `Username`、`UsernameAndPasscode`、`Kerberos`、`Saml`、`Jwt`；**无 `Anonymous`**（`anonymousEnumPresent=false`） |
+| TLS 实测协商 | `TLS 1.3`（`Tls13`）/ `TLS_AES_256_GCM_SHA384`，双向证书校验通过 |
+| DCMTK | `3.6.6`：`echoscu`/`findscu` 支持 `+tls +cf` 并通过；`getscu` 本机构建无 TLS 选项（`Unknown option +tls`，如实记录） |
+| 桌面客户端运行环境 | Linux headless，无 Windows 运行时与 wine；`RadiAnt`、`MicroDicom` 未安装、未实测 |
+
+### 8.3 TLS、设备证书绑定与 Q/R 实测结果
+
+- **TLS 握手与负向控制：** 服务端日志 `18` 次 TLS 握手事件 = `15` 次注册客户端可信握手 + `1` 次 rogue 证书拒绝（`rejected-untrusted-client-certificate`）+ `1` 次无客户端证书拒绝（`rejected-missing-client-certificate`）+ `1` 次明文探测握手失败（`handshake-failed`）。
+- **主体绑定策略（实测）：** 注册客户端证书 SHA-256 指纹精确匹配 + Calling AE 精确匹配时接受；错误 Calling AE 拒绝 `calling-ae-binding-mismatch`；未登记证书（TLS 通过但未绑定）拒绝 `client-cert-not-bound`，不回退到 AE/IP 白名单；rogue 证书、无证书、明文探测均在 TLS 层或关联层拒绝。
+- **Q/R 操作：**
+  - `C-ECHO`：正向 `echo-baseline` `Success`（服务端 `c_echo_request=5`），错误口令/无效 JWT/强制 User Identity 缺失等负向场景按策略拒绝；
+  - `C-FIND`（Study Root）：`PatientID=SP0D-P001` 返回 `1` 个 Study（`1.2.826.0.1.3680043.10.999.3.1.1`），状态 `Pending`→`Success`；
+  - `C-GET`：匹配 `2` 个 CT 实例，`2/2` 个 `C-STORE` 子操作 `Success`，客户端收到 `2` 个实例；
+  - 端口并行：SC SCP `:11113` 与 Q/R SCP `:11112` 同时监听并行通过；
+  - DCMTK 交叉：`echoscu`/`findscu` 独立客户端退出码 `0`。
+- **审计与日志：** 关联审计字段覆盖 `principalId`、`tenantId`、`clientCertFingerprintSha256`、`callingAe`；测试口令/JWT 与密钥不落日志、不入库。
+
+### 8.4 User Identity 兼容性矩阵（7 种协商模式）
+
+| 模式 | fo-dicom 枚举/线协议 | 服务端校验与实测决策 | M7 处置 |
+|---|---|---|---|
+| 缺失（设备证书模式） | 未携带 UserIdentityNegotiation | `allowDeviceCertOnly=true` 时随设备证书绑定接受；`--require-user-identity` 时拒绝 `user-identity-required` | 实测支持（作为设备证书模式缺省，非 User Identity 认证） |
+| `Username` | `DicomUserIdentityType.Username` | 收到 username 字段但策略 `allowedIdentityTypes` 不含，拒绝 `user-identity-type-not-allowed` | 不支持需替代（不得单独作为认证） |
+| `UsernameAndPasscode` | `DicomUserIdentityType.UsernameAndPasscode` | 正确凭据接受；错误凭据拒绝 `username-passcode-invalid`；常量时间比较、明文凭据不落日志 | 实测支持（生产需凭据保管/轮换/审计） |
+| `Kerberos` | `DicomUserIdentityType.Kerberos` | 线协议可接收字段，Spike 无校验实现，策略拒绝 | 不支持需替代（外部 KDC/网关或禁用） |
+| `SAML` | `DicomUserIdentityType.Saml` | 线协议可接收字段，Spike 无断言校验实现，策略拒绝 | 不支持需替代（IdP/断言校验或禁用） |
+| `JWT` | `DicomUserIdentityType.Jwt` | 正确 HS256 签名与 `iss/aud/sub/exp/nbf` 接受；篡改签名拒绝 `jwt-signature-invalid`；密钥/令牌不落日志 | 实测支持（生产需非对称/JWKS/密钥轮换与 IdP 集成） |
+
+### 8.5 M7 身份模式矩阵（承自 S03 支持矩阵，S04 汇总）
+
+| 编号 | 身份模式 | 要求 | Spike 实测 | 与 ADR-021 兼容性 | 状态 |
+|---|---|---|---|---|---|
+| `M7-ID-01` | TLS 设备证书 SHA-256 指纹 + Calling AE 绑定 | **Must（默认底座）** | `PASS`（实测） | 方案 A 默认设备证书主体（`principal_type=Device`），不将设备主体伪造成医生 UserId | `spike-verified` |
+| `M7-ID-02` | 设备证书 + User Identity `UsernameAndPasscode` | 可选增强（按客户端实测与策略开关） | 实测支持（正确接受/错误拒绝） | 兼容默认底座上的 User Identity 补充；需策略逐项声明 | `spike-verified-production-hardening-needed` |
+| `M7-ID-03` | 设备证书 + User Identity `JWT` | 可选增强（按客户端/IdP 实测与策略开关） | 实测支持（HS256 校验；无效签名拒绝） | 兼容默认底座上的补充；生产需非对称/JWKS/轮换 | `spike-verified-production-hardening-needed` |
+| `M7-ID-04` | 设备证书 + User Identity `Username`（仅用户名） | 不得单独作为认证 | 传输可接收；策略拒绝 | 不符合 ADR-004/021 身份要求，不单独启用 | `not-supported-as-sufficient` |
+| `M7-ID-05` | 设备证书 + User Identity `Kerberos` | 不支持需替代 | 枚举/线协议可接收；无校验实现，策略拒绝 | 替代方案需在 M7 评估并写入 DCS；不得未实现却声明支持 | `not-supported-needs-alternative` |
+| `M7-ID-06` | 设备证书 + User Identity `SAML` | 不支持需替代 | 枚举/线协议可接收；无校验实现，策略拒绝 | 替代方案需在 M7 评估并写入 DCS；不得未实现却声明支持 | `not-supported-needs-alternative` |
+| `M7-ID-07` | `Anonymous` / 仅 IP / 仅 Calling AE / 无证书明文 | **禁止默认** | 无 `Anonymous` 枚举；无证书握手拒绝；明文握手失败 | 违反 ADR-004/ADR-021 红线；受限专网例外仅按模板走 CR-Gate + 安全负责人书面批准 | `prohibited-default` |
+
+### 8.6 桌面客户端实测边界与替代路径
+
+- **未实测事实（不得写成支持结论）：** `RadiAnt`、`MicroDicom` 在支持矩阵中均为 `not-measured-environment-unavailable`，`versionMeasured=null`，`tlsVersionCipher`/`clientCertificateValidation`/`userIdentityNegotiation`/`directConnectToDefaultModel` 均为 `unverified`；必须在 `M7/E7` 使用合法授权、确定版本号的 Windows 环境实测回填，在此之前不得宣称支持或不支持。
+- **模板化替代路径（支持矩阵已落盘，未预填结论）：**
+  - `adr021KnownLimitationRecordTemplate`（`template-not-filled-until-client-measured`）：仅当 M7 实测确认某客户端无法满足默认设备证书直连模型时填写《已知限制》，如实声明不得直连云端 Q/R 默认端口。
+  - `restrictedPrivateNetworkExceptionCrGateTemplate`（`template-not-approved`）：仅极端受限场景评估，须满足前置条件、CR-Gate 字段与“安全工程师/安全负责人书面批准”条件（明确批准范围、确认未开放匿名无证书端口、审计可追溯、最小权限与到期撤销、禁止口头批准/代签/写成默认配置）；**默认仍保持设备证书指纹 + Calling AE 校验**。
+- **本环境未执行：** 未安装/未运行 Windows 桌面客户端与 wine，未产生任何客户端版本号或 TLS 行为实测数据；相应证据仅记录环境探测结果。
+
+### 8.7 Go/No-Go 与回退路径
+
+- **`SP0-D = Go（带环境限制）`**。`4/4` 子任务完成；TLS 1.3 双向认证、证书指纹 + Calling AE 绑定、C-ECHO/C-FIND/C-GET（含 C-STORE 子操作）、SC/Q-R 端口并行、DCMTK 交叉与 User Identity 7 模式矩阵均实测通过，负向控制完整；桌面客户端实测受环境限制留待 `M7/E7`，未伪造结论。
+- **默认身份底座：** 采用 `M7-ID-01`（TLS 客户端设备证书 SHA-256 指纹精确匹配预登记绑定 + Calling AE 精确匹配，`principal_type=Device` 不伪造医生 UserId），对应 ADR-021 方案 A；`UsernameAndPasscode`/`JWT` 仅作为策略开关下的可选增强并需完成生产化加固。
+- **不支持与禁止项：** `Username` 不得单独认证；`Kerberos`/`SAML` 当前无校验实现、策略拒绝，M7 需评估替代或明确不支持声明；`Anonymous`/仅 IP/仅 Calling AE/无证书明文禁止作为默认配置；受限专网例外必须走 CR-Gate 与安全负责人书面批准，不得写成默认配置。
+- **回退路径：** 若 M7 实测确认某桌面客户端不支持默认设备证书直连，按 `adr021KnownLimitationRecordTemplate` 记录《已知限制》并评估受控安全网关/受限专网路径；不得降级为匿名无证书端口，也不得伪造医生 UserId。
+- **ADR 回写边界：** 本节与 §7 已完成 `SP0-C`/`SP0-D` 证据向 `ADR-020`/`ADR-021` 卡片的实证回写（[07](../dev/07_风险登记与ADR关闭计划.md)）；`ADR-020`/`ADR-021` 当前仍为 `Proposed`，其 `Accepted` 裁决与 `ADR-011`–`ADR-021` 最终签署由 `CVNA-M0-T10-S03` 在 `SP0` 汇总时按流程完成，本报告不代签。
+
+### 8.8 限制、失败项与留痕
+
+| 编号 | 限制/未决项 | 影响 | 关闭计划 |
+|---|---|---|---|
+| `SP0D-L01` | `RadiAnt`/`MicroDicom` 未实测（Linux headless），字段均为 `unverified` | 桌面客户端直连兼容性无实测结论；不得宣称支持或不支持 | `M7/E7` 在合法授权 Windows 环境实测并回填支持矩阵与《已知限制》 |
+| `SP0D-L02` | 本机 DCMTK `3.6.6` `getscu` 构建无 TLS 选项 | C-GET over TLS 仅由 fo-dicom 客户端端到端验证 | 如需独立客户端交叉，在具备 TLS 支持的 DCMTK 构建复测并留痕 |
+| `SP0D-L03` | User Identity 生产化缺口：`UsernameAndPasscode` 凭据保管/轮换/防重放/审计；`JWT` 仅 HS256；`Kerberos`/`SAML` 无校验实现 | 当前不等于生产身份方案 | M7 前完成非对称/JWKS/轮换/IdP 集成或明确不支持声明；生产凭据受控 |
+| `SP0D-L04` | 仅合成 64×64 CT/MR 夹具、单 Study 查询/取回、TLS 1.3 实测；未覆盖大规模并发、传输语法矩阵、存储承诺、PACS 级联、生产 KMS/PKI | 仅验证关键路径，不代表生产容量与全兼容矩阵 | M1/M7 及后续集成与性能测试补齐；TLS 1.2 兼容矩阵按 ADR 基线补测 |
+| 失败留痕 | `S03` 正式首跑一次通过（`75/75`），未产生正式首跑失败 attempt；未删除/覆盖任何历史日志 | — | 保留全部 15 份 S03 证据文件与 S04 汇总日志 |
+
+---
+
+## 9. 证据清单
 
 ### SP0-A
 
@@ -148,13 +291,26 @@
 - **S03：** [t08-s03-envelope-conditional.md](artifacts/m0/t08-s03-envelope-conditional.md)、[t08-s03-envelope-conditional.log](artifacts/m0/test-results/t08-s03-envelope-conditional.log)、[t08-s03-isolation-check.log](artifacts/m0/test-results/t08-s03-isolation-check.log)、[t08-s03-s02-regression.log](artifacts/m0/test-results/t08-s03-s02-regression.log)、[t08-s03-architecture-tests.log](artifacts/m0/test-results/t08-s03-architecture-tests.log)
 - **S04：** [t08-s04-sp0b-conclusion-report.md](artifacts/m0/t08-s04-sp0b-conclusion-report.md)、[t08-s04-minio-1gib-streaming.log](artifacts/m0/test-results/t08-s04-minio-1gib-streaming.log)、[t08-s04-aws-fixture.log](artifacts/m0/test-results/t08-s04-aws-fixture.log)、[t08-s04-diff-summary.log](artifacts/m0/test-results/t08-s04-diff-summary.log)、[t08-s04-isolation-check.log](artifacts/m0/test-results/t08-s04-isolation-check.log)、[t08-s04-architecture-tests.log](artifacts/m0/test-results/t08-s04-architecture-tests.log)
 
+### SP0-C
+
+- **S01：** [t09-s01-sp0c-isolation-static-mock.md](artifacts/m0/t09-s01-sp0c-isolation-static-mock.md)、[t09-s01-static-mock.log](artifacts/m0/test-results/t09-s01-static-mock.log)、[t09-s01-mock-requests.jsonl](artifacts/m0/test-results/t09-s01-mock-requests.jsonl)、[t09-s01-isolation-check.log](artifacts/m0/test-results/t09-s01-isolation-check.log)、[t09-s01-architecture-tests.log](artifacts/m0/test-results/t09-s01-architecture-tests.log)、[version.lock.json](../../spikes/sp0-c-ohif/version.lock.json)、失败留痕 [t09-s01-static-mock.attempt1-network-stall.log](artifacts/m0/test-results/t09-s01-static-mock.attempt1-network-stall.log)、[t09-s01-static-mock.attempt2-mock-cli-bug.log](artifacts/m0/test-results/t09-s01-static-mock.attempt2-mock-cli-bug.log)
+- **S02：** [t09-s02-sp0c-datasource-request-matrix.md](artifacts/m0/t09-s02-sp0c-datasource-request-matrix.md)、[t09-s02-run.log](artifacts/m0/test-results/t09-s02-run.log)、[t09-s02-request-matrix.json](artifacts/m0/test-results/t09-s02-request-matrix.json)、[t09-s02-render-stats.json](artifacts/m0/test-results/t09-s02-render-stats.json)、[t09-s02-browser-requests.jsonl](artifacts/m0/test-results/t09-s02-browser-requests.jsonl)、[t09-s02-mock-requests.jsonl](artifacts/m0/test-results/t09-s02-mock-requests.jsonl)、[t09-s02-browser-summary.json](artifacts/m0/test-results/t09-s02-browser-summary.json)、[t09-s02-ct-first-screen.png](artifacts/m0/test-results/t09-s02-ct-first-screen.png)、[t09-s02-mr-first-screen.png](artifacts/m0/test-results/t09-s02-mr-first-screen.png)、[t09-s02-isolation-check.log](artifacts/m0/test-results/t09-s02-isolation-check.log)、[t09-s02-architecture-tests.log](artifacts/m0/test-results/t09-s02-architecture-tests.log)、失败留痕 [t09-s02-run.attempt1-verify-bug.log](artifacts/m0/test-results/t09-s02-run.attempt1-verify-bug.log)、[t09-s02-run.attempt2-matrix-bug.log](artifacts/m0/test-results/t09-s02-run.attempt2-matrix-bug.log)、[t09-s02-run.attempt3-adaptation-bug.log](artifacts/m0/test-results/t09-s02-run.attempt3-adaptation-bug.log)
+- **S04：** [t09-s04-sp0cd-conclusion-report.md](artifacts/m0/t09-s04-sp0cd-conclusion-report.md)、[t09-s04-summary.log](artifacts/m0/test-results/t09-s04-summary.log)、[t09-s04-isolation-check.log](artifacts/m0/test-results/t09-s04-isolation-check.log)、[t09-s04-architecture-tests.log](artifacts/m0/test-results/t09-s04-architecture-tests.log)
+
+### SP0-D
+
+- **S03：** [t09-s03-sp0d-qr-tls-user-identity.md](artifacts/m0/t09-s03-sp0d-qr-tls-user-identity.md)、[t09-s03-run.log](artifacts/m0/test-results/t09-s03-run.log)、[t09-s03-support-matrix.json](artifacts/m0/test-results/t09-s03-support-matrix.json)、[t09-s03-fixture-manifest.json](artifacts/m0/test-results/t09-s03-fixture-manifest.json)、[t09-s03-qr-server.jsonl](artifacts/m0/test-results/t09-s03-qr-server.jsonl)、[t09-s03-client.jsonl](artifacts/m0/test-results/t09-s03-client.jsonl)、[t09-s03-ui-required-server.jsonl](artifacts/m0/test-results/t09-s03-ui-required-server.jsonl)、[t09-s03-port-parallel.log](artifacts/m0/test-results/t09-s03-port-parallel.log)、[t09-s03-dcmtk-crosscheck.log](artifacts/m0/test-results/t09-s03-dcmtk-crosscheck.log)、[t09-s03-desktop-client-env.log](artifacts/m0/test-results/t09-s03-desktop-client-env.log)、[t09-s03-runtime-probe.log](artifacts/m0/test-results/t09-s03-runtime-probe.log)、[t09-s03-isolation-check.log](artifacts/m0/test-results/t09-s03-isolation-check.log)、[t09-s03-architecture-tests.log](artifacts/m0/test-results/t09-s03-architecture-tests.log)
+- **S04：** [t09-s04-sp0cd-conclusion-report.md](artifacts/m0/t09-s04-sp0cd-conclusion-report.md)、[t09-s04-summary.log](artifacts/m0/test-results/t09-s04-summary.log)、[t09-s04-isolation-check.log](artifacts/m0/test-results/t09-s04-isolation-check.log)、[t09-s04-architecture-tests.log](artifacts/m0/test-results/t09-s04-architecture-tests.log)
+
 ---
 
-## 8. 签署
+## 10. 签署
 
 | 角色 | 姓名/代号 | 结论 | 日期（UTC） | 范围与意见 |
 |---|---|---|---|---|
 | 个人开发者（架构/协议/QA/安全按帽权自评） | `Hansen` | `Go`（仅 `SP0-A` 分项） | `2026-12-30` | 6/6 组 PDU 断言通过、18/18 反射断言通过、负向控制与隔离/架构回归通过；未决项 SP0A-L01–L06 已登记，不预填 `SP0`/`X0` 结论与签署 |
 | 个人开发者（存储/安全按帽权自评） | `Hansen` | `Go`（仅 `SP0-B` 分项，带环境限制） | `2026-12-30` | MinIO 真实容器 100 MiB/1 GiB 流式、SHA-256、Abort、AAD 篡改/跨对象 5/5 拒绝、条件写 412、版本固定读取、SSE-KMS 通过；AWS 真实桶/KMS 按 `SP0B-L01` 留待 `M1 E1`，未决项 SP0B-L01/L02/L05/L06 已登记，不预填 `SP0`/`X0` 结论与签署 |
+| 个人开发者（前端/OHIF 集成按帽权自评） | `Hansen` | `Go`（仅 `SP0-C` 分项，带适配条件） | `2026-12-31` | `@ohif/app@3.14.0` 版本/产物哈希锁定、CT/MR 首屏渲染与窗宽窗位通过、16 条同源请求无令牌泄露；`14` 项声明首屏未触发与 `/thumbnail` 越界如实记录，`SP0C-A01`–`A06` 与 `SP0C-L01`–`L04` 已登记并移交 M6，不预填 `SP0`/`X0` 结论与签署 |
+| 个人开发者（协议/安全/桌面客户端兼容按帽权自评） | `Hansen` | `Go`（仅 `SP0-D` 分项，带环境限制） | `2026-12-31` | TLS 1.3 双向认证与设备证书指纹 + Calling AE 绑定、C-ECHO/FIND/GET、端口并行、DCMTK 交叉与 User Identity 7 模式矩阵通过；`RadiAnt`/`MicroDicom` 未实测（`SP0D-L01`）留待 `M7/E7`，未决项 `SP0D-L01`–`L04` 已登记，不预填 `SP0`/`X0` 结论与签署 |
 
 > 个人开发者模式声明：本签署为一人多岗自评，**无第二人独立复核**；外部角色（Gateway 维护者代表、院方代表）不在本报告代签。

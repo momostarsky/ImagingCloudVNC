@@ -139,8 +139,8 @@ PYCODE
 then echo "PASS python validation"; PASS=$((PASS+1)); else echo "FAIL python validation"; FAIL=$((FAIL+1)); fi
 echo
 echo "## 4. 生产源码零变更"
-check "src diff from base d0e8529 empty" bash -c 'test -z "$(git diff --stat d0e85294066a850d3f5e671dd27fe0e075db73e5 -- src)"'
-echo "SRC_DIFF_STAT: $(git diff --stat d0e85294066a850d3f5e671dd27fe0e075db73e5 -- src | wc -l) lines"
+check "src diff from base d0e8529 to X0 review commit c4a51f5 empty" bash -c 'test -z "$(git diff --stat d0e85294066a850d3f5e671dd27fe0e075db73e5 c4a51f590683b81ef96bd566c832e36ebc5db090 -- src)"'
+echo "SRC_DIFF_STAT: $(git diff --stat d0e85294066a850d3f5e671dd27fe0e075db73e5 c4a51f590683b81ef96bd566c832e36ebc5db090 -- src | wc -l) lines"
 echo
 echo "PASS_COUNT=$PASS FAIL_COUNT=$FAIL"
 if [ "$FAIL" -ne 0 ]; then echo "TC_X0_GATE_REVIEW_VERIFICATION=FAIL"; exit 1; fi

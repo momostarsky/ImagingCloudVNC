@@ -254,6 +254,146 @@ namespace CloudVNA.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("CloudVNA.Modules.Storage.Domain.StorageProfile", b =>
+                {
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("tenant_id");
+
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("BucketName")
+                        .IsRequired()
+                        .HasMaxLength(63)
+                        .HasColumnType("character varying(63)")
+                        .HasColumnName("bucket_name");
+
+                    b.Property<long?>("CapacityLimitBytes")
+                        .HasColumnType("bigint")
+                        .HasColumnName("capacity_limit_bytes");
+
+                    b.Property<string>("CredentialSecretRef")
+                        .IsRequired()
+                        .HasMaxLength(512)
+                        .HasColumnType("character varying(512)")
+                        .HasColumnName("credential_secret_ref");
+
+                    b.Property<bool>("DefaultForNewObjects")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .HasColumnName("default_for_new_objects");
+
+                    b.Property<string>("EncryptionKeyRef")
+                        .IsRequired()
+                        .HasMaxLength(512)
+                        .HasColumnType("character varying(512)")
+                        .HasColumnName("encryption_key_ref");
+
+                    b.Property<string>("EncryptionMode")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)")
+                        .HasColumnName("encryption_mode");
+
+                    b.Property<string>("Endpoint")
+                        .IsRequired()
+                        .HasMaxLength(2048)
+                        .HasColumnType("character varying(2048)")
+                        .HasColumnName("endpoint");
+
+                    b.Property<string>("KeyPrefix")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)")
+                        .HasDefaultValue("")
+                        .HasColumnName("key_prefix");
+
+                    b.Property<string>("LifecycleClass")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)")
+                        .HasColumnName("lifecycle_class");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)")
+                        .HasColumnName("name");
+
+                    b.Property<long?>("ObjectCountLimit")
+                        .HasColumnType("bigint")
+                        .HasColumnName("object_count_limit");
+
+                    b.Property<string>("ProviderType")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)")
+                        .HasColumnName("provider_type");
+
+                    b.Property<bool>("ReadEnabled")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true)
+                        .HasColumnName("read_enabled");
+
+                    b.Property<string>("Region")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("region");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)")
+                        .HasDefaultValue("Active")
+                        .HasColumnName("status");
+
+                    b.Property<bool>("WriteEnabled")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true)
+                        .HasColumnName("write_enabled");
+
+                    b.HasKey("TenantId", "Id");
+
+                    b.HasIndex("TenantId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_storage_profile_tenant_default_active")
+                        .HasFilter("\"default_for_new_objects\" AND \"status\" = 'Active'");
+
+                    b.HasIndex("TenantId", "Name")
+                        .IsUnique()
+                        .HasDatabaseName("ux_storage_profile_tenant_name");
+
+                    b.HasIndex("TenantId", "Status")
+                        .HasDatabaseName("ix_storage_profile_tenant_status");
+
+                    b.ToTable("storage_profile", "storage", t =>
+                        {
+                            t.HasCheckConstraint("ck_storage_profile_active_flags", "\"status\" <> 'Active' OR \"read_enabled\" OR \"write_enabled\"");
+
+                            t.HasCheckConstraint("ck_storage_profile_capacity", "\"capacity_limit_bytes\" IS NULL OR \"capacity_limit_bytes\" > 0");
+
+                            t.HasCheckConstraint("ck_storage_profile_default_flags", "NOT \"default_for_new_objects\" OR (\"status\" = 'Active' AND \"write_enabled\")");
+
+                            t.HasCheckConstraint("ck_storage_profile_encryption", "\"encryption_mode\" IN ('SseKms', 'EnvelopeAesGcm')");
+
+                            t.HasCheckConstraint("ck_storage_profile_lifecycle", "\"lifecycle_class\" IN ('Standard', 'InfrequentAccess', 'Archive')");
+
+                            t.HasCheckConstraint("ck_storage_profile_object_limit", "\"object_count_limit\" IS NULL OR \"object_count_limit\" > 0");
+
+                            t.HasCheckConstraint("ck_storage_profile_provider_v1", "\"provider_type\" = 'S3'");
+
+                            t.HasCheckConstraint("ck_storage_profile_status", "\"status\" IN ('Active', 'Disabled')");
+                        });
+                });
+
             modelBuilder.Entity("CloudVNA.Modules.Tenancy.Domain.Membership", b =>
                 {
                     b.Property<Guid>("TenantId")

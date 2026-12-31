@@ -21,6 +21,21 @@ public interface IS3Provider : IAsyncDisposable
 
     /// <summary>判断对象是否存在；不存在或 404 返回 false。</summary>
     Task<bool> ExistsAsync(string objectKey, CancellationToken cancellationToken = default);
+
+    /// <summary>初始化 Multipart 上传会话；返回解析后的完整键与 UploadId。</summary>
+    Task<S3MultipartUpload> InitiateMultipartUploadAsync(S3MultipartInitiateRequest request, CancellationToken cancellationToken = default);
+
+    /// <summary>上传单个分片；返回去引号规范化的分片 ETag。</summary>
+    Task<S3UploadedPart> UploadPartAsync(S3UploadPartRequest request, CancellationToken cancellationToken = default);
+
+    /// <summary>按上传会话提交有序分片完成 Multipart；返回对象元数据结果。</summary>
+    Task<S3PutResult> CompleteMultipartUploadAsync(S3CompleteMultipartRequest request, CancellationToken cancellationToken = default);
+
+    /// <summary>中止 Multipart 上传并清理已上传分片；会话不存在时幂等成功。</summary>
+    Task AbortMultipartUploadAsync(string objectKey, string uploadId, CancellationToken cancellationToken = default);
+
+    /// <summary>以固定分片大小流式上传不可重复读取的源流并完成 Multipart；任一步失败先 Abort 再抛错。</summary>
+    Task<S3PutResult> PutMultipartAsync(S3MultipartPutRequest request, CancellationToken cancellationToken = default);
 }
 
 /// <summary>按 StorageProfile 创建隔离的 S3 Provider；实现不得共享或缓存客户端实例。</summary>

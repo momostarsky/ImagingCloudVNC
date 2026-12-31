@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# 启动一次性本地 MinIO 容器并执行 CVNA-M1-T02-S01 S3 Provider 契约测试。
+# 启动一次性本地 MinIO 容器并执行 CVNA-M1-T02-S01/S02 S3 Provider 契约测试。
 # 证据边界：本脚本为本地等价环境（LOCAL_EQUIVALENT_NOT_AWS），不连接真实 AWS。
 # 用法：scripts/storage/run-s3-provider-contract-tests.sh [dotnet test 额外参数...]
 

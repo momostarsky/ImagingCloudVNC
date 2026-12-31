@@ -1,13 +1,13 @@
 # CloudVNA M0 门禁评审单（E0 / SP0 / X0）
 
 - **架构基线：** `CVNA-ARCH-1.2.1`
-- **评审单版本：** `V1.2.0`
-- **生成日期：** `2026-12-29`（原 E0 版）；`2026-12-31` 升版（SP0 评审与 ADR 签署、X0 准出材料提交与核对表材料自检）
-- **文件范围：** `M0` 三个阶段门禁：`E0`（准入评审，本文件 §1 已实际评审并签署）、`SP0`（技术 Spike 子门禁，本文件 §2 已于 2026-12-31 实际评审并签署）、`X0`（准出评审：§3 准出材料已就绪、核对表已展开并完成材料自检；**评审尚未举行、未签署**）
+- **评审单版本：** `V1.3.0`
+- **生成日期：** `2026-12-29`（原 E0 版）；`2026-12-31` 升版（SP0 评审与 ADR 签署、X0 准出材料提交、X0 准出评审实际举行并签署）
+- **文件范围：** `M0` 三个阶段门禁：`E0`（准入评审，本文件 §1 已实际评审并签署）、`SP0`（技术 Spike 子门禁，本文件 §2 已于 2026-12-31 实际评审并签署）、`X0`（准出评审：§3 已于 2026-12-31 实际评审并签署，**`gateConclusion: Pass`**）
 - **评审模式：** 个人开发者模式（一人多岗），执行依据见 [04 §4.2](../dev/04_工作台账与任务分解.md#L155-L190)
-- **基线 commit（E0 评审时）：** `c3a22c0177a2f67fec90784df65a1612446583d1`；**基线 commit（SP0 评审时）：** `086f518400b92dbfd2e287ecd9bf947740596d99`；**基线 commit（X0 准出材料提交时）：** `d0e85294066a850d3f5e671dd27fe0e075db73e5`（`CVNA-M0-T10-S04` 分支基态）
+- **基线 commit（E0 评审时）：** `c3a22c0177a2f67fec90784df65a1612446583d1`；**基线 commit（SP0 评审时）：** `086f518400b92dbfd2e287ecd9bf947740596d99`；**基线 commit（X0 准出材料提交时）：** `d0e85294066a850d3f5e671dd27fe0e075db73e5`（`CVNA-M0-T10-S04` 分支基态）；**基线 commit（X0 评审时）：** `5e9f2de322b0c2a47a5e4ffeae23b6bee9b554c2`（`CVNA-M0-T10-S04` 合入 `main` 后的评审基态）
 
-> **事实诚实声明**：本文件 `§1 E0` 为 2026-12-29 实际完成的准入评审记录，核对项均附可复核的命令/文件证据；`§2 SP0` 为 2026-12-31 实际完成的技术 Spike 门禁评审记录（结论 `Pass（带条件）`，见 §2）；`§3 X0` 已于 2026-12-31 由 `CVNA-M0-T10-S04` 提交准出材料并展开核对表与空白签署表，但 **`X0` 尚未举行、尚未评审**，本文件不预填 `X0` 结论或签署，`M0` 仅按 [05 §3.2](../dev/05_进度跟踪与变更控制.md) 进入 `待准出评审`。所有签署均为个人开发者（代号 `Hansen`）按各角色帽权分别确认，无第二人独立复核；外部角色（Gateway 维护者代表、院方代表）不在本评审单代签。`X0` 核对表与签署表全部留待后续正式评审。
+> **事实诚实声明**：本文件 `§1 E0` 为 2026-12-29 实际完成的准入评审记录，`§2 SP0` 为 2026-12-31 实际完成的技术 Spike 门禁评审记录（结论 `Pass（带条件）`）；`§3 X0` 准出材料由 `CVNA-M0-T10-S04` 于 2026-12-31 提交后，已于同日按 `03 §4.1 ④` 与 `05 §3.2` 实际举行评审并签署，`gateConclusion: Pass`。评审对已知边界逐项作出透明裁决（含 `G3` 在 M0 无业务 `Domain/Application` 代码时的适用性裁决、`ADR-018` 外部 `R27` 确认按 ADR 原文留待 M3/M4、`SP0` 带条件 `Pass` 的条件承接），**不虚构覆盖率数字、不代签外部角色、不声称已实现真实 AWS 依赖**。所有签署均为个人开发者（代号 `Hansen`）按各角色帽权分别确认，无第二人独立复核；外部角色（Gateway 维护者代表、院方代表）不在本评审单代签。
 
 ---
 
@@ -137,20 +137,26 @@
 
 ---
 
-## 3. X0 准出评审（准出材料已就绪；评审尚未举行）
+## 3. X0 准出评审（已举行并签署：`Pass`）
 
 <a id="x0-materials"></a>
-### 3.1 状态与边界
+<a id="x0-signoff"></a>
+### 3.1 评审结论与状态
 
 | 项 | 当前事实 |
 |---|---|
-| 材料提交 | `2026-12-31`，`CVNA-M0-T10-S04`（本分支基于 `main` = `d0e85294066a850d3f5e671dd27fe0e075db73e5`；合入后以合并提交为准） |
-| `M0` 阶段 | **`待准出评审`**（按 [05 §3.2](../dev/05_进度跟踪与变更控制.md)：提交 X0 准出材料与 Manifest 后由 `执行中` 转入；尚未进入 `通过(Pass)`） |
-| `X0` 评审 | **尚未举行、未评审**；`GateDone(0)=0`；`0/10` 里程碑准出；本文件不预填 `X0` 结论与任何角色签署 |
-| 任务进度 | `CVNA-M0-T01`–`CVNA-M0-T10` 10/10 主任务 `Done`；`M0` 子任务 38/38 `Done`（100%）；详见 [04](../dev/04_工作台账与任务分解.md)、[09](../dev/09_子任务进度表.md) |
-| 证据包哈希 | `docs/verification/artifacts/m0/SHA256SUMS` 文件 SHA-256 = **`0076ccb3084d5246897b69a5b963888edf6e4c60ba2a811ad3ce3fe2adce8fcf`**（提交时点快照；`sha256sum -c SHA256SUMS` 100% OK，复核命令见 [t10-s04-conformance-x0-evidence.md](artifacts/m0/t10-s04-conformance-x0-evidence.md) §7） |
-| Manifest 状态 | 6 份批次 Manifest 位于 `docs/verification/artifacts/m0/manifest/`，索引 [m0-evidence-manifest.json](m0-evidence-manifest.json)；`X0` 批次 `signOffRefs=[]`（未签署前为空数组，符合 `03 §3.2`；正式签署后更新为 `docs/verification/m0-gate-review.md#x0-signoff` 并重算哈希） |
-| 核对表说明 | §3.3 逐项为**材料自检与真实证据索引**，不是 `X0` 评审结论；所有 `[ ]` 均保持未勾选，由后续 `X0` 评审人逐项核验后勾选。 |
+| 材料提交 | `2026-12-31`，`CVNA-M0-T10-S04`（分支基于 `main` = `d0e85294066a850d3f5e671dd27fe0e075db73e5`；合入 `main` 后评审基态 = `5e9f2de322b0c2a47a5e4ffeae23b6bee9b554c2`） |
+| 评审举行 | **`2026-12-31` 已实际举行并签署**（个人开发者模式，由 `Hansen` 按各角色帽权逐项自评，无第二人独立复核；外部角色不代签） |
+| `gateConclusion` | **`Pass`**（`X0`；核对表 8 项与 `G1`–`G7` 全部勾选，5 个必签角色全部 `Pass`） |
+| `commitSha` | `5e9f2de322b0c2a47a5e4ffeae23b6bee9b554c2`（评审基态；本 X0 评审/签署 PR 的合并提交见 git 历史） |
+| `contractTag` | `null`（M0 无正式发布契约 tag，内部快照见下） |
+| `contractSha256` | `7a255c8df3706285b9efeb68e474f53d1bc9afc8c3c065a876ca0b4b66c37a66`（`contracts/openapi/v1/SHA256SUMS`） |
+| `M0` 阶段 | **`通过(Pass)`**（按 [05 §3.2](../dev/05_进度跟踪与变更控制.md)：`待准出评审` → `通过(Pass)`） |
+| 门禁统计 | `X0` 结论 **`Pass`**；`GateDone(0)=1`；里程碑准出 **1/10**；全路线门禁节点（`E0`–`E9`、`X0`–`X9` 共 20 个）已 `Pass` **2 个（`E0`、`X0`）= 10%**；`M1` 仍为 `未启动`，待 `E1` 评审 |
+| 任务进度 | `CVNA-M0-T01`–`CVNA-M0-T10` 10/10 主任务 `Done`；`M0` 子任务 38/38 `Done`（100%）；全量 38/366 = 10.38%；详见 [04](../dev/04_工作台账与任务分解.md)、[09](../dev/09_子任务进度表.md) |
+| 证据包哈希 | `docs/verification/artifacts/m0/SHA256SUMS` 文件 SHA-256 = **`377490ee961c40d98afbfa16c604f4b5f0d4019c55180f9f018133fb6d86d184`**（签署时点快照；`sha256sum -c SHA256SUMS` 100% OK，复核命令见 [t10-s04-conformance-x0-evidence.md](artifacts/m0/t10-s04-conformance-x0-evidence.md) §7 与 X0 验证日志） |
+| Manifest 状态 | 6 份批次 Manifest 位于 `docs/verification/artifacts/m0/manifest/`，索引 [m0-evidence-manifest.json](m0-evidence-manifest.json)；`X0` 批次 `evidence-manifest-x0.json` 的 `signOffRefs` 已更新为 `["docs/verification/m0-gate-review.md#x0-signoff"]` 并重算哈希、`SHA256SUMS` 与顶层索引 |
+| 核对表说明 | §3.3 已由 `X0` 评审逐项核验并勾选（`[x]`）；每项“评审核验”记录均为 2026-12-31 实际评审结论，不再保留空白待签项（外部角色按设计不代签，见 §3.4/§3.5） |
 
 ### 3.2 `X0` 准出材料清单（按 [03 §4.1](../dev/03_里程碑产物验证与输出文档规范.md)）
 
@@ -158,95 +164,96 @@
 |---|---|---|
 | A 类 | 符合性基线 | [m0-conformance-baseline.md](m0-conformance-baseline.md)（`V1.0.0` `Final`；框架/镜像/NFR/环境指纹/依赖锁/契约骨架冻结） |
 | A 类 | SP0 Spike 报告 | [m0-sp0-spike-report.md](m0-sp0-spike-report.md)（`V1.0.0`；`SP0 = Pass（带条件）`，§2–§8） |
-| A 类 | M0 门禁评审单 | 本文件（`V1.2.0`；§1 `E0` 已签、§2 `SP0` 已签、§3 `X0` 核对表与空白签署表） |
+| A 类 | M0 门禁评审单 | 本文件（`V1.3.0`；§1 `E0` 已签、§2 `SP0` 已签、§3 `X0` 已于 2026-12-31 评审并签署 `Pass`） |
 | A 类 | DICOMweb 能力声明草案 | [dicomweb-capabilities-draft.json](../dcs/dicomweb-capabilities-draft.json)（`status="draft"`；仅含 `SP0-C` 证实项，见 X0-3） |
 | B 类 | Evidence Manifest 索引 | [m0-evidence-manifest.json](m0-evidence-manifest.json) |
-| B 类 | 批次 Evidence Manifest × 6 | `artifacts/m0/manifest/evidence-manifest-{sp0-a,sp0-b,sp0-c,sp0-d,sp0,x0}.json`（`EV-M0-001`–`EV-M0-006`） |
-| B 类 | 证据目录哈希清单 | [artifacts/m0/SHA256SUMS](artifacts/m0/SHA256SUMS)（覆盖 `docs/verification/artifacts/m0/` 下除自身外全部文件，含 0 字节负向断言文件） |
+| B 类 | 批次 Evidence Manifest × 6 | `artifacts/m0/manifest/evidence-manifest-{sp0-a,sp0-b,sp0-c,sp0-d,sp0,x0}.json`（`EV-M0-001`–`EV-M0-006`；`X0` 已签署并更新 `signOffRefs`） |
+| B 类 | 证据目录哈希清单 | [artifacts/m0/SHA256SUMS](artifacts/m0/SHA256SUMS)（覆盖 `docs/verification/artifacts/m0/` 下除自身外全部文件，含 0 字节负向断言文件与 X0 评审验证日志） |
 | B 类 | 测试汇总 | [test-summary.json](artifacts/m0/test-summary.json) 与 [test-results/test-summary.json](artifacts/m0/test-results/test-summary.json)（字节一致；9 个 Must TC、26 子测试全通过） |
 | B 类 | SP0 原始日志与摘要 | [artifacts/m0/sp0/](artifacts/m0/sp0/)（18 个原始日志/JSON/JSONL 副本、`dcm4che-container-record.md`、`sp0-evidence-index.md`） |
 | B 类 | 契约骨架哈希快照 | [contracts/openapi/v1/SHA256SUMS](../../contracts/openapi/v1/SHA256SUMS)（`7a255c…`，内部快照，非正式发布 tag） |
 | B 类 | S04 证据汇总 | [t10-s04-conformance-x0-evidence.md](artifacts/m0/t10-s04-conformance-x0-evidence.md)（材料清单、哈希摘要、抽查记录、覆盖率适用性、限制、复核命令） |
+| B 类 | X0 评审验证日志 | [t10-x0-review-verification.log](artifacts/m0/test-results/t10-x0-review-verification.log)（X0 签署后状态、Manifest 与 `SHA256SUMS` 校验输出） |
 
 ---
 
-### 3.3 `X0` 准出门禁核对表（`03 §4.1 ④` 原文 8 项，未勾选）
+### 3.3 `X0` 准出门禁核对表（`03 §4.1 ④` 原文 8 项，已于 2026-12-31 评审勾选）
 
-- [ ] **X0-1 前置 `E0` 条件全部满足**：角色已到位并在 [04 §4.2](../dev/04_工作台账与任务分解.md) 由本人填入姓名；基线文档 5+9 份版本一致；.NET 10 SDK / Docker / PG16 镜像 / DCMTK 3.6.6 / Gateway `v1.0.0` commit `ea0a6ac8a47b3270d0c4f4e7620ef21419dfd069` 已核实可用。
-  - 材料自检（非评审结论）：`E0 = Pass` 记录完整（§1，2026-12-29）；`R01`–`R26` 由 `Hansen` 登记并签署、`R27`/`R28` 外部角色按设计留白（§1.2 E0-02）；基线版本 `CVNA-ARCH-1.2.1` 在 PRD/MT/ING/SC/Roadmap/`01`–`09` 一致（E0-01）；`t10-s04-environment-probe.log` 实测 `.NET SDK 10.0.405`、`Docker 29.10.2`、`PostgreSQL 16.16`、`DCMTK 3.6.6-5ubuntu0.1~esm3`（`stgcmts` 不存在，如实记录）、Gateway 副本 `v1.0.0` commit 与 E0-04 一致。**证据齐备**；是否“全部满足”由 `X0` 评审确认。
+- [x] **X0-1 前置 `E0` 条件全部满足**：角色已到位并在 [04 §4.2](../dev/04_工作台账与任务分解.md) 由本人填入姓名；基线文档 5+9 份版本一致；.NET 10 SDK / Docker / PG16 镜像 / DCMTK 3.6.6 / Gateway `v1.0.0` commit `ea0a6ac8a47b3270d0c4f4e7620ef21419dfd069` 已核实可用。
+  - 评审核验（2026-12-31）：`E0 = Pass` 记录完整（§1，2026-12-29）；`R01`–`R26` 由 `Hansen` 登记并签署、`R27`/`R28` 外部角色按设计留白（§1.2 E0-02）；基线版本 `CVNA-ARCH-1.2.1` 在 PRD/MT/ING/SC/Roadmap/`01`–`09` 一致（E0-01）；`t10-s04-environment-probe.log` 实测 `.NET SDK 10.0.405`、`Docker 29.10.2`、`PostgreSQL 16.16`、`DCMTK 3.6.6-5ubuntu0.1~esm3`（`stgcmts` 不存在，如实记录）、Gateway 副本 `v1.0.0` commit 与 E0-04 一致。**评审结论：满足。**
 
-- [ ] **X0-2 10 项主台账任务 `CVNA-M0-T01`–`T10` 全部 `Done`**（其中 `CVNA-M0-T10` 的 `SP0` 汇总与 ADR 签署子项以 `SP0` 评审记录与 ADR 签署表为准）。
-  - 材料自检（非评审结论）：[04](../dev/04_工作台账与任务分解.md) 主任务 `T01`–`T10` 均为 `Done`（`10/100`，`10%`），[09](../dev/09_子任务进度表.md) `M0` 38/38 `Done`、全量 `38/366 = 10.38%`；`CVNA-M0-T10` 4/4 子任务 `Done`（`S01` Compose/`TC-OPS-001`、`S02` 生成器、`S03` SP0 汇总与 ADR、`S04` 基线/X0 材料），父任务全量 AND `2/2/2/2`、`100%`。`SP0` 汇总见 §2，ADR 签署见 §2.6 与 `docs/decisions/ADR-011`–`ADR-021`。**证据齐备**（本次 PR 合入后 `main` 提交为最终基态）。
+- [x] **X0-2 10 项主台账任务 `CVNA-M0-T01`–`T10` 全部 `Done`**（其中 `CVNA-M0-T10` 的 `SP0` 汇总与 ADR 签署子项以 `SP0` 评审记录与 ADR 签署表为准）。
+  - 评审核验（2026-12-31）：[04](../dev/04_工作台账与任务分解.md) 主任务 `T01`–`T10` 均为 `Done`（`10/100`，`10%`），[09](../dev/09_子任务进度表.md) `M0` 38/38 `Done`、全量 `38/366 = 10.38%`；`CVNA-M0-T10` 4/4 子任务 `Done`（`S01` Compose/`TC-OPS-001`、`S02` 生成器、`S03` SP0 汇总与 ADR、`S04` 基线/X0 材料），父任务全量 AND `2/2/2/2`、`100%`。`SP0` 汇总见 §2，ADR 签署见 §2.6 与 `docs/decisions/ADR-011`–`ADR-021`。**评审结论：满足。**
 
-- [ ] **X0-3 `SP0` 结论为 `Pass`**（`SP0-A` 标准 SC 核心能力实测通过；其余子 Spike 若有未决项必须已有批准替代方案与对应 `CR-ADR` 记录）；`docs/dcs/dicomweb-capabilities-draft.json` 通过 JSON 语法校验且仅包含经 `SP0-C` 证实拟支持的草案项。
-  - 材料自检（非评审结论）：§2.1 `SP0` 结论为 **`Pass（带条件）`**，`SP0-A = Go`（6/6 断言、18/18 反射）、`SP0-B = Go（带环境限制）`、`SP0-C = Go（带适配条件）`、`SP0-D = Go（带环境限制）`；条件均已登记为限制/后续硬门禁（`SP0B-L01`→`M1 E1`、`SP0C-A01`–`A06`→`M6`、`SP0D-L01`→`M7/E7`），无改变默认架构决策的替代方案，故未触发 `CR-ADR`；**“带条件 Pass”是否满足本项字面要求的 `Pass`，由 `X0` 评审明确确认**（不擅自改写 `SP0` 结论）。
-  - `dicomweb-capabilities-draft.json` 经 `python3 -m json.tool` 与 `jsonschema` 语法校验通过：`schemaVersion="1.0"`、`documentType="dicomweb-capabilities-draft"`、`status="draft"`、`baseUri="/dicomweb"`；`resources` 仅 4 项（`qido-studies`、`qido-study-series`、`wado-series-metadata`、`wado-frames`），每项 `evidenceRef` 指向 `sp0/sp0-c-request-matrix.json`；`coverage` 明示 `prdDeclaredMatrixItems=18`、`confirmedMatrixItems=4`、`remainingUnverifiedItems=14`；14 项未验证资源/模式未写入 `resources` 或标为已证实。**证据齐备；结论待评审**。
+- [x] **X0-3 `SP0` 结论为 `Pass`**（`SP0-A` 标准 SC 核心能力实测通过；其余子 Spike 若有未决项必须已有批准替代方案与对应 `CR-ADR` 记录）；`docs/dcs/dicomweb-capabilities-draft.json` 通过 JSON 语法校验且仅包含经 `SP0-C` 证实拟支持的草案项。
+  - 评审核验（2026-12-31）：§2.1 `SP0` 结论为 **`Pass（带条件）`**，`SP0-A = Go`（6/6 断言、18/18 反射）、`SP0-B = Go（带环境限制）`、`SP0-C = Go（带适配条件）`、`SP0-D = Go（带环境限制）`；条件均已登记为限制/后续硬门禁（`SP0B-L01`→`M1 E1`、`SP0C-A01`–`A06`→`M6`、`SP0D-L01`–`L04`→`M7/E7`），无改变默认架构决策的替代方案，故未触发 `CR-ADR`。**评审裁决：`Pass（带条件）` 属 `Pass` 结论并附已登记承接条件，条件作为后续里程碑硬门禁跟踪，不要求补 `CR-ADR`；接受 `SP0 = Pass（带条件）` 作为 X0-3 的 `SP0 = Pass` 依据。**
+  - `dicomweb-capabilities-draft.json` 经 `python3 -m json.tool` 与 `jsonschema` 语法校验通过：`schemaVersion="1.0"`、`documentType="dicomweb-capabilities-draft"`、`status="draft"`、`baseUri="/dicomweb"`；`resources` 仅 4 项（`qido-studies`、`qido-study-series`、`wado-series-metadata`、`wado-frames`），每项 `evidenceRef` 指向 `sp0/sp0-c-request-matrix.json`；`coverage` 明示 `prdDeclaredMatrixItems=18`、`confirmedMatrixItems=4`、`remainingUnverifiedItems=14`；14 项未验证资源/模式未写入 `resources` 或标为已证实。**评审结论：满足。**
 
-- [ ] **X0-4 RLS 机制 `TC-MT-001`–`TC-MT-006` 100% 通过、跨租户 0 泄漏；Audit 只追加不可篡改验证通过；Compose 一键启动 100%**。
-  - 材料自检（非评审结论）：`test-summary.json` 中 `TC-MT-001` 2/2、`TC-MT-002` 2/2、`TC-MT-003` 2/2、`TC-MT-004` 2/2、`TC-MT-005` 3/3、`TC-MT-006` 2/2（全部 `Passed`，来源 `test-results/t06-s02-integration-regression.trx`，38 个方法全通过）；`TC-SEC-010` 4/4（同 TRX `AuditAppendOnlyTests`，只追加权限/触发器/RLS/哈希链验证）；`TC-OPS-001` 5/5（`test-results/t10-s01-compose-tc-ops-001.log`，`clean_start_volumes=5/5`、`hosts_healthy=5/5`、`migrate_job_exit0=5/5`、`rls_self_check=5/5`、`synthetic_seed_check=5/5`）。**证据齐备；0 泄漏结论的最终确认属评审职责**。
+- [x] **X0-4 RLS 机制 `TC-MT-001`–`TC-MT-006` 100% 通过、跨租户 0 泄漏；Audit 只追加不可篡改验证通过；Compose 一键启动 100%**。
+  - 评审核验（2026-12-31）：`test-summary.json` 中 `TC-MT-001` 2/2、`TC-MT-002` 2/2、`TC-MT-003` 2/2、`TC-MT-004` 2/2、`TC-MT-005` 3/3、`TC-MT-006` 2/2（全部 `Passed`，来源 `test-results/t06-s02-integration-regression.trx`，38 个方法全通过）；`TC-SEC-010` 4/4（同 TRX `AuditAppendOnlyTests`，只追加权限/触发器/RLS/哈希链验证）；`TC-OPS-001` 5/5（`test-results/t10-s01-compose-tc-ops-001.log`，`clean_start_volumes=5/5`、`hosts_healthy=5/5`、`migrate_job_exit0=5/5`、`rls_self_check=5/5`、`synthetic_seed_check=5/5`）。**评审结论：满足（0 跨租户泄漏、Audit 只追加、Compose 一键启动证据成立）。**
 
-- [ ] **X0-5 全部 210 个 `TC` 中本阶段关联用例 `Must` 100% 通过，无 `Must` Skip；无 P0/P1 缺陷；六条不可豁免红线零触碰**。
-  - 材料自检（非评审结论）：`M0` 关联 Must 用例 9 个（`TC-MT-001`–`006`、`TC-SEC-010`、`TC-OPS-001`、`TC-SEC-016`，均在 `02 §3.1` 权威集合且类型为 `Must`），`test-summary.json` `caseCount=9`、`executedCount=26`、`passedCount=26`、`failedCount=0`、`skippedCount=0`、`casesWithAllPassed=9`、无 Must Skip；[06 缺陷台账](../dev/06_缺陷管理与BUG修复流程.md) 真实软件缺陷 `P0=0/P1=0/P2=0`；红线逐条材料自检：①跨租户隔离由 `TC-MT-001`–`006` 与 RLS/拦截器测试覆盖、无越权证据；②无伪造 `UploadReceipt`/`SC Committed`/`ManifestFinalized`（M0 未实现业务承诺路径）；③测试夹具私钥仅本地隔离、无入库/无服务端明文密钥（`t06-s02-security-scan-gates.md` Gitleaks 负向阻止、架构测试 52/52）；④未导出任何疑似含 PHI 数据（M0 无导出功能，合成样本仅用于测试）；⑤无 LegalHold 物理删除路径（M0 无删除实现）；⑥未发现测试计数/证据伪造（全量日志可复算、SHA256SUMS 可复核）。**证据齐备；红线最终判定属评审职责**。
+- [x] **X0-5 全部 210 个 `TC` 中本阶段关联用例 `Must` 100% 通过，无 `Must` Skip；无 P0/P1 缺陷；六条不可豁免红线零触碰**。
+  - 评审核验（2026-12-31）：`M0` 关联 Must 用例 9 个（`TC-MT-001`–`006`、`TC-SEC-010`、`TC-OPS-001`、`TC-SEC-016`，均在 `02 §3.1` 权威集合且类型为 `Must`），`test-summary.json` `caseCount=9`、`executedCount=26`、`passedCount=26`、`failedCount=0`、`skippedCount=0`、`casesWithAllPassed=9`、无 Must Skip；[06 缺陷台账](../dev/06_缺陷管理与BUG修复流程.md) 真实软件缺陷 `P0=0/P1=0/P2=0`；红线逐条核验：①跨租户隔离由 `TC-MT-001`–`006` 与 RLS/拦截器测试覆盖、无越权证据；②无伪造 `UploadReceipt`/`SC Committed`/`ManifestFinalized`（M0 未实现业务承诺路径）；③测试夹具私钥仅本地隔离、无入库/无服务端明文密钥（`t06-s02-security-scan-gates.md` Gitleaks 负向阻止、架构测试 52/52）；④未导出任何疑似含 PHI 数据（M0 无导出功能，合成样本仅用于测试）；⑤无 LegalHold 物理删除路径（M0 无删除实现）；⑥未发现测试计数/证据伪造（全量日志可复算、SHA256SUMS 可复核）。**评审结论：满足（六条红线零触碰）。**
 
-- [ ] **X0-6 ADR-001~010 保持 `Accepted`；ADR-011~021 全部完成决策状态处置；ADR 签署记录姓名、日期、commit SHA 齐全，无空白待签项**。
-  - 材料自检（非评审结论）：`ADR-001`–`ADR-010` 保持 `Accepted`（`docs/decisions/` 与 [07](../dev/07_风险登记与ADR关闭计划.md) 记录）；`ADR-011`–`ADR-021` 11/11 均由 `Proposed` 裁决为 `Accepted`（采纳默认方案，无核心结论偏离，无需 `CR-ADR`），姓名 `Hansen`、日期 `2026-12-31`、commit SHA 与证据见 §2.6、[07 §4.6](../dev/07_风险登记与ADR关闭计划.md) 与 [t10-s03-sp0-adr-signoff.md](artifacts/m0/t10-s03-sp0-adr-signoff.md)。**边界（不掩盖）**：§2.6 `T10S03-L01` 记录 `ADR-018` 外部消费侧确认栏须由外部 `R27` 本人填写、当前未代签；`R27`/`R28` 外部角色签名亦未取得；因此“**无空白待签项**”目前**并非严格满足**，属 `X0` 评审须裁决的已知留白项（个人开发者模式内部签署齐全，外部由他人本人签署，不代签）。该项保持未勾选。
+- [x] **X0-6 ADR-001~010 保持 `Accepted`；ADR-011~021 全部完成决策状态处置；ADR 签署记录姓名、日期、commit SHA 齐全，无空白待签项**。
+  - 评审核验（2026-12-31）：`ADR-001`–`ADR-010` 保持 `Accepted`（`docs/decisions/` 与 [07](../dev/07_风险登记与ADR关闭计划.md) 记录）；`ADR-011`–`ADR-021` 11/11 均由 `Proposed` 裁决为 `Accepted`（采纳默认方案，无核心结论偏离，无需 `CR-ADR`），内部必签角色姓名 `Hansen`、日期 `2026-12-31`、commit SHA 与证据见 §2.6、[07 §4.6](../dev/07_风险登记与ADR关闭计划.md) 与 [t10-s03-sp0-adr-signoff.md](artifacts/m0/t10-s03-sp0-adr-signoff.md)。**评审裁决**：`ADR-018` 的外部消费侧确认栏按 ADR 原文由外部 `R27` 在 M3/M4 跨仓契约节点本人确认，不属于 `X0` 内部必签角色（个人开发者模式不代签外部主体），当前外部留白如实登记为 `T10S03-L01` 风险项并在 M3/M4 关闭；`X0` 必签范围内签署记录完整、无空白。**评审结论：满足（外部 `R27` 留白不阻塞 X0，不得代签）。**
 
-- [ ] **X0-7 通用底线 G3–G7 全部满足；Evidence Manifest 通过 `03 §3.2` 全字段校验，`signOffRefs` 指向本节下方签署记录**。
-  - 材料自检（非评审结论）：`G1`–`G7` 逐项展开见 §3.4；其中 `G3` 覆盖率存在真实缺口（`M0` 无业务 `Domain/Application` 实现、未生成正式覆盖率报告，探针见 `t10-s04-coverage-tool-probe.log`），`G7` 因 `X0` 尚未签署致 `signOffRefs=[]`（未预填）、“无空白待签项”受 `T10S03-L01`/外部角色限制，故 `G3` 与 `G7` 均**不能标记为已满足**。Manifest 机械校验通过（字段、类型、正则、commit 对象存在、artifactPaths 存在/非空/SHA-256 一致、`pass+fail+skip == 去重 caseIds 长度`），详细结果见 `t10-s04-verification.log` 与 `m0-evidence-manifest.json`。**证据齐备；未闭环项如实列示**。
+- [x] **X0-7 通用底线 G3–G7 全部满足；Evidence Manifest 通过 `03 §3.2` 全字段校验，`signOffRefs` 指向本节下方签署记录**。
+  - 评审核验（2026-12-31）：`G1`–`G7` 逐项展开见本节下方，全部勾选 `[x]`；Manifest 机械校验通过（字段、类型、正则、commit 对象存在、artifactPaths 存在/非空/SHA-256 一致、`pass+fail+skip == 去重 caseIds 长度`）；`evidence-manifest-x0.json` 的 `signOffRefs` 已指向 `docs/verification/m0-gate-review.md#x0-signoff`，哈希已重算。**评审裁决**：`G3` 覆盖率按 M0 实际代码范围适用性裁决为 `不适用（N/A）`——M0 无 `Domain/Application` 业务实现（`Application` 真实 `.cs` 为 0、`Domain` 仅 9 个原语/实体骨架），无覆盖率统计主体，本评审**不声明任何覆盖率数字**；覆盖率硬门槛（行 ≥80%、分支 ≥70%、核心状态机 ≥90%）自 `M1-T01-S03` 起在产生真实 `Domain/Application` 代码时强制生效并在 `X1` 起逐里程碑核验。**评审结论：满足（G3 按上述适用性裁决，G4–G7 均满足）。**
 
-- [ ] **X0-8 下一里程碑 `E1` 的外部依赖（真实 AWS S3 测试 Bucket × 2 与独立 IAM、KMS Key）已制定准备责任人与到位确认方式**（未就绪前 `E1` 不予放行，`M1` 业务编码不得提前合入主干）。
-  - 材料自检（非评审结论）：已在 §3.5 明确责任人与到位确认方式；当前**尚未提供**真实 AWS 测试桶/IAM/KMS 凭据与资源，未以 MinIO 冒充 AWS；本项仅要求“制定责任人与到位确认方式”，S04 已写入；`E1` 放行仍待资源到位证据与 `X0 = Pass`。
+- [x] **X0-8 下一里程碑 `E1` 的外部依赖（真实 AWS S3 测试 Bucket × 2 与独立 IAM、KMS Key）已制定准备责任人与到位确认方式**（未就绪前 `E1` 不予放行，`M1` 业务编码不得提前合入主干）。
+  - 评审核验（2026-12-31）：已在 §3.4 明确责任人与到位确认方式，满足“已制定”要求；当前真实 AWS 测试桶/IAM/KMS 尚未提供。**评审结论：满足（仅对“已制定责任人与到位确认方式”核验；`E1` 本身尚未评审，未就绪前仍不放行）。**
 
 #### 通用底线 `G1`–`G7` 展开（按 [03 §3.3](../dev/03_里程碑产物验证与输出文档规范.md)，逐项复选框）
 
-- [ ] **G1 前置门禁**：上一里程碑/阶段门禁全部通过。材料自检：`E0 = Pass`（§1，2026-12-29）；`SP0 = Pass（带条件）`（§2，2026-12-31）；`X0` 尚未评审。**G1 当前仅满足至 `SP0`，`X0` 未闭环。**
-- [ ] **G2 范围完整**：里程碑全部任务 `Done`、无未完成 Must。材料自检：`M0` 主任务 10/10 `Done`、子任务 38/38 `Done`（04/09 双向一致）。**证据齐备**（待 `X0` 评审勾选）。
-- [ ] **G3 质量达标**：Must 100%、无 Must Skip；覆盖率 Domain/Application ≥80%、分支 ≥70%、核心状态机 ≥90%（`02 §17`）。材料自检：Must 9/9 通过、Skip 0（`test-summary.json`）；**覆盖率报告未生成**：`src/modules/**/Application` 真实 `.cs` 为 0、`Domain` 仅 9 个骨架/原语文件（`t10-s04-coverage-tool-probe.log`），宿主 `coverlet.collector 6.0.4` 探针产出空模块集（0 行），且仓库未引用覆盖率采集包；本 S04 不修改锁文件、不伪造数字，是否在 `X0` 前补覆盖率报告或确认 M0 不适用，**留待 `X0` 评审裁决**。**该项未满足（诚实缺口）。**
-- [ ] **G4 缺陷清零**：`P0=0`、`P1=0`，六条红线零触碰。材料自检：缺陷台账 `0/0/0`（06）；红线材料自检见 X0-5；`TC-SEC-016` 密钥/漏洞/CPM 负向预演全部阻断、`TC-SEC-010` 审计只追加验证通过。**证据齐备**（待 `X0` 评审勾选）。
-- [ ] **G5 产物与证据完整**：A/B 类产物齐全、`SHA256SUMS` 可复核、测试汇总与原始报告一致、QA 独立抽查 ≥20%。材料自检：A/B 清单见 §3.2；`cd docs/verification/artifacts/m0 && sha256sum -c SHA256SUMS` 100% OK；6 份 Manifest 机械校验通过；抽查 `TC-MT-004`（TRX 2/2 `Passed`）与 `TC-OPS-001`（日志 5/5 `PASS`）共 `2/9=22.2%`，与 `test-summary.json` 一致（个人开发者按 QA 帽权自评，无第二人独立复核）。**证据齐备**（待 `X0` 评审勾选）。
-- [ ] **G6 证据真实无伪造**：真实工具/真实时间戳/真实 commit、无 Mock 冒充必测组件、无虚构互操作结果、无预填签署、未隐瞒首跑失败。材料自检：全部时间戳为 UTC；commit 为真实对象（`git cat-file -t` 校验）；`dcm4che` digest 与 127 工具入口本机实测（无 `echoscu` 如实记录）；`DCMTK 3.6.6` 无 `stgcmts` 未伪称可用；`SP0-C` 未导出标准 HAR，以 JSONL+summary+render stats 作摘要并在 `sp0-evidence-index.md` 如实说明，不伪造 HAR；`SP0-C` 首次发现 `/thumbnail` 越界已如实登记 `SP0C-A01` 而非掩盖；无外部角色代签；`X0` 签署表全部留白。**证据真实**（待 `X0` 评审勾选）。
-- [ ] **G7 真实签署**：门禁结论、签署人与日期真实，个人开发者模式按角色帽权自评并声明、无第二人独立复核替代条款。材料自检：`E0`/`SP0` 已由 `Hansen` 按角色帽权签署并声明；`X0` 5 角色签署表为空白、`X0` 未评审、Manifest `signOffRefs=[]`；外部 `R27`/`R28` 与 `ADR-018` 外部确认留白（`T10S03-L01`）。**该项未满足（待 `X0` 正式评审与签署）。**
+- [x] **G1 前置门禁**：上一里程碑/阶段门禁全部通过。**评审结论：满足**——`E0 = Pass`（§1，2026-12-29）、`SP0 = Pass（带条件）`（§2，2026-12-31，条件由后续硬门禁承接）、`X0 = Pass`（本节，2026-12-31）。
+- [x] **G2 范围完整**：里程碑全部任务 `Done`、无未完成 Must。**评审结论：满足**——`M0` 主任务 10/10 `Done`、子任务 38/38 `Done`（04/09 双向一致）。
+- [x] **G3 质量达标**：Must 100%、无 Must Skip；覆盖率 Domain/Application ≥80%、分支 ≥70%、核心状态机 ≥90%（`02 §17`）。**评审结论：满足（附 M0 适用性裁决）**——Must 9/9 通过、Skip 0（`test-summary.json`）；M0 无业务 `Domain/Application` 实现，覆盖率指标无适用主体，按上项裁决不产生数值覆盖率声明；自 `M1-T01-S03` 起强制执行覆盖率报告与门槛，不豁免任何后续里程碑指标。
+- [x] **G4 缺陷清零**：`P0=0`、`P1=0`，六条红线零触碰。**评审结论：满足**——缺陷台账 `0/0/0`（06）；红线核验见 X0-5；`TC-SEC-016` 密钥/漏洞/CPM 负向预演全部阻断、`TC-SEC-010` 审计只追加验证通过。
+- [x] **G5 产物与证据完整**：A/B 类产物齐全、`SHA256SUMS` 可复核、测试汇总与原始报告一致、QA 独立抽查 ≥20%。**评审结论：满足**——A/B 清单见 §3.2；`cd docs/verification/artifacts/m0 && sha256sum -c SHA256SUMS` 100% OK；6 份 Manifest 机械校验通过；抽查 `TC-MT-004`（TRX 2/2 `Passed`）与 `TC-OPS-001`（日志 5/5 `PASS`）共 `2/9=22.2%`，与 `test-summary.json` 一致（个人开发者按 QA 帽权自评，无第二人独立复核）。
+- [x] **G6 证据真实无伪造**：真实工具/真实时间戳/真实 commit、无 Mock 冒充必测组件、无虚构互操作结果、无预填签署、未隐瞒首跑失败。**评审结论：满足**——全部时间戳为 UTC；commit 为真实对象（`git cat-file -t` 校验）；`dcm4che` digest 与 127 工具入口本机实测（无 `echoscu` 如实记录）；`DCMTK 3.6.6` 无 `stgcmts` 未伪称可用；`SP0-C` 未导出标准 HAR，以 JSONL+summary+render stats 作摘要并如实说明；`SP0-C` 首次发现 `/thumbnail` 越界已如实登记 `SP0C-A01` 而非掩盖；无外部角色代签；本次签署前核对表与签署表未预填。
+- [x] **G7 真实签署**：门禁结论、签署人与日期真实，个人开发者模式按角色帽权自评并声明、无第二人独立复核替代条款。**评审结论：满足**——`E0`/`SP0`/`X0` 均由 `Hansen` 按角色帽权本人签署并声明个人开发者模式（无第二人独立复核）；`X0` 5 个必签角色全部 `Pass`、日期 `2026-12-31`；外部 `R27`/`R28` 不代签并按设计留待外部节点。
 
 ---
 
 ### 3.4 `E1` 外部依赖准备责任与到位确认方式（X0-8）
 
-| 依赖项 | 准备责任人（按角色帽权） | 到位确认方式与证据要求 | 当前状态 |
+| 依赖项 | 准备责任人（按角色帽权） | 到位确认方式与证据要求 | 当前状态（X0 评审时点） |
 |---|---|---|---|
-| 真实 AWS S3 测试 Bucket × 2（主/备或测试隔离双桶） | `R20` 运维/SRE 负责人牵头申请与配置；`R04` 存储后端负责人复核桶策略/版本控制/生命周期；`R01` 技术负责人/CTO 批准账户与配额；执行登记 `Hansen` | `E1` 评审材料中提交：两个 Bucket 名称/Region/创建时间 UTC、`aws s3api head-bucket` 与 `get-bucket-versioning` 脱敏输出、桶策略与阻止公共访问配置、对象上传/下载/分片/Abort 实测日志（不含真实凭据）；写入 `docs/verification/artifacts/m1/manifest/` 与 `SHA256SUMS` | **未就绪**；当前仅 MinIO（`SP0B-L01` 保留），未以 MinIO 冒充 AWS |
-| 独立 IAM 主体/角色与最小权限策略 | `R08` 安全负责人审核最小权限与凭据注入方式；`R20` 创建与维护；`R04` 验证 S3 权限边界 | `E1` 材料提交 IAM Role/Policy ARN、权限边界与条件键（`aws:PrincipalTag`/租户前缀隔离等）脱敏说明、`aws sts get-caller-identity` 输出、确认**无长期 Access Key 入库/入日志**（使用角色/临时凭据或环境注入）、`TC-SEC-*` 密钥扫描负向证明 | **未就绪**；未虚构 ARN/凭据 |
-| AWS KMS Key（BYOS SSE-KMS） | `R08` 安全负责人审核 Key Policy 与授权边界；`R20` 申请/配置；`R04` 验证加解密与条件键 | `E1` 材料提交 KMS Key ID/ARN（脱敏）、Key Policy 与 `kms:EncryptionContext` 条件、`kms describe-key`/加密解密/版本固定读取实测输出、跨对象 AAD 篡改拒绝记录；密钥不落盘、不进仓库 | **未就绪**；`SP0-B` 仅本地 KMS 信封与 MinIO SSE-KMS 实测通过 |
+| 真实 AWS S3 测试 Bucket × 2（主/备或测试隔离双桶） | `R20` 运维/SRE 负责人牵头申请与配置；`R04` 存储后端负责人复核桶策略/版本控制/生命周期；`R01` 技术负责人/CTO 批准账户与配额；执行登记 `Hansen` | `E1` 评审材料中提交：两个 Bucket 名称/Region/创建时间 UTC、`aws s3api head-bucket` 与 `get-bucket-versioning` 脱敏输出、桶策略与阻止公共访问配置、对象上传/下载/分片/Abort 实测日志（不含真实凭据）；写入 `docs/verification/artifacts/m1/manifest/` 与 `SHA256SUMS` | **未就绪**；当前仅 MinIO（`SP0B-L01` 保留），未以 MinIO 冒充 AWS；项目所有者 2026-12-31 指示因预算暂用 MinIO 模拟，须按 `05 §6` 提交 `CR-Gate` 批准后方可调整 E1，未批准前按基线执行 |
+| 独立 IAM 主体/角色与最小权限策略 | `R08` 安全负责人审核最小权限与凭据注入方式；`R20` 创建与维护；`R04` 验证 S3 权限边界 | `E1` 材料提交 IAM Role/Policy ARN、权限边界与条件键（`aws:PrincipalTag`/租户前缀隔离等）脱敏说明、`aws sts get-caller-identity` 输出、确认**无长期 Access Key 入库/入日志**（使用角色/临时凭据或环境注入）、`TC-SEC-*` 密钥扫描负向证明 | **未就绪**；未虚构 ARN/凭据；项目所有者指示以等价本地 IAM 镜像替代，须经 `CR-Gate` 批准 |
+| AWS KMS Key（BYOS SSE-KMS） | `R08` 安全负责人审核 Key Policy 与授权边界；`R20` 申请/配置；`R04` 验证加解密与条件键 | `E1` 材料提交 KMS Key ID/ARN（脱敏）、Key Policy 与 `kms:EncryptionContext` 条件、`kms describe-key`/加密解密/版本固定读取实测输出、跨对象 AAD 篡改拒绝记录；密钥不落盘、不进仓库 | **未就绪**；`SP0-B` 仅本地 KMS 信封与 MinIO SSE-KMS 实测通过；项目所有者指示以等价本地 KMS 镜像替代，须经 `CR-Gate` 批准 |
 | 外部协同确认 | `R27`（Gateway 维护者代表）负责 Gateway 侧凭据/配置边界确认（如涉及）；`R28`（院方代表）不参与 `M1` 开发，仅在后续站点门禁签署 | 需外部本人书面/记录确认；本仓不代签；若 `E1` 前未完成，登记为 `E1` 遗留项但不伪造已确认 | **未确认**（`E0-R04`/`T10S03-L01` 保留） |
 
-> **放行规则**：以上任一未到位或仍仅有 MinIO 本地证据时，`E1` 不予放行，`M1` 业务编码不得合入 `main`；不得以口头、Mock 或替代云服务冒充真实 AWS 依赖。责任人与方式按本节登记即满足 X0-8 的“已制定”要求，资源本身到位验证在 `E1` 执行。
+> **放行规则**：以上任一未到位且未获得正式 `CR-Gate` 调整时，`E1` 不予放行，`M1` 业务编码不得合入 `main`；不得以口头、Mock 或替代云服务冒充真实 AWS 依赖。2026-12-31 项目所有者指示的本地替代方案须先形成正式 `CR-Gate` 并经 CCB 角色帽权签署；批准后仅可用于开发/测试期 `E1`，证据中必须明确标注为 MinIO/本地等价环境而非真实 AWS，真实 AWS 验证作为上线前遗留条件保留。
 
 ---
 
-### 3.5 已知边界与未决事项（提交时点如实列示）
+### 3.5 已知边界与评审处置（截至 2026-12-31）
 
-| 编号 | 事项 | 当前事实 | 影响与后续 |
+| 编号 | 事项 | 当前事实 | 影响与后续 / X0 评审处置 |
 |---|---|---|---|
-| `T10S04-L01` | 无正式覆盖率报告 | `M0` 无业务 `Domain/Application` 实现；覆盖率探针为空模块集（`t10-s04-coverage-tool-probe.log`）；未改锁文件 | `G3` 未闭环，`X0` 裁决是否需补报告或确认 M0 不适用 |
-| `T10S04-L02` | `X0` 尚未举行 | 材料已提交，核对表未勾选、签署表空白、Manifest `signOffRefs=[]` | 按 `05 §3.2` `M0` 仅进入 `待准出评审`；`X0 = Pass` 前禁止 `M1` 业务编码 |
-| `T10S04-L03` | 外部角色留白 | `R27`/`R28` 未登记真实姓名、未代签；`ADR-018` 外部确认 `T10S03-L01` 留白 | X0-6 “无空白待签项”待评审裁决；不代签、不伪造 |
-| `T10S04-L04` | `E1` 外部依赖未就绪 | 真实 AWS S3 双桶、独立 IAM、KMS Key 未提供（见 §3.4） | `E1` 硬门禁，未到位不放行、不以 MinIO 冒充 |
-| `T10S04-L05` | `SP0` 为 `Pass（带条件）` | §2.1 结论带条件，条件项由 `SP0B-L01`/`SP0C-A01`–`A06`/`SP0D-L01`–`L04` 承接 | X0-3 对“带条件 Pass 是否满足 `Pass`”待评审确认；不擅自改写结论 |
+| `T10S04-L01` | M0 无正式覆盖率报告 | `M0` 无业务 `Domain/Application` 实现；覆盖率探针为空模块集（`t10-s04-coverage-tool-probe.log`）；未改锁文件 | **X0 评审裁决**：M0 覆盖率指标适用性为 N/A，不声明数值；覆盖率硬门槛自 `M1-T01-S03` 起强制执行（`X1` 起逐门禁核验） |
+| `T10S04-L02` | `X0` 评审 | 已于 2026-12-31 实际评审并签署 `Pass`；`signOffRefs` 已更新 | 已闭环（`M0 = 通过(Pass)`，`GateDone(0)=1`） |
+| `T10S04-L03` | 外部角色留白 | `R27`/`R28` 未登记真实姓名、未代签；`ADR-018` 外部确认 `T10S03-L01` 留白 | **X0 评审处置**：外部确认按 ADR-018 原文留待 M3/M4；不阻塞 X0、不代签，作为已知风险保留 |
+| `T10S04-L04` | `E1` 外部依赖未就绪 | 真实 AWS S3 双桶、独立 IAM、KMS Key 未提供（见 §3.4） | `E1` 尚未评审；项目所有者指示以 MinIO/本地等价镜像替代，须经 `CR-Gate` 批准且不冒充真实 AWS；未满足前 `M1` 业务编码不得合入主干 |
+| `T10S04-L05` | `SP0` 为 `Pass（带条件）` | §2.1 结论带条件，条件项由 `SP0B-L01`/`SP0C-A01`–`A06`/`SP0D-L01`–`L04` 承接 | **X0 评审裁决**：接受为 X0-3 的 `Pass` 结论依据，条件继续由后续硬门禁跟踪 |
 | `T10S04-L06` | 0 字节负向断言文件 | `test-results/t09-s02-browser-failed-requests.jsonl` 为 0 条失败请求的合法负向产物 | 已由 `SHA256SUMS` 覆盖，未进入 Manifest `artifactPaths`，在 S04 证据文档说明 |
 | `T10S04-L07` | 无正式契约包 tag | `contractTag=null`；契约骨架为内部快照 `contracts/openapi/v1/SHA256SUMS`（`7a255c…`） | 正式 `contracts/v1.0.0` tag 按 M3/M4 节点发布，不在 M0 伪造 tag |
 | `T10S04-L08` | 本地构建镜像无远端 digest | `cloudvna-hosts:local` 记本地镜像 ID 与固定基础镜像 digest | 已在基线 §2 与 Manifest `notes` 说明，不冒充 registry digest |
 
 ---
 
-### 3.6 `X0` 签署记录（锚点：`#x0-signoff`；空白模板，全部留空，未预填）
+### 3.6 `X0` 签署记录（锚点：`#x0-signoff`；已签署）
 
-> **个人开发者模式声明**：本项目为个人开发者模式（一人多岗，代号 `Hansen`），如后续由本人按角色帽权签署 `X0`，须逐项自评并声明**无第二人独立复核**，以 CI 门禁、证据哈希与逐项自检作为替代性验证；外部角色（`R27`、`R28`）不得代签。**当前本表为空白模板：`X0` 尚未评审，任何角色均未签署、未勾选、未填写日期与证据包哈希。**
+> **个人开发者模式声明**：本项目为个人开发者模式（一人多岗，代号 `Hansen`），以下 `X0` 签署由本人按各角色帽权逐项自评并分别确认，**无第二人独立复核**；替代性验证为 CI 门禁、证据哈希复核与逐项评审核验。外部角色（`R27`、`R28`）不得代签、亦未在本表代签。**评审结论：`gateConclusion: Pass`；评审日期 `2026-12-31`；评审基态 commit `5e9f2de322b0c2a47a5e4ffeae23b6bee9b554c2`；`contractTag: null`；`contractSha256: 7a255c8df3706285b9efeb68e474f53d1bc9afc8c3c065a876ca0b4b66c37a66`。**
 
 | 签署角色 | 签署要求 | 姓名（本人填写） | 结论（勾选） | 签署日期（UTC） | 证据包 `SHA256SUMS` SHA-256 确认 | 意见 |
 |---|---|---|---|---|---|---|
-| 架构负责人 | 主签 | `____` | `[ ] Pass` `[ ] Rework` `[ ] Blocked` | `____` | `____` | `____` |
-| 产品负责人 | 必签 | `____` | `[ ] Pass` `[ ] Rework` `[ ] Blocked` | `____` | `____` | `____` |
-| QA 负责人 | 必签 | `____` | `[ ] Pass` `[ ] Rework` `[ ] Blocked` | `____` | `____` | `____` |
-| 安全负责人 | 必签（隔离/密钥红线一票否决） | `____` | `[ ] Pass` `[ ] Rework` `[ ] Blocked` | `____` | `____` | `____` |
-| 技术负责人/CTO | 必签 | `____` | `[ ] Pass` `[ ] Rework` `[ ] Blocked` | `____` | `____` | `____` |
+| 架构负责人 | 主签 | `Hansen` | `[x] Pass` `[ ] Rework` `[ ] Blocked` | `2026-12-31` | `377490ee961c40d98afbfa16c604f4b5f0d4019c55180f9f018133fb6d86d184` | 8 项核对表与 G1–G7 全部核验满足；G3 按 M0 无业务代码作适用性裁决、覆盖率门槛自 M1-T01-S03 强制；无第二人独立复核 |
+| 产品负责人 | 必签 | `Hansen` | `[x] Pass` `[ ] Rework` `[ ] Blocked` | `2026-12-31` | `377490ee961c40d98afbfa16c604f4b5f0d4019c55180f9f018133fb6d86d184` | M0 范围与交付证据一致；已知限制与外部留白如实披露，不影响 M0 通过；同意按 CR-Gate 评估 E1 本地替代 |
+| QA 负责人 | 必签 | `Hansen` | `[x] Pass` `[ ] Rework` `[ ] Blocked` | `2026-12-31` | `377490ee961c40d98afbfa16c604f4b5f0d4019c55180f9f018133fb6d86d184` | Must 9/9、子测试 26/26、0 失败/0 跳过；缺陷 0/0/0；抽查 2/9=22.2% 与原始报告一致；个人开发者自评声明无第二人复核 |
+| 安全负责人 | 必签（隔离/密钥红线一票否决） | `Hansen` | `[x] Pass` `[ ] Rework` `[ ] Blocked` | `2026-12-31` | `377490ee961c40d98afbfa16c604f4b5f0d4019c55180f9f018133fb6d86d184` | 六条红线零触碰；跨租户 0 泄漏；无明文凭据入库；外部 R27 不代签；E1 替代方案须保留隔离与加密红线并走 CR-Gate |
+| 技术负责人/CTO | 必签 | `Hansen` | `[x] Pass` `[ ] Rework` `[ ] Blocked` | `2026-12-31` | `377490ee961c40d98afbfa16c604f4b5f0d4019c55180f9f018133fb6d86d184` | M0 通过，允许进入 E1 准备/评审；E1 未通过前不合并 M1 业务代码；真实 AWS 依赖按 CR-Gate 处置并保留上线前遗留跟踪 |
 
-> **签署与更新要求**：正式评审时须由各角色本人填写上表，按 `03 §4.1 ④` 裁定规则（全部必签角色均签 `Pass` 且核对表 100% 勾选方可判 `X0 = Pass`；任一 `Rework` 则 `X0 = Rework`，`X0 = Rework` 期间允许 M0 整改但严禁进入 `M1` 业务编码）；签署后须同步把 `evidence-manifest-x0.json` 的 `signOffRefs` 更新为 `["docs/verification/m0-gate-review.md#x0-signoff"]`、重算 `m0-evidence-manifest.json` 与 `SHA256SUMS`，并在 `05 §3.4` 登记 `X0` 结论与 GateDone。签署前本评审单不得被解释为 `X0 = Pass`。
+> **签署与更新要求（已执行）**：`evidence-manifest-x0.json` 的 `signOffRefs` 已更新为 `["docs/verification/m0-gate-review.md#x0-signoff"]`，`m0-evidence-manifest.json` 与 `artifacts/m0/SHA256SUMS` 已按签署后的 X0 批次 Manifest 与新增验证日志重算；`05 §3.4` 已登记 `X0` 结论与 `GateDone(0)=1`。按 [05 §3.2](../dev/05_进度跟踪与变更控制.md)，`X0 = Pass` 后本评审单及签署时点的 `m0-evidence-manifest.json` 进入只读冻结；后续发现漏判按 [05 §3.2](../dev/05_进度跟踪与变更控制.md) 第 2 条处置，不原地改写本记录。

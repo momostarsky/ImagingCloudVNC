@@ -1,11 +1,13 @@
 {
   "schemaVersion": "1.0",
-  "generatedAtUtc": "2026-12-31T10:29:44Z",
+  "generatedAtUtc": "2026-12-31T11:35:10Z",
   "milestone": "M0",
   "gateId": "X0",
-  "packageStatus": "ready-for-review-not-signed",
+  "packageStatus": "x0-passed-signed",
+  "gateConclusion": "Pass",
   "baseCommitSha": "d0e85294066a850d3f5e671dd27fe0e075db73e5",
-  "branch": "feat/t10-s04-conformance-x0",
+  "reviewCommitSha": "5e9f2de322b0c2a47a5e4ffeae23b6bee9b554c2",
+  "branch": "feat/t10-x0-review",
   "contractTag": null,
   "contractSnapshot": {
     "path": "contracts/openapi/v1/SHA256SUMS",
@@ -46,7 +48,7 @@
       "gateId": "X0",
       "evidenceId": "EV-M0-006",
       "path": "docs/verification/artifacts/m0/manifest/evidence-manifest-x0.json",
-      "sha256": "6b587d9ae8d67309e7b403e1f0925344204dca3e003e830ffab71fce73f3b28e"
+      "sha256": "e5b2bb380fa52281f59d70ba7062408121cd28e0376cb36d5e3ebf6530ef8c4a"
     }
   ],
   "topLevelDocuments": [
@@ -61,9 +63,9 @@
       "sha256": "cdf082e28b5e42856297377699bf6b32cdddd508e9b55c8f74a4095a12568adf"
     },
     {
-      "role": "X0 准出评审单（待评审）",
+      "role": "M0 门禁评审单（E0/SP0/X0 已签，X0=Pass）",
       "path": "docs/verification/m0-gate-review.md",
-      "sha256": "14fba75c2dcfacc03b48d94c9065dc05765b4d15b82e18a926535140fcaa0f92"
+      "sha256": "dafc52009e33eacf0e7da2857bda11f59404a89a7e9608ff567c93bb9c53000a"
     },
     {
       "role": "S04 符合性与 X0 核对证据",
@@ -83,8 +85,10 @@
   ],
   "evidencePackage": {
     "path": "docs/verification/artifacts/m0/SHA256SUMS",
-    "sha256": "0076ccb3084d5246897b69a5b963888edf6e4c60ba2a811ad3ce3fe2adce8fcf"
+    "sha256": "377490ee961c40d98afbfa16c604f4b5f0d4019c55180f9f018133fb6d86d184"
   },
-  "signOffRefs": [],
-  "notes": "顶层证据索引（不记录自身哈希，自身不在 artifacts/m0/SHA256SUMS 覆盖范围内）。X0 尚未举行，签署前 signOffRefs=[]；最终哈希均由脚本按当前文件实算，artifacts/m0/SHA256SUMS 覆盖该目录除自身外 313 个文件（含验证日志 t10-s04-verification.log）。"
+  "signOffRefs": [
+    "docs/verification/m0-gate-review.md#x0-signoff"
+  ],
+  "notes": "顶层证据索引（不记录自身哈希，自身不在 artifacts/m0/SHA256SUMS 覆盖范围内）。X0 已于 2026-12-31 评审并签署 Pass，评审单与 X0 Manifest signOffRefs 均指向 docs/verification/m0-gate-review.md#x0-signoff；SHA256SUMS 覆盖 artifacts/m0 下除自身外全部文件（含 t10-x0-review-verification.log）。"
 }

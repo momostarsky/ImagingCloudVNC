@@ -674,7 +674,10 @@
     "p1Open": 0,
     "p2Open": 0
   },
-  "signOffRefs": [],
-  "notes": "X0 准出材料批次：9 个 M0 关联 Must TC 全部通过（执行子测试 26/26，caseIds 去重长度 9，按 03 §3.2 pass+fail+skip == caseIds 长度）；passCount 口径为 TC 数而非子测试数，明细见 test-summary.json。X0 评审尚未举行：signOffRefs 为空数组（03 §3.2 要求未签署前为 []），待正式签署后更新为 docs/verification/m0-gate-review.md#x0-signoff 并重算哈希。覆盖率报告未生成（M0 无业务 Domain/Application 实现，探针见 t10-s04-coverage-tool-probe.log），G3 缺口如实留待 X0 裁决；SP0 为 Pass（带条件），ADR-018 外部 R27 未代签，E1 真实 AWS 依赖未就绪。M0 内部契约骨架快照（contracts/openapi/v1/SHA256SUMS，非正式契约包 tag）；0 字节产物 test-results/t09-s02-browser-failed-requests.jsonl 为失败请求 0 条的合法负向断言产物，由 SHA256SUMS 覆盖但未列入 artifactPaths；完整材料与复核命令见 docs/verification/artifacts/m0/t10-s04-conformance-x0-evidence.md。",
-  "exploratoryNotes": "本批次为 M0 准出材料汇总，不含探索性断言；所有文件均在 artifacts/m0 下并由 SHA256SUMS 覆盖（除 manifest/、SHA256SUMS 自身与等待归档的验证日志）；0 字节负向断言文件不列入 artifactPaths。"
+  "signOffRefs": [
+    "docs/verification/m0-gate-review.md#x0-signoff"
+  ],
+  "notes": "X0 准出评审批次：2026-12-31 已按个人开发者模式由 Hansen 按角色帽权完成评审并签署 Pass（评审基态 commit 5e9f2de322b0c2a47a5e4ffeae23b6bee9b554c2；gateConclusion=Pass；signOffRefs 指向 docs/verification/m0-gate-review.md#x0-signoff）。9 个 M0 关联 Must TC 全部通过（执行子测试 26/26，caseIds 去重长度 9，pass+fail+skip==caseIds 长度）；passCount 口径为 TC 数。评审裁决：M0 无 Domain/Application 业务实现，G3 覆盖率适用性为 N/A（不声明数值，M1-T01-S03 起强制）；SP0 带条件 Pass 的条件由后续硬门禁承接；ADR-018 外部 R27 确认按原文留待 M3/M4（不代签）；E1 真实 AWS 依赖未就绪，项目所有者指示的 MinIO/本地等价镜像替代须经 CR-Gate 批准且不得冒充真实 AWS。内部契约快照 contracts/openapi/v1/SHA256SUMS（非正式 tag）；0 字节 test-results/t09-s02-browser-failed-requests.jsonl 为合法负向断言产物，由 SHA256SUMS 覆盖但未列入 artifactPaths；材料见 t10-s04-conformance-x0-evidence.md 与 m0-gate-review.md §3。",
+  "exploratoryNotes": "本批次为 M0 准出材料汇总，不含探索性断言；所有文件均在 artifacts/m0 下并由 SHA256SUMS 覆盖（除 manifest/、SHA256SUMS 自身与等待归档的验证日志）；0 字节负向断言文件不列入 artifactPaths。",
+  "gateConclusion": "Pass"
 }

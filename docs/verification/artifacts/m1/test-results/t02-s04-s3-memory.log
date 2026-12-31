@@ -1,0 +1,61 @@
+S3_MEMORY_ENV=LOCAL_EQUIVALENT_NOT_AWS backend=minio image=cvna-sp0b-minio:release-2025-07-23t15-54-02z endpoint_port=35629 bucket_created_by_fixture=true credential_source=env_injection values_printed=0 cgroup_driver=systemd-run_scope process_isolation=per_scenario memory_limit=1G memory_swap_max=0 rss_csv=/home/dhz/proj/ImagingCloudVNC/docs/verification/artifacts/m1/perf/s3-streaming-rss.csv
+S3_CONTRACT_MINIO_SHA256=official-minio-release-mirror-eef6581f6509f43ece007a6f2eb4c5e3ce41498c8956e919a7ac7b4b170fa431
+  CloudVNA.Modules.Tenancy.Contracts -> /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Contracts/bin/Release/net10.0/CloudVNA.Modules.Tenancy.Contracts.dll
+  CloudVNA.Modules.Storage.Contracts -> /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Contracts/bin/Release/net10.0/CloudVNA.Modules.Storage.Contracts.dll
+  CloudVNA.Modules.BuildingBlocks.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/bin/Release/net10.0/CloudVNA.Modules.BuildingBlocks.Domain.dll
+  CloudVNA.Modules.Tenancy.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Domain/bin/Release/net10.0/CloudVNA.Modules.Tenancy.Domain.dll
+  CloudVNA.Modules.Storage.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Domain/bin/Release/net10.0/CloudVNA.Modules.Storage.Domain.dll
+  CloudVNA.Modules.Tenancy.Application -> /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Application/bin/Release/net10.0/CloudVNA.Modules.Tenancy.Application.dll
+  CloudVNA.Modules.Storage.Application -> /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Application/bin/Release/net10.0/CloudVNA.Modules.Storage.Application.dll
+  CloudVNA.Modules.Tenancy.Infrastructure -> /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Infrastructure/bin/Release/net10.0/CloudVNA.Modules.Tenancy.Infrastructure.dll
+  CloudVNA.Modules.Storage.Infrastructure -> /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Infrastructure/bin/Release/net10.0/CloudVNA.Modules.Storage.Infrastructure.dll
+  CloudVNA.Infrastructure -> /home/dhz/proj/ImagingCloudVNC/src/infrastructure/CloudVNA.Infrastructure/bin/Release/net10.0/CloudVNA.Infrastructure.dll
+  CloudVNA.S3ProviderContractTests -> /home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.S3ProviderContractTests/bin/Release/net10.0/CloudVNA.S3ProviderContractTests.dll
+Test run for /home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.S3ProviderContractTests/bin/Release/net10.0/CloudVNA.S3ProviderContractTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+/home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.S3ProviderContractTests/bin/Release/net10.0/CloudVNA.S3ProviderContractTests.dll
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.16)
+[xUnit.net 00:00:00.06]   Discovering: CloudVNA.S3ProviderContractTests
+[xUnit.net 00:00:00.10]   Discovered:  CloudVNA.S3ProviderContractTests
+[xUnit.net 00:00:00.13]   Starting:    CloudVNA.S3ProviderContractTests
+[xUnit.net 00:00:07.34]   Finished:    CloudVNA.S3ProviderContractTests
+  Passed CloudVNA.S3ProviderContractTests.S3StreamingMemoryContractTests.TcSto017_single_concurrency_1gib_streaming_rss_within_budget [7 s]
+  Standard Output Messages:
+ TC_STO_017_SINGLE=PASS object_size_bytes=1073741824 parts=128 upload_ms=6135 download_ms=653 sha256_match=true rss_baseline_mib=110.71 rss_peak_mib=148.62 rss_delta_mib=37.91 threshold_mib=256.00 cgroup_limit_mib=1024.00 cgroup_peak_mib=642.52 oom=false
+
+
+
+Test Run Successful.
+Total tests: 1
+     Passed: 1
+ Total time: 7.6462 Seconds
+  CloudVNA.Modules.BuildingBlocks.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/bin/Release/net10.0/CloudVNA.Modules.BuildingBlocks.Domain.dll
+  CloudVNA.Modules.Storage.Contracts -> /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Contracts/bin/Release/net10.0/CloudVNA.Modules.Storage.Contracts.dll
+  CloudVNA.Modules.Tenancy.Contracts -> /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Contracts/bin/Release/net10.0/CloudVNA.Modules.Tenancy.Contracts.dll
+  CloudVNA.Modules.Storage.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Domain/bin/Release/net10.0/CloudVNA.Modules.Storage.Domain.dll
+  CloudVNA.Modules.Tenancy.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Domain/bin/Release/net10.0/CloudVNA.Modules.Tenancy.Domain.dll
+  CloudVNA.Modules.Tenancy.Application -> /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Application/bin/Release/net10.0/CloudVNA.Modules.Tenancy.Application.dll
+  CloudVNA.Modules.Storage.Application -> /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Application/bin/Release/net10.0/CloudVNA.Modules.Storage.Application.dll
+  CloudVNA.Modules.Tenancy.Infrastructure -> /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Infrastructure/bin/Release/net10.0/CloudVNA.Modules.Tenancy.Infrastructure.dll
+  CloudVNA.Modules.Storage.Infrastructure -> /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Infrastructure/bin/Release/net10.0/CloudVNA.Modules.Storage.Infrastructure.dll
+  CloudVNA.Infrastructure -> /home/dhz/proj/ImagingCloudVNC/src/infrastructure/CloudVNA.Infrastructure/bin/Release/net10.0/CloudVNA.Infrastructure.dll
+  CloudVNA.S3ProviderContractTests -> /home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.S3ProviderContractTests/bin/Release/net10.0/CloudVNA.S3ProviderContractTests.dll
+Test run for /home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.S3ProviderContractTests/bin/Release/net10.0/CloudVNA.S3ProviderContractTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+/home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.S3ProviderContractTests/bin/Release/net10.0/CloudVNA.S3ProviderContractTests.dll
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.16)
+[xUnit.net 00:00:00.04]   Discovering: CloudVNA.S3ProviderContractTests
+[xUnit.net 00:00:00.07]   Discovered:  CloudVNA.S3ProviderContractTests
+[xUnit.net 00:00:00.09]   Starting:    CloudVNA.S3ProviderContractTests
+[xUnit.net 00:00:15.53]   Finished:    CloudVNA.S3ProviderContractTests
+  Passed CloudVNA.S3ProviderContractTests.S3StreamingMemoryContractTests.TcSto017_ten_concurrent_1gib_streaming_rss_within_budget [15 s]
+  Standard Output Messages:
+ TC_STO_017_CONCURRENCY_10=PASS workers=10 object_size_bytes=1073741824 total_bytes=10737418240 parts_per_object=128 upload_ms=12172 download_ms=2764 sha256_match_count=10/10 rss_baseline_mib=199.88 rss_peak_mib=257.41 rss_delta_mib=57.53 threshold_mib=256.00 cgroup_limit_mib=1024.00 cgroup_peak_mib=777.75 oom=false
+
+
+
+Test Run Successful.
+Total tests: 1
+     Passed: 1
+ Total time: 15.8728 Seconds
+S3_RSS_CSV=/home/dhz/proj/ImagingCloudVNC/docs/verification/artifacts/m1/perf/s3-streaming-rss.csv rows=433

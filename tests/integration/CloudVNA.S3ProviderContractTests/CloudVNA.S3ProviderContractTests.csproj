@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>CloudVNA.S3ProviderContractTests</AssemblyName>
+    <RootNamespace>CloudVNA.S3ProviderContractTests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AWSSDK.S3" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\src\infrastructure\CloudVNA.Infrastructure\CloudVNA.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

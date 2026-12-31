@@ -1,0 +1,44 @@
+SP0C_S02_SERVERS_READY static=http://127.0.0.1:38115 mock=http://127.0.0.1:59371
+{"ok":true,"studies":{"ct":{"frameSeen":true,"viewportCanvas":{"x":287,"y":51,"width":1115.0625,"height":842,"clientWidth":1115,"clientHeight":842},"requests":8},"mr":{"frameSeen":true,"viewportCanvas":{"x":287,"y":51,"width":1115.0625,"height":842,"clientWidth":1115,"clientHeight":842},"requests":8}},"requests":16,"failures":0}
+SP0C_S02_CAPTURE_EXIT=0
+SP0C_S02_CHECK ct_viewer_url=PASS detail=url=http://127.0.0.1:38115/viewer?StudyInstanceUIDs=1.2.826.0.1.3680043.10.999.2.1
+SP0C_S02_CHECK ct_frames_200_seen=PASS detail=frameSeen=True
+SP0C_S02_CHECK ct_modality_and_voi_overlay=PASS detail=seriesLabel=True windowTokens=['400', '40']
+SP0C_S02_CHECK ct_viewport_canvas_present=PASS detail=rect={'x': 287, 'y': 51, 'width': 1115.0625, 'height': 842, 'clientWidth': 1115, 'clientHeight': 842}
+SP0C_S02_CHECK ct_screenshots_written=PASS detail=firstBytes=67713 afterBytes=78052
+SP0C_S02_CHECK ct_screenshot_dimensions=PASS detail=first=1440x900 after=1440x900 expected=1440x900
+SP0C_S02_CHECK ct_first_screen_nonempty_pixels=PASS detail=canvasStats nonBlackFraction=0.3422 distinctLum=256 nonBlackPixels=321259 centerNonBlackFraction=0.9769 minMax=0-255
+SP0C_S02_CHECK ct_after_wl_nonempty_pixels=PASS detail=nonBlackFraction=0.3419 distinctLum=256
+SP0C_S02_CHECK ct_window_level_changes_pixels=PASS detail=changedFraction=0.2327 changedPixels=218477 maxLuminanceDelta=197 meanBefore=74.42 meanAfter=60.34
+SP0C_S02_CHECK ct_window_level_no_network_requests=PASS detail=requestsDuringWindowLevel=0
+SP0C_S02_CHECK mr_viewer_url=PASS detail=url=http://127.0.0.1:38115/viewer?StudyInstanceUIDs=1.2.826.0.1.3680043.10.999.2.2
+SP0C_S02_CHECK mr_frames_200_seen=PASS detail=frameSeen=True
+SP0C_S02_CHECK mr_modality_and_voi_overlay=PASS detail=seriesLabel=True windowTokens=['1600', '800']
+SP0C_S02_CHECK mr_viewport_canvas_present=PASS detail=rect={'x': 287, 'y': 51, 'width': 1115.0625, 'height': 842, 'clientWidth': 1115, 'clientHeight': 842}
+SP0C_S02_CHECK mr_screenshots_written=PASS detail=firstBytes=75037 afterBytes=74765
+SP0C_S02_CHECK mr_screenshot_dimensions=PASS detail=first=1440x900 after=1440x900 expected=1440x900
+SP0C_S02_CHECK mr_first_screen_nonempty_pixels=PASS detail=canvasStats nonBlackFraction=0.7622 distinctLum=201 nonBlackPixels=715593 centerNonBlackFraction=1.0 minMax=0-238
+SP0C_S02_CHECK mr_after_wl_nonempty_pixels=PASS detail=nonBlackFraction=0.4024 distinctLum=201
+SP0C_S02_CHECK mr_window_level_changes_pixels=PASS detail=changedFraction=0.222 changedPixels=208409 maxLuminanceDelta=197 meanBefore=38.64 meanAfter=35.55
+SP0C_S02_CHECK mr_window_level_no_network_requests=PASS detail=requestsDuringWindowLevel=0
+SP0C_S02_CHECK ct_mr_first_screen_distinct=PASS detail=ctSha=84c41dafa5af2e53 mrSha=34d240c235375a92
+SP0C_S02_CHECK browser_requests_captured=PASS detail=count=16
+SP0C_S02_CHECK browser_never_sends_authorization=PASS detail=recordsWithAuth=0
+SP0C_S02_CHECK browser_requests_same_origin=PASS detail=baseUrl=http://127.0.0.1:38115 nonMatching=0
+SP0C_S02_CHECK no_external_browser_requests=PASS detail=externalUrls=[]
+SP0C_S02_CHECK no_failed_dicomweb_requests=PASS detail=loadingFailed=0
+SP0C_S02_CHECK no_uncaught_browser_exceptions=PASS detail=exceptionCount=0
+SP0C_S02_CHECK mock_authorization_injected_by_bff=PASS detail=entries=16 authorizedAll=True
+SP0C_S02_CHECK mock_all_requests_token_redacted=PASS detail=mockEntries=17
+SP0C_S02_CHECK browser_mock_request_parity=PASS detail=browser=16 mock=16 parity=True
+SP0C_S02_CHECK static_bff_proxy_forwarded_all_dicomweb=PASS detail=bffEntries=16 browserEntries=16 samePaths=True
+Traceback (most recent call last):
+  File "/home/dhz/proj/ImagingCloudVNC/spikes/sp0-c-ohif/scripts/verify_s02.py", line 858, in <module>
+    raise SystemExit(main(sys.argv[1:]))
+  File "/home/dhz/proj/ImagingCloudVNC/spikes/sp0-c-ohif/scripts/verify_s02.py", line 741, in main
+    matrix = build_matrix(dicomweb_browser)
+  File "/home/dhz/proj/ImagingCloudVNC/spikes/sp0-c-ohif/scripts/verify_s02.py", line 463, in build_matrix
+    "template": p["template"],
+NameError: name 'p' is not defined
+SP0C_S02_VERIFY_EXIT=1
+SP0C_S02_RUN=FAIL

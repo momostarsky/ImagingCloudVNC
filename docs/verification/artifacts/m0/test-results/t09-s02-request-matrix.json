@@ -1,0 +1,546 @@
+{
+  "generatedAt": "runtime",
+  "prdBaseline": "PRD V1.2.1 §11.3 Capabilities/QIDO-RS 矩阵、§11.4 WADO-RS 资源与 Rendered 矩阵",
+  "observedPatterns": [
+    {
+      "method": "GET",
+      "template": "/dicomweb/studies/{uid}/series/{uid}/instances/{uid}/thumbnail",
+      "prdReference": null,
+      "inDeclaredMatrix": false,
+      "queryKeys": [
+        "viewport"
+      ],
+      "querySample": {
+        "viewport": "256,256"
+      },
+      "accept": "image/jpeg",
+      "statuses": [
+        404
+      ],
+      "count": 2,
+      "phases": [
+        "ct",
+        "mr"
+      ],
+      "examples": [
+        "http://127.0.0.1:43597/dicomweb/studies/1.2.826.0.1.3680043.10.999.2.1/series/1.2.826.0.1.3680043.10.999.2.1.1/instances/1.2.826.0.1.3680043.10.999.2.1.1.2/thumbnail?viewport=256%2C256",
+        "http://127.0.0.1:43597/dicomweb/studies/1.2.826.0.1.3680043.10.999.2.2/series/1.2.826.0.1.3680043.10.999.2.2.1/instances/1.2.826.0.1.3680043.10.999.2.2.1.2/thumbnail?viewport=256%2C256"
+      ],
+      "pathTemplates": [
+        "/dicomweb/studies/{uid}/series/{uid}/instances/{uid}/thumbnail"
+      ]
+    },
+    {
+      "method": "GET",
+      "template": "/dicomweb/studies",
+      "prdReference": "PRD §11.3 QIDO-1",
+      "inDeclaredMatrix": true,
+      "queryKeys": [
+        "00100020",
+        "fuzzymatching",
+        "includefield",
+        "limit",
+        "offset"
+      ],
+      "querySample": {
+        "00100020": "SP0C-S02-001",
+        "limit": "101",
+        "offset": "0",
+        "fuzzymatching": "false",
+        "includefield": "00081030,00080061,00080090,00100030"
+      },
+      "accept": "application/dicom+json",
+      "statuses": [
+        200
+      ],
+      "count": 2,
+      "phases": [
+        "ct",
+        "mr"
+      ],
+      "examples": [
+        "http://127.0.0.1:43597/dicomweb/studies?00100020=SP0C-S02-001&limit=101&offset=0&fuzzymatching=false&includefield=00081030%2C00080061%2C00080090%2C00100030",
+        "http://127.0.0.1:43597/dicomweb/studies?00100020=SP0C-S02-002&limit=101&offset=0&fuzzymatching=false&includefield=00081030%2C00080061%2C00080090%2C00100030"
+      ],
+      "pathTemplates": [
+        "/dicomweb/studies"
+      ]
+    },
+    {
+      "method": "GET",
+      "template": "/dicomweb/studies",
+      "prdReference": "PRD §11.3 QIDO-1",
+      "inDeclaredMatrix": true,
+      "queryKeys": [
+        "StudyInstanceUID",
+        "fuzzymatching",
+        "includefield",
+        "limit",
+        "offset"
+      ],
+      "querySample": {
+        "limit": "101",
+        "offset": "0",
+        "fuzzymatching": "false",
+        "includefield": "00081030,00080061,00080090,00100030",
+        "StudyInstanceUID": "1.2.826.0.1.3680043.10.999.2.1"
+      },
+      "accept": "application/dicom+json",
+      "statuses": [
+        200
+      ],
+      "count": 4,
+      "phases": [
+        "ct",
+        "mr"
+      ],
+      "examples": [
+        "http://127.0.0.1:43597/dicomweb/studies?limit=101&offset=0&fuzzymatching=false&includefield=00081030%2C00080061%2C00080090%2C00100030&StudyInstanceUID=1.2.826.0.1.3680043.10.999.2.1",
+        "http://127.0.0.1:43597/dicomweb/studies?limit=101&offset=0&fuzzymatching=false&includefield=00081030%2C00080061%2C00080090%2C00100030&StudyInstanceUID=1.2.826.0.1.3680043.10.999.2.1"
+      ],
+      "pathTemplates": [
+        "/dicomweb/studies"
+      ]
+    },
+    {
+      "method": "GET",
+      "template": "/dicomweb/studies/{study}/series",
+      "prdReference": "PRD §11.3 QIDO-4",
+      "inDeclaredMatrix": true,
+      "queryKeys": [
+        "includefield"
+      ],
+      "querySample": {
+        "includefield": "00080021,00080031,0008103E,00200011"
+      },
+      "accept": "application/dicom+json",
+      "statuses": [
+        200
+      ],
+      "count": 2,
+      "phases": [
+        "ct",
+        "mr"
+      ],
+      "examples": [
+        "http://127.0.0.1:43597/dicomweb/studies/1.2.826.0.1.3680043.10.999.2.1/series?includefield=00080021%2C00080031%2C0008103E%2C00200011",
+        "http://127.0.0.1:43597/dicomweb/studies/1.2.826.0.1.3680043.10.999.2.2/series?includefield=00080021%2C00080031%2C0008103E%2C00200011"
+      ],
+      "pathTemplates": [
+        "/dicomweb/studies/{uid}/series"
+      ]
+    },
+    {
+      "method": "GET",
+      "template": "/dicomweb/studies/{study}/series/{series}/instances/{instance}/frames/{frames}",
+      "prdReference": "PRD §11.4 Frames",
+      "inDeclaredMatrix": true,
+      "queryKeys": [],
+      "querySample": {},
+      "accept": "multipart/related; type=application/octet-stream; transfer-syntax=*",
+      "statuses": [
+        200
+      ],
+      "count": 4,
+      "phases": [
+        "ct",
+        "mr"
+      ],
+      "examples": [
+        "http://127.0.0.1:43597/dicomweb/studies/1.2.826.0.1.3680043.10.999.2.1/series/1.2.826.0.1.3680043.10.999.2.1.1/instances/1.2.826.0.1.3680043.10.999.2.1.1.1/frames/1",
+        "http://127.0.0.1:43597/dicomweb/studies/1.2.826.0.1.3680043.10.999.2.1/series/1.2.826.0.1.3680043.10.999.2.1.1/instances/1.2.826.0.1.3680043.10.999.2.1.1.2/frames/1"
+      ],
+      "pathTemplates": [
+        "/dicomweb/studies/{uid}/series/{uid}/instances/{uid}/frames/1"
+      ]
+    },
+    {
+      "method": "GET",
+      "template": "/dicomweb/studies/{study}/series/{series}/metadata",
+      "prdReference": "PRD §11.4 Series Metadata",
+      "inDeclaredMatrix": true,
+      "queryKeys": [],
+      "querySample": {},
+      "accept": "application/dicom+json",
+      "statuses": [
+        200
+      ],
+      "count": 2,
+      "phases": [
+        "ct",
+        "mr"
+      ],
+      "examples": [
+        "http://127.0.0.1:43597/dicomweb/studies/1.2.826.0.1.3680043.10.999.2.1/series/1.2.826.0.1.3680043.10.999.2.1.1/metadata",
+        "http://127.0.0.1:43597/dicomweb/studies/1.2.826.0.1.3680043.10.999.2.2/series/1.2.826.0.1.3680043.10.999.2.2.1/metadata"
+      ],
+      "pathTemplates": [
+        "/dicomweb/studies/{uid}/series/{uid}/metadata"
+      ]
+    }
+  ],
+  "inMatrixPatterns": 5,
+  "outOfMatrixPatterns": 1,
+  "declaredCoverage": [
+    {
+      "method": "GET",
+      "template": "/dicomweb/studies",
+      "prdReference": "PRD §11.3 QIDO-1",
+      "observed": true,
+      "observedCount": 6,
+      "statuses": [
+        200
+      ]
+    },
+    {
+      "method": "GET",
+      "template": "/dicomweb/series",
+      "prdReference": "PRD §11.3 QIDO-2",
+      "observed": false,
+      "observedCount": 0,
+      "statuses": []
+    },
+    {
+      "method": "GET",
+      "template": "/dicomweb/instances",
+      "prdReference": "PRD §11.3 QIDO-3",
+      "observed": false,
+      "observedCount": 0,
+      "statuses": []
+    },
+    {
+      "method": "GET",
+      "template": "/dicomweb/studies/{study}/series",
+      "prdReference": "PRD §11.3 QIDO-4",
+      "observed": true,
+      "observedCount": 2,
+      "statuses": [
+        200
+      ]
+    },
+    {
+      "method": "GET",
+      "template": "/dicomweb/studies/{study}/instances",
+      "prdReference": "PRD §11.3 QIDO-5",
+      "observed": false,
+      "observedCount": 0,
+      "statuses": []
+    },
+    {
+      "method": "GET",
+      "template": "/dicomweb/studies/{study}/series/{series}/instances",
+      "prdReference": "PRD §11.3 QIDO-6",
+      "observed": false,
+      "observedCount": 0,
+      "statuses": []
+    },
+    {
+      "method": "GET",
+      "template": "/dicomweb/studies/{study}",
+      "prdReference": "PRD §11.4 WADO Study",
+      "observed": false,
+      "observedCount": 0,
+      "statuses": []
+    },
+    {
+      "method": "GET",
+      "template": "/dicomweb/studies/{study}/series/{series}",
+      "prdReference": "PRD §11.4 WADO Series",
+      "observed": false,
+      "observedCount": 0,
+      "statuses": []
+    },
+    {
+      "method": "GET",
+      "template": "/dicomweb/studies/{study}/series/{series}/instances/{instance}",
+      "prdReference": "PRD §11.4 WADO Instance",
+      "observed": false,
+      "observedCount": 0,
+      "statuses": []
+    },
+    {
+      "method": "GET",
+      "template": "/dicomweb/studies/{study}/metadata",
+      "prdReference": "PRD §11.4 Study Metadata",
+      "observed": false,
+      "observedCount": 0,
+      "statuses": []
+    },
+    {
+      "method": "GET",
+      "template": "/dicomweb/studies/{study}/series/{series}/metadata",
+      "prdReference": "PRD §11.4 Series Metadata",
+      "observed": true,
+      "observedCount": 2,
+      "statuses": [
+        200
+      ]
+    },
+    {
+      "method": "GET",
+      "template": "/dicomweb/studies/{study}/series/{series}/instances/{instance}/metadata",
+      "prdReference": "PRD §11.4 Instance Metadata",
+      "observed": false,
+      "observedCount": 0,
+      "statuses": []
+    },
+    {
+      "method": "GET",
+      "template": "/dicomweb/studies/{study}/series/{series}/instances/{instance}/frames/{frames}",
+      "prdReference": "PRD §11.4 Frames",
+      "observed": true,
+      "observedCount": 4,
+      "statuses": [
+        200
+      ]
+    },
+    {
+      "method": "GET",
+      "template": "/dicomweb/studies/{study}/rendered",
+      "prdReference": "PRD §11.4 Rendered Study",
+      "observed": false,
+      "observedCount": 0,
+      "statuses": []
+    },
+    {
+      "method": "GET",
+      "template": "/dicomweb/studies/{study}/series/{series}/rendered",
+      "prdReference": "PRD §11.4 Rendered Series",
+      "observed": false,
+      "observedCount": 0,
+      "statuses": []
+    },
+    {
+      "method": "GET",
+      "template": "/dicomweb/studies/{study}/series/{series}/instances/{instance}/rendered",
+      "prdReference": "PRD §11.4 Rendered Instance",
+      "observed": false,
+      "observedCount": 0,
+      "statuses": []
+    },
+    {
+      "method": "GET",
+      "template": "/dicomweb/studies/{study}/series/{series}/instances/{instance}/frames/{frames}/rendered",
+      "prdReference": "PRD §11.4 Rendered Frames",
+      "observed": false,
+      "observedCount": 0,
+      "statuses": []
+    },
+    {
+      "method": "OPTIONS",
+      "template": "/dicomweb",
+      "prdReference": "PRD §11.3 Capabilities",
+      "observed": false,
+      "observedCount": 0,
+      "statuses": []
+    }
+  ],
+  "declaredButNotTriggered": [
+    "/dicomweb/series",
+    "/dicomweb/instances",
+    "/dicomweb/studies/{study}/instances",
+    "/dicomweb/studies/{study}/series/{series}/instances",
+    "/dicomweb/studies/{study}",
+    "/dicomweb/studies/{study}/series/{series}",
+    "/dicomweb/studies/{study}/series/{series}/instances/{instance}",
+    "/dicomweb/studies/{study}/metadata",
+    "/dicomweb/studies/{study}/series/{series}/instances/{instance}/metadata",
+    "/dicomweb/studies/{study}/rendered",
+    "/dicomweb/studies/{study}/series/{series}/rendered",
+    "/dicomweb/studies/{study}/series/{series}/instances/{instance}/rendered",
+    "/dicomweb/studies/{study}/series/{series}/instances/{instance}/frames/{frames}/rendered",
+    "/dicomweb"
+  ],
+  "paramFindings": [
+    {
+      "template": "/dicomweb/studies",
+      "queryKey": "00100020",
+      "classification": "attribute-filter",
+      "note": "QIDO 属性过滤（OHIF 以 8 位 DICOM 标签作查询键）；PRD §11.3 未限定键名形式，需在 DCS 声明并做租户隔离"
+    },
+    {
+      "template": "/dicomweb/studies",
+      "queryKey": "StudyInstanceUID",
+      "classification": "other-observed",
+      "note": "PRD §11.3 未逐字列出，需在 DCS 声明并在实现中处理"
+    },
+    {
+      "template": "/dicomweb/studies",
+      "queryKey": "fuzzymatching",
+      "classification": "ps3.18-not-named-in-prd",
+      "note": "PS3.18 10.6 QIDO 参数；PRD §11.3 仅点名 includefield/limit/offset，未逐字列出 fuzzymatching，需在 DCS 声明（OHIF 固定发送 false）"
+    },
+    {
+      "template": "/dicomweb/studies",
+      "queryKey": "includefield",
+      "classification": "declared",
+      "note": "PRD §11.3 明文点名（QIDO 属性集合与 includefield、limit/offset 按 PS3.18 10.6 实现）"
+    },
+    {
+      "template": "/dicomweb/studies",
+      "queryKey": "limit",
+      "classification": "declared",
+      "note": "PRD §11.3 明文点名（QIDO 属性集合与 includefield、limit/offset 按 PS3.18 10.6 实现）"
+    },
+    {
+      "template": "/dicomweb/studies",
+      "queryKey": "offset",
+      "classification": "declared",
+      "note": "PRD §11.3 明文点名（QIDO 属性集合与 includefield、limit/offset 按 PS3.18 10.6 实现）"
+    },
+    {
+      "template": "/dicomweb/studies/{study}/series",
+      "queryKey": "includefield",
+      "classification": "declared",
+      "note": "PRD §11.3 明文点名（QIDO 属性集合与 includefield、limit/offset 按 PS3.18 10.6 实现）"
+    },
+    {
+      "template": "/dicomweb/studies/{uid}/series/{uid}/instances/{uid}/thumbnail",
+      "queryKey": "viewport",
+      "classification": "other-observed",
+      "note": "PRD §11.3 未逐字列出，需在 DCS 声明并在实现中处理"
+    }
+  ],
+  "adaptationList": [
+    {
+      "id": "SP0C-A01",
+      "kind": "out-of-matrix-resource",
+      "observed": [
+        {
+          "template": "/dicomweb/studies/{uid}/series/{uid}/instances/{uid}/thumbnail",
+          "method": "GET",
+          "querySample": {
+            "viewport": "256,256"
+          },
+          "accept": "image/jpeg",
+          "statuses": [
+            404
+          ],
+          "count": 2
+        }
+      ],
+      "prd": "PRD §11.3/§11.4 未声明 /thumbnail；PS3.18 资源表无 Thumbnail 资源（Rendered 为 /rendered）；由 OHIF 默认配置 thumbnailRendering='thumbnail' + thumbnailRequestStrategy='fetch' 触发",
+      "impact": "OHIF 左栏缩略图 404 警告（浏览器网络 error + console warning）；不影响首屏 CT/MR 主视口 frames 200 与渲染像素（实测非空）",
+      "options": [
+        "将 OHIF app-config 的 thumbnailRendering 设为 'rendered'，使 OHIF 请求 PRD §11.4 已声明的 Rendered Instance 路径（OHIF 源码 buildThumbnailEndpointPath 支持）；需在 M6 验证其 query 形态（accept=image/jpeg）并同步 DCS 声明",
+        "将 thumbnailRendering 设为 'wadors'，改用已声明的 Frames 资源由 cornerstone 渲染缩略图（请求落在矩阵内，但增加帧解码与请求量）",
+        "若保留默认 'thumbnail'，DICOMwebHost 必须对 /thumbnail 显式返回 404 且不扩大路由白名单，并在 DCS 与 OPTIONS Capabilities 如实声明不支持缩略图"
+      ],
+      "recommendation": "M6 OHIF 集成优先评估 option 1 或 option 2，使浏览器实际请求全部落入 PRD §11.3–11.4 声明矩阵；本子任务只记录实测与适配选项，不预填 SP0-C 结论",
+      "decisionStatus": "待 CVNA-M0-T09-S04 汇总与 M6 实施确认"
+    },
+    {
+      "id": "SP0C-A02",
+      "kind": "query-parameter-not-explicitly-declared",
+      "observed": [
+        {
+          "template": "/dicomweb/studies",
+          "queryKey": "fuzzymatching",
+          "sampleValue": "false"
+        }
+      ],
+      "prd": "PRD §11.3 仅点名 includefield、limit/offset；fuzzymatching 属 PS3.18 10.6 QIDO 参数",
+      "impact": "若 DICOMwebHost 严格拒绝未声明参数会破坏 OHIF 默认 QIDO；当前 mock 忽略该参数仍返回结果",
+      "options": [
+        "DICOMwebHost 接受 fuzzymatching=false（忽略模糊匹配），fuzzymatching=true 时按 PS3.18 实现或返回 400 并在 DCS 声明",
+        "若实现模糊匹配，按 PS3.18 10.6 定义与租户范围限制，避免跨租户信息泄漏"
+      ],
+      "recommendation": "接受 fuzzymatching=false 并在 DCS 与 OPTIONS Capabilities 声明；true 行为在 M6 契约测试中固定",
+      "decisionStatus": "待 M6 实施确认"
+    },
+    {
+      "id": "SP0C-A03",
+      "kind": "attribute-query-key-form",
+      "observed": [
+        {
+          "template": "/dicomweb/studies",
+          "queryKey": "00100020"
+        }
+      ],
+      "prd": "PRD §11.3 要求 QIDO 属性集合按 PS3.18 10.6 实现，未限定查询键使用 DICOM 标签还是关键字",
+      "impact": "OHIF 以 8 位十六进制标签键提交（如 00100020=PatientID、StudyInstanceUID 关键字键混用）；DICOMwebHost 若仅支持关键字或仅支持标签会漏召回",
+      "options": [
+        "DICOMwebHost 查询解析同时接受 DICOM 标签键（8 位 hex）与标准关键字键，并映射到白名单可查询属性",
+        "患者历史检查查询（00100020）必须叠加当前 TenantId + RBAC 过滤，禁止跨租户返回"
+      ],
+      "recommendation": "在 DCS 声明可查询属性白名单与键名形式；把 00100020 等标签键纳入契约测试",
+      "decisionStatus": "待 M6 实施确认"
+    },
+    {
+      "id": "SP0C-A04",
+      "kind": "includefield-comma-list",
+      "observed": [
+        {
+          "template": "/dicomweb/studies",
+          "queryKey": "includefield",
+          "samples": [
+            "00081030,00080061,00080090,00100030"
+          ]
+        },
+        {
+          "template": "/dicomweb/studies/{study}/series",
+          "queryKey": "includefield",
+          "samples": [
+            "00080021,00080031,0008103E,00200011"
+          ]
+        }
+      ],
+      "prd": "PRD §11.3 声明 QIDO 属性集合与 includefield 按 10.6 实现",
+      "impact": "OHIF 以逗号分隔多标签（如 00081030,00080061,00080090,00100030 与 00080021,00080031,0008103E,00200011）请求返回属性；若忽略会导致 Study/Series 列表列缺失",
+      "options": [
+        "DICOMwebHost 解析逗号分隔标签集合，并按标准返回默认属性 + 指定 includefield 属性（DICOM JSON 标签键）",
+        "未知/不在白名单的 includefield 标签忽略或按 400 处理需一致并在 DCS 声明"
+      ],
+      "recommendation": "实现 includefield 逗号列表解析并补充契约测试覆盖上述两组样例标签",
+      "decisionStatus": "待 M6 实施确认"
+    },
+    {
+      "id": "SP0C-A05",
+      "kind": "pagination-default",
+      "observed": [
+        {
+          "template": "/dicomweb/studies",
+          "queryKey": "limit",
+          "sampleValue": "101",
+          "offset": "0"
+        }
+      ],
+      "prd": "PRD §11.3 声明 limit/offset 按 10.6 实现，未规定默认页大小上限",
+      "impact": "OHIF 默认请求 limit=101 与 offset=0；无上限会放大查询成本，硬拒绝 101 会破坏 OHIF 列表/历史检查查询",
+      "options": [
+        "DICOMwebHost 接受 limit<=101 等合理默认，设置服务端最大 limit 上限（超限截断或 400，按 DCS 声明）",
+        "在响应中按标准约定处理偏移与无结果 204"
+      ],
+      "recommendation": "在 DCS 声明默认/最大 limit 策略并覆盖 limit=101 契约测试",
+      "decisionStatus": "待 M6 实施确认"
+    },
+    {
+      "id": "SP0C-A06",
+      "kind": "frames-media-type-negotiation",
+      "observed": [
+        {
+          "template": "/dicomweb/studies/{study}/series/{series}/instances/{instance}/frames/{frames}",
+          "accept": "multipart/related; type=application/octet-stream; transfer-syntax=*",
+          "statuses": [
+            200
+          ],
+          "count": 4
+        }
+      ],
+      "prd": "PRD §11.4 Frames 为 M；非 Rendered 媒体类型要求含 application/octet-stream；未逐字声明 OHIF 的无引号 type 参数与 transfer-syntax=* 等价形式",
+      "impact": "OHIF（omitQuotationForMultipartRequest=true）发送 Accept: multipart/related; type=application/octet-stream; transfer-syntax=*（type 值无引号）；严格 RFC 解析可能拒绝该头部",
+      "options": [
+        "DICOMwebHost 媒体类型协商兼容无引号参数与 transfer-syntax=*，按未压缩 Explicit VR Little Endian 返回 multipart/related 帧响应，并在 DCS 声明支持矩阵",
+        "若不支持某 transfer-syntax，按 PS3.18 返回 406 并列出可接受媒体类型"
+      ],
+      "recommendation": "把该 Accept 形态纳入 M6 DICOMweb 契约测试与 DCS 媒体类型声明",
+      "decisionStatus": "待 M6 实施确认"
+    }
+  ],
+  "summary": {
+    "browserRequests": 16,
+    "inMatrixPatterns": 5,
+    "outOfMatrixPatterns": 1,
+    "adaptationCount": 6
+  }
+}

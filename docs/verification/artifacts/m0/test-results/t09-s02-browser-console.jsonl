@@ -1,0 +1,24 @@
+{"ts":"2026-12-31T03:06:18.697Z","phase":"ct","source":"console","type":"log","text":"Registering worklist route / /"}
+{"ts":"2026-12-31T03:06:18.798Z","phase":"ct","source":"console","type":"log","text":"using... touch backend? false"}
+{"ts":"2026-12-31T03:06:18.903Z","phase":"ct","source":"console","type":"timeEnd","text":"studyToDisplaySetsLoaded: 47.627197265625 ms"}
+{"ts":"2026-12-31T03:06:19.954Z","phase":"ct","source":"log:network","type":"error","text":"Failed to load resource: the server responded with a status of 404 (Not Found)"}
+{"ts":"2026-12-31T03:06:19.957Z","phase":"ct","source":"console","type":"warning","text":"thumbnail fetch failed with status 404 for /studies/1.2.826.0.1.3680043.10.999.2.1/series/1.2.826.0.1.3680043.10.999.2.1.1/instances/1.2.826.0.1.3680043.10.999.2.1.1.2/thumbnail?viewport=256%2C256"}
+{"ts":"2026-12-31T03:06:20.045Z","phase":"ct","source":"console","type":"log","text":"StudyPrefetcher is not enabled"}
+{"ts":"2026-12-31T03:06:20.072Z","phase":"ct","source":"console","type":"timeEnd","text":"displaySetsToFirstImage: 1169.871826171875 ms"}
+{"ts":"2026-12-31T03:06:20.073Z","phase":"ct","source":"console","type":"timeEnd","text":"studyToFirstImage: 1217.69384765625 ms"}
+{"ts":"2026-12-31T03:06:20.075Z","phase":"ct","source":"console","type":"timeEnd","text":"scriptToView: 2136.805908203125 ms"}
+{"ts":"2026-12-31T03:06:20.075Z","phase":"ct","source":"console","type":"timeEnd","text":"displaySetsToAllImages: 1170.14404296875 ms"}
+{"ts":"2026-12-31T03:06:20.547Z","phase":"ct","source":"console","type":"log","text":"No source mapping 9a53f6b9-df8b-df76-d202-74c5c629df22 ReferenceLines Object"}
+{"ts":"2026-12-31T03:06:20.547Z","phase":"ct","source":"console","type":"log","text":"Measurement is invalidated, skipping... Object"}
+{"ts":"2026-12-31T03:06:33.439Z","phase":"mr","source":"console","type":"log","text":"Registering worklist route / /"}
+{"ts":"2026-12-31T03:06:33.543Z","phase":"mr","source":"console","type":"log","text":"using... touch backend? false"}
+{"ts":"2026-12-31T03:06:33.617Z","phase":"mr","source":"console","type":"timeEnd","text":"studyToDisplaySetsLoaded: 46.8388671875 ms"}
+{"ts":"2026-12-31T03:06:33.953Z","phase":"mr","source":"log:network","type":"error","text":"Failed to load resource: the server responded with a status of 404 (Not Found)"}
+{"ts":"2026-12-31T03:06:33.953Z","phase":"mr","source":"console","type":"warning","text":"thumbnail fetch failed with status 404 for /studies/1.2.826.0.1.3680043.10.999.2.2/series/1.2.826.0.1.3680043.10.999.2.2.1/instances/1.2.826.0.1.3680043.10.999.2.2.1.2/thumbnail?viewport=256%2C256"}
+{"ts":"2026-12-31T03:06:34.015Z","phase":"mr","source":"console","type":"log","text":"StudyPrefetcher is not enabled"}
+{"ts":"2026-12-31T03:06:34.025Z","phase":"mr","source":"console","type":"timeEnd","text":"displaySetsToFirstImage: 407.968017578125 ms"}
+{"ts":"2026-12-31T03:06:34.026Z","phase":"mr","source":"console","type":"timeEnd","text":"studyToFirstImage: 454.916015625 ms"}
+{"ts":"2026-12-31T03:06:34.026Z","phase":"mr","source":"console","type":"timeEnd","text":"scriptToView: 1100.532958984375 ms"}
+{"ts":"2026-12-31T03:06:34.027Z","phase":"mr","source":"console","type":"timeEnd","text":"displaySetsToAllImages: 408.050048828125 ms"}
+{"ts":"2026-12-31T03:06:34.163Z","phase":"mr","source":"console","type":"log","text":"No source mapping b850ef90-aff8-38a0-f3ed-06a2f6bb3f1d ReferenceLines Object"}
+{"ts":"2026-12-31T03:06:34.163Z","phase":"mr","source":"console","type":"log","text":"Measurement is invalidated, skipping... Object"}

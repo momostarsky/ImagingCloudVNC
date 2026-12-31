@@ -1,0 +1,2 @@
+SP0C_STATIC_READY bind=127.0.0.1 port=43597 dist=/home/dhz/proj/ImagingCloudVNC/spikes/sp0-c-ohif/vendor/ohif-3.14.0/dist app_config_override=custom bff_proxy=enabled
+SP0C_MOCK_READY bind=127.0.0.1 port=57871 mock=sp0c-s02-browser profile=s02 allowed_origins=http://127.0.0.1:43597

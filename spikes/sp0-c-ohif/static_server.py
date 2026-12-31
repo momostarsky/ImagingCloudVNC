@@ -9,8 +9,10 @@
 from __future__ import annotations
 
 import argparse
+import http.client
 import json
 import mimetypes
+import os
 import pathlib
 import sys
 import threading
@@ -60,6 +62,8 @@ class StaticHandler(BaseHTTPRequestHandler):
     dist_root: pathlib.Path
     app_config_override: pathlib.Path | None
     log_path: pathlib.Path | None
+    bff_proxy_target: tuple[str, int] | None
+    bff_token: str
 
     def log_message(self, fmt: str, *args) -> None:  # noqa: A002 - stdlib signature
         return
@@ -90,6 +94,11 @@ class StaticHandler(BaseHTTPRequestHandler):
     def _handle(self, send_body: bool) -> None:
         split = urlsplit(self.path)
         request_path = unquote(split.path)
+        if self.bff_proxy_target is not None and (
+            request_path == "/dicomweb" or request_path.startswith("/dicomweb/")
+        ):
+            self._handle_bff_proxy(split, request_path, send_body)
+            return
         status = HTTPStatus.OK
         content_type = "application/octet-stream"
         body = b""
@@ -109,6 +118,56 @@ class StaticHandler(BaseHTTPRequestHandler):
 
         self._send_bytes(status, body, content_type, send_body=send_body)
         self._access_log(request_path, status, len(body) if send_body else 0, content_type)
+
+    def _handle_bff_proxy(self, split, request_path: str, send_body: bool) -> None:
+        """同源 BFF 代理：浏览器不持有令牌，由本服务注入短期 Bearer 后转发到 127.0.0.1 mock。"""
+        assert self.bff_proxy_target is not None
+        host, port = self.bff_proxy_target
+        target_path = split.path + (f"?{split.query}" if split.query else "")
+        headers = {
+            "Accept": self.headers.get("Accept", "*/*"),
+            "Authorization": f"Bearer {self.bff_token}",
+            "Host": f"{host}:{port}",
+        }
+        status = HTTPStatus.BAD_GATEWAY
+        body = b""
+        content_type = "application/problem+json; charset=utf-8"
+        upstream_error: str | None = None
+        try:
+            connection = http.client.HTTPConnection(host, port, timeout=30)
+            connection.request(self.command if self.command in ("GET", "HEAD") else "GET", target_path, headers=headers)
+            response = connection.getresponse()
+            body = response.read()
+            status = HTTPStatus(response.status)
+            content_type = response.getheader("Content-Type", "application/octet-stream")
+            connection.close()
+        except Exception as exc:  # noqa: BLE001 - 仅用于 spike 代理错误记录
+            upstream_error = type(exc).__name__
+            body = json.dumps(
+                {
+                    "type": "about:blank",
+                    "title": "SP0-C BFF upstream error",
+                    "status": 502,
+                    "code": "SP0C_BFF_UPSTREAM_ERROR",
+                }
+            ).encode("utf-8")
+            status = HTTPStatus.BAD_GATEWAY
+
+        self._send_bytes(
+            status,
+            body,
+            content_type,
+            send_body=send_body and self.command != "HEAD",
+            extra_headers={"X-Sp0c-Bff": "injected-bearer"},
+        )
+        self._access_log(
+            request_path,
+            status,
+            len(body) if send_body and self.command != "HEAD" else 0,
+            content_type,
+            route="bff-proxy",
+            upstream_error=upstream_error,
+        )
 
     def _resolve(self, request_path: str) -> pathlib.Path | None:
         if request_path == "/app-config.js" and self.app_config_override is not None:
@@ -156,7 +215,16 @@ class StaticHandler(BaseHTTPRequestHandler):
         if send_body and body:
             self.wfile.write(body)
 
-    def _access_log(self, path: str, status: HTTPStatus, size: int, content_type: str) -> None:
+    def _access_log(
+        self,
+        path: str,
+        status: HTTPStatus,
+        size: int,
+        content_type: str,
+        *,
+        route: str = "static",
+        upstream_error: str | None = None,
+    ) -> None:
         if self.log_path is None:
             return
         entry = {
@@ -167,7 +235,10 @@ class StaticHandler(BaseHTTPRequestHandler):
             "status": int(status),
             "bytes": size,
             "contentType": content_type,
+            "route": route,
         }
+        if upstream_error is not None:
+            entry["upstreamError"] = upstream_error
         with _LOG_LOCK:
             with self.log_path.open("a", encoding="utf-8") as handle:
                 handle.write(json.dumps(entry, ensure_ascii=False) + "\n")
@@ -180,6 +251,13 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("--port", required=True, type=int)
     parser.add_argument("--log", type=pathlib.Path, default=None)
     parser.add_argument("--app-config", type=pathlib.Path, default=None)
+    parser.add_argument(
+        "--bff-proxy-base",
+        type=str,
+        default=None,
+        help="同源 BFF 代理目标（如 http://127.0.0.1:PORT），仅转发 /dicomweb* 读请求并注入 Bearer",
+    )
+    parser.add_argument("--bff-token-env", type=str, default="SP0C_MOCK_TOKEN")
     return parser.parse_args(argv)
 
 
@@ -196,9 +274,24 @@ def main(argv: list[str]) -> int:
         print(f"SP0C_STATIC_APP_CONFIG_MISSING path={args.app_config}", file=sys.stderr)
         return 2
 
+    bff_target = None
+    bff_token = ""
+    if args.bff_proxy_base:
+        parsed = urlsplit(args.bff_proxy_base)
+        if parsed.scheme != "http" or parsed.hostname != "127.0.0.1" or parsed.port is None:
+            print(f"SP0C_STATIC_BFF_TARGET_REJECTED target={args.bff_proxy_base}", file=sys.stderr)
+            return 2
+        bff_token = os.environ.get(args.bff_token_env, "")
+        if len(bff_token) < 16:
+            print(f"SP0C_STATIC_BFF_TOKEN_MISSING env={args.bff_token_env}", file=sys.stderr)
+            return 2
+        bff_target = ("127.0.0.1", parsed.port)
+
     StaticHandler.dist_root = dist_dir
     StaticHandler.app_config_override = args.app_config.resolve() if args.app_config else None
     StaticHandler.log_path = args.log.resolve() if args.log else None
+    StaticHandler.bff_proxy_target = bff_target
+    StaticHandler.bff_token = bff_token
 
     server = ThreadingHTTPServer((args.bind, args.port), StaticHandler)
     server.daemon_threads = True
@@ -206,7 +299,8 @@ def main(argv: list[str]) -> int:
     port = server.server_address[1]
     print(
         f"SP0C_STATIC_READY bind={args.bind} port={port} dist={dist_dir} "
-        f"app_config_override={'custom' if StaticHandler.app_config_override else 'none'}",
+        f"app_config_override={'custom' if StaticHandler.app_config_override else 'none'} "
+        f"bff_proxy={'enabled' if bff_target else 'disabled'}",
         flush=True,
     )
     try:

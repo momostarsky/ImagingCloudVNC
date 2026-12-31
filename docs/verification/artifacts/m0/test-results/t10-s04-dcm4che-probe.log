@@ -1,0 +1,32 @@
+# CVNA-M0-T10-S04 dcm4che 官方容器实测与 digest 记录（SP0-A 补测）
+TIMESTAMP_UTC=2026-12-31T10:06:44Z
+BASE_COMMIT=d0e85294066a850d3f5e671dd27fe0e075db73e5
+
+$ docker image inspect dcm4che/dcm4che-tools:5.33.0 --format "{{.Id}} {{json .RepoDigests}}"
+sha256:299502b872f26da686b1ca210621d3124a9da99c3cc930adf376d79d11c8dea1 ["dcm4che/dcm4che-tools@sha256:299502b872f26da686b1ca210621d3124a9da99c3cc930adf376d79d11c8dea1"]
+
+$ docker run --rm dcm4che/dcm4che-tools:5.33.0 storescu --help | head -n 6
+Native OpenCV library has been found in /opt/dcm4che/lib/linux-x86-64/libopencv_java.so
+usage: storescu [options] -c <aet>@<host>:<port> [<file>..][<directory>..]
+
+The storescu application implements a Service Class User (SCU) for the
+Storage Service Class and for the Verification SOP Class. For each DICOM
+file on the command line it sends a C-STORE message to a Storage Service
+STORESCU_HELP_EXIT=0
+
+$ docker run --rm dcm4che/dcm4che-tools:5.33.0 dcm2json --version | head -n 4
+dcm2json: 5.33.0
+DCM2JSON_VERSION_EXIT=0
+
+$ docker run --rm --entrypoint sh dcm4che/dcm4che-tools:5.33.0 -c "ls /opt/dcm4che/bin | wc -l; ls /opt/dcm4che/bin | grep -E ^(storescu|storescp|findscu|getscu|movescu|echoscu|dcm2json|dcmdump)$ | sort"
+127
+dcm2json
+dcmdump
+findscu
+getscu
+movescu
+storescp
+storescu
+TOOLS_LIST_EXIT=0
+
+DCM4CHE_CONTAINER_PROBE=OK image=dcm4che/dcm4che-tools:5.33.0 digest=sha256:299502b872f26da686b1ca210621d3124a9da99c3cc930adf376d79d11c8dea1

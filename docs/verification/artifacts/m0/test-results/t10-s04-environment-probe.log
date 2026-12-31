@@ -1,0 +1,92 @@
+# CVNA-M0-T10-S04 环境指纹与基线数据采集（ENV-DEV）
+TIMESTAMP_UTC=2026-12-31T10:08:14Z
+BASE_COMMIT=d0e85294066a850d3f5e671dd27fe0e075db73e5
+
+$ uname -srm; grep -E ^(PRETTY_NAME|VERSION_ID)= /etc/os-release
+Linux 6.8.0-163-generic x86_64
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+VERSION_ID="22.04"
+
+$ lscpu | grep -E "^Model name|^CPU\(s\):"
+CPU(s): 16
+Model name: Intel(R) Core(TM) Ultra 7 255H
+
+$ awk /MemTotal/ /proc/meminfo
+MemTotal_kB=32340604 (30.84 GiB)
+
+$ df -BG --output=size,avail /home
+     938G  705G
+
+$ lsblk -d -o NAME,MODEL,SIZE | grep -E "nvme|sd" | head -n 1
+nvme0n1 UMIS RPJYJ1T24RLS1QWY 953.9G
+
+$ dotnet --version; dotnet --list-sdks; dotnet --list-runtimes | tail -n 3
+10.0.405
+8.0.428 [/home/dhz/.dotnet/sdk]
+10.0.405 [/home/dhz/.dotnet/sdk]
+Microsoft.AspNetCore.App 10.0.16 [/home/dhz/.dotnet/shared/Microsoft.AspNetCore.App]
+Microsoft.NETCore.App 8.0.34 [/home/dhz/.dotnet/shared/Microsoft.NETCore.App]
+Microsoft.NETCore.App 10.0.16 [/home/dhz/.dotnet/shared/Microsoft.NETCore.App]
+
+$ docker --version
+Docker version 29.10.2, build 57d3ebd
+
+$ dpkg-query -W -f="\${Package} \${Version}\n" dcmtk; ls /usr/bin/storescu ... /usr/bin/dcmqrscp
+dcmtk 3.6.6-5ubuntu0.1~esm3
+/usr/bin/dcmqrscp
+/usr/bin/echoscu
+/usr/bin/findscu
+/usr/bin/getscu
+/usr/bin/movescu
+/usr/bin/storescp
+/usr/bin/storescu
+
+$ PATH=/home/dhz/.local/share/fnm/node-versions/v24.24.0/installation/bin node --version; npm --version
+v24.24.0
+11.21.3
+
+$ ping -c 3 127.0.0.1 | tail -n 2
+3 packets transmitted, 3 received, 0% packet loss, time 2040ms
+rtt min/avg/max/mdev = 0.036/0.040/0.043/0.003 ms
+
+$ docker images --digests --format "{{.Repository}}:{{.Tag}}@{{.Digest}} id={{.ID}}" | grep -E "aspnet|sdk|minio|postgres|dcm4che|cloudvna-hosts"
+cloudvna-hosts:local@sha256:43241b3a740a971068d811aad4d17e9e8a5aec2e9d6d45de90d417457c9c912e id=43241b3a740a
+minio/minio:RELEASE.2025-07-23T15-54-02Z@sha256:cbefcb479b0653c82bcafd1ff742b0ac45e0f48bf5daa683f999c1cc23ffaedb id=cbefcb479b06
+cvna-sp0b-minio:release-2025-07-23t15-54-02z@<none> id=cbefcb479b06
+postgres:16@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084 id=8c56a5f8982c
+mcr.m.daocloud.io/dotnet/sdk:10.0@sha256:75e4e163eab3277548a21815b44d3ac4aef3ecfd86150ab7543ba9074555dc2e id=75e4e163eab3
+mcr.m.daocloud.io/dotnet/aspnet:10.0@sha256:48d998547a4ababd526e52f9d11420393ca8671648025978813ec7f46feae8b4 id=48d998547a4a
+postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93 id=e7642ac3e515
+postgres:19-alpine@sha256:6b82e2d3451fb17269ec8993e3aaad8e02f8d729c8c207a0a3cb83a3e938b6b8 id=6b82e2d3451f
+dcm4che/dcm4che-tools:5.33.0@sha256:299502b872f26da686b1ca210621d3124a9da99c3cc930adf376d79d11c8dea1 id=299502b872f2
+
+# PostgreSQL 16 默认配置实测（ephemeral 容器，记录后删除）
+PG_SERVER_VERSION=PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+PG_SETTINGS_BEGIN
+default_transaction_isolation=read committed
+effective_cache_size=524288
+fsync=on
+full_page_writes=on
+maintenance_work_mem=65536
+max_connections=100
+max_wal_size=1024
+min_wal_size=80
+random_page_cost=4
+row_security=on
+shared_buffers=16384
+synchronous_commit=on
+wal_level=replica
+work_mem=4096
+PG_SETTINGS_END
+PG_SETTINGS_HASH=45ee92f490c196f9c517f751b0355115945df0c4cf53d54d67866502b48c8d31
+
+# 依赖锁文件聚合哈希与主机 OS 指纹（/tmp/cvna_s04_env_probe.py）
+LOCK_FILE_COUNT=70
+LOCK_FILE_SHA256=81eb460e2d4f510be623d7fa87c59c1bac7719344d51d363a783aebc97914cf7
+OS_CANONICAL=PRETTY_NAME=Ubuntu 22.04.5 LTS | VERSION_ID=22.04 | UNAME=Linux 6.8.0-163-generic x86_64 |
+OS_IMAGE_DIGEST=sha256:5c6284d7fd8424cdb890f440f54469af1f9e7359d3d3e21cca7b06f0b1c33249
+
+$ sha256sum contracts/openapi/v1/SHA256SUMS
+7a255c8df3706285b9efeb68e474f53d1bc9afc8c3c065a876ca0b4b66c37a66  contracts/openapi/v1/SHA256SUMS
+
+ENV_PROBE=COMPLETE

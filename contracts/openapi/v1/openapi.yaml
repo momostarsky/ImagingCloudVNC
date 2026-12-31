@@ -1,0 +1,119 @@
+openapi: 3.1.0
+info:
+  title: CloudVNA Internal Contract Skeleton
+  version: 1.0.0
+  description: |
+    M0 internal contract skeleton (CVNA-ARCH-1.2.1). Defines only the shared
+    RFC 9457 Problem Details model, pagination envelope and DICOM UID format
+    constraints. Business endpoints are declared in M3/M4 milestones.
+servers:
+  - url: /api/v1
+paths:
+  /health:
+    get:
+      operationId: getBaselineHealth
+      summary: Host baseline liveness probe (M0 skeleton placeholder)
+      responses:
+        '200':
+          description: Host is alive
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaselineHealth'
+        default:
+          $ref: '#/components/responses/Problem'
+components:
+  responses:
+    Problem:
+      description: RFC 9457 Problem Details response
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetails'
+  schemas:
+    ProblemDetails:
+      type: object
+      additionalProperties: false
+      required:
+        - type
+        - title
+        - status
+        - code
+        - correlationId
+        - retryable
+      properties:
+        type:
+          type: string
+          format: uri
+        title:
+          type: string
+          minLength: 1
+        status:
+          type: integer
+          minimum: 400
+          maximum: 599
+        detail:
+          type: string
+        code:
+          type: string
+          pattern: '^[A-Z][A-Z0-9_]{2,63}$'
+        correlationId:
+          type: string
+          minLength: 16
+          maxLength: 128
+        retryable:
+          type: boolean
+        subCode:
+          type: string
+          pattern: '^[A-Z][A-Z0-9_]{2,63}$'
+    DICOMUID:
+      type: string
+      maxLength: 64
+      pattern: '^(0|[1-9][0-9]*)(\.(0|[1-9][0-9]*)){0,63}$'
+    PageInfo:
+      type: object
+      additionalProperties: false
+      required:
+        - limit
+        - offset
+        - total
+      properties:
+        limit:
+          type: integer
+          minimum: 1
+          maximum: 500
+        offset:
+          type: integer
+          minimum: 0
+        total:
+          type: integer
+          minimum: 0
+    PagedResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - items
+        - page
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+        page:
+          $ref: '#/components/schemas/PageInfo'
+    BaselineHealth:
+      type: object
+      additionalProperties: false
+      required:
+        - status
+        - version
+        - timeUtc
+      properties:
+        status:
+          type: string
+          const: ok
+        version:
+          type: string
+        timeUtc:
+          type: string
+          format: date-time

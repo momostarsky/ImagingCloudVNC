@@ -1,0 +1,41 @@
+DCMTK_CROSSCHECK_BEGIN
+dcmtk_echoscu=/usr/bin/echoscu
+dcmtk_findscu=/usr/bin/findscu
+dcmtk_getscu=/usr/bin/getscu
+$dcmtk: echoscu v3.6.6 2021-01-14 $
+
+echoscu: DICOM verification (C-ECHO) SCU
+--- echoscu_tls ---
+DCMTK_ECHOSCU_TLS_EXIT=0
+--- findscu_tls ---
+W: DIMSE Warning: (SP0D_SCU_01,CVNA_QR_SCP): findUser: Pending with statusDetail, ignoring detail
+I: ---------------------------
+I: Find Response: 1 (Pending)
+I: 
+I: # Dicom-Data-Set
+I: # Used TransferSyntax: Little Endian Explicit
+I: (0008,0005) CS [ISO_IR 100]                             #  10, 1 SpecificCharacterSet
+I: (0008,0020) DA [20261231]                               #   8, 1 StudyDate
+I: (0008,0030) TM [120000]                                 #   6, 1 StudyTime
+I: (0008,0050) SH [SP0D-ACC-001]                           #  12, 1 AccessionNumber
+I: (0008,0052) CS [STUDY ]                                 #   6, 1 QueryRetrieveLevel
+I: (0008,0061) CS [CT]                                     #   2, 1 ModalitiesInStudy
+I: (0008,1030) LO [CT SP0D synthetic study ]               #  24, 1 StudyDescription
+I: (0010,0010) PN [SP0D^CT^SYNTHETIC ]                     #  18, 1 PatientName
+I: (0010,0020) LO [SP0D-P001 ]                             #  10, 1 PatientID
+I: (0010,0030) DA [19900101]                               #   8, 1 PatientBirthDate
+I: (0010,0040) CS [O ]                                     #   2, 1 PatientSex
+I: (0020,000d) UI [1.2.826.0.1.3680043.10.999.3.1.1]       #  32, 1 StudyInstanceUID
+I: (0020,0010) SH [SP0D]                                   #   4, 1 StudyID
+I: (0020,1206) IS [1 ]                                     #   2, 1 NumberOfStudyRelatedSeries
+I: (0020,1208) IS [2 ]                                     #   2, 1 NumberOfStudyRelatedInstances
+I: 
+DCMTK_FINDSCU_TLS_EXIT=0
+--- getscu_tls_support_probe ---
+getscu_help_tls_matches=0
+$dcmtk: getscu v3.6.6 2021-01-14 $
+
+getscu: DICOM retrieve (C-GET) SCU
+error: Unknown option +tls
+DCMTK_GETSCU_TLS_EXIT=1
+DCMTK_CROSSCHECK_END

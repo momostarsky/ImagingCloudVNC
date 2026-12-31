@@ -1,0 +1,24 @@
+# CVNA-M0-T10-S04 契约骨架门禁校验
+BASE_COMMIT=d0e85294066a850d3f5e671dd27fe0e075db73e5
+
+$ PYTHONPATH=/tmp/cvna-s04-pip310 /usr/bin/python3.10 scripts/ci/check-contracts.py --root contracts
+{
+  "tool": "contract-gate",
+  "root": "contracts",
+  "openApiFiles": 1,
+  "jsonSchemaFiles": 3,
+  "sha256SumsChecked": 6,
+  "findings": [],
+  "note": "contract files validated",
+  "result": "PASS"
+}
+CONTRACT_GATE_EXIT=0
+
+$ cd contracts/openapi/v1 && sha256sum -c SHA256SUMS
+../../json-schema/v1/README.md: OK
+../../json-schema/v1/dicom-uid.schema.json: OK
+../../json-schema/v1/error-problem.schema.json: OK
+../../json-schema/v1/pagination-envelope.schema.json: OK
+README.md: OK
+openapi.yaml: OK
+CONTRACT_SHA256SUMS_EXIT=0

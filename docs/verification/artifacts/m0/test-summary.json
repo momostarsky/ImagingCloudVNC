@@ -1,0 +1,133 @@
+{
+  "schemaVersion": "1.0",
+  "milestone": "M0",
+  "gateId": "X0",
+  "generatedAtUtc": "2026-12-31T10:14:00Z",
+  "baseCommitSha": "d0e85294066a850d3f5e671dd27fe0e075db73e5",
+  "rawReportRoot": "docs/verification/artifacts/m0/test-results",
+  "note": "本汇总为 X0 准出材料，汇总 M0 关联 Must 用例 9 个（TC-MT-001–006、TC-SEC-010、TC-OPS-001、TC-SEC-016）；原始报告来自 M0 既有执行记录，原始执行基态见各条 originalReportCommitSha；生成基态 commit d0e8529 未改动任何测试或生产代码。首跑失败记录按 02/06 保留在原证据文档中。",
+  "cases": [
+    {
+      "tcId": "TC-MT-001",
+      "executedCount": 2,
+      "passedCount": 2,
+      "failedCount": 0,
+      "skippedCount": 0,
+      "commitSha": "d0e85294066a850d3f5e671dd27fe0e075db73e5",
+      "rawReportPath": "docs/verification/artifacts/m0/test-results/t06-s02-integration-regression.trx",
+      "notes": "最新全量集成回归 TRX 中 TC_MT_001 方法 2 个全部 Passed（2/2）；首跑与失败留痕见 t05-s04/t05-s03 证据。",
+      "originalReportCommitSha": "a1ab8efb1a047ce0544b851e3f7b5148dd18f38f"
+    },
+    {
+      "tcId": "TC-MT-002",
+      "executedCount": 2,
+      "passedCount": 2,
+      "failedCount": 0,
+      "skippedCount": 0,
+      "commitSha": "d0e85294066a850d3f5e671dd27fe0e075db73e5",
+      "rawReportPath": "docs/verification/artifacts/m0/test-results/t06-s02-integration-regression.trx",
+      "notes": "最新全量集成回归 TRX 中 TC_MT_002 方法 2 个全部 Passed（2/2）。",
+      "originalReportCommitSha": "a1ab8efb1a047ce0544b851e3f7b5148dd18f38f"
+    },
+    {
+      "tcId": "TC-MT-003",
+      "executedCount": 2,
+      "passedCount": 2,
+      "failedCount": 0,
+      "skippedCount": 0,
+      "commitSha": "d0e85294066a850d3f5e671dd27fe0e075db73e5",
+      "rawReportPath": "docs/verification/artifacts/m0/test-results/t06-s02-integration-regression.trx",
+      "notes": "最新全量集成回归 TRX 中 TC_MT_003 方法 2 个全部 Passed（2/2）。",
+      "originalReportCommitSha": "a1ab8efb1a047ce0544b851e3f7b5148dd18f38f"
+    },
+    {
+      "tcId": "TC-MT-004",
+      "executedCount": 2,
+      "passedCount": 2,
+      "failedCount": 0,
+      "skippedCount": 0,
+      "commitSha": "d0e85294066a850d3f5e671dd27fe0e075db73e5",
+      "rawReportPath": "docs/verification/artifacts/m0/test-results/t06-s02-integration-regression.trx",
+      "notes": "最新全量集成回归 TRX 中 TC_MT_004 方法 2 个全部 Passed（2/2）。",
+      "originalReportCommitSha": "a1ab8efb1a047ce0544b851e3f7b5148dd18f38f"
+    },
+    {
+      "tcId": "TC-MT-005",
+      "executedCount": 3,
+      "passedCount": 3,
+      "failedCount": 0,
+      "skippedCount": 0,
+      "commitSha": "d0e85294066a850d3f5e671dd27fe0e075db73e5",
+      "rawReportPath": "docs/verification/artifacts/m0/test-results/t06-s02-integration-regression.trx",
+      "notes": "最新全量集成回归 TRX 中 TC_MT_005 方法 3 个全部 Passed（3/3）。",
+      "originalReportCommitSha": "a1ab8efb1a047ce0544b851e3f7b5148dd18f38f"
+    },
+    {
+      "tcId": "TC-MT-006",
+      "executedCount": 2,
+      "passedCount": 2,
+      "failedCount": 0,
+      "skippedCount": 0,
+      "commitSha": "d0e85294066a850d3f5e671dd27fe0e075db73e5",
+      "rawReportPath": "docs/verification/artifacts/m0/test-results/t06-s02-integration-regression.trx",
+      "notes": "最新全量集成回归 TRX 中 TC_MT_006 方法 2 个全部 Passed（2/2）。",
+      "originalReportCommitSha": "a1ab8efb1a047ce0544b851e3f7b5148dd18f38f"
+    },
+    {
+      "tcId": "TC-SEC-010",
+      "executedCount": 4,
+      "passedCount": 4,
+      "failedCount": 0,
+      "skippedCount": 0,
+      "commitSha": "d0e85294066a850d3f5e671dd27fe0e075db73e5",
+      "rawReportPath": "docs/verification/artifacts/m0/test-results/t06-s02-integration-regression.trx",
+      "notes": "TRX 中 AuditAppendOnlyTests 4 个方法全部 Passed（4/4）：只追加权限/触发器拒改、迁移约束与 RLS、写入哈希链、校验器篡改检测；历史首跑与修复留痕见 t05-s03 证据。",
+      "originalReportCommitSha": "a1ab8efb1a047ce0544b851e3f7b5148dd18f38f"
+    },
+    {
+      "tcId": "TC-OPS-001",
+      "executedCount": 5,
+      "passedCount": 5,
+      "failedCount": 0,
+      "skippedCount": 0,
+      "commitSha": "d0e85294066a850d3f5e671dd27fe0e075db73e5",
+      "rawReportPath": "docs/verification/artifacts/m0/test-results/t10-s01-compose-tc-ops-001.log",
+      "notes": "Compose 5 次全新拉起全部 PASS（5/5）：clean_start_volumes=5/5、hosts_healthy=5/5、dependencies_healthy=2/2、migrate_job_exit0=5/5、rls_self_check=5/5、synthetic_seed_check=5/5；与文档步骤一致，无隐藏先决步骤。",
+      "originalReportCommitSha": "9ed94e5f417f1a103dd94a9fb84e9dcbb1c1351d"
+    },
+    {
+      "tcId": "TC-SEC-016",
+      "executedCount": 4,
+      "passedCount": 4,
+      "failedCount": 0,
+      "skippedCount": 0,
+      "commitSha": "d0e85294066a850d3f5e671dd27fe0e075db73e5",
+      "rawReportPath": "docs/verification/artifacts/m0/test-results/t06-s02-gitleaks-negative.log",
+      "notes": "按 02 验收 4 条子句计数（4/4）：①密钥扫描负向阻断（t06-s02-gitleaks-negative.log，退出码 1）②依赖漏洞负向阻断（t06-s02-nuget-negative.log，退出码 1）③CPM 绕过构建失败（t06-s02-cpm-bypass-negative.log）④SBOM 与锁文件一致（t06-s03-sbom-verify.log 47/47 组件 PASS，SPDX/CycloneDX 均一致）；补充：T06-S03 通过 S04 后 contract-validation 门禁对 M0 公共骨架实测 PASS（t10-s04-contract-gate.log）。",
+      "originalReportCommitSha": "a1ab8efb1a047ce0544b851e3f7b5148dd18f38f",
+      "rawReportPaths": [
+        "docs/verification/artifacts/m0/test-results/t06-s02-gitleaks-clean.log",
+        "docs/verification/artifacts/m0/test-results/t06-s02-gitleaks-negative.log",
+        "docs/verification/artifacts/m0/test-results/t06-s02-semgrep-clean.log",
+        "docs/verification/artifacts/m0/test-results/t06-s02-semgrep-negative.log",
+        "docs/verification/artifacts/m0/test-results/t06-s02-sast-clean.log",
+        "docs/verification/artifacts/m0/test-results/t06-s02-sast-negative.log",
+        "docs/verification/artifacts/m0/test-results/t06-s02-nuget-clean.log",
+        "docs/verification/artifacts/m0/test-results/t06-s02-nuget-negative.log",
+        "docs/verification/artifacts/m0/test-results/t06-s02-cpm-bypass-negative.log",
+        "docs/verification/artifacts/m0/test-results/t06-s03-sbom-generate-cyclonedx.log",
+        "docs/verification/artifacts/m0/test-results/t06-s03-sbom-generate-spdx.log",
+        "docs/verification/artifacts/m0/test-results/t06-s03-sbom-verify.log",
+        "docs/verification/artifacts/m0/test-results/t10-s04-contract-gate.log"
+      ]
+    }
+  ],
+  "totals": {
+    "caseCount": 9,
+    "executedCount": 26,
+    "passedCount": 26,
+    "failedCount": 0,
+    "skippedCount": 0,
+    "casesWithAllPassed": 9
+  }
+}

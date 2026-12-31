@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "task": "CVNA-M0-T09-S03",
+  "spike": "SP0-D",
+  "generatedAtUtc": "2026-12-31T04:47:21Z",
+  "conclusionStatus": "evidence-recorded-not-final-sp0d-or-x0-conclusion",
+  "toolchain": {
+    "targetFramework": "net10.0",
+    "foDicom": {
+      "assemblyVersion": "5.2.6.0",
+      "informationalVersion": "5.2.6+fb8beee64a38290160c4a966a630a6724a5d54d7",
+      "userIdentityEnum": [
+        "Username",
+        "UsernameAndPasscode",
+        "Kerberos",
+        "Saml",
+        "Jwt"
+      ],
+      "anonymousEnumPresent": false,
+      "evidence": "t09-s03-runtime-probe.log"
+    },
+    "dcmtk": {
+      "version": "3.6.6",
+      "echoscuTls": true,
+      "findscuTls": true,
+      "getscuTls": false,
+      "getscuTlsNote": "本机 DCMTK 3.6.6 getscu --help 无 TLS 选项，+tls 返回 Unknown option（实测构建限制）；C-GET over TLS 由 fo-dicom 客户端验证。",
+      "evidence": "t09-s03-dcmtk-crosscheck.log"
+    },
+    "desktopClientsRuntime": {
+      "environment": "Linux headless（无 Windows 桌面运行时与 wine；RadiAnt/MicroDicom 未安装）",
+      "evidence": "t09-s03-desktop-client-env.log"
+    }
+  },
+  "tlsObserved": {
+    "negotiatedProtocol": "Tls13",
+    "negotiatedCipher": "TLS_AES_256_GCM_SHA384",
+    "serverCertFingerprintSha256": "D3FDA58FDFAEAEDDCB93571413344F76E867ACE403354E278E85FF8330DBEF36",
+    "caFingerprintSha256": "5C0A5E9A7AE0072CA9BFEFB43EA5976E1A29F13BFB2EA6E3EA83E2A925AC1E57",
+    "registeredClientFingerprintSha256": "32251414562FF542582FC1180BE4D7803D2995852D1EFC03B22D331F5901DFD4",
+    "unregisteredClientFingerprintSha256": "0EC4DADF183E35613A08B8A747D5B7BDB1148CF7DD5DE787D12681A4F3420DF3",
+    "rogueClientFingerprintSha256": "E64C25BEE2119B051A9B27A3AAD5022F744B86DE3050AD0486DB12A7EE55C4ED",
+    "handshakeSuccessEvents": 15,
+    "untrustedClientRejectedEvents": 1,
+    "missingClientCertRejectedEvents": 1,
+    "plaintextHandshakeFailedEvents": 1
+  },
+  "qrOperationsObserved": {
+    "cEcho": {
+      "result": "PASS",
+      "serverEchoRequests": 5,
+      "evidence": "t09-s03-client.jsonl"
+    },
+    "cFind": {
+      "result": "PASS",
+      "matchedStudies": 1,
+      "studyInstanceUid": "1.2.826.0.1.3680043.10.999.3.1.1",
+      "patientId": "SP0D-P001",
+      "evidence": "t09-s03-client.jsonl / t09-s03-qr-server.jsonl"
+    },
+    "cGet": {
+      "result": "PASS",
+      "matchedInstances": 2,
+      "cStoreSubopSuccesses": 2,
+      "storedInstances": [
+        "1.2.826.0.1.3680043.10.999.3.1.1.1.1",
+        "1.2.826.0.1.3680043.10.999.3.1.1.1.2"
+      ],
+      "evidence": "t09-s03-client.jsonl / t09-s03-qr-server.jsonl"
+    }
+  },
+  "deviceCertificateBindingObserved": {
+    "mustBaseline": "TLS 客户端设备证书 SHA-256 指纹精确匹配预登记绑定 + Calling AE 精确匹配",
+    "registeredClientAccepted": true,
+    "wrongCallingAeRejected": true,
+    "unregisteredCertRejected": true,
+    "rogueCertRejectedAtTlsHandshake": true,
+    "missingCertRejectedAtTlsHandshake": true,
+    "plaintextProbeRejected": true,
+    "auditFields": [
+      "principalId",
+      "tenantId",
+      "clientCertFingerprintSha256",
+      "callingAe"
+    ]
+  },
+  "userIdentityNegotiationObserved": [
+    {
+      "mode": "缺失（设备证书模式）",
+      "foDicomEnum": "none（未携带 UserIdentityNegotiation）",
+      "serverReceivesOnWire": true,
+      "sp0dVerificationImplemented": "device-cert binding policy",
+      "observedDecision": "allowDeviceCertOnly=true 时随设备证书绑定接受；--require-user-identity 时 user-identity-required 拒绝",
+      "m7Disposition": "实测支持（作为设备证书模式缺省；非 User Identity 认证）"
+    },
+    {
+      "mode": "Username",
+      "foDicomEnum": "DicomUserIdentityType.Username",
+      "serverReceivesOnWire": true,
+      "sp0dVerificationImplemented": false,
+      "observedDecision": "收到 username 字段但策略 allowedIdentityTypes 不含 Username，拒绝 user-identity-type-not-allowed；仅 Username 不足以作为身份",
+      "m7Disposition": "不支持需替代（不得单独作为认证；可用 UsernameAndPasscode/JWT 或设备证书）"
+    },
+    {
+      "mode": "UsernameAndPasscode",
+      "foDicomEnum": "DicomUserIdentityType.UsernameAndPasscode",
+      "serverReceivesOnWire": true,
+      "sp0dVerificationImplemented": true,
+      "observedDecision": "正确凭据接受（PositiveResponseRequested 时 ServerResponse 置空）；错误凭据拒绝 username-passcode-invalid；Spike 为常量时间比较，明文凭据不落日志",
+      "m7Disposition": "实测支持（生产需凭据保管/轮换/审计，Spike 示例口令非生产方案）"
+    },
+    {
+      "mode": "Kerberos",
+      "foDicomEnum": "DicomUserIdentityType.Kerberos",
+      "serverReceivesOnWire": true,
+      "sp0dVerificationImplemented": false,
+      "observedDecision": "fo-dicom 线协议可接收 Kerberos 字段；Spike 无 Kerberos 校验实现且策略拒绝 user-identity-type-not-allowed",
+      "m7Disposition": "不支持需替代（需外部 KDC/网关方案或禁用）"
+    },
+    {
+      "mode": "SAML",
+      "foDicomEnum": "DicomUserIdentityType.Saml",
+      "serverReceivesOnWire": true,
+      "sp0dVerificationImplemented": false,
+      "observedDecision": "fo-dicom 线协议可接收 Saml 字段；Spike 无 SAML 断言校验实现且策略拒绝 user-identity-type-not-allowed",
+      "m7Disposition": "不支持需替代（需 IdP/断言校验方案或禁用）"
+    },
+    {
+      "mode": "JWT",
+      "foDicomEnum": "DicomUserIdentityType.Jwt",
+      "serverReceivesOnWire": true,
+      "sp0dVerificationImplemented": true,
+      "observedDecision": "HS256 签名/iss/aud/sub/exp/nbf 校验通过时接受；篡改签名拒绝 jwt-signature-invalid；JWT/密钥不落日志",
+      "m7Disposition": "实测支持（Spike 仅 HS256 对称密钥；生产需非对称/JWKS/密钥轮换与 IdP 集成）"
+    }
+  ],
+  "m7SubjectIdentityMatrix": [
+    {
+      "id": "M7-ID-01",
+      "mode": "TLS 设备证书 SHA-256 指纹 + Calling AE 绑定",
+      "requirement": "Must（默认底座）",
+      "spikeResult": "PASS（实测）",
+      "observedScenarios": [
+        "echo-baseline",
+        "find-study",
+        "get-study",
+        "echo-wrong-ae",
+        "echo-unregistered-cert",
+        "echo-untrusted-cert",
+        "echo-no-client-cert",
+        "plain-probe"
+      ],
+      "adr021Compatibility": "ADR-021 方案 A 默认设备证书主体（principal_type=Device），不将设备主体伪造成医生 UserId",
+      "status": "spike-verified"
+    },
+    {
+      "id": "M7-ID-02",
+      "mode": "设备证书 + User Identity UsernameAndPasscode",
+      "requirement": "可选增强（按客户端实测与策略开关）",
+      "spikeResult": "实测支持（正确接受/错误拒绝）",
+      "adr021Compatibility": "兼容 ADR-021 默认底座上的 User Identity 补充；需策略逐项声明",
+      "status": "spike-verified-production-hardening-needed"
+    },
+    {
+      "id": "M7-ID-03",
+      "mode": "设备证书 + User Identity JWT",
+      "requirement": "可选增强（按客户端/IdP 实测与策略开关）",
+      "spikeResult": "实测支持（HS256 签名与声明校验；无效签名拒绝）",
+      "adr021Compatibility": "兼容 ADR-021 默认底座上的 User Identity 补充；生产需非对称/JWKS 与密钥轮换",
+      "status": "spike-verified-production-hardening-needed"
+    },
+    {
+      "id": "M7-ID-04",
+      "mode": "设备证书 + User Identity Username（仅用户名）",
+      "requirement": "不得单独作为认证",
+      "spikeResult": "fo-dicom 传输可接收；策略拒绝",
+      "adr021Compatibility": "不符合 ADR-004/021 身份要求，不单独启用",
+      "status": "not-supported-as-sufficient"
+    },
+    {
+      "id": "M7-ID-05",
+      "mode": "设备证书 + User Identity Kerberos",
+      "requirement": "不支持需替代",
+      "spikeResult": "fo-dicom 枚举/线协议可接收；Spike 无校验实现，策略拒绝",
+      "adr021Compatibility": "替代方案需在 M7 评估并写入 DCS；不得以不实现却声明支持",
+      "status": "not-supported-needs-alternative"
+    },
+    {
+      "id": "M7-ID-06",
+      "mode": "设备证书 + User Identity SAML",
+      "requirement": "不支持需替代",
+      "spikeResult": "fo-dicom 枚举/线协议可接收；Spike 无校验实现，策略拒绝",
+      "adr021Compatibility": "替代方案需在 M7 评估并写入 DCS；不得以不实现却声明支持",
+      "status": "not-supported-needs-alternative"
+    },
+    {
+      "id": "M7-ID-07",
+      "mode": "Anonymous / 仅 IP / 仅 Calling AE / 无证书明文",
+      "requirement": "禁止默认",
+      "spikeResult": "fo-dicom 无 Anonymous 枚举；无证书握手 rejected-missing-client-certificate；明文探测 handshake-failed",
+      "adr021Compatibility": "违反 ADR-004/ADR-021 红线，禁止作为默认配置；受限专网例外仅按模板走 CR-Gate + 安全负责人书面批准",
+      "status": "prohibited-default"
+    }
+  ],
+  "desktopClientSupportMatrix": [
+    {
+      "client": "RadiAnt",
+      "versionMeasured": null,
+      "measurementStatus": "not-measured-environment-unavailable",
+      "tlsVersionCipher": "unverified",
+      "clientCertificateValidation": "unverified",
+      "userIdentityNegotiation": "unverified",
+      "directConnectToDefaultModel": "unverified",
+      "reason": "执行环境为 Linux headless，未安装 RadiAnt（Windows 桌面应用）与 wine/Windows 运行时",
+      "requiredFollowUp": "在 M7/E7 使用合法授权的目标版本 Windows 测试环境实测并回填确切版本号与 TLS/User Identity 行为；在此之前不得宣称支持或不支持",
+      "alternativePaths": [
+        "若实测支持独立客户端证书与所需 User Identity：纳入 ADR-021 默认设备证书模型（指纹 + Calling AE）",
+        "若实测不支持证书校验：在 DCS 与《已知限制》声明不可直连默认模型，仅评估经批准的安全网关/受限专网路径（CR-Gate + 安全负责人书面批准）；绝不开放匿名无证书端口作为默认"
+      ]
+    },
+    {
+      "client": "MicroDicom",
+      "versionMeasured": null,
+      "measurementStatus": "not-measured-environment-unavailable",
+      "tlsVersionCipher": "unverified",
+      "clientCertificateValidation": "unverified",
+      "userIdentityNegotiation": "unverified",
+      "directConnectToDefaultModel": "unverified",
+      "reason": "执行环境为 Linux headless，未安装 MicroDicom（Windows 桌面应用）与 wine/Windows 运行时",
+      "requiredFollowUp": "在 M7/E7 使用合法授权的目标版本 Windows 测试环境实测并回填确切版本号与 TLS/User Identity 行为；在此之前不得宣称支持或不支持",
+      "alternativePaths": [
+        "若实测支持独立客户端证书与所需 User Identity：纳入 ADR-021 默认设备证书模型（指纹 + Calling AE）",
+        "若实测不支持证书校验：在 DCS 与《已知限制》声明不可直连默认模型，仅评估经批准的安全网关/受限专网路径（CR-Gate + 安全负责人书面批准）；绝不开放匿名无证书端口作为默认"
+      ]
+    }
+  ],
+  "adr021KnownLimitationRecordTemplate": {
+    "templateId": "ADR021-KNOWN-LIMITATION-TEMPLATE",
+    "status": "template-not-filled-until-client-measured",
+    "note": "仅当目标客户端在 M7 实测确认无法满足 ADR-021 默认设备证书直连模型时填写；当前 RadiAnt/MicroDicom 未实测，不得预填支持或不支持结论。",
+    "fields": {
+      "clientProduct": "<RadiAnt | MicroDicom>",
+      "clientVersionMeasured": "<M7 实测确切版本号>",
+      "testDateAndEnvironment": "<真实日期与 Windows/证书环境>",
+      "observedTlsBehavior": "<实测 TLS 版本/密码套件/证书链与客户端证书校验结果>",
+      "observedUserIdentityBehavior": "<实测支持的 User Identity 模式或“不支持”>",
+      "directDefaultConnectionAllowed": false,
+      "limitationStatement": "<客户端在实测版本下无法满足默认设备证书直连模型；不得直接接入云端 Q/R 默认 DICOM TLS 端口>",
+      "dicomDeclaration": "Q/R DCS 与《已知限制》如实声明不支持项，不宣称已验证能力",
+      "alternativePath": "受控安全网关或经 CR-Gate + 安全负责人书面批准的受限专网路径；不得降级为匿名无证书端口",
+      "ownerRoles": [
+        "R17 DICOM/SCP 负责人（Q/R）",
+        "R07 PKI/机器身份负责人",
+        "R08 安全工程师/安全负责人"
+      ],
+      "decisionStatus": "pending-M7-measurement-and-CRGate"
+    }
+  },
+  "restrictedPrivateNetworkExceptionCrGateTemplate": {
+    "templateId": "ADR021-CR-GATE-RESTRICTED-NETWORK-EXCEPTION-TEMPLATE",
+    "status": "template-not-approved",
+    "note": "仅在极端受限场景、客户端实测不支持默认设备证书直连时评估；绝不允许将开放匿名无证书端口作为默认方案。",
+    "preconditions": [
+      "已完成目标客户端确切版本实测并记录于支持矩阵与《已知限制》",
+      "例外仅限受控安全网关之后或隔离受限专网，不得直接暴露匿名/无证书 Q/R 端口",
+      "网络 ACL/来源 IP 仅作纵深防御，不得作为唯一身份凭据",
+      "默认仍保持 ADR-021 设备证书指纹 + Calling AE 校验；例外按 CR-Gate 单独审批"
+    ],
+    "requiredCrGateFields": [
+      "CR 编号与变更类型（CR-Gate，关联 CR-Scope，如涉及接口/基线同步 CR-Interface/CR-Baseline）",
+      "受限客户端产品、确切版本号与实测失败证据链接",
+      "受限网段/网关拓扑、目标端口（Q/R :11112）、允许的 Calling AE、租户与数据范围",
+      "补偿控制清单：安全网关终结/代理、独立凭据、最小权限、限流、审计字段、吊销与断开机制",
+      "生效期限、复核周期与撤销/回滚步骤",
+      "剩余风险评估与验收证据（含负向测试与审计抽样）"
+    ],
+    "approvals": [
+      "CCB 核心 3 角色全签",
+      "安全工程师 / 安全负责人书面批准",
+      "ADR-021 验收主责角色（R17/R07/R01）签署",
+      "涉及生产准出时运维 / SRE 负责人签署"
+    ],
+    "securityOwnerWrittenApprovalConditions": [
+      "书面明确批准范围：客户端版本、网段/网关、监听端口、有效期、对象与租户范围",
+      "确认未开放匿名无证书端口；例外仅通过受控网关或隔离专网实施",
+      "确认审计可追溯：记录设备/主体标识、证书指纹（如有）、Calling AE、租户、拒绝/放行原因，不伪造医生 UserId",
+      "确认最小权限、限流、吊销/断开存量连接与到期复核机制",
+      "记录剩余风险接受与撤销条件，签署人签名与真实日期可核验",
+      "禁止口头批准、代签或把例外写成默认配置"
+    ],
+    "notRecommendedDefault": "开放匿名无证书 Q/R 端口"
+  }
+}

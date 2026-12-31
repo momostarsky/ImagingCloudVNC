@@ -99,6 +99,8 @@
 | SP0A-L05 | TLS 实测协商为 `TLS 1.3`；未单独构造 TLS 1.2 回退与多版本矩阵 | 当前验证通过，但旧客户端 TLS 1.2 兼容性未锁定 | 生产前按基线在兼容矩阵中补测 |
 | SP0A-L06 | PoC 为单关联/单事件最小样例，不含并发、重试、超时、持久化状态与审计落库 | 仅验证协议关键点，不代表生产可靠性 | 由 `M1` 及以后业务实现、测试覆盖 |
 
+> **S04 补测注记（2026-12-31）**：`SP0A-L01` 已由 `CVNA-M0-T10-S04` 在本地已有镜像上完成容器实测并关闭——`dcm4che/dcm4che-tools:5.33.0@sha256:299502b872f26da686b1ca210621d3124a9da99c3cc930adf376d79d11c8dea1`，容器内 127 个工具入口（`storescu`/`storescp`/`findscu`/`getscu`/`movescu`/`dcm2json`/`dcmdump` 可用，无 `echoscu`），证据见 [dcm4che-container-record.md](artifacts/m0/sp0/dcm4che-container-record.md) 与 [t10-s04-dcm4che-probe.log](artifacts/m0/test-results/t10-s04-dcm4che-probe.log)。该补测仅关闭镜像探针限制，不扩大为端到端互操作结论；`SP0A-L02`–`L06` 保留，原始历史记录不改写。
+
 ---
 
 ## 6. SP0-B 验证范围、差异适配与 Go/No-Go 结论

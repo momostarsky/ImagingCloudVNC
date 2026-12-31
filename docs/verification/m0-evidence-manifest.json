@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAtUtc": "2026-12-31T10:29:44Z",
+  "milestone": "M0",
+  "gateId": "X0",
+  "packageStatus": "ready-for-review-not-signed",
+  "baseCommitSha": "d0e85294066a850d3f5e671dd27fe0e075db73e5",
+  "branch": "feat/t10-s04-conformance-x0",
+  "contractTag": null,
+  "contractSnapshot": {
+    "path": "contracts/openapi/v1/SHA256SUMS",
+    "sha256": "7a255c8df3706285b9efeb68e474f53d1bc9afc8c3c065a876ca0b4b66c37a66"
+  },
+  "manifests": [
+    {
+      "gateId": "SP0-A",
+      "evidenceId": "EV-M0-001",
+      "path": "docs/verification/artifacts/m0/manifest/evidence-manifest-sp0-a.json",
+      "sha256": "8fd1f2087893d86874e3604abfc4c839dbdb3ae8aa03ff573c33628af57b4447"
+    },
+    {
+      "gateId": "SP0-B",
+      "evidenceId": "EV-M0-002",
+      "path": "docs/verification/artifacts/m0/manifest/evidence-manifest-sp0-b.json",
+      "sha256": "e3e131e06138e4d41808f15e31a45878b7ae356c503b84e28aecdd4981109b28"
+    },
+    {
+      "gateId": "SP0-C",
+      "evidenceId": "EV-M0-003",
+      "path": "docs/verification/artifacts/m0/manifest/evidence-manifest-sp0-c.json",
+      "sha256": "7d2e688d052a751695e88c912df9fbd7fa84ac26d50fffc631839e2a67593f8f"
+    },
+    {
+      "gateId": "SP0-D",
+      "evidenceId": "EV-M0-004",
+      "path": "docs/verification/artifacts/m0/manifest/evidence-manifest-sp0-d.json",
+      "sha256": "78b240915b6aef721ee4b28a11abdad22a05627bb2dec136563e76bf0b4c2bd1"
+    },
+    {
+      "gateId": "SP0",
+      "evidenceId": "EV-M0-005",
+      "path": "docs/verification/artifacts/m0/manifest/evidence-manifest-sp0.json",
+      "sha256": "92901ef50adf47e69b902721564381654cf3ec28dc9ce574e3ead1cd905059b8"
+    },
+    {
+      "gateId": "X0",
+      "evidenceId": "EV-M0-006",
+      "path": "docs/verification/artifacts/m0/manifest/evidence-manifest-x0.json",
+      "sha256": "6b587d9ae8d67309e7b403e1f0925344204dca3e003e830ffab71fce73f3b28e"
+    }
+  ],
+  "topLevelDocuments": [
+    {
+      "role": "M0 符合性基线",
+      "path": "docs/verification/m0-conformance-baseline.md",
+      "sha256": "934373c52acde8ac1b42d4b130080982d884e01a2e0dde2536f721376be22574"
+    },
+    {
+      "role": "SP0 Spike 汇总报告",
+      "path": "docs/verification/m0-sp0-spike-report.md",
+      "sha256": "cdf082e28b5e42856297377699bf6b32cdddd508e9b55c8f74a4095a12568adf"
+    },
+    {
+      "role": "X0 准出评审单（待评审）",
+      "path": "docs/verification/m0-gate-review.md",
+      "sha256": "14fba75c2dcfacc03b48d94c9065dc05765b4d15b82e18a926535140fcaa0f92"
+    },
+    {
+      "role": "S04 符合性与 X0 核对证据",
+      "path": "docs/verification/artifacts/m0/t10-s04-conformance-x0-evidence.md",
+      "sha256": "310b917595a1a0ae7e2fd7a21101c9ebe655b6801355d3db4ae351f73b764563"
+    },
+    {
+      "role": "DICOMweb Capabilities 草案",
+      "path": "docs/dcs/dicomweb-capabilities-draft.json",
+      "sha256": "6bd95eb02787f579896fff1052cd0a73ff0b5dfb6d0847576a6eacc86fed3116"
+    },
+    {
+      "role": "测试汇总（副本）",
+      "path": "docs/verification/artifacts/m0/test-summary.json",
+      "sha256": "55ffd6326431765c101783d4d8b913f3ef80449cdae7639a4cc7923ceb316e86"
+    }
+  ],
+  "evidencePackage": {
+    "path": "docs/verification/artifacts/m0/SHA256SUMS",
+    "sha256": "0076ccb3084d5246897b69a5b963888edf6e4c60ba2a811ad3ce3fe2adce8fcf"
+  },
+  "signOffRefs": [],
+  "notes": "顶层证据索引（不记录自身哈希，自身不在 artifacts/m0/SHA256SUMS 覆盖范围内）。X0 尚未举行，签署前 signOffRefs=[]；最终哈希均由脚本按当前文件实算，artifacts/m0/SHA256SUMS 覆盖该目录除自身外 313 个文件（含验证日志 t10-s04-verification.log）。"
+}

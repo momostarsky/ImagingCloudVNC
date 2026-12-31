@@ -1,0 +1,68 @@
+# CVNA-M0-T10-S04 自动化自检日志
+# 基态 commit: d0e85294066a850d3f5e671dd27fe0e075db73e5
+# 生成时间(UTC): 2026-12-31T10:29:27Z
+
+## 1. 产物存在性与 A/B 类清单
+PASS docs/verification/m0-conformance-baseline.md exists and non-empty
+PASS docs/verification/m0-sp0-spike-report.md exists and non-empty
+PASS docs/verification/m0-gate-review.md exists and non-empty
+PASS docs/dcs/dicomweb-capabilities-draft.json exists and non-empty
+PASS docs/verification/m0-evidence-manifest.json exists and non-empty
+PASS docs/verification/artifacts/m0/test-summary.json exists and non-empty
+PASS docs/verification/artifacts/m0/test-results/test-summary.json exists and non-empty
+PASS docs/verification/artifacts/m0/SHA256SUMS exists and non-empty
+PASS docs/verification/artifacts/m0/manifest/evidence-manifest-sp0-a.json exists and non-empty
+PASS docs/verification/artifacts/m0/manifest/evidence-manifest-sp0-b.json exists and non-empty
+PASS docs/verification/artifacts/m0/manifest/evidence-manifest-sp0-c.json exists and non-empty
+PASS docs/verification/artifacts/m0/manifest/evidence-manifest-sp0-d.json exists and non-empty
+PASS docs/verification/artifacts/m0/manifest/evidence-manifest-sp0.json exists and non-empty
+PASS docs/verification/artifacts/m0/manifest/evidence-manifest-x0.json exists and non-empty
+PASS contracts/openapi/v1/openapi.yaml exists and non-empty
+PASS contracts/openapi/v1/SHA256SUMS exists and non-empty
+PASS contracts/json-schema/v1/error-problem.schema.json exists and non-empty
+PASS contracts/json-schema/v1/pagination-envelope.schema.json exists and non-empty
+PASS contracts/json-schema/v1/dicom-uid.schema.json exists and non-empty
+PASS docs/verification/artifacts/m0/t10-s04-conformance-x0-evidence.md exists and non-empty
+PASS docs/verification/artifacts/m0/test-results/t10-s04-dcm4che-probe.log exists and non-empty
+PASS docs/verification/artifacts/m0/test-results/t10-s04-environment-probe.log exists and non-empty
+PASS docs/verification/artifacts/m0/test-results/t10-s04-static-checks.log exists and non-empty
+PASS docs/verification/artifacts/m0/test-results/t10-s04-contract-gate.log exists and non-empty
+PASS docs/verification/artifacts/m0/test-results/t10-s04-architecture-tests.log exists and non-empty
+PASS docs/verification/artifacts/m0/test-results/t10-s04-coverage-tool-probe.log exists and non-empty
+PASS docs/verification/artifacts/m0/sp0/dcm4che-container-record.md exists and non-empty
+PASS docs/verification/artifacts/m0/sp0/sp0-evidence-index.md exists and non-empty
+
+## 2. 契约骨架门禁与哈希
+PASS contracts SHA256SUMS
+PASS check-contracts.py
+
+## 3. 证据目录 SHA256SUMS 复核
+PASS artifacts/m0 SHA256SUMS
+
+## 4. test-summary、Manifest 全字段、能力声明与 20% 抽查校验
+PASS TEST_SUMMARY_CONSISTENCY=PASS
+PASS CAPABILITIES_DRAFT_CHECK=PASS
+PASS SHA256SUMS_FORMAT=PASS
+PASS MANIFEST_VALIDATION_SP0-A=PASS
+PASS MANIFEST_VALIDATION_SP0-B=PASS
+PASS MANIFEST_VALIDATION_SP0-C=PASS
+PASS MANIFEST_VALIDATION_SP0-D=PASS
+PASS MANIFEST_VALIDATION_SP0=PASS
+PASS MANIFEST_VALIDATION_X0=PASS
+PASS G5_SPOTCHECK=PASS (2/9=22.2% >= 20%: TC-MT-004 2/2 Passed in TRX; TC-OPS-001 5/5 PASS in log)
+PASS EVIDENCE_INDEX_CHECK=PASS
+MANIFEST_AND_SUMMARY_ALL_PASS=PASS
+PASS manifest/summary/spotcheck python validation
+
+## 5. X0 核对表、G1–G7、空白签署表与进度快照文档断言
+PASS DOC_SYNC_CHECK=PASS
+PASS gate review checklist/signoff/doc sync assertions
+
+## 6. 生产源码 0 行变更
+PASS git diff --stat d0e8529 -- src empty
+
+SRC_DIFF_STAT_OUTPUT:
+SRC_DIFF_EXIT=0
+
+PASS_COUNT=34 FAIL_COUNT=0
+TC_T10_S04_VERIFICATION=PASS

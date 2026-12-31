@@ -1,10 +1,10 @@
 # CloudVNA M0 SP0 技术 Spike 报告
 
 - **架构基线：** `CVNA-ARCH-1.2.1`
-- **报告版本：** `V0.3.0`（`SP0-A`–`SP0-D` 四个子 Spike 分项结论汇总；`SP0` 总门禁与 `X0` 评审未举行/未启动）
+- **报告版本：** `V1.0.0`（`SP0-A`–`SP0-D` 四个子 Spike 分项结论汇总 + `CVNA-M0-T10-S03` 的 `SP0` 总门禁汇总裁决与签署；`SP0 = Pass（带条件）`，`X0` 评审未举行/未启动）
 - **生成日期：** `2026-12-31`（UTC）
-- **执行基态：** `main` = `bbb4296555194cc98830d12072d20df308b15450`（`CVNA-M0-T09-S03` squash 合并提交）
-- **范围说明：** 本报告按 [03 §4.1](../dev/03_里程碑产物验证与输出文档规范.md) 与 [08](../dev/08_里程碑子任务分解与依赖关系.md) 要求建立。当前 `SP0-A`（`CVNA-M0-T07`）、`SP0-B`（`CVNA-M0-T08`）与本报告 §7–§8 汇总的 `SP0-C`/`SP0-D`（`CVNA-M0-T09`）四个子 Spike 分项结论均已建立；`SP0` 技术门禁与 `X0` 准出评审均未举行，本报告不预填其结论与签署；`ADR-020`/`ADR-021` 仍为 `Proposed`，最终 `Accepted` 裁决与 `ADR-011`–`ADR-021` 签署由 `CVNA-M0-T10-S03` 按流程完成。`SP0-B` 的 AWS 真实桶/AWS KMS 因无账号凭据按 `03` 留待 `M1 E1`（`SP0B-L01`），不得以 MinIO 冒充 AWS；`SP0-D` 的桌面客户端实测留待 `M7/E7`（`SP0D-L01`）。
+- **执行基态：** `main` = `bbb4296555194cc98830d12072d20df308b15450`（`CVNA-M0-T09-S03` squash 合并提交）；**升版评审基态：** `main` = `086f518400b92dbfd2e287ecd9bf947740596d99`（`CVNA-M0-T10-S02` squash 合并提交）
+- **范围说明：** 本报告按 [03 §4.1](../dev/03_里程碑产物验证与输出文档规范.md) 与 [08](../dev/08_里程碑子任务分解与依赖关系.md) 要求建立。`SP0-A`（`CVNA-M0-T07`）、`SP0-B`（`CVNA-M0-T08`）、`SP0-C`/`SP0-D`（`CVNA-M0-T09`）四个子 Spike 分项结论均已建立；`CVNA-M0-T10-S03` 已于 2026-12-31 完成 `SP0` 总门禁汇总裁决与签署（见 §11），`SP0 = Pass（带条件）`，`ADR-011`–`ADR-021` 全部裁决为 `Accepted`；`X0` 准出评审尚未举行，本报告不预填 `X0` 结论与签署。`SP0-B` 的 AWS 真实桶/AWS KMS 因无账号凭据按 `03` 留待 `M1 E1`（`SP0B-L01`），不得以 MinIO 冒充 AWS；`SP0-D` 的桌面客户端实测留待 `M7/E7`（`SP0D-L01`）。
 - **事实与签署声明：** 个人开发者模式，执行与自评签署均为 `Hansen`（按角色帽权自评，无第二人独立复核）；所有结论均基于仓库内真实命令输出与可复核日志，未实测项均明确标注为 `unverified` 或留待后续任务。
 
 ---
@@ -18,7 +18,7 @@
 | `SP0-C` OHIF 版本与 DICOMweb 兼容 PoC | `CVNA-M0-T09` | `4/4` `Done` | **`Go`（带适配条件）** | `@ohif/app@3.14.0` 版本/tarball/`dist` 树哈希二次复算一致；CT/MR 首屏真实渲染非空像素（CT `0.3422`/中心 `0.9769`，MR `0.7622`/中心 `1.0`）；窗宽窗位改变像素且拖拽期 0 请求；16 条 DICOMweb 请求全部同源、浏览器无 `Authorization`、无外部请求；5 组在声明矩阵内全部 `200`，1 组越界 `/thumbnail`（`404`，2 次）；14 项声明首屏未触发并形成 `SP0C-A01`–`A06` 适配清单 | [t09-s01-sp0c-isolation-static-mock.md](artifacts/m0/t09-s01-sp0c-isolation-static-mock.md)、[t09-s02-sp0c-datasource-request-matrix.md](artifacts/m0/t09-s02-sp0c-datasource-request-matrix.md)、[t09-s04-sp0cd-conclusion-report.md](artifacts/m0/t09-s04-sp0cd-conclusion-report.md) |
 | `SP0-D` Q/R over DICOM TLS 与桌面客户端 User Identity 调研 | `CVNA-M0-T09` | `4/4` `Done` | **`Go`（带环境限制）** | fo-dicom 5.2.6 真实 TLS 1.3 双向认证（15 次可信握手、rogue/无证书/明文拒绝）；错误 Calling AE/未登记证书拒绝；C-ECHO/C-FIND/C-GET（2/2 `C-STORE` 子操作 `Success`）；设备证书 SHA-256 指纹 + Calling AE 绑定；User Identity 7 模式矩阵与 7 行 M7 身份模式矩阵；SC `:11113`/Q-R `:11112` 并行；DCMTK `echoscu/findscu` 交叉通过；RadiAnt/MicroDicom 因 Linux headless 未实测（`unverified`），模板留待 `M7/E7` | [t09-s03-sp0d-qr-tls-user-identity.md](artifacts/m0/t09-s03-sp0d-qr-tls-user-identity.md)、[t09-s04-sp0cd-conclusion-report.md](artifacts/m0/t09-s04-sp0cd-conclusion-report.md) |
 
-- **门禁状态：** `E0 = Pass`（2026-12-29，不变）；`SP0 = 未举行`（`SP0-A`–`SP0-D` 四个子 Spike 分项结论均已建立，`SP0` 技术门禁与 ADR 最终签署仍由 `CVNA-M0-T10` 按流程汇总，不预填 `SP0` 总门禁结论）；`X0 = 未启动`。
+- **门禁状态：** `E0 = Pass`（2026-12-29，不变）；`SP0 = Pass（带条件）`（2026-12-31 由 `CVNA-M0-T10-S03` 评审签署，见 §11；条件与未决项保留至 `M1 E1`/`M6`/`M7 E7`）；`X0 = 未启动`。
 - **`SP0-A` 分项结论：** **`Go`**。fo-dicom 5.2.6 在隔离 PoC 中通过 6 组 PDU 断言，未触发 `No-Go/Rework`，无需启用替代协议栈或降级安全基线。
 - **`SP0-B` 分项结论：** **`Go`（带环境限制）**。MinIO 真实容器上 100 MiB 与 1 GiB 流式 Multipart、SHA-256、Abort、信封 AAD、条件写、版本固定读取与 SSE-KMS 均实测通过；AWS 真实桶/AWS KMS 未实测（`SP0B-L01`，`M1 E1` 硬门禁前必须复测），不以 MinIO 冒充 AWS。
 - **`SP0-C` 分项结论：** **`Go`（带适配条件）**。OHIF `@ohif/app@3.14.0` 锁定可复现，CT/MR 首屏渲染与窗宽窗位交互通过，请求同源且无令牌泄露；但仅触发 `4/18` 声明矩阵、存在 1 组 `/thumbnail` 越界，M6 必须落地 `SP0C-A01`–`A06` 适配并在 `TC-DWEB-*` 补测剩余 14 项声明后方可退出门禁，不得宣称矩阵全覆盖（详见 §7）。
@@ -77,7 +77,7 @@
 
 - **`SP0-A` Go/No-Go：`Go`（`Pass`）**。
 - **理由：** 6/6 组 PDU 断言通过；18/18 反射断言通过；S02/S03 分析器负向控制通过；隔离与架构测试（50/50）通过；未发现阻断性失败。fo-dicom 5.2.6 + 自定义 TLS + 高级客户端 API 可满足 Cloud VNA `SP0-A` 关键技术点验证目标。
-- **不改变门禁：** 本结论仅限 `SP0-A`；`SP0` 总门禁仍未举行，`X0` 仍 `未启动`。
+- **不改变门禁：** 本结论仅限 `SP0-A`；`SP0` 总门禁已由 `CVNA-M0-T10-S03` 汇总评审为 `Pass（带条件）`（见 §11），`X0` 仍 `未启动`。
 
 ### 5.2 回退路径（若后续实现/验证出现阻断）
 
@@ -130,7 +130,7 @@
 - **分项结论：** `SP0-B = Go（带环境限制）`。`4/4` 子任务完成；MinIO 真实容器上的流式 Multipart、1 GiB RSS、SHA-256 一致率、Abort、信封 AAD、条件写、版本固定读取与 SSE-KMS 均有真实日志和 SHA-256 归档；`SP0B-L01`（AWS 真实桶/AWS KMS）按 `03` 留待 `M1 E1`，在进入 `M1 E1` 硬门禁前必须补测并归档，不得以 MinIO 结果替代。
 - **默认路径：** 采用“流式 Multipart + 应用层 SHA-256/Digest + 本地信封 AAD + `If-None-Match` 条件写 + `objectVersionId` 固定读取”的主存储适配基线；任何后端差异仅影响 keyId/版本 ID 的格式处理，不改变完整性、防覆盖与加密边界。
 - **回退路径：** 若 `M1 E1` 真实 AWS S3/KMS 暴露与 MinIO 不同的行为，优先在存储适配层做兼容映射并补充证据；不得回退到“ETag 当哈希、无条件覆盖写、无 AAD 信封、缺失版本 ID 仍固定读取”等不安全降级；确需调整基线时按 `CR-Interface`/ADR 变更流程处理。
-- **未决限制：** `SP0B-L01` AWS 真实桶/KMS 未实测（`M1 E1`）；`SP0B-L02` MinIO 镜像由官方二进制本地构建而非 Docker Hub 拉取；`SP0B-L05` 并发/宿主级 RSS 与 `1 GiB` 的跨后端复测；`SP0B-L06` 本地 KMS 提供者为进程内 KEK，不具备 HSM/轮换/审计能力。上述限制均已在 S01–S04 证据文档登记，不阻碍 `SP0-B` 分项在环境限制下给出 `Go`，但不得据此宣称 `SP0` 总门禁通过。
+- **未决限制：** `SP0B-L01` AWS 真实桶/KMS 未实测（`M1 E1`）；`SP0B-L02` MinIO 镜像由官方二进制本地构建而非 Docker Hub 拉取；`SP0B-L05` 并发/宿主级 RSS 与 `1 GiB` 的跨后端复测；`SP0B-L06` 本地 KMS 提供者为进程内 KEK，不具备 HSM/轮换/审计能力。上述限制均已在 S01–S04 证据文档登记，不阻碍 `SP0-B` 分项在环境限制下给出 `Go`；`SP0` 总门禁已由 `CVNA-M0-T10-S03` 依 `03 §4.1` 评审为 `Pass（带条件）`（见 §11），但不得据此宣称 AWS/KMS 已实测或 `X0` 已通过。
 
 ---
 
@@ -166,7 +166,7 @@
 
 ### 7.4 超出矩阵与参数适配清单（`SP0C-A01`–`SP0C-A06`）
 
-| 编号 | 观测 | 适配建议（待 M6 与 `CVNA-M0-T10-S03` 确认落地） |
+| 编号 | 观测 | S03 确认结论（M6 必须落地验证） |
 |---|---|---|
 | `SP0C-A01` | 越界资源 `/thumbnail`（2 次，`404`） | 优先在 M6 OHIF `app-config` 将 `thumbnailRendering` 设为 `rendered` 或 `wadors`，使请求落入已声明矩阵；若保留默认，则 DICOMwebHost 必须对该路径显式返回 `404` 且不扩大路由白名单，并在 DCS/Capabilities 如实声明不支持 |
 | `SP0C-A02` | `fuzzymatching=false` | 接受 `false` 并在 DCS/Capabilities 声明；`true` 行为在 M6 契约测试固定（不做跨租户模糊匹配） |
@@ -191,6 +191,8 @@
 | `SP0C-L03` | `/thumbnail` 越界（`404`，2 次）且 `SP0C-A01`–`A06` 未定稿 | 越界与参数行为尚未在生产 DICOMwebHost/OHIF 配置固定 | S04 汇总并移交 M6；M6 落地后补回归证据 |
 | `SP0C-L04` | mock 为传输层桩、合成为主；验证仅在本机 Chrome Headless + SwiftShader 软件 WebGL 环境 | 不代表真实临床数据/压缩传输/硬件 GPU/其他浏览器表现，不能替代 `TC-DWEB-*` | 生产实现与 M6 使用真实夹具与浏览器矩阵复验 |
 | 失败留痕 | S01 首跑/二跑失败（网络停滞、mock CLI 缺陷）及 S02 三次失败（直方图序列化、矩阵归一化、适配生成语法） | 均为 Spike 脚本自身缺陷，已修复并重跑真实 `PASS` | 全部 attempt 日志保留未删除：`t09-s01-static-mock.attempt1-network-stall.log`、`attempt2-mock-cli-bug.log`；`t09-s02-run.attempt1-verify-bug.log`、`attempt2-matrix-bug.log`、`attempt3-adaptation-bug.log` |
+
+> **`CVNA-M0-T10-S03` 确认（2026-12-31）**：`SP0C-A01`–`SP0C-A06` 全部确认为 `M6` 必须落地的适配基线，不修改 PRD §11.3–§11.4 声明矩阵、无需 `CR-Interface`；`A01` 不允许为满足 OHIF 默认配置而放宽未声明 `/thumbnail` 路由，若长期支持必须另走 `CR-Interface`。M6 须补测剩余 14 项声明并在 `TC-DWEB-*` 留证后方可退出相关门禁。
 
 ---
 
@@ -261,7 +263,7 @@
 - **默认身份底座：** 采用 `M7-ID-01`（TLS 客户端设备证书 SHA-256 指纹精确匹配预登记绑定 + Calling AE 精确匹配，`principal_type=Device` 不伪造医生 UserId），对应 ADR-021 方案 A；`UsernameAndPasscode`/`JWT` 仅作为策略开关下的可选增强并需完成生产化加固。
 - **不支持与禁止项：** `Username` 不得单独认证；`Kerberos`/`SAML` 当前无校验实现、策略拒绝，M7 需评估替代或明确不支持声明；`Anonymous`/仅 IP/仅 Calling AE/无证书明文禁止作为默认配置；受限专网例外必须走 CR-Gate 与安全负责人书面批准，不得写成默认配置。
 - **回退路径：** 若 M7 实测确认某桌面客户端不支持默认设备证书直连，按 `adr021KnownLimitationRecordTemplate` 记录《已知限制》并评估受控安全网关/受限专网路径；不得降级为匿名无证书端口，也不得伪造医生 UserId。
-- **ADR 回写边界：** 本节与 §7 已完成 `SP0-C`/`SP0-D` 证据向 `ADR-020`/`ADR-021` 卡片的实证回写（[07](../dev/07_风险登记与ADR关闭计划.md)）；`ADR-020`/`ADR-021` 当前仍为 `Proposed`，其 `Accepted` 裁决与 `ADR-011`–`ADR-021` 最终签署由 `CVNA-M0-T10-S03` 在 `SP0` 汇总时按流程完成，本报告不代签。
+- **ADR 回写边界：** 本节与 §7 记录了 `SP0-C`/`SP0-D` 证据向 `ADR-020`/`ADR-021` 卡片的实证回写（[07](../dev/07_风险登记与ADR关闭计划.md)）；`ADR-020`/`ADR-021` 的 `Accepted` 裁决及 `ADR-011`–`ADR-021` 最终签署已由 `CVNA-M0-T10-S03` 按流程完成（见 §11 与 [t10-s03-sp0-adr-signoff.md](artifacts/m0/t10-s03-sp0-adr-signoff.md)），分项 Spike 报告本身不代签。
 
 ### 8.8 限制、失败项与留痕
 
@@ -314,3 +316,44 @@
 | 个人开发者（协议/安全/桌面客户端兼容按帽权自评） | `Hansen` | `Go`（仅 `SP0-D` 分项，带环境限制） | `2026-12-31` | TLS 1.3 双向认证与设备证书指纹 + Calling AE 绑定、C-ECHO/FIND/GET、端口并行、DCMTK 交叉与 User Identity 7 模式矩阵通过；`RadiAnt`/`MicroDicom` 未实测（`SP0D-L01`）留待 `M7/E7`，未决项 `SP0D-L01`–`L04` 已登记，不预填 `SP0`/`X0` 结论与签署 |
 
 > 个人开发者模式声明：本签署为一人多岗自评，**无第二人独立复核**；外部角色（Gateway 维护者代表、院方代表）不在本报告代签。
+
+---
+
+## 11. `SP0` 总门禁汇总与裁决（`CVNA-M0-T10-S03`，2026-12-31）
+
+### 11.1 总结论
+
+| 子 Spike | 分项结论 | 关键条件/限制 | 证据 |
+|---|---|---|---|
+| `SP0-A` 标准 SC 核心链路 | **`Pass`（`Go`）** | `SP0A-L01`–`L06` 遗留条件保留；`M4` 全链路实现继续验证 | [t07-s04-sp0a-conclusion-report.md](artifacts/m0/t07-s04-sp0a-conclusion-report.md) |
+| `SP0-B` S3 流式与信封加密 | **`Pass`（`Go`，带环境限制）** | `SP0B-L01`：真实 AWS 桶/KMS 未实测，按 `03` 留待 `M1 E1` 硬门禁；不得用 MinIO 冒充 AWS | [t08-s04-sp0b-conclusion-report.md](artifacts/m0/t08-s04-sp0b-conclusion-report.md) |
+| `SP0-C` OHIF/DICOMweb 兼容 | **`Pass`（`Go`，带适配条件）** | `SP0C-A01`–`A06` 已于 S03 确认为 M6 必落地；首屏仅触发 4/18 声明，剩余 14 项留待 `M6` 补测；不得宣称矩阵全覆盖（`SP0C-L01`–`L04`） | [t09-s04-sp0cd-conclusion-report.md](artifacts/m0/t09-s04-sp0cd-conclusion-report.md) |
+| `SP0-D` Q/R TLS 与客户端身份 | **`Pass`（`Go`，带环境限制）** | `SP0D-L01`：RadiAnt/MicroDicom 未实测 `unverified`，留待 `M7/E7`；不得虚构支持结论 | [t09-s04-sp0cd-conclusion-report.md](artifacts/m0/t09-s04-sp0cd-conclusion-report.md) |
+
+- **最终结论：`SP0 = Pass（带条件）`**，评审日期 `2026-12-31` UTC，评审任务 `CVNA-M0-T10-S03`。
+- **判定依据（`03` 规则）**：`SP0-A` 为 `Pass`（标准 SC 核心链路通过 6/6 断言）；`SP0-B`/`SP0-C`/`SP0-D` 各自形成明确结论（`Pass`/`Go`），未对任何 Must/Should 局部假设作出需 `CR-ADR`/`CR-Scope` 的替代决策：
+  - `SP0-B` 真实 AWS 未测属 `03` 明文允许的环境限制（`M1 E1` 硬门禁前补齐），MinIO 实测不带替 AWS；
+  - `SP0-C` 的 `/thumbnail` 越界与参数适配为 M6 实现约束，不改变 PRD §11.3–§11.4 声明矩阵，`A01`–`A06` 已由 S03 确认；
+  - `SP0-D` 桌面 GUI 客户端不可测属环境限制，按 `03`/ADR-021 保留 `unverified` 并给限制模板，`M7/E7` 补测。
+- **边界声明**：`SP0 = Pass` 仅关闭 M0 技术 Spike 门禁，**不豁免** `M1 E1` 的 AWS 真实桶/KMS 复测、`M6` 的 A01–A06 与剩余 14 项声明核验、`M7/E7` 的 RadiAnt/MicroDicom 补测；`SP0-B` 分项报告的环境限制自证边界仍保留，总门禁结论仅以本 §11 汇总裁决为准。`X0` 仍须按 `03` 完成其余材料后另行评审（未预填）。
+
+### 11.2 SP0 总门禁签署
+
+| 角色 | 姓名/代号 | 结论 | 日期（UTC） | 签署意见与范围 |
+|---|---|---|---|---|
+| `R01` 技术负责人 / 总体架构师（主签） | `Hansen` | `Pass（带条件）` | `2026-12-31` | 四项子 Spike 结论齐备、SP0-A Pass；确认 `SP0C-A01`–`A06` 与全部遗留条件移交后续硬门禁；`ADR-011`–`021` 全部 `Accepted`（详见 [t10-s03-sp0-adr-signoff.md](artifacts/m0/t10-s03-sp0-adr-signoff.md)） |
+| `R08` 安全工程师 / 安全负责人 | `Hansen` | `Pass（带条件）` | `2026-12-31` | 未触碰 §4.4 红线；ADR-011/012/014/016/019/020/021 安全约束接受；R27 外部确认不代签 |
+| `R22` 测试 / QA 负责人 | `Hansen` | `Pass（带条件）` | `2026-12-31` | 证据链完整、`TC-OPS-001` 5/5、合成样本、架构测试与负向控制可复核；保留未实测项不宣称通过 |
+| `R20` 运维 / SRE 负责人 | `Hansen` | `Pass（带条件）` | `2026-12-31` | Compose 一键环境与端口/依赖自检通过；`G-SC-SITE` 与生产网络/证书留待 M6/M9 持续核验 |
+| `R11` DICOM/SC 负责人 | `Hansen` | `Pass（带条件）` | `2026-12-31` | SP0-A 断言与反向 Role Selection 通过；`M4` 全链路 SC 与 `G-SC-SITE` 待落地 |
+| `R04` 存储后端负责人 | `Hansen` | `Pass（带条件）` | `2026-12-31` | MinIO 流式/信封/条件写实测通过；真实 AWS 桶/KMS 留待 `M1 E1`（`SP0B-L01`） |
+| `R15` DICOMweb/Viewer 负责人 | `Hansen` | `Pass（带条件）` | `2026-12-31` | 接受 `SP0C-A01`–`A06` 为 M6 必落地项与剩余 14 项补测；版本锁定证据已归档，S04 冻结基线 |
+| `R17` DICOM/SCP 负责人（Q/R） | `Hansen` | `Pass（带条件）` | `2026-12-31` | SP0-D TLS/Calling AE/User Identity 矩阵通过；RadiAnt/MicroDicom 留待 `M7/E7`（`SP0D-L01`） |
+| `R25` 产品经理（PO）/ 业务验收负责人 | `Hansen` | `Pass（带条件）` | `2026-12-31` | 确认本期范围不包含跨院共享/越界路由默认放开；遗留条件与限制对外口径诚实 |
+
+> **不代签声明**：上述内部角色姓名与签名均由个人开发者 `Hansen` 按角色帽权本人电子签署（无第二人独立复核）；外部角色 `R27`（Gateway 仓维护者代表）与 `R28`（院方代表）**未在本次 SP0 或 ADR 签署中代签**。`ADR-018` 的外部消费侧确认保留为 `T10S03-L01`。
+
+### 11.3 ADR-011～021 裁决摘要
+
+- 11/11 项全部由 `Proposed` 裁决为 `Accepted`（采纳 PRD 默认方案，无核心结论偏离、无红线“不采纳”项，无需 `CR-ADR`）；逐项签署、独立决策记录路径与 SHA-256、证据链接与条件见 [t10-s03-sp0-adr-signoff.md](artifacts/m0/t10-s03-sp0-adr-signoff.md)、[07 §4.6](../dev/07_风险登记与ADR关闭计划.md) 与 `docs/decisions/ADR-011`～`ADR-021`。
+- `SP0` 遗留条件与 ADR 签署限制（`T10S03-L01`–`L05`）保留，不预填 `X0`。

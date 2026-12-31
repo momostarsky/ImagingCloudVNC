@@ -1,0 +1,21 @@
+# CVNA-M0-T10-S02 静态与构建校验
+$ dotnet --version
+10.0.405
+$ dcmdump --version
+$dcmtk: dcmdump v3.6.6 2021-01-14 $
+
+$ dotnet restore CloudVNA.sln --locked-mode
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+$ dotnet build tests/tools/CloudVNA.TestDataGenerator/CloudVNA.TestDataGenerator.csproj -c Release --no-restore
+  CloudVNA.TestDataGenerator -> /home/dhz/proj/ImagingCloudVNC/tests/tools/CloudVNA.TestDataGenerator/bin/Release/net10.0/CloudVNA.TestDataGenerator.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.62
+$ dotnet format tests/tools/CloudVNA.TestDataGenerator/CloudVNA.TestDataGenerator.csproj --verify-no-changes --no-restore
+FORMAT_CHECK=PASS
+$ git diff --stat main -- src
+SRC_CHANGE_LINES=0

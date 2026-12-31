@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "generator": "CloudVNA.TestDataGenerator",
+  "generatorVersion": "1.0.0",
+  "seed": 20261231,
+  "transferSyntaxUid": "1.2.840.10008.1.2.1",
+  "patientSentinel": "SYNTHETIC_PATIENT_XYZ",
+  "samples": [
+    {
+      "name": "ct-single-frame",
+      "file": "ct-single-frame.dcm",
+      "sha256": "90fcf73958eaf42544e7bb16d493d35b2ea86dbc0389f9d188295ada06b983bb",
+      "bytes": 9440,
+      "modality": "CT",
+      "frames": 1,
+      "burnedInAnnotation": "NO",
+      "hasPrivateTag": false,
+      "hasNestedPrivateTag": false,
+      "knownHashVerified": true
+    },
+    {
+      "name": "ct-multiframe",
+      "file": "ct-multiframe.dcm",
+      "sha256": "63b5b586f0d0d1e9cc301669a4c437fa8e7666a947e88e7d713364ef61357c32",
+      "bytes": 34342,
+      "modality": "CT",
+      "frames": 4,
+      "burnedInAnnotation": "NO",
+      "hasPrivateTag": false,
+      "hasNestedPrivateTag": false,
+      "knownHashVerified": true
+    },
+    {
+      "name": "mr-multiframe",
+      "file": "mr-multiframe.dcm",
+      "sha256": "74ff65b269e9b881a75d3f08dbba5d4bda4aaf41cc7ac681eb46c84b119ab429",
+      "bytes": 26066,
+      "modality": "MR",
+      "frames": 3,
+      "burnedInAnnotation": "NO",
+      "hasPrivateTag": false,
+      "hasNestedPrivateTag": false,
+      "knownHashVerified": true
+    },
+    {
+      "name": "private-tag-nested",
+      "file": "private-tag-nested.dcm",
+      "sha256": "930734380df1d269f2ae757a2732692d57f6f07741825c3c9d9fa61be4364bce",
+      "bytes": 9724,
+      "modality": "CT",
+      "frames": 1,
+      "burnedInAnnotation": "NO",
+      "hasPrivateTag": true,
+      "hasNestedPrivateTag": true,
+      "knownHashVerified": true
+    },
+    {
+      "name": "burned-in-yes",
+      "file": "burned-in-yes.dcm",
+      "sha256": "ef0c12fbd87e4dfe59287ad20d3cd1a2ba15bf6636f4511fcb531b14abcbc88a",
+      "bytes": 9464,
+      "modality": "CR",
+      "frames": 1,
+      "burnedInAnnotation": "YES",
+      "hasPrivateTag": false,
+      "hasNestedPrivateTag": false,
+      "knownHashVerified": true
+    },
+    {
+      "name": "burned-in-no",
+      "file": "burned-in-no.dcm",
+      "sha256": "e00e9f4804286d4d29ea89f73d90cf03275a110d296a0ececc1d72307a8d3e57",
+      "bytes": 9432,
+      "modality": "CT",
+      "frames": 1,
+      "burnedInAnnotation": "NO",
+      "hasPrivateTag": false,
+      "hasNestedPrivateTag": false,
+      "knownHashVerified": true
+    },
+    {
+      "name": "burned-in-missing",
+      "file": "burned-in-missing.dcm",
+      "sha256": "4f96097672aa2e16b3a1a04e7109af3390b2e7c54a4321f0e8e76cd00c3ee4dd",
+      "bytes": 9412,
+      "modality": "CR",
+      "frames": 1,
+      "burnedInAnnotation": "MISSING",
+      "hasPrivateTag": false,
+      "hasNestedPrivateTag": false,
+      "knownHashVerified": true
+    }
+  ]
+}

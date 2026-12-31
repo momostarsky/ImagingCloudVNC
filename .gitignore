@@ -25,3 +25,7 @@ spikes/*/.tls-fixtures/
 
 # 里程碑证据目录中的原始测试报告需随证据入库
 !docs/verification/artifacts/*/test-results/*.trx
+
+# CloudVNA Compose 本地生成文件
+deploy/compose/.env
+deploy/compose/.build/

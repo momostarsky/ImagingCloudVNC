@@ -1,0 +1,7 @@
+TC_OPS_001_RUN 1/5 PASS project=cvna-tcops-20261231083811-run1 duration_s=16
+TC_OPS_001_RUN 2/5 PASS project=cvna-tcops-20261231083811-run2 duration_s=16
+TC_OPS_001_RUN 3/5 PASS project=cvna-tcops-20261231083811-run3 duration_s=15
+TC_OPS_001_RUN 4/5 PASS project=cvna-tcops-20261231083811-run4 duration_s=16
+TC_OPS_001_RUN 5/5 PASS project=cvna-tcops-20261231083811-run5 duration_s=16
+TC_OPS_001_RUNS=5/5
+TC_OPS_001_RESULT=PASS runs=5/5 clean_start_volumes=5/5 hosts_healthy=5/5 dependencies_healthy=2/2 migrate_job_exit0=5/5 rls_self_check=5/5 synthetic_seed_check=5/5

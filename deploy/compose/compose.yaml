@@ -1,0 +1,119 @@
+x-host-base: &host-base
+  image: ${HOSTS_IMAGE:-cloudvna-hosts:local}
+  restart: unless-stopped
+  depends_on:
+    migrate:
+      condition: service_completed_successfully
+    postgres:
+      condition: service_healthy
+    minio:
+      condition: service_healthy
+  environment:
+    ASPNETCORE_URLS: http://+:8080
+    ASPNETCORE_ENVIRONMENT: Development
+    CLOUDVNA_DATABASE_CONNECTION: Host=postgres;Port=5432;Database=cloudvna;Username=cvna_app;Password=${CVNA_APP_PASSWORD};Pooling=false;Timeout=15
+    CLOUDVNA_STORAGE_ENDPOINT: http://minio:9000
+    CLOUDVNA_STORAGE_ACCESS_KEY: ${MINIO_ROOT_USER}
+    CLOUDVNA_STORAGE_SECRET_KEY: ${MINIO_ROOT_PASSWORD}
+  healthcheck:
+    test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8080'"]
+    interval: 2s
+    timeout: 2s
+    retries: 30
+    start_period: 5s
+
+services:
+  postgres:
+    image: ${POSTGRES_IMAGE:-postgres:16}
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: postgres
+      CVNA_MIGRATOR_PASSWORD: ${CVNA_MIGRATOR_PASSWORD}
+      CVNA_APP_PASSWORD: ${CVNA_APP_PASSWORD}
+      CVNA_WORKER_PASSWORD: ${CVNA_WORKER_PASSWORD}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-15432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ../../scripts/postgres/bootstrap-rls-roles.sql:/docker-entrypoint-initdb.d/10-bootstrap-rls-roles.sql:ro
+      - ./postgres-init.sh:/docker-entrypoint-initdb.d/20-cloudvna-init.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+      start_period: 5s
+
+  minio:
+    image: ${MINIO_IMAGE:-minio/minio:RELEASE.2025-07-23T15-54-02Z}
+    restart: unless-stopped
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    ports:
+      - "127.0.0.1:${MINIO_PORT:-19000}:9000"
+      - "127.0.0.1:${MINIO_CONSOLE_PORT:-19001}:9001"
+    volumes:
+      - minio-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:9000/minio/health/live || curl -fsS -o /dev/null http://127.0.0.1:9000/minio/health/live"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+      start_period: 5s
+
+  migrate:
+    image: ${HOSTS_IMAGE:-cloudvna-hosts:local}
+    restart: "no"
+    command: ["dotnet", "/app/migrate/CloudVNA.Migrate.dll"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      CLOUDVNA_MIGRATE_CONNECTION: Host=postgres;Port=5432;Database=cloudvna;Username=cvna_migrator;Password=${CVNA_MIGRATOR_PASSWORD};Pooling=false;Timeout=15
+      CLOUDVNA_RLS_CHECK_CONNECTION: Host=postgres;Port=5432;Database=cloudvna;Username=cvna_app;Password=${CVNA_APP_PASSWORD};Pooling=false;Timeout=15
+      CLOUDVNA_SEED_CONNECTION: Host=postgres;Port=5432;Database=cloudvna;Username=postgres;Password=${POSTGRES_PASSWORD};Pooling=false;Timeout=15
+
+  api:
+    <<: *host-base
+    command: ["dotnet", "/app/hosts/CloudVNA.ApiHost/CloudVNA.ApiHost.dll"]
+    ports:
+      - "127.0.0.1:${API_HOST_PORT:-28080}:8080"
+
+  ingestion:
+    <<: *host-base
+    command: ["dotnet", "/app/hosts/CloudVNA.IngestionHost/CloudVNA.IngestionHost.dll"]
+    ports:
+      - "127.0.0.1:${INGESTION_HOST_PORT:-28081}:8080"
+
+  dicomweb:
+    <<: *host-base
+    command: ["dotnet", "/app/hosts/CloudVNA.DicomWebHost/CloudVNA.DicomWebHost.dll"]
+    ports:
+      - "127.0.0.1:${DICOMWEB_HOST_PORT:-28082}:8080"
+
+  dimse:
+    <<: *host-base
+    command: ["dotnet", "/app/hosts/CloudVNA.DimseHost/CloudVNA.DimseHost.dll"]
+    ports:
+      - "127.0.0.1:${DIMSE_HOST_PORT:-11112}:8080"
+
+  worker:
+    <<: *host-base
+    command: ["dotnet", "/app/hosts/CloudVNA.WorkerHost/CloudVNA.WorkerHost.dll"]
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      ASPNETCORE_ENVIRONMENT: Development
+      CLOUDVNA_DATABASE_CONNECTION: Host=postgres;Port=5432;Database=cloudvna;Username=cvna_worker;Password=${CVNA_WORKER_PASSWORD};Pooling=false;Timeout=15
+      CLOUDVNA_STORAGE_ENDPOINT: http://minio:9000
+      CLOUDVNA_STORAGE_ACCESS_KEY: ${MINIO_ROOT_USER}
+      CLOUDVNA_STORAGE_SECRET_KEY: ${MINIO_ROOT_PASSWORD}
+    ports:
+      - "127.0.0.1:${WORKER_HOST_PORT:-28083}:8080"
+
+volumes:
+  postgres-data:
+  minio-data:

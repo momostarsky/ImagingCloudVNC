@@ -1,0 +1,37 @@
+T09_S04_CHECK group=G1_SP0C check=prior_evidence_sha256_match=PASS detail=files=26 mismatches=[]
+T09_S04_CHECK group=G1_SP0C check=ohif_version_lock_matches_report=PASS detail=version=3.14.0 distFiles=292
+T09_S04_CHECK group=G1_SP0C check=s01_static_mock_log_markers=PASS detail=missing=[]
+T09_S04_CHECK group=G1_SP0C check=s01_isolation_9_9=PASS detail=src_unchanged=PASS
+T09_S04_CHECK group=G1_SP0C check=s01_s02_architecture_52_52=PASS detail=passed=52 failed=0
+T09_S04_CHECK group=G1_SP0C check=s02_run_log_markers=PASS detail=missing=[]
+T09_S04_CHECK group=G1_SP0C check=s02_out_of_matrix_thumbnail_404_pair=PASS detail=count=2 statuses=[404]
+T09_S04_CHECK group=G1_SP0C check=s02_request_matrix_json_consistent=PASS detail=summary={'browserRequests': 16, 'inMatrixPatterns': 5, 'outOfMatrixPatterns': 1, 'adaptationCount': 6} notTriggered=14
+T09_S04_CHECK group=G2_SP0D check=s03_run_log_markers=PASS detail=missing=[]
+T09_S04_CHECK group=G2_SP0D check=s03_isolation_11_11=PASS detail=checks=11
+T09_S04_CHECK group=G2_SP0D check=s03_architecture_52_52=PASS detail=passed=52
+T09_S04_CHECK group=G2_SP0D check=toolchain_and_user_identity_enum=PASS detail=foDicom=5.2.6.0 enum=['Username', 'UsernameAndPasscode', 'Kerberos', 'Saml', 'Jwt'] anonymousEnumPresent=False
+T09_S04_CHECK group=G2_SP0D check=tls13_observed_matrix=PASS detail=protocol=Tls13 cipher=TLS_AES_256_GCM_SHA384 success=15
+T09_S04_CHECK group=G2_SP0D check=qr_operations_echo_find_get=PASS detail=echo=5 find=1 get=2
+T09_S04_CHECK group=G2_SP0D check=device_cert_binding_flags=PASS detail=flags=6 allTrue=True
+T09_S04_CHECK group=G2_SP0D check=user_identity_variant_rows=PASS detail=modes=['缺失（设备证书模式）', 'Username', 'UsernameAndPasscode', 'Kerberos', 'SAML', 'JWT']
+T09_S04_CHECK group=G2_SP0D check=m7_subject_identity_matrix_7_rows=PASS detail=rows=7 first=spike-verified
+T09_S04_CHECK group=G2_SP0D check=desktop_clients_unmeasured_truthful=PASS detail=RadiAnt/MicroDicom=not-measured-environment-unavailable versions=None
+T09_S04_CHECK group=G2_SP0D check=qr_server_jsonl_event_counts=PASS detail=events=13 tlsHandshakes=18 echo=5 subop=2
+T09_S04_CHECK group=G2_SP0D check=client_jsonl_17_scenarios=PASS detail=scenario_start=17 scenario_result=17
+T09_S04_CHECK group=G2_SP0D check=dcmtk_crosscheck_and_getscu_limitation_recorded=PASS detail=echoscu=0 findscu=0 getscuTls=unsupported-recorded
+T09_S04_CHECK group=G2_SP0D check=desktop_env_log_honest=PASS detail=linux-headless + RadiAnt/MicroDicom absent + not-measured-environment-unavailable
+T09_S04_CHECK group=G3_CONCLUSION check=report_sections_and_conclusions=PASS detail=missing=[]
+T09_S04_CHECK group=G3_CONCLUSION check=report_does_not_prefill_sp0_or_x0_gate=PASS detail=sp0Gate=not-held x0=not-started
+T09_S04_CHECK group=G3_CONCLUSION check=s04_evidence_document_content=PASS detail=exists=True bytes=10117
+T09_S04_CHECK group=G3_CONCLUSION check=report_matches_support_matrix_conclusions=PASS detail=reportConclusion=supportMatrix
+T09_S04_CHECK group=G4_REPORT check=report_links_resolve=PASS detail=links=99 missing=[]
+T09_S04_CHECK group=G4_REPORT check=s04_evidence_links_resolve=PASS detail=links=14 missing=[]
+T09_S04_CHECK group=G4_DOCS check=adr020_021_backwrite_keeps_proposed=PASS detail=backwrite=2 adrStatus=Proposed
+T09_S04_CHECK group=G4_DOCS check=progress_and_gate_docs_synced=PASS detail=files=6 missing=[]
+T09_S04_GROUP G1_SP0C=PASS
+T09_S04_GROUP G2_SP0D=PASS
+T09_S04_GROUP G3_CONCLUSION=PASS
+T09_S04_GROUP G4_REPORT=PASS
+T09_S04_GROUP G4_DOCS=PASS
+T09_S04_GROUPS=5
+T09_S04_SUMMARY=5/5 PASS

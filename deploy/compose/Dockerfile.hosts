@@ -1,0 +1,10 @@
+FROM mcr.m.daocloud.io/dotnet/aspnet:10.0
+
+WORKDIR /app
+COPY .build/hosts/ /app/hosts/
+COPY .build/migrate/ /app/migrate/
+
+ENV ASPNETCORE_URLS=http://+:8080
+EXPOSE 8080
+
+USER app

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>CloudVNA.Migrate</AssemblyName>
+    <RootNamespace>CloudVNA.Migrate</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\infrastructure\CloudVNA.Infrastructure\CloudVNA.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

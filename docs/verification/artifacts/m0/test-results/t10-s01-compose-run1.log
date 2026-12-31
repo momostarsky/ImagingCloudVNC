@@ -1,0 +1,55 @@
+COMPOSE_ENV=reused path=deploy/compose/.env
+COMPOSE_BUILD_HOSTS=cached image=cloudvna-hosts:local
+ Volume cvna-tcops-20261231083811-run1_postgres-data Creating 
+ Network cvna-tcops-20261231083811-run1_default Creating 
+ Volume cvna-tcops-20261231083811-run1_minio-data Creating 
+ Volume cvna-tcops-20261231083811-run1_postgres-data Created 
+ Volume cvna-tcops-20261231083811-run1_minio-data Created 
+ Network cvna-tcops-20261231083811-run1_default Created 
+ Container cvna-tcops-20261231083811-run1-postgres-1 Creating 
+ Container cvna-tcops-20261231083811-run1-minio-1 Creating 
+ Container cvna-tcops-20261231083811-run1-minio-1 Created 
+ Container cvna-tcops-20261231083811-run1-postgres-1 Created 
+ Container cvna-tcops-20261231083811-run1-migrate-1 Creating 
+ Container cvna-tcops-20261231083811-run1-migrate-1 Created 
+ Container cvna-tcops-20261231083811-run1-worker-1 Creating 
+ Container cvna-tcops-20261231083811-run1-ingestion-1 Creating 
+ Container cvna-tcops-20261231083811-run1-dimse-1 Creating 
+ Container cvna-tcops-20261231083811-run1-dicomweb-1 Creating 
+ Container cvna-tcops-20261231083811-run1-api-1 Creating 
+ Container cvna-tcops-20261231083811-run1-dicomweb-1 Created 
+ Container cvna-tcops-20261231083811-run1-worker-1 Created 
+ Container cvna-tcops-20261231083811-run1-ingestion-1 Created 
+ Container cvna-tcops-20261231083811-run1-dimse-1 Created 
+ Container cvna-tcops-20261231083811-run1-api-1 Created 
+ Container cvna-tcops-20261231083811-run1-minio-1 Starting 
+ Container cvna-tcops-20261231083811-run1-postgres-1 Starting 
+ Container cvna-tcops-20261231083811-run1-minio-1 Started 
+ Container cvna-tcops-20261231083811-run1-minio-1 Waiting 
+ Container cvna-tcops-20261231083811-run1-postgres-1 Started 
+ Container cvna-tcops-20261231083811-run1-postgres-1 Waiting 
+ Container cvna-tcops-20261231083811-run1-minio-1 Healthy 
+ Container cvna-tcops-20261231083811-run1-postgres-1 Healthy 
+ Container cvna-tcops-20261231083811-run1-migrate-1 Starting 
+ Container cvna-tcops-20261231083811-run1-migrate-1 Started 
+ Container cvna-tcops-20261231083811-run1-migrate-1 Waiting 
+ Container cvna-tcops-20261231083811-run1-migrate-1 Exited 
+ Container cvna-tcops-20261231083811-run1-worker-1 Starting 
+ Container cvna-tcops-20261231083811-run1-ingestion-1 Starting 
+ Container cvna-tcops-20261231083811-run1-dimse-1 Starting 
+ Container cvna-tcops-20261231083811-run1-api-1 Starting 
+ Container cvna-tcops-20261231083811-run1-dicomweb-1 Starting 
+ Container cvna-tcops-20261231083811-run1-worker-1 Started 
+ Container cvna-tcops-20261231083811-run1-ingestion-1 Started 
+ Container cvna-tcops-20261231083811-run1-dimse-1 Started 
+ Container cvna-tcops-20261231083811-run1-api-1 Started 
+ Container cvna-tcops-20261231083811-run1-dicomweb-1 Started 
+COMPOSE_HEALTH=7/7
+migrate-1  | COMPOSE_MIGRATIONS=PASS applied=4 pending_before=4
+migrate-1  | COMPOSE_RLS_CHECK=PASS runtime_roles=cvna_app,cvna_worker
+migrate-1  | COMPOSE_SYNTHETIC_SEED=PASS tenant_id=11111111-1111-4111-8111-111111111111 membership_rows=1 role_assignment_rows=1 rls_no_context_rows=0
+migrate-1  | CLOUDVNA_MIGRATE_JOB=PASS
+COMPOSE_PROJECT=cvna-tcops-20261231083811-run1
+COMPOSE_STACK_READY=PASS
+COMPOSE_HOSTS_HEALTHY=5/5
+COMPOSE_DEPENDENCIES_HEALTHY=2/2

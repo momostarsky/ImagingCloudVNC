@@ -1,0 +1,48 @@
+{
+  "probe": "E1-local-equivalent",
+  "generatedAtUtc": "2026-12-31T11:40:35Z",
+  "image": "minio/minio:RELEASE.2025-07-23T15-54-02Z",
+  "environment": "LOCAL_EQUIVALENT_NOT_AWS",
+  "s3_equivalent": "MinIO two independent instances (separate data dirs, ports, root credentials)",
+  "iam_equivalent": "independent per-instance credentials; cross-instance access denied",
+  "kms_equivalent": "local AES-256-GCM envelope key source (KEK generated in memory, 0600 temp-only, not persisted in repo)",
+  "buckets": [
+    {
+      "instance": 0,
+      "bucket": "cvna-e1-primary",
+      "versioning_enabled": true
+    },
+    {
+      "instance": 1,
+      "bucket": "cvna-e1-secondary",
+      "versioning_enabled": true
+    }
+  ],
+  "crossCredentialProbe": [
+    {
+      "targetBucket": "cvna-e1-primary",
+      "usingOtherInstanceCredentials": true,
+      "httpStatus": 403,
+      "denied": true
+    },
+    {
+      "targetBucket": "cvna-e1-secondary",
+      "usingOtherInstanceCredentials": true,
+      "httpStatus": 403,
+      "denied": true
+    }
+  ],
+  "crossCredentialDeniedCount": 2,
+  "envelopeEncryption": {
+    "putStatus": 200,
+    "getStatus": 200,
+    "headStatus": 200,
+    "ciphertextSha256": "3c31adfffb3a460cd59c109bf2eab0c12a554d774481e659154224667aa26005",
+    "plaintextMarkerAbsentInRawCiphertext": true,
+    "aadBound": true,
+    "roundTripOk": true,
+    "tamperRejected": true
+  },
+  "secretsLogged": false,
+  "passed": true
+}

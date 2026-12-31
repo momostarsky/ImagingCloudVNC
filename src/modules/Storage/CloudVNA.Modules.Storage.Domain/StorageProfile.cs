@@ -11,7 +11,6 @@ public sealed class StorageProfile : TenantScopedEntity
     private const int NameMaxLength = 128;
     private const int EndpointMaxLength = 2048;
     private const int RegionMaxLength = 64;
-    private const int KeyPrefixMaxLength = 128;
     private const int SecretRefMaxLength = 512;
 
     private static readonly Regex RegionRegex = new(
@@ -148,20 +147,7 @@ public sealed class StorageProfile : TenantScopedEntity
         return bucketName;
     }
 
-    private static string ValidateKeyPrefix(string keyPrefix)
-    {
-        if (keyPrefix is null) throw new ArgumentException("KeyPrefix 不能为 null；无前缀时使用空字符串。", nameof(keyPrefix));
-        if (keyPrefix.Length == 0) return string.Empty;
-        if (keyPrefix.Length > KeyPrefixMaxLength || keyPrefix[0] == '/' || keyPrefix[^1] != '/'
-            || keyPrefix.Contains("..", StringComparison.Ordinal) || keyPrefix.Contains("//", StringComparison.Ordinal))
-            throw new ArgumentException("KeyPrefix 必须为空或以单个 / 结尾，且不得含 ..、//、前导 / 或超长。", nameof(keyPrefix));
-        if (!char.IsAsciiLetterOrDigit(keyPrefix[0]))
-            throw new ArgumentException("KeyPrefix 必须以字母或数字起始。", nameof(keyPrefix));
-        foreach (var c in keyPrefix)
-            if (!(char.IsAsciiLetterOrDigit(c) || c is '/' or '_' or '-'))
-                throw new ArgumentException("KeyPrefix 只允许字母、数字、/、_、-。", nameof(keyPrefix));
-        return keyPrefix;
-    }
+    private static string ValidateKeyPrefix(string keyPrefix) => ObjectKeyRules.NormalizeProfileKeyPrefix(keyPrefix);
 
     private static string ValidateCredentialSecretRef(string credentialSecretRef)
     {

@@ -55,23 +55,26 @@ def load_lock_packages(lock_root: Path) -> set[tuple[str, str]]:
 
 def compare(expected: set[tuple[str, str]], actual: set[tuple[str, str]], label: str) -> list[str]:
     errors: list[str] = []
-    missing = sorted(expected - actual)
-    extra = sorted(actual - expected)
-    expected_by_name = {name: version for name, version in expected}
-    actual_by_name = {name: version for name, version in actual}
-    mismatched = sorted(
-        f"{name}: lock={expected_by_name[name]} sbom={actual_by_name[name]}"
-        for name in set(expected_by_name) & set(actual_by_name)
-        if expected_by_name[name] != actual_by_name[name]
-    )
-    for name, version in missing:
-        if name not in actual_by_name:
-            errors.append(f"{label} 缺少包: {name}@{version}")
-    for name, version in extra:
-        if name not in expected_by_name:
-            errors.append(f"{label} 多出包: {name}@{version}")
-    for item in mismatched:
-        errors.append(f"{label} 版本不一致: {item}")
+    expected_by_name: dict[str, set[str]] = {}
+    actual_by_name: dict[str, set[str]] = {}
+    for name, version in expected:
+        expected_by_name.setdefault(name, set()).add(version)
+    for name, version in actual:
+        actual_by_name.setdefault(name, set()).add(version)
+    for name in sorted(set(expected_by_name) | set(actual_by_name)):
+        exp = expected_by_name.get(name, set())
+        act = actual_by_name.get(name, set())
+        if not act:
+            for version in sorted(exp):
+                errors.append(f"{label} 缺少包: {name}@{version}")
+        elif not exp:
+            for version in sorted(act):
+                errors.append(f"{label} 多出包: {name}@{version}")
+        elif exp != act:
+            if len(exp) == 1 and len(act) == 1:
+                errors.append(f"{label} 版本不一致: {name}: lock={next(iter(exp))} sbom={next(iter(act))}")
+            else:
+                errors.append(f"{label} 版本集合不一致: {name}: lock={sorted(exp)} sbom={sorted(act)}")
     return errors
 
 

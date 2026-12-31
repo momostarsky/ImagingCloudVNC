@@ -92,6 +92,7 @@
 - `dotnet restore CloudVNA.sln --locked-mode`、`dotnet build CloudVNA.sln -c Release --no-restore`、`dotnet format CloudVNA.sln --verify-no-changes --no-restore`：全部通过；`src/` 相对基线 0 行变更 — [t10-s03-static-checks.log](test-results/t10-s03-static-checks.log)
 - 架构依赖测试：`52/52` 通过 — [t10-s03-architecture-tests.log](test-results/t10-s03-architecture-tests.log)
 - 本次未修改任何生产 `src/` 或测试代码；仅新增 ADR 独立记录、同步文档与验证脚本。
+- **CI 兼容性修复（PR #16 `sbom` 首次失败后）**：`scripts/ci/verify-sbom.py` 原实现以 `name` 为键覆盖版本，当解决方案中同一 NuGet 包存在多版本（`CloudVNA.TestDataGenerator` 的 `Microsoft.Extensions.Primitives 8.0.0` 与其余项目 `10.0.16`）时，校验结果依赖集合遍历顺序。已改为按 `name@version` 集合精确比较：同包多版本共存且与 lock 一致时 PASS，单版本不一致仍报 `版本不一致`，缺失/多出/版本集合不一致仍 FAIL；已用 CI 归档 SBOM 工件正向复验 PASS，并用篡改 `Npgsql` 锁副本负向复验退出码 1。不改变 `src/` 与生成器样本。
 
 ## 7. 复现命令
 
@@ -135,6 +136,7 @@ dotnet test tests/CloudVNA.Architecture.Tests/CloudVNA.Architecture.Tests.csproj
 | `docs/decisions/ADR-019-sc-reverse-association-g-sc-site.md` | `34c97e2e301d3a3f117ca86229311b47a06eb2247714a7caf8feb6934b41155d` |
 | `docs/decisions/ADR-020-dicomweb-declaration-controlled-stow.md` | `96c8ea5f528d3c2404928367fea48dba4aa3fef7b2f2a0bc89da10abce7d9d45` |
 | `docs/decisions/ADR-021-qr-machine-principal-retrieve-target.md` | `713c16a7c32ed68adfad4a72e328c9dfdbda1536365cb8f6ae82e8d2b5d6244f` |
+| `scripts/ci/verify-sbom.py` | `08cf82f09784fec96b705d36ca62da4f1de4d18c16020d8302c77757fd8adcaa` |
 | `scripts/verify-sp0-adr-t10-s03.sh` | `390046b21d3dd7c16c8e91843dda7c8ca60b1911fa1e9fd71b51ab70ab6983c6` |
 | `docs/dev/07_风险登记与ADR关闭计划.md` | `c85b0e3563d47aa7674c608c7851387cc6beb132406aaf531b0aeec8e8820ab0` |
 | `docs/verification/m0-sp0-spike-report.md` | `bb9443f5e94cbfe17b8490294f63ea618f6656b5518b8a2f3581fd764acf70c0` |

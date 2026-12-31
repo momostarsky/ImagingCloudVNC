@@ -119,13 +119,13 @@ Gateway 侧阶段只在外部协同语境称为 `GW-Ph0`–`GW-Ph5`（对应外�
 
 - **目标**：完成 `Storage` 模块与 BYOS 隔离，通过统一 `IObjectStorageProvider` 抽象实现 S3 兼容存储读写、哈希/版本/加密与孤儿回收，并同时验证 MinIO 与真实 AWS S3。
 - **非目标**：不实现租户用户管理全流程（Profile 可由测试夹具/受控种子 API 写入，正式 RBAC 门户在 M2/M5）；不实现上传 Session API；不承诺未测 Azure/GCS 生产可用。
-- **准入 `E1`**：`X0 = Pass`；真实 AWS S3 测试 Bucket × 2（分属两套独立 IAM 凭证）与 KMS Key（或合规信封密钥源）就绪，凭据通过 Secret Store/环境注入，严禁写入 Git；云测试预算与清理策略获运维批准。
+- **准入 `E1`**：`X0 = Pass`；真实 AWS S3 测试 Bucket × 2（分属两套独立 IAM 凭证）与 KMS Key（或合规信封密钥源）就绪，凭据通过 Secret Store/环境注入，严禁写入 Git；云测试预算与清理策略获运维批准。 **按 `CR-Gate-2026-0001`（2026-12-31，仅 M1 开发/测试期）**：以两个独立 MinIO 实例/Bucket（独立凭据、版本化）+ 本地 AES-256-GCM 信封密钥源作 `LOCAL_EQUIVALENT_NOT_AWS` 等价环境；真实 AWS 双桶/IAM/KMS 保留为生产发布前强制补证项（`R-022` Open），不得冒充 AWS；安全红线零降级。
 - **核心任务与责任角色**：`CVNA-M1-T01`~`CVNA-M1-T10`（存储后端负责人主责，平台后端与安全工程师协作）：Profile 模型与密钥引用（`T01`）、S3 Provider 流式 Put/Get/Head/Exists/Multipart（`T02`）、ObjectKey 规范化与前缀校验（`T03`）、SHA-256/版本/ETag 元数据与条件请求（`T04`）、KMS/SSE-KMS 或信封加密与 AAD（`T05`）、Profile 加密凭据引用与轮换接口（`T06`）、配额计量基础与预留（`T07`）、Orphan GC（宽限期 + 引用差集）（`T08`）、MinIO 与 AWS S3 契约测试矩阵（`T09`）、跨租户负向与故障注入/对账工具（`T10`）。
 - **交付产物**：`Storage` 四层代码与 EF 迁移、Provider 契约测试套件、Orphan GC Worker 与 dry-run 报表工具、`deploy/compose` MinIO 配置与 AWS S3 集成测试配置模板、BYOS 配置与密钥轮换设计说明。
-- **验证与量化阈值**：MinIO 与真实 AWS S3 上同一套契约测试 100% 通过（Put/Get/Head/版本读取/Multipart ≥ 100 MiB/中止清理/条件失败）；`TC-STO-001`~`TC-STO-018` 全通过；两个测试 Tenant 使用不同 Bucket/凭据，跨租户 IAM 访问拒绝率 100%；`profileKeyPrefix` 非法输入拒绝率 100%；ETag 被当 SHA-256 使用的代码路径静态/单元检查为 0；加密开启时直接下载密文不包含输入明文标记串（抽样测试命中率 0）；1 GiB 流式传输单实例 RSS 增量 < 256 MiB；Orphan GC 对宽限期内或无 DB 连接确认的对象删除数为 0（dry-run 与真实 GC 对账一致）。
+- **验证与量化阈值**：MinIO 双独立实例上同一套契约测试 100% 通过（Put/Get/Head/版本读取/Multipart ≥ 100 MiB/中止清理/条件失败；按 `CR-Gate-2026-0001` 开发期口径，真实 AWS 同套复跑移至生产发布前 `R-022`）；`TC-STO-001`~`TC-STO-018` 全通过；两个测试 Tenant 使用不同 Bucket/凭据，跨租户 IAM 访问拒绝率 100%；`profileKeyPrefix` 非法输入拒绝率 100%；ETag 被当 SHA-256 使用的代码路径静态/单元检查为 0；加密开启时直接下载密文不包含输入明文标记串（抽样测试命中率 0）；1 GiB 流式传输单实例 RSS 增量 < 256 MiB；Orphan GC 对宽限期内或无 DB 连接确认的对象删除数为 0（dry-run 与真实 GC 对账一致）。
 - **未来输出文档**：`docs/verification/m1-byos-contract-matrix.md`（MinIO 与真实 AWS S3 差异矩阵：版本 ID、ETag、加密头、Multipart ETag、条件写）、`docs/verification/m1-security-storage-test.md`（跨租户与加密测试报告）、`docs/verification/m1-gate-review.md`、`docs/ops/byos-provisioning-guide.md`（医院 BYOS 开通与最小 IAM 权限手册初版）。
-- **准出 `X1` 与签署**：10 项任务 `Done`；MinIO 与真实 AWS S3 双验证证据齐（含 AWS Bucket ARN/区域/测试时间戳与请求 ID 证据摘要，不含 Secret）；P0/P1=0；P2 限制有书面记录。签署：架构负责人、存储/后端负责人、QA 负责人、安全负责人。
-- **回退规则**：若真实 AWS S3 验证失败（如对象锁/版本/加密头差异导致哈希核对不一致），`X1 = Rework`，不得把“仅 MinIO 通过”当作 M1 完成；若某试点医院确定只用 Azure/GCS，须先按 CR 将该 Provider 升为试点前 Must 并补足本门禁等价验证后再准出。
+- **准出 `X1` 与签署**：10 项任务 `Done`；开发期以 MinIO 双独立实例 + 本地信封密钥源契约矩阵与安全证据齐（显式 `LOCAL_EQUIVALENT_NOT_AWS`，不含 Secret）；真实 AWS S3 双验证保留为生产发布前强制补证项（`CR-Gate-2026-0001`、`R-022` Open，不得以 MinIO 结果冒充 AWS）；P0/P1=0；P2 限制有书面记录。签署：架构负责人、存储/后端负责人、QA 负责人、安全负责人。
+- **回退规则**：若本地等价环境或后续真实 AWS 验证失败（如对象锁/版本/加密头差异导致哈希核对不一致），`X1 = Rework`；按 `CR-Gate-2026-0001`，M1 开发期 `X1` 通过不宣称真实 AWS 已验证，生产发布前必须完成 AWS 补证，否则不得进入生产准出；若某试点医院确定只用 Azure/GCS，须先按 CR 将该 Provider 升为试点前 Must 并补足本门禁等价验证后再准出。
 
 ## 5. M2 — 多租户权限与Gateway机器身份
 

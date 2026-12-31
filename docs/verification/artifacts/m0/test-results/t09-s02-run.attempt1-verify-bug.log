@@ -1,0 +1,19 @@
+SP0C_S02_SERVERS_READY static=http://127.0.0.1:33511 mock=http://127.0.0.1:57035
+{"ok":true,"studies":{"ct":{"frameSeen":true,"viewportCanvas":{"x":287,"y":51,"width":1115.0625,"height":842,"clientWidth":1115,"clientHeight":842},"requests":8},"mr":{"frameSeen":true,"viewportCanvas":{"x":287,"y":51,"width":1115.0625,"height":842,"clientWidth":1115,"clientHeight":842},"requests":8}},"requests":16,"failures":0}
+SP0C_S02_CAPTURE_EXIT=0
+SP0C_S02_CHECK ct_viewer_url=PASS detail=url=http://127.0.0.1:33511/viewer?StudyInstanceUIDs=1.2.826.0.1.3680043.10.999.2.1
+SP0C_S02_CHECK ct_frames_200_seen=PASS detail=frameSeen=True
+SP0C_S02_CHECK ct_modality_and_voi_overlay=PASS detail=seriesLabel=True windowTokens=['400', '40']
+SP0C_S02_CHECK ct_viewport_canvas_present=PASS detail=rect={'x': 287, 'y': 51, 'width': 1115.0625, 'height': 842, 'clientWidth': 1115, 'clientHeight': 842}
+SP0C_S02_CHECK ct_screenshots_written=PASS detail=firstBytes=67713 afterBytes=78052
+SP0C_S02_CHECK ct_screenshot_dimensions=PASS detail=first=1440x900 after=1440x900 expected=1440x900
+Traceback (most recent call last):
+  File "/home/dhz/proj/ImagingCloudVNC/spikes/sp0-c-ohif/scripts/verify_s02.py", line 847, in <module>
+    raise SystemExit(main(sys.argv[1:]))
+  File "/home/dhz/proj/ImagingCloudVNC/spikes/sp0-c-ohif/scripts/verify_s02.py", line 584, in main
+    first_stats = luminance_stats(first_region)
+  File "/home/dhz/proj/ImagingCloudVNC/spikes/sp0-c-ohif/scripts/verify_s02.py", line 189, in luminance_stats
+    "histogramSha256": hashlib.sha256(bytes(hist)).hexdigest(),
+ValueError: bytes must be in range(0, 256)
+SP0C_S02_VERIFY_EXIT=1
+SP0C_S02_RUN=FAIL

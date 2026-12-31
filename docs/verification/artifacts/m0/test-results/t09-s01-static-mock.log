@@ -1,0 +1,77 @@
+bash: cannot set terminal process group (3612702): Inappropriate ioctl for device
+bash: no job control in this shell
+SP0C_TOOLCHAIN_NODE=v24.24.0
+SP0C_TOOLCHAIN_NPM=11.21.3
+SP0C_NODE_ENGINE_CHECK=PASS engine=gte24 actual=v24.24.0
+bash: cannot set terminal process group (-1): Inappropriate ioctl for device
+bash: no job control in this shell
+bash: cannot set terminal process group (-1): Inappropriate ioctl for device
+bash: no job control in this shell
+FETCH1 SP0C_OHIF_TARBALL_ENTRY_SAFETY=PASS
+FETCH1 SP0C_OHIF_PACKAGE=@ohif/app
+FETCH1 SP0C_OHIF_VERSION=3.14.0
+FETCH1 SP0C_OHIF_GIT_TAG=v3.14.0
+FETCH1 SP0C_OHIF_GIT_COMMIT=3d8d09ec78f62426782da4d8f1f7d3e9595dcdb4
+FETCH1 SP0C_OHIF_TARBALL_URL=https://registry.npmjs.org/@ohif/app/-/app-3.14.0.tgz
+FETCH1 SP0C_OHIF_TARBALL_BYTES=51208202
+FETCH1 SP0C_OHIF_TARBALL_SHA256=4e68a6d1008198b144131c1816d9747a278e2504f767bd46c98cc72aa6dce396
+FETCH1 SP0C_OHIF_TARBALL_SHA1=eebc5e0bfc5e9fbb6dde7eca337486976fa688f4
+FETCH1 SP0C_OHIF_TARBALL_INTEGRITY_VERIFIED=PASS
+FETCH1 SP0C_OHIF_DIST_FILES=292
+FETCH1 SP0C_OHIF_DIST_TREE_SHA256=069dcefb4f6f1ce74db597aa26d296d41f37a9c93aecbcf3bd7c60a1dbaf57c3
+FETCH1 SP0C_OHIF_TARBALL_VERIFIED=PASS
+FETCH2 SP0C_OHIF_TARBALL_ENTRY_SAFETY=PASS
+FETCH2 SP0C_OHIF_PACKAGE=@ohif/app
+FETCH2 SP0C_OHIF_VERSION=3.14.0
+FETCH2 SP0C_OHIF_GIT_TAG=v3.14.0
+FETCH2 SP0C_OHIF_GIT_COMMIT=3d8d09ec78f62426782da4d8f1f7d3e9595dcdb4
+FETCH2 SP0C_OHIF_TARBALL_URL=https://registry.npmjs.org/@ohif/app/-/app-3.14.0.tgz
+FETCH2 SP0C_OHIF_TARBALL_BYTES=51208202
+FETCH2 SP0C_OHIF_TARBALL_SHA256=4e68a6d1008198b144131c1816d9747a278e2504f767bd46c98cc72aa6dce396
+FETCH2 SP0C_OHIF_TARBALL_SHA1=eebc5e0bfc5e9fbb6dde7eca337486976fa688f4
+FETCH2 SP0C_OHIF_TARBALL_INTEGRITY_VERIFIED=PASS
+FETCH2 SP0C_OHIF_DIST_FILES=292
+FETCH2 SP0C_OHIF_DIST_TREE_SHA256=069dcefb4f6f1ce74db597aa26d296d41f37a9c93aecbcf3bd7c60a1dbaf57c3
+FETCH2 SP0C_OHIF_TARBALL_VERIFIED=PASS
+SP0C_OHIF_DOWNLOAD_1_SHA256=4e68a6d1008198b144131c1816d9747a278e2504f767bd46c98cc72aa6dce396
+SP0C_OHIF_DOWNLOAD_2_SHA256=4e68a6d1008198b144131c1816d9747a278e2504f767bd46c98cc72aa6dce396
+SP0C_OHIF_TARBALL_SHA256_REPRODUCIBLE=PASS
+SP0C_OHIF_DIST_TREE_REPRODUCIBLE=PASS
+SP0C_STATIC_READY bind=127.0.0.1 port=58553
+SP0C_MOCK_READY bind=127.0.0.1 port=46409 mock=sp0c-minimal-s01 allowed_origins=http://127.0.0.1:58553
+SP0C_SERVICES_READY=PASS
+SP0C_MOCK_REQUEST_LOG_NAME=t09-s01-mock-requests.jsonl
+SP0C_CHECK static_index=PASS detail=status=200 bytes=7323
+SP0C_CHECK static_index_ohif_root=PASS detail=hasRoot=True referencesAppConfig=True
+SP0C_CHECK static_app_config=PASS detail=status=200 bytes=6173 containsWindowConfig=True
+SP0C_CHECK static_index_assets=PASS detail=referenced=30 failed=0
+SP0C_CHECK static_js_content_type=PASS detail=contentType=text/javascript; charset=utf-8
+SP0C_CHECK static_spa_fallback=PASS detail=status=200 bytes=7323
+SP0C_CHECK static_missing_asset_404=PASS detail=status=404
+SP0C_CHECK static_post_405=PASS detail=status=405 allow=GET, HEAD
+SP0C_CHECK static_healthz=PASS detail=status=200 service=sp0c-static
+SP0C_CHECK mock_healthz=PASS detail=status=200 mock=sp0c-minimal-s01
+SP0C_CHECK mock_preflight_allowed=PASS detail=status=204 acao=http://127.0.0.1:58553 acac=true
+SP0C_CHECK mock_preflight_disallowed=PASS detail=status=403 code=SP0C_MOCK_CORS_ORIGIN_DENIED acao=None
+SP0C_CHECK mock_auth_missing_401=PASS detail=status=401 code=SP0C_MOCK_UNAUTHORIZED wwwAuthenticate=Bearer
+SP0C_CHECK mock_auth_invalid_401=PASS detail=status=401 code=SP0C_MOCK_UNAUTHORIZED
+SP0C_CHECK mock_qido_studies=PASS detail=status=200 count=1 studyUid=['1.2.826.0.1.3680043.10.999.1.1']
+SP0C_CHECK mock_qido_studies_filter_hit=PASS detail=status=200 count=1
+SP0C_CHECK mock_qido_studies_filter_miss_204=PASS detail=status=204 bytes=0
+SP0C_CHECK mock_qido_series=PASS detail=status=200 seriesUid=['1.2.826.0.1.3680043.10.999.1.1.1'] modality=['CT']
+SP0C_CHECK mock_qido_instances=PASS detail=status=200 instanceUid=['1.2.826.0.1.3680043.10.999.1.1.1.1']
+SP0C_CHECK mock_qido_unknown_204=PASS detail=status=204 bytes=0
+SP0C_CHECK mock_wado_instance_metadata=PASS detail=status=200 rows=[16] cols=[16]
+SP0C_CHECK mock_wado_unknown_metadata_404=PASS detail=status=404 code=SP0C_MOCK_RESOURCE_NOT_FOUND
+SP0C_CHECK mock_unimplemented_route_404=PASS detail=status=404 code=SP0C_MOCK_NOT_IMPLEMENTED
+SP0C_CHECK mock_stow_disabled_404=PASS detail=status=404 code=SP0C_MOCK_STOW_DISABLED
+SP0C_CHECK mock_unknown_path_404=PASS detail=status=404 code=SP0C_MOCK_UNKNOWN_PATH
+SP0C_CHECK mock_request_log_exists=PASS detail=exists=True
+SP0C_CHECK mock_request_log_jsonl=PASS detail=entries=16 parseOk=True
+SP0C_CHECK mock_request_log_token_redacted=PASS detail=tokenLeaked=False rawHeaderKeyPresent=False entries=16
+SP0C_CHECK mock_request_log_captures_query=PASS detail=matches=1 accept=application/dicom+json
+SP0C_CHECK mock_request_log_has_auth_present_flag=PASS detail=entries=16
+SP0C_S01_HTTP_CHECKS=30/30
+SP0C_S01_HTTP_RESULT=PASS
+SP0C_SERVICES_ALIVE_AFTER_CHECKS=PASS
+SP0C_S01_RESULT=PASS

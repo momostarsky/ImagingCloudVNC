@@ -108,4 +108,32 @@ public sealed class SpikeIsolationTests
             .ToArray();
         Assert.Equal(new[] { expectedVersion }, resolvedVersions);
     }
+
+    [Fact]
+    public void Sp0C_ohif_version_lock_is_pinned_and_isolated()
+    {
+        var spikeDir = Path.Combine(RepoLayout.Root, "spikes", "sp0-c-ohif");
+        var lockPath = Path.Combine(spikeDir, "version.lock.json");
+        Assert.True(File.Exists(lockPath));
+
+        using var lockJson = JsonDocument.Parse(File.ReadAllText(lockPath));
+        var root = lockJson.RootElement;
+        Assert.Equal("@ohif/app", root.GetProperty("package").GetString());
+        Assert.Equal("3.14.0", root.GetProperty("version").GetString());
+        Assert.Equal("v3.14.0", root.GetProperty("gitTag").GetString());
+        Assert.Equal("https://registry.npmjs.org/@ohif/app/-/app-3.14.0.tgz", root.GetProperty("tarballUrl").GetString());
+        Assert.Equal(
+            "4e68a6d1008198b144131c1816d9747a278e2504f767bd46c98cc72aa6dce396",
+            root.GetProperty("tarballSha256").GetString());
+        Assert.Equal("official-prebuilt-dist-in-npm-tarball", root.GetProperty("buildMethod").GetString());
+
+        Assert.True(File.Exists(Path.Combine(spikeDir, "mock_dicomweb.py")));
+        Assert.True(File.Exists(Path.Combine(spikeDir, "static_server.py")));
+
+        var srcRoot = Path.Combine(RepoLayout.Root, "src");
+        Assert.Empty(Directory.EnumerateFiles(srcRoot, "mock_dicomweb.py", SearchOption.AllDirectories));
+        Assert.Empty(Directory.EnumerateFiles(srcRoot, "static_server.py", SearchOption.AllDirectories));
+        var solutionLines = File.ReadAllLines(Path.Combine(RepoLayout.Root, "CloudVNA.sln"));
+        Assert.DoesNotContain(solutionLines, line => line.Contains("sp0-c", StringComparison.OrdinalIgnoreCase));
+    }
 }

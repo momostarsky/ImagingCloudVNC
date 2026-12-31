@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "package": "@ohif/app",
+  "version": "3.14.0",
+  "gitTag": "v3.14.0",
+  "gitCommit": "3d8d09ec78f62426782da4d8f1f7d3e9595dcdb4",
+  "sourceRepository": "https://github.com/OHIF/Viewers.git",
+  "tarballUrl": "https://registry.npmjs.org/@ohif/app/-/app-3.14.0.tgz",
+  "tarballSha256": "4e68a6d1008198b144131c1816d9747a278e2504f767bd46c98cc72aa6dce396",
+  "tarballSha1": "eebc5e0bfc5e9fbb6dde7eca337486976fa688f4",
+  "npmIntegrity": "sha512-9LYcCmsPHZe4kT2LgepHzmmvKiib0vlsiz7bk9pVCdjwW9WSqe+yMhG1puPock0FORto+vxIc1ycNkazDmRPVg==",
+  "tarballBytes": 51208202,
+  "unpackedSizeBytes": 216860242,
+  "distFileCount": 292,
+  "distTreeSha256": "069dcefb4f6f1ce74db597aa26d296d41f37a9c93aecbcf3bd7c60a1dbaf57c3",
+  "buildMethod": "official-prebuilt-dist-in-npm-tarball",
+  "buildMethodNote": "SP0-C Spike 直接使用 @ohif/app@3.14.0 npm 包内官方预构建 dist/（无源码重构建、不修改 OHIF 源码）；生产 M6 可重复源码构建（Node/pnpm 容器化锁定）与 m0-conformance-baseline.md 版本登记留待后续任务，不改变本 Spike 的锁定版本与 tarball 哈希口径。",
+  "runtimeConfigFile": "dist/app-config.js",
+  "nodeEngine": ">=24",
+  "observedNodeVersion": "v24.24.0"
+}

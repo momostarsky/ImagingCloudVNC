@@ -179,6 +179,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CloudVNA.UnitTests", "tests
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CloudVNA.TestDataGenerator", "tests\tools\CloudVNA.TestDataGenerator\CloudVNA.TestDataGenerator.csproj", "{77DFB5C9-0BB3-43C0-9C20-3DACE34C5DDF}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CloudVNA.S3ProviderContractTests", "tests\integration\CloudVNA.S3ProviderContractTests\CloudVNA.S3ProviderContractTests.csproj", "{77A173F5-30DD-4406-8266-D0284F0778F4}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -981,6 +983,18 @@ Global
 		{77DFB5C9-0BB3-43C0-9C20-3DACE34C5DDF}.Release|x64.Build.0 = Release|Any CPU
 		{77DFB5C9-0BB3-43C0-9C20-3DACE34C5DDF}.Release|x86.ActiveCfg = Release|Any CPU
 		{77DFB5C9-0BB3-43C0-9C20-3DACE34C5DDF}.Release|x86.Build.0 = Release|Any CPU
+		{77A173F5-30DD-4406-8266-D0284F0778F4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{77A173F5-30DD-4406-8266-D0284F0778F4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{77A173F5-30DD-4406-8266-D0284F0778F4}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{77A173F5-30DD-4406-8266-D0284F0778F4}.Debug|x64.Build.0 = Debug|Any CPU
+		{77A173F5-30DD-4406-8266-D0284F0778F4}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{77A173F5-30DD-4406-8266-D0284F0778F4}.Debug|x86.Build.0 = Debug|Any CPU
+		{77A173F5-30DD-4406-8266-D0284F0778F4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{77A173F5-30DD-4406-8266-D0284F0778F4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{77A173F5-30DD-4406-8266-D0284F0778F4}.Release|x64.ActiveCfg = Release|Any CPU
+		{77A173F5-30DD-4406-8266-D0284F0778F4}.Release|x64.Build.0 = Release|Any CPU
+		{77A173F5-30DD-4406-8266-D0284F0778F4}.Release|x86.ActiveCfg = Release|Any CPU
+		{77A173F5-30DD-4406-8266-D0284F0778F4}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -1072,5 +1086,6 @@ Global
 		{9D556B49-86D1-93A7-9596-FFAAB74EC556} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 		{0D41EB47-3DFC-4DE7-BE2A-9A294C6ECBAB} = {9D556B49-86D1-93A7-9596-FFAAB74EC556}
 		{77DFB5C9-0BB3-43C0-9C20-3DACE34C5DDF} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{77A173F5-30DD-4406-8266-D0284F0778F4} = {28A6993C-471E-82FE-7D9E-AD3B1EC22BD9}
 	EndGlobalSection
 EndGlobal

@@ -1,0 +1,16 @@
+Test run for /home/dhz/proj/ImagingCloudVNC/tests/unit/CloudVNA.UnitTests/bin/Release/net10.0/CloudVNA.UnitTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.16)
+[xUnit.net 00:00:00.08]   Discovering: CloudVNA.UnitTests
+[xUnit.net 00:00:00.16]   Discovered:  CloudVNA.UnitTests
+[xUnit.net 00:00:00.20]   Starting:    CloudVNA.UnitTests
+[xUnit.net 00:00:00.36]   Finished:    CloudVNA.UnitTests
+  Passed CloudVNA.UnitTests.StorageObjectConcurrencyTests.Concurrent_versioned_if_match_updates_allow_exactly_one_v2_and_preserve_v1 [62 ms]
+  Passed CloudVNA.UnitTests.StorageObjectConcurrencyTests.Concurrent_fixed_version_reads_stay_consistent_while_version_race_commits_v2 [11 ms]
+  Passed CloudVNA.UnitTests.StorageObjectConcurrencyTests.Concurrent_write_once_across_multiple_keys_has_one_winner_per_key_without_cross_key_conflicts [21 ms]
+  Passed CloudVNA.UnitTests.StorageObjectConcurrencyTests.Concurrent_write_once_same_object_allows_exactly_one_winner_and_no_silent_overwrite [16 ms]
+
+Test Run Successful.
+Total tests: 4
+     Passed: 4
+ Total time: 0.8181 Seconds

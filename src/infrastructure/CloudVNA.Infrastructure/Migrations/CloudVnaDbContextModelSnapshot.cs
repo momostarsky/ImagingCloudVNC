@@ -254,6 +254,115 @@ namespace CloudVNA.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("CloudVNA.Modules.Storage.Domain.StorageObject", b =>
+                {
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("tenant_id");
+
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("Bucket")
+                        .IsRequired()
+                        .HasMaxLength(63)
+                        .HasColumnType("character varying(63)")
+                        .HasColumnName("bucket");
+
+                    b.Property<long>("ByteSize")
+                        .HasColumnType("bigint")
+                        .HasColumnName("byte_size");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<string>("ETag")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)")
+                        .HasColumnName("etag");
+
+                    b.Property<string>("EncryptionAlgVersion")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("alg_version");
+
+                    b.Property<string>("EncryptionKeyId")
+                        .IsRequired()
+                        .HasMaxLength(512)
+                        .HasColumnType("character varying(512)")
+                        .HasColumnName("key_id");
+
+                    b.Property<string>("EncryptionMode")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)")
+                        .HasColumnName("encryption_mode");
+
+                    b.Property<string>("Nonce")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)")
+                        .HasColumnName("nonce");
+
+                    b.Property<string>("ObjectKey")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)")
+                        .HasColumnName("object_key");
+
+                    b.Property<string>("ObjectVersionId")
+                        .IsRequired()
+                        .HasMaxLength(1024)
+                        .HasColumnType("character varying(1024)")
+                        .HasColumnName("object_version_id");
+
+                    b.Property<string>("Sha256")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("sha256");
+
+                    b.Property<Guid>("StorageProfileId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("storage_profile_id");
+
+                    b.Property<string>("Tag")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)")
+                        .HasColumnName("tag");
+
+                    b.HasKey("TenantId", "Id");
+
+                    b.HasIndex("TenantId", "StorageProfileId")
+                        .HasDatabaseName("ix_storage_object_tenant_profile");
+
+                    b.HasIndex("TenantId", "Bucket", "ObjectKey", "ObjectVersionId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_storage_object_tenant_bucket_key_version");
+
+                    b.ToTable("storage_object", "storage", t =>
+                        {
+                            t.HasCheckConstraint("ck_storage_object_byte_size", "\"byte_size\" >= 0");
+
+                            t.HasCheckConstraint("ck_storage_object_encryption_mode", "\"encryption_mode\" IN ('SseKms', 'EnvelopeAesGcm')");
+
+                            t.HasCheckConstraint("ck_storage_object_encryption_refs", "\"key_id\" <> '' AND \"alg_version\" <> ''");
+
+                            t.HasCheckConstraint("ck_storage_object_envelope_fields", "(\"encryption_mode\" = 'SseKms' AND \"nonce\" IS NULL AND \"tag\" IS NULL) OR (\"encryption_mode\" = 'EnvelopeAesGcm' AND \"nonce\" IS NOT NULL AND \"tag\" IS NOT NULL)");
+
+                            t.HasCheckConstraint("ck_storage_object_etag", "\"etag\" <> '' AND btrim(\"etag\") = \"etag\"");
+
+                            t.HasCheckConstraint("ck_storage_object_object_key", "\"object_key\" ~ ('^(?:[A-Za-z0-9_-]+/)*tenants/' || \"tenant_id\"::text || '/objects/' || \"id\"::text || '$')");
+
+                            t.HasCheckConstraint("ck_storage_object_object_version_id", "\"object_version_id\" <> '' AND btrim(\"object_version_id\") = \"object_version_id\"");
+
+                            t.HasCheckConstraint("ck_storage_object_sha256", "\"sha256\" ~ '^[0-9a-f]{64}$'");
+                        });
+                });
+
             modelBuilder.Entity("CloudVNA.Modules.Storage.Domain.StorageProfile", b =>
                 {
                     b.Property<Guid>("TenantId")
@@ -486,6 +595,16 @@ namespace CloudVNA.Infrastructure.Migrations
                         {
                             t.HasCheckConstraint("ck_tenant_status", "\"status\" IN ('Active', 'Disabled')");
                         });
+                });
+
+            modelBuilder.Entity("CloudVNA.Modules.Storage.Domain.StorageObject", b =>
+                {
+                    b.HasOne("CloudVNA.Modules.Storage.Domain.StorageProfile", null)
+                        .WithMany()
+                        .HasForeignKey("TenantId", "StorageProfileId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_storage_object_profile");
                 });
 
             modelBuilder.Entity("CloudVNA.Modules.Tenancy.Domain.Membership", b =>

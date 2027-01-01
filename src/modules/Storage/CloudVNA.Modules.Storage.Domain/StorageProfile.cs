@@ -138,7 +138,7 @@ public sealed class StorageProfile : TenantScopedEntity
         return value;
     }
 
-    private static string ValidateBucketName(string bucketName)
+    internal static string ValidateBucketName(string bucketName)
     {
         if (string.IsNullOrWhiteSpace(bucketName) || bucketName.Length < 3 || bucketName.Length > 63
             || !BucketRegex.IsMatch(bucketName) || bucketName.Contains("..", StringComparison.Ordinal)

@@ -23,6 +23,7 @@ public sealed class MigrationRegressionTests
     private const string EventsMigration = "20261229134016_AddEventsOutboxInbox";
     private const string AuditMigration = "20261229142445_AddAuditLogAppendOnly";
     private const string StorageMigration = "20261231120003_AddStorageProfile";
+    private const string StorageObjectMigration = "20270101011859_AddStorageObjectMetadata";
 
     private readonly RlsDatabaseFixture _fixture;
     private readonly ITestOutputHelper _output;
@@ -45,12 +46,13 @@ public sealed class MigrationRegressionTests
         {
             await MigrateAsync(null);
             var initial = await SnapshotAsync();
-            Assert.Equal(5, initial.MigrationIds.Count);
+            Assert.Equal(6, initial.MigrationIds.Count);
             Assert.Contains(BaselineMigration, initial.MigrationIds);
             Assert.Contains(RlsMigration, initial.MigrationIds);
             Assert.Contains(EventsMigration, initial.MigrationIds);
             Assert.Contains(AuditMigration, initial.MigrationIds);
             Assert.Contains(StorageMigration, initial.MigrationIds);
+            Assert.Contains(StorageObjectMigration, initial.MigrationIds);
             Assert.Equal(3, initial.TenantTables);
             Assert.Equal(2, initial.RlsForcedTables);
             Assert.Equal(2, initial.Policies);
@@ -71,6 +73,13 @@ public sealed class MigrationRegressionTests
             Assert.Equal(1, await StorageMetricAsync("rls_forced"));
             Assert.Equal(1, await StorageMetricAsync("policies"));
             Assert.Equal(1, await StorageMetricAsync("fk_tenant"));
+            Assert.Equal(1, await StorageObjectMetricAsync("tables"));
+            Assert.Equal(1, await StorageObjectMetricAsync("rls_forced"));
+            Assert.Equal(1, await StorageObjectMetricAsync("policies"));
+            Assert.Equal(1, await StorageObjectMetricAsync("fk_tenant"));
+            Assert.Equal(1, await StorageObjectMetricAsync("fk_profile"));
+            Assert.Equal(1, await StorageObjectMetricAsync("unique_index"));
+            Assert.Equal(8, await StorageObjectMetricAsync("checks"));
             Assert.True(await StorageSchemaUsageAsync());
 
             await MigrateAsync(null);
@@ -96,6 +105,8 @@ public sealed class MigrationRegressionTests
             Assert.False(partialDown.AuditSchemaUsage);
             Assert.Equal(0, await StorageMetricAsync("tables"));
             Assert.Equal(0, await StorageMetricAsync("policies"));
+            Assert.Equal(0, await StorageObjectMetricAsync("tables"));
+            Assert.Equal(0, await StorageObjectMetricAsync("policies"));
             Assert.False(await StorageSchemaUsageAsync());
 
             await MigrateAsync(null);
@@ -119,6 +130,8 @@ public sealed class MigrationRegressionTests
             Assert.False(downToZero.AuditSchemaUsage);
             Assert.Equal(0, await StorageMetricAsync("tables"));
             Assert.Equal(0, await StorageMetricAsync("policies"));
+            Assert.Equal(0, await StorageObjectMetricAsync("tables"));
+            Assert.Equal(0, await StorageObjectMetricAsync("policies"));
             Assert.False(await StorageSchemaUsageAsync());
 
             await MigrateAsync(null);
@@ -130,7 +143,8 @@ public sealed class MigrationRegressionTests
             AssertSnapshotsEqual(initial, repeatedAfterCycle);
 
             _output.WriteLine(
-                $"Migration regression metrics: migrations=5 tenantTables=3 rlsForcedTables=2 policies=2 storageTables=1 storageRlsForced=1 " +
+                $"Migration regression metrics: migrations=6 tenantTables=3 rlsForcedTables=2 policies=2 storageTables=1 storageRlsForced=1 " +
+                $"storageObjectTables=1 storageObjectRlsForced=1 storageObjectPolicies=1 storageObjectChecks=8 " +
                 $"eventTables=2 eventRlsForcedTables=2 eventPolicies=2 compliantPolicies=2 eventCompliantPolicies=2 " +
                 $"auditTables=1 auditRlsForcedTables=1 auditPolicies=1 auditTriggers=2 schemaUsage=true " +
                 $"repeatedUpIdentical=true partialDownMigrations={partialDown.MigrationIds.Count} " +
@@ -400,6 +414,28 @@ public sealed class MigrationRegressionTests
             "policies" => "SELECT count(*) FROM pg_policies WHERE schemaname = 'storage' AND tablename = 'storage_profile' " +
                           "AND policyname = 'tenant_isolation_policy' AND qual LIKE '%app.tenant_id%' AND with_check LIKE '%app.tenant_id%'",
             "fk_tenant" => "SELECT count(*) FROM pg_constraint WHERE conname = 'fk_storage_profile_tenant' AND contype = 'f'",
+            _ => throw new ArgumentOutOfRangeException(nameof(metric)),
+        };
+        return await ScalarLongAsync(connection, sql);
+    }
+
+    private async Task<long> StorageObjectMetricAsync(string metric)
+    {
+        await using var connection = await OpenTempAsync("postgres");
+        var sql = metric switch
+        {
+            "tables" => "SELECT count(*) FROM pg_tables WHERE schemaname = 'storage' AND tablename = 'storage_object'",
+            "rls_forced" => "SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace " +
+                            "WHERE n.nspname = 'storage' AND c.relname = 'storage_object' AND c.relrowsecurity AND c.relforcerowsecurity",
+            "policies" => "SELECT count(*) FROM pg_policies WHERE schemaname = 'storage' AND tablename = 'storage_object' " +
+                          "AND policyname = 'tenant_isolation_policy' AND qual LIKE '%app.tenant_id%' AND with_check LIKE '%app.tenant_id%'",
+            "fk_tenant" => "SELECT count(*) FROM pg_constraint WHERE conname = 'fk_storage_object_tenant' AND contype = 'f'",
+            "fk_profile" => "SELECT count(*) FROM pg_constraint WHERE conname = 'fk_storage_object_profile' AND contype = 'f'",
+            "unique_index" => "SELECT count(*) FROM pg_indexes WHERE schemaname = 'storage' AND tablename = 'storage_object' " +
+                              "AND indexname = 'ux_storage_object_tenant_bucket_key_version' AND indexdef LIKE 'CREATE UNIQUE INDEX%'",
+            "checks" => "SELECT count(*) FROM pg_constraint c JOIN pg_class t ON t.oid = c.conrelid " +
+                        "JOIN pg_namespace n ON n.oid = t.relnamespace " +
+                        "WHERE n.nspname = 'storage' AND t.relname = 'storage_object' AND c.contype = 'c'",
             _ => throw new ArgumentOutOfRangeException(nameof(metric)),
         };
         return await ScalarLongAsync(connection, sql);

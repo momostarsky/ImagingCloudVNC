@@ -131,7 +131,7 @@ public sealed class S3ErrorRetryContractTests(ITestOutputHelper output)
         using var cancellation = new CancellationTokenSource(TimeSpan.FromMilliseconds(120));
 
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() =>
-            provider.HeadAsync("cancel/key.bin", cancellation.Token));
+            provider.HeadAsync("cancel/key.bin", cancellationToken: cancellation.Token));
 
         await WaitForAsync(() => server.RequestCount == 1);
         Assert.Equal(1, server.RequestCount);

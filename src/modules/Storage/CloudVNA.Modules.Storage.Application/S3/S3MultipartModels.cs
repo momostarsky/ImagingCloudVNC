@@ -112,7 +112,11 @@ public sealed record S3UploadedPart
 
 public sealed class S3CompleteMultipartRequest
 {
-    public S3CompleteMultipartRequest(string objectKey, string uploadId, IReadOnlyList<S3UploadedPart> parts)
+    public S3CompleteMultipartRequest(
+        string objectKey,
+        string uploadId,
+        IReadOnlyList<S3UploadedPart> parts,
+        S3WriteConditions? conditions = null)
     {
         if (string.IsNullOrWhiteSpace(objectKey)) throw new ArgumentException("ObjectKey 不能为空。", nameof(objectKey));
         if (string.IsNullOrWhiteSpace(uploadId)) throw new ArgumentException("UploadId 不能为空。", nameof(uploadId));
@@ -135,6 +139,7 @@ public sealed class S3CompleteMultipartRequest
         ObjectKey = objectKey;
         UploadId = uploadId;
         Parts = copy;
+        Conditions = conditions;
     }
 
     public string ObjectKey { get; }
@@ -142,6 +147,9 @@ public sealed class S3CompleteMultipartRequest
     public string UploadId { get; }
 
     public IReadOnlyList<S3UploadedPart> Parts { get; }
+
+    /// <summary>可选条件写约束（在 CompleteMultipartUpload 提交时生效）。</summary>
+    public S3WriteConditions? Conditions { get; }
 }
 
 public sealed class S3MultipartPutRequest
@@ -151,7 +159,8 @@ public sealed class S3MultipartPutRequest
         Stream content,
         int partSizeBytes = S3MultipartConstraints.DefaultPartSizeBytes,
         string contentType = "application/octet-stream",
-        IReadOnlyDictionary<string, string>? metadata = null)
+        IReadOnlyDictionary<string, string>? metadata = null,
+        S3WriteConditions? conditions = null)
     {
         if (string.IsNullOrWhiteSpace(objectKey)) throw new ArgumentException("ObjectKey 不能为空。", nameof(objectKey));
         ArgumentNullException.ThrowIfNull(content);
@@ -172,6 +181,7 @@ public sealed class S3MultipartPutRequest
         Metadata = metadata is null
             ? new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
             : new Dictionary<string, string>(metadata, StringComparer.OrdinalIgnoreCase);
+        Conditions = conditions;
     }
 
     public string ObjectKey { get; }
@@ -183,4 +193,7 @@ public sealed class S3MultipartPutRequest
     public string ContentType { get; }
 
     public IReadOnlyDictionary<string, string> Metadata { get; }
+
+    /// <summary>可选条件写约束（在 CompleteMultipartUpload 提交时生效）。</summary>
+    public S3WriteConditions? Conditions { get; }
 }

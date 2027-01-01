@@ -10,14 +10,20 @@ public interface IS3Provider : IAsyncDisposable
 {
     string BucketName { get; }
 
-    /// <summary>流式写入对象；ObjectKey 为相对 StorageProfile.KeyPrefix 的键。</summary>
+    /// <summary>流式写入对象；ObjectKey 为相对 StorageProfile.KeyPrefix 的键；可通过请求条件实现写一次/乐观并发保护。</summary>
     Task<S3PutResult> PutAsync(S3PutRequest request, CancellationToken cancellationToken = default);
 
-    /// <summary>流式打开对象；对象不存在返回 null，不将对象完整读入内存。</summary>
-    Task<S3ObjectContent?> GetAsync(string objectKey, CancellationToken cancellationToken = default);
+    /// <summary>流式打开对象；对象不存在或指定版本不可用返回 null，不将对象完整读入内存。</summary>
+    Task<S3ObjectContent?> GetAsync(
+        string objectKey,
+        string? versionId = null,
+        CancellationToken cancellationToken = default);
 
-    /// <summary>读取对象元数据；对象不存在返回 null。</summary>
-    Task<S3ObjectInfo?> HeadAsync(string objectKey, CancellationToken cancellationToken = default);
+    /// <summary>读取对象元数据；对象不存在或指定版本不可用返回 null。</summary>
+    Task<S3ObjectInfo?> HeadAsync(
+        string objectKey,
+        string? versionId = null,
+        CancellationToken cancellationToken = default);
 
     /// <summary>判断对象是否存在；不存在或 404 返回 false。</summary>
     Task<bool> ExistsAsync(string objectKey, CancellationToken cancellationToken = default);
@@ -77,7 +83,8 @@ public sealed class S3PutRequest
         Stream content,
         long contentLength,
         string contentType = "application/octet-stream",
-        IReadOnlyDictionary<string, string>? metadata = null)
+        IReadOnlyDictionary<string, string>? metadata = null,
+        S3WriteConditions? conditions = null)
     {
         if (string.IsNullOrWhiteSpace(objectKey)) throw new ArgumentException("ObjectKey 不能为空。", nameof(objectKey));
         ArgumentNullException.ThrowIfNull(content);
@@ -92,6 +99,7 @@ public sealed class S3PutRequest
         Metadata = metadata is null
             ? new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
             : new Dictionary<string, string>(metadata, StringComparer.OrdinalIgnoreCase);
+        Conditions = conditions;
     }
 
     public string ObjectKey { get; }
@@ -103,6 +111,9 @@ public sealed class S3PutRequest
     public string ContentType { get; }
 
     public IReadOnlyDictionary<string, string> Metadata { get; }
+
+    /// <summary>可选条件写约束（If-Match / If-None-Match）；null 表示无条件写。</summary>
+    public S3WriteConditions? Conditions { get; }
 }
 
 public sealed record S3PutResult(

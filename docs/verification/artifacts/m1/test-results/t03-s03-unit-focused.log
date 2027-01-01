@@ -1,0 +1,18 @@
+Test run for /home/dhz/proj/ImagingCloudVNC/tests/unit/CloudVNA.UnitTests/bin/Release/net10.0/CloudVNA.UnitTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.16)
+[xUnit.net 00:00:00.12]   Discovering: CloudVNA.UnitTests
+[xUnit.net 00:00:00.24]   Discovered:  CloudVNA.UnitTests
+[xUnit.net 00:00:00.28]   Starting:    CloudVNA.UnitTests
+[xUnit.net 00:00:00.47]   Finished:    CloudVNA.UnitTests
+  Passed CloudVNA.UnitTests.ObjectKeyBoundaryTests.Key_byte_length_boundary_accepts_only_canonical_keys_within_ownership_and_budget [25 ms]
+  Passed CloudVNA.UnitTests.ObjectKeyBoundaryTests.Prefixes_that_are_prefixes_of_each_other_never_cross_accept [4 ms]
+  Passed CloudVNA.UnitTests.ObjectKeyBoundaryTests.Cross_tenant_and_cross_profile_matrix_has_zero_unauthorized_accepts [7 ms]
+  Passed CloudVNA.UnitTests.ObjectKeyBoundaryTests.Public_builder_surface_has_no_external_object_key_override_entry [15 ms]
+  Passed CloudVNA.UnitTests.ObjectKeyBoundaryTests.Pathological_mutations_and_encoding_bypasses_are_all_rejected [67 ms]
+  Passed CloudVNA.UnitTests.ObjectKeyBoundaryTests.Prefix_character_boundaries_and_uuid_extremes_follow_canonical_rules [1 ms]
+
+Test Run Successful.
+Total tests: 6
+     Passed: 6
+ Total time: 1.2723 Seconds

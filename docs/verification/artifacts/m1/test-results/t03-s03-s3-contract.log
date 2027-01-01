@@ -1,0 +1,125 @@
+S3_CONTRACT_ENV=LOCAL_EQUIVALENT_NOT_AWS backend=minio image=cvna-sp0b-minio:release-2025-07-23t15-54-02z endpoint_port=33739 bucket_created_by_fixture=true credential_source=env_injection values_printed=0
+S3_CONTRACT_MINIO_SHA256=official-minio-release-mirror-eef6581f6509f43ece007a6f2eb4c5e3ce41498c8956e919a7ac7b4b170fa431
+  CloudVNA.Modules.Tenancy.Contracts -> /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Contracts/bin/Release/net10.0/CloudVNA.Modules.Tenancy.Contracts.dll
+  CloudVNA.Modules.Storage.Contracts -> /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Contracts/bin/Release/net10.0/CloudVNA.Modules.Storage.Contracts.dll
+  CloudVNA.Modules.BuildingBlocks.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/bin/Release/net10.0/CloudVNA.Modules.BuildingBlocks.Domain.dll
+  CloudVNA.Modules.Tenancy.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Domain/bin/Release/net10.0/CloudVNA.Modules.Tenancy.Domain.dll
+  CloudVNA.Modules.Storage.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Domain/bin/Release/net10.0/CloudVNA.Modules.Storage.Domain.dll
+  CloudVNA.Modules.Tenancy.Application -> /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Application/bin/Release/net10.0/CloudVNA.Modules.Tenancy.Application.dll
+  CloudVNA.Modules.Storage.Application -> /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Application/bin/Release/net10.0/CloudVNA.Modules.Storage.Application.dll
+  CloudVNA.Modules.Tenancy.Infrastructure -> /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Infrastructure/bin/Release/net10.0/CloudVNA.Modules.Tenancy.Infrastructure.dll
+  CloudVNA.Modules.Storage.Infrastructure -> /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Infrastructure/bin/Release/net10.0/CloudVNA.Modules.Storage.Infrastructure.dll
+  CloudVNA.Infrastructure -> /home/dhz/proj/ImagingCloudVNC/src/infrastructure/CloudVNA.Infrastructure/bin/Release/net10.0/CloudVNA.Infrastructure.dll
+  CloudVNA.S3ProviderContractTests -> /home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.S3ProviderContractTests/bin/Release/net10.0/CloudVNA.S3ProviderContractTests.dll
+Test run for /home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.S3ProviderContractTests/bin/Release/net10.0/CloudVNA.S3ProviderContractTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+/home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.S3ProviderContractTests/bin/Release/net10.0/CloudVNA.S3ProviderContractTests.dll
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.16)
+[xUnit.net 00:00:00.12]   Discovering: CloudVNA.S3ProviderContractTests
+[xUnit.net 00:00:00.18]   Discovered:  CloudVNA.S3ProviderContractTests
+[xUnit.net 00:00:00.22]   Starting:    CloudVNA.S3ProviderContractTests
+  Passed CloudVNA.S3ProviderContractTests.S3ErrorRetryContractTests.Non_idempotent_operations_do_not_retry_on_transient_failure [263 ms]
+  Standard Output Messages:
+ S03_NON_IDEMPOTENT_NO_RETRY=PASS initiate_attempts=1 put_attempts=1 server_requests_per_operation=1
+
+
+  Passed CloudVNA.S3ProviderContractTests.S3ErrorRetryContractTests.Timeout_is_mapped_and_retried_within_budget [276 ms]
+  Standard Output Messages:
+ S03_TIMEOUT_RETRY=PASS attempts=2 server_requests=2 elapsed_ms=272 category=Timeout
+
+
+  Passed CloudVNA.S3ProviderContractTests.S3ErrorRetryContractTests.Abort_is_retry_safe_and_missing_upload_is_idempotent_success [29 ms]
+  Standard Output Messages:
+ S03_ABORT_IDEMPOTENT=PASS server_requests=2 attempt1=503 SlowDown attempt2=404 NoSuchUpload swallowed=true
+
+
+  Passed CloudVNA.S3ProviderContractTests.S3ErrorRetryContractTests.Caller_cancellation_is_preserved_and_not_retried [130 ms]
+  Standard Output Messages:
+ S03_CALLER_CANCELLATION=PASS server_requests=1 exception=OperationCanceledException
+
+
+  Passed CloudVNA.S3ProviderContractTests.S3ErrorRetryContractTests.Idempotent_read_retries_transient_errors_then_succeeds [93 ms]
+  Standard Output Messages:
+ S03_RETRY_RECOVERED=PASS attempts=3 server_requests=3 etag=recovered-etag
+
+
+  Passed CloudVNA.S3ProviderContractTests.S3ErrorRetryContractTests.Access_denied_is_not_retried_and_does_not_leak_credentials [15 ms]
+  Standard Output Messages:
+ S03_ACCESS_DENIED=PASS attempts=1 server_requests=1 credentials_in_exception=false
+
+
+  Passed CloudVNA.S3ProviderContractTests.S3ErrorRetryContractTests.Upload_part_retry_rewinds_seekable_stream_and_preserves_payload [35 ms]
+  Standard Output Messages:
+ S03_UPLOADPART_REWIND=PASS attempts=2 server_requests=2 bodies_captured=2 payload_present_in_both=true
+
+
+  Passed CloudVNA.S3ProviderContractTests.S3ErrorRetryContractTests.Transient_503_is_retried_within_budget_then_mapped [41 ms]
+  Standard Output Messages:
+ S03_RETRY_EXHAUSTED=PASS attempts=3 server_requests=3 category=Throttled retryable=True
+
+
+  Passed CloudVNA.S3ProviderContractTests.S3ErrorRetryContractTests.Complete_multipart_maps_missing_upload_to_not_found_without_retry [24 ms]
+  Standard Output Messages:
+ S03_COMPLETE_NOT_FOUND=PASS attempts=1 server_requests=1 category=NotFound retryable=False
+
+
+  Passed CloudVNA.S3ProviderContractTests.S3ErrorRetryContractTests.Options_validation_rejects_unbounded_retries_and_invalid_timeouts [4 ms]
+  Standard Output Messages:
+ S03_OPTIONS_VALIDATION=PASS invalid_cases=6 default_max_retries=2 max_allowed_retries=5
+
+
+  Passed CloudVNA.S3ProviderContractTests.S3ProviderContractTests.Large_object_put_and_get_stream_without_full_buffering [882 ms]
+  Standard Output Messages:
+ S3_STREAMING=PASS object_size_bytes=67108864 put_allocated_bytes=5732576 get_allocated_bytes=3637752 threshold_bytes=33554432 source_seekable=false
+
+
+  Passed CloudVNA.S3ProviderContractTests.S3ProviderContractTests.Put_Get_Head_Exists_roundtrip_preserves_bytes_metadata_and_etag [78 ms]
+  Standard Output Messages:
+ HEAD_METADATA_KEYS=source,tenant-hint
+ HEAD_METADATA_KEYS=source,tenant-hint
+ S3_ROUNDTRIP=PASS size_bytes=2097152 empty_object=true etag_present=True
+
+
+  Passed CloudVNA.S3ProviderContractTests.S3ProviderContractTests.Profiles_with_different_prefixes_are_isolated_in_same_bucket [48 ms]
+  Standard Output Messages:
+ S3_PREFIX_ISOLATION=PASS key_a=hospital-a/isolated/same/key.bin key_b=hospital-b/isolated/same/key.bin
+
+
+  Passed CloudVNA.S3ProviderContractTests.S3ProviderContractTests.Missing_object_returns_null_or_false [18 ms]
+  Passed CloudVNA.S3ProviderContractTests.S3ProviderContractTests.Invalid_object_keys_and_arguments_are_rejected [3 ms]
+  Passed CloudVNA.S3ProviderContractTests.S3MultipartContractTests.Multipart_invalid_arguments_and_keys_are_rejected [8 ms]
+  Standard Output Messages:
+ S3_MULTIPART_VALIDATION=PASS invalid_key_cases=20 argument_cases=28
+
+
+  Passed CloudVNA.S3ProviderContractTests.S3MultipartContractTests.Multipart_abort_after_three_parts_cleans_up_parts_and_leaves_no_object [786 ms]
+  Standard Output Messages:
+ TC_STO_009_ABORT=PASS uploaded_parts=3 uploaded_bytes=110100480 list_parts_before_abort=3 uploads_after_abort=0 parts_after_abort=0 object_visible_after_abort=false
+
+
+  Passed CloudVNA.S3ProviderContractTests.S3MultipartContractTests.Multipart_source_stream_failure_mid_upload_aborts_and_cleans_up [65 ms]
+  Standard Output Messages:
+ TC_STO_009_STREAM_FAILURE=PASS part_size_bytes=5242880 bytes_before_failure=5308416 exception=IOException uploads_remaining=0 object_visible=false
+
+
+  Passed CloudVNA.S3ProviderContractTests.S3MultipartContractTests.Multipart_upload_103mib_min_part_size_5mib_roundtrips_and_leaves_no_upload [830 ms]
+  Standard Output Messages:
+ TC_STO_008_MIN_PART=PASS size_bytes=108003328 part_size_bytes=5242880 parts=21 tail_bytes=3145728 etag_suffix=-21 sha256_match=true uploads_remaining=0 source_seekable=false
+
+
+[xUnit.net 00:00:04.30]   Finished:    CloudVNA.S3ProviderContractTests
+  Passed CloudVNA.S3ProviderContractTests.S3MultipartContractTests.Multipart_upload_103mib_default_part_size_roundtrips_and_leaves_no_upload [738 ms]
+  Standard Output Messages:
+ TC_STO_008_DEFAULT=PASS size_bytes=108003328 part_size_bytes=8388608 parts=13 etag_suffix=-13 sha256_match=true put_allocated_bytes=7178944 threshold_bytes=67108864 uploads_remaining=0 source_seekable=false
+
+
+  Passed CloudVNA.S3ProviderContractTests.S3ContractEvidenceTests.TcSto007_multisize_streaming_put_get_head_exists_contract [309 ms]
+  Standard Output Messages:
+ TC_STO_007=PASS sizes=1024,65536,4194304,33554432 head_lengths_match=true sha256_all_match=true exists_true=true missing_exists=false missing_head=null missing_get=null missing_no_500=true source_seekable=false
+
+
+
+Test Run Successful.
+Total tests: 21
+     Passed: 21
+ Total time: 4.7720 Seconds

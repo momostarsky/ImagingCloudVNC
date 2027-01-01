@@ -24,23 +24,28 @@ public sealed class StorageObjectMetadataModelTests
         "arn:aws:kms:ap-southeast-1:123456789012:key/11111111-2222-3333-4444-555555555555";
     private const string SampleETag = "9bb58f26192e4ba00f01e2e7b136bbd8-3";
 
+    // 规范标准 Base64：12 字节 nonce（16 字符）与 16 字节 GCM tag（22 字符 + "=="）。
+    private const string ValidNonce = "AAECAwQFBgcICQoL";
+    private const string ValidTag = "AAECAwQFBgcICQoLDA0ODw==";
+
     [Fact]
     public void Create_preserves_metadata_fields_and_derives_rfc9530_digest_from_sha256()
     {
         var createdAt = DefaultCreatedAt.AddTicks(17);
         var storageObject = CreateObject(
+            keyPrefix: "hospital-a/prod/",
             encryptionMode: StorageEncryptionMode.EnvelopeAesGcm,
             encryptionKeyId: KmsKeyId,
-            encryptionAlgVersion: "AES-256-GCM:v1",
-            nonce: "AAECAwQFBgcICQoL",
-            tag: "q83vEjRWeJq83vEjRWeJq84=",
+            encryptionAlgVersion: StorageObject.EnvelopeAesGcmAlgVersion,
+            nonce: ValidNonce,
+            tag: ValidTag,
             createdAt: createdAt);
 
         Assert.Equal(TenantA, storageObject.TenantId);
         Assert.Equal(ObjectId, storageObject.Id);
         Assert.Equal(ProfileId, storageObject.StorageProfileId);
         Assert.Equal("cvna-e1-primary", storageObject.Bucket);
-        Assert.Equal(CanonicalKey(TenantA, ObjectId), storageObject.ObjectKey);
+        Assert.Equal(CanonicalKey(TenantA, ObjectId, "hospital-a/prod/"), storageObject.ObjectKey);
         Assert.Equal("3/L4kqtJlcpXroDTDmJ+rmSpXd3dIbrHY+MTRCxf3vjVBH40Nr8X8gdRQBpUMLUo", storageObject.ObjectVersionId);
         Assert.Equal(4096, storageObject.ByteSize);
         Assert.Equal(Sha256Empty, storageObject.Sha256);
@@ -48,9 +53,9 @@ public sealed class StorageObjectMetadataModelTests
         Assert.NotEqual(storageObject.ETag, storageObject.Sha256);
         Assert.Equal(StorageEncryptionMode.EnvelopeAesGcm, storageObject.EncryptionMode);
         Assert.Equal(KmsKeyId, storageObject.EncryptionKeyId);
-        Assert.Equal("AES-256-GCM:v1", storageObject.EncryptionAlgVersion);
-        Assert.Equal("AAECAwQFBgcICQoL", storageObject.Nonce);
-        Assert.Equal("q83vEjRWeJq83vEjRWeJq84=", storageObject.Tag);
+        Assert.Equal(StorageObject.EnvelopeAesGcmAlgVersion, storageObject.EncryptionAlgVersion);
+        Assert.Equal(ValidNonce, storageObject.Nonce);
+        Assert.Equal(ValidTag, storageObject.Tag);
         Assert.Equal(Sha256EmptyBase64, storageObject.ContentSha256Base64);
 
         var expectedCreatedAt = new DateTimeOffset(2027, 1, 1, 0, 30, 15, TimeSpan.Zero).AddTicks(10);
@@ -123,6 +128,9 @@ public sealed class StorageObjectMetadataModelTests
             "etag\twith-tab",
             "etag\nwith-newline",
             "etag\u0001control",
+            "etag\n",
+            "etag\r\n",
+            new string('a', 64) + "\n",
             new string('a', 257),
         ];
         foreach (var invalid in invalidValues)
@@ -132,39 +140,78 @@ public sealed class StorageObjectMetadataModelTests
     }
 
     [Fact]
-    public void ObjectKey_must_be_canonical_for_tenant_and_object_id()
+    public void ObjectKey_is_derived_from_selected_profile_prefix_and_bound_to_tenant_and_object_id()
     {
-        var prefixedKey = CanonicalKey(TenantA, ObjectId, "hospital-a/prod/");
-        var unprefixedKey = CanonicalKey(TenantA, ObjectId);
+        var unprefixed = CreateObject();
+        var prefixed = CreateObject(keyPrefix: "hospital-a/prod/");
+        var siblingProfileId = Guid.Parse("55555555-5555-5555-5555-555555555555");
+        var siblingProfile = CreateObject(
+            profileId: siblingProfileId,
+            keyPrefix: "hospital-a/other/");
 
-        Assert.Equal(prefixedKey, CreateObject(objectKey: prefixedKey).ObjectKey);
-        Assert.Equal(unprefixedKey, CreateObject(objectKey: unprefixedKey).ObjectKey);
+        Assert.Equal(CanonicalKey(TenantA, ObjectId), unprefixed.ObjectKey);
+        Assert.Equal(CanonicalKey(TenantA, ObjectId, "hospital-a/prod/"), prefixed.ObjectKey);
+        Assert.Equal(
+            CanonicalKey(TenantA, ObjectId, "hospital-a/other/"),
+            siblingProfile.ObjectKey);
+        Assert.NotEqual(prefixed.ObjectKey, siblingProfile.ObjectKey);
+        Assert.StartsWith("hospital-a/prod/", prefixed.ObjectKey, StringComparison.Ordinal);
+        Assert.StartsWith("hospital-a/other/", siblingProfile.ObjectKey, StringComparison.Ordinal);
+        Assert.Equal(ProfileId, prefixed.StorageProfileId);
+        Assert.Equal(siblingProfileId, siblingProfile.StorageProfileId);
 
-        var wrongTenant = CanonicalKey(TenantB, ObjectId);
-        var wrongObjectId = CanonicalKey(TenantA, Guid.NewGuid());
         var letterTenant = Guid.Parse("aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa");
         var letterObject = Guid.Parse("bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb");
-        var uppercaseUuid =
-            $"hospital-a/prod/tenants/{letterTenant.ToString("D").ToUpperInvariant()}/objects/{letterObject:D}";
-        var traversal = $"hospital-a/../tenants/{TenantA:D}/objects/{ObjectId:D}";
-        var doubleSlash = $"hospital-a//tenants/{TenantA:D}/objects/{ObjectId:D}";
-        var leadingSlash = $"/tenants/{TenantA:D}/objects/{ObjectId:D}";
-        var trailingSlash = $"{CanonicalKey(TenantA, ObjectId)}/";
-        var overlongPrefix = new string('a', 129) + "/";
-        var overlongKey = $"{overlongPrefix}tenants/{TenantA:D}/objects/{ObjectId:D}";
-
-        Assert.Throws<ArgumentException>(() => CreateObject(objectKey: wrongTenant));
-        Assert.Throws<ArgumentException>(() => CreateObject(objectKey: wrongObjectId));
-        Assert.Throws<ArgumentException>(() => CreateObject(
+        var lower = CreateObject(
             tenantId: letterTenant,
             id: letterObject,
-            objectKey: uppercaseUuid));
-        Assert.Throws<ArgumentException>(() => CreateObject(objectKey: trailingSlash));
-        Assert.Throws<ArgumentException>(() => CreateObject(objectKey: string.Empty));
-        foreach (var invalid in new[] { traversal, doubleSlash, leadingSlash, overlongKey })
+            keyPrefix: "hospital-a/prod/");
+        Assert.Equal(
+            $"hospital-a/prod/tenants/{letterTenant:D}/objects/{letterObject:D}",
+            lower.ObjectKey);
+        Assert.DoesNotContain(
+            letterTenant.ToString("D").ToUpperInvariant(),
+            lower.ObjectKey,
+            StringComparison.Ordinal);
+
+        var maxPrefix = new string('a', 127) + "/";
+        Assert.Equal(128, maxPrefix.Length);
+        var maxPrefixObject = CreateObject(keyPrefix: maxPrefix);
+        Assert.Equal(CanonicalKey(TenantA, ObjectId, maxPrefix), maxPrefixObject.ObjectKey);
+        Assert.Equal(217, maxPrefixObject.ObjectKey.Length);
+
+        Assert.Throws<ArgumentNullException>(() => StorageObject.Create(
+            null!,
+            ObjectId,
+            "v1",
+            0,
+            Sha256Empty,
+            SampleETag,
+            StorageEncryptionMode.SseKms,
+            KmsKeyId,
+            "SSE-KMS:v1",
+            null,
+            null,
+            DefaultCreatedAt));
+
+        Assert.Throws<ArgumentException>(() => CreateObject(tenantId: Guid.Empty));
+        Assert.Throws<ArgumentException>(() => CreateObject(id: Guid.Empty));
+        Assert.Throws<ArgumentException>(() => CreateObject(profileId: Guid.Empty));
+
+        string[] invalidPrefixes =
+        [
+            "hospital-a/../",
+            "hospital-a//prod/",
+            "/tenants/",
+            "_bad/",
+            "-bad/",
+            "hospital-a/_ok/..",
+            "hospital-a/prod",
+            new string('a', 128) + "/",
+        ];
+        foreach (var invalidPrefix in invalidPrefixes)
         {
-            var exception = Assert.Throws<ObjectKeyGuardException>(() => CreateObject(objectKey: invalid));
-            Assert.False(string.IsNullOrWhiteSpace(exception.ErrorCode));
+            Assert.ThrowsAny<ArgumentException>(() => CreateObject(keyPrefix: invalidPrefix));
         }
     }
 
@@ -185,6 +232,9 @@ public sealed class StorageObjectMetadataModelTests
             "v 1",
             "v\t1",
             "v\u0001",
+            "v1\n",
+            "v1\r\n",
+            new string('v', 1024) + "\n",
             new string('v', 1025),
         ];
         foreach (var invalid in invalidValues)
@@ -194,39 +244,138 @@ public sealed class StorageObjectMetadataModelTests
     }
 
     [Fact]
-    public void Encryption_metadata_enforces_mode_and_envelope_field_pairing()
+    public void Encryption_metadata_enforces_mode_key_reference_and_canonical_envelope_encoding()
     {
         var sseKms = CreateObject(encryptionMode: StorageEncryptionMode.SseKms, nonce: null, tag: null);
         Assert.Equal(StorageEncryptionMode.SseKms, sseKms.EncryptionMode);
         Assert.Null(sseKms.Nonce);
         Assert.Null(sseKms.Tag);
 
+        Assert.Equal("alias/hospital-primary", CreateObject(encryptionKeyId: "alias/hospital-primary").EncryptionKeyId);
+        Assert.Equal("local-kek://primary", CreateObject(encryptionKeyId: "local-kek://primary").EncryptionKeyId);
+
         var envelope = CreateObject(
             encryptionMode: StorageEncryptionMode.EnvelopeAesGcm,
-            encryptionAlgVersion: "AES-256-GCM:v1",
-            nonce: "AAECAwQFBgcICQoL",
-            tag: "q83vEjRWeJq83vEjRWeJq84=");
-        Assert.Equal("AAECAwQFBgcICQoL", envelope.Nonce);
-        Assert.Equal("q83vEjRWeJq83vEjRWeJq84=", envelope.Tag);
+            encryptionAlgVersion: StorageObject.EnvelopeAesGcmAlgVersion,
+            nonce: ValidNonce,
+            tag: ValidTag);
+        Assert.Equal(ValidNonce, envelope.Nonce);
+        Assert.Equal(ValidTag, envelope.Tag);
 
         Assert.Throws<ArgumentException>(() => CreateObject(encryptionMode: (StorageEncryptionMode)999));
+
+        // 模式与信封字段配对。
         Assert.Throws<ArgumentException>(() => CreateObject(
-            encryptionMode: StorageEncryptionMode.EnvelopeAesGcm, nonce: null, tag: "tag"));
+            encryptionMode: StorageEncryptionMode.EnvelopeAesGcm,
+            encryptionAlgVersion: StorageObject.EnvelopeAesGcmAlgVersion,
+            nonce: ValidNonce,
+            tag: null));
         Assert.Throws<ArgumentException>(() => CreateObject(
-            encryptionMode: StorageEncryptionMode.EnvelopeAesGcm, nonce: "nonce", tag: null));
+            encryptionMode: StorageEncryptionMode.EnvelopeAesGcm,
+            encryptionAlgVersion: StorageObject.EnvelopeAesGcmAlgVersion,
+            nonce: null,
+            tag: ValidTag));
         Assert.Throws<ArgumentException>(() => CreateObject(
-            encryptionMode: StorageEncryptionMode.SseKms, nonce: "nonce", tag: null));
+            encryptionMode: StorageEncryptionMode.SseKms, nonce: ValidNonce, tag: null));
         Assert.Throws<ArgumentException>(() => CreateObject(
-            encryptionMode: StorageEncryptionMode.SseKms, nonce: null, tag: "tag"));
+            encryptionMode: StorageEncryptionMode.SseKms, nonce: null, tag: ValidTag));
+
+        // 信封算法版本必须明确匹配 AES-256-GCM:v1。
         Assert.Throws<ArgumentException>(() => CreateObject(
-            encryptionMode: StorageEncryptionMode.EnvelopeAesGcm, nonce: "", tag: "tag"));
+            encryptionMode: StorageEncryptionMode.EnvelopeAesGcm,
+            encryptionAlgVersion: "SSE-KMS:v1",
+            nonce: ValidNonce,
+            tag: ValidTag));
+
+        // 信封字段必须为标准 Base64、精确长度且规范编码；拒绝空串、错误长度、非规范尾部位与空白。
         Assert.Throws<ArgumentException>(() => CreateObject(
-            encryptionMode: StorageEncryptionMode.EnvelopeAesGcm, nonce: "nonce space", tag: "tag"));
-        Assert.Throws<ArgumentException>(() => CreateObject(encryptionKeyId: " "));
-        Assert.Throws<ArgumentException>(() => CreateObject(encryptionKeyId: new string('k', 513)));
-        Assert.Throws<ArgumentException>(() => CreateObject(encryptionAlgVersion: "1bad space"));
-        Assert.Throws<ArgumentException>(() => CreateObject(encryptionAlgVersion: "-leading"));
-        Assert.Throws<ArgumentException>(() => CreateObject(encryptionAlgVersion: new string('a', 65)));
+            encryptionMode: StorageEncryptionMode.EnvelopeAesGcm,
+            encryptionAlgVersion: StorageObject.EnvelopeAesGcmAlgVersion,
+            nonce: string.Empty,
+            tag: ValidTag));
+        Assert.Throws<ArgumentException>(() => CreateObject(
+            encryptionMode: StorageEncryptionMode.EnvelopeAesGcm,
+            encryptionAlgVersion: StorageObject.EnvelopeAesGcmAlgVersion,
+            nonce: ValidNonce,
+            tag: string.Empty));
+        Assert.Throws<ArgumentException>(() => CreateObject(
+            encryptionMode: StorageEncryptionMode.EnvelopeAesGcm,
+            encryptionAlgVersion: StorageObject.EnvelopeAesGcmAlgVersion,
+            nonce: "nonce space",
+            tag: ValidTag));
+
+        string[] invalidNonces =
+        [
+            Convert.ToBase64String(new byte[11]),
+            Convert.ToBase64String(new byte[13]),
+            "AAECAwQFBgcICQo_",
+            "AAECAwQFBgcICQoL\n",
+            "AAECAwQFBgcICQo!",
+        ];
+        foreach (var invalidNonce in invalidNonces)
+        {
+            Assert.Throws<ArgumentException>(() => CreateObject(
+                encryptionMode: StorageEncryptionMode.EnvelopeAesGcm,
+                encryptionAlgVersion: StorageObject.EnvelopeAesGcmAlgVersion,
+                nonce: invalidNonce,
+                tag: ValidTag));
+        }
+
+        string[] invalidTags =
+        [
+            // 旧测试向量为 17 字节解码，不再满足 16 字节 tag 约束。
+            "q83vEjRWeJq83vEjRWeJq84=",
+            Convert.ToBase64String(new byte[15]),
+            Convert.ToBase64String(new byte[17]),
+            "AAECAwQFBgcICQoLDA0ODw",
+            "AAECAwQFBgcICQoLDA0ODw==\n",
+            "AAECAwQFBgcICQoLDA0ODw-==",
+            // 非规范 Base64：末位数据字符含非零填充位，解码相同字节但重编码不同。
+            "AAECAwQFBgcICQoLDA0ODx==",
+        ];
+        foreach (var invalidTag in invalidTags)
+        {
+            Assert.Throws<ArgumentException>(() => CreateObject(
+                encryptionMode: StorageEncryptionMode.EnvelopeAesGcm,
+                encryptionAlgVersion: StorageObject.EnvelopeAesGcmAlgVersion,
+                nonce: ValidNonce,
+                tag: invalidTag));
+        }
+
+        // 复用 StorageProfile 密钥引用规则：仅接受 KMS ARN/alias 或 local-kek 引用，拒绝原始密钥材料。
+        string[] invalidKeyIds =
+        [
+            " ",
+            string.Empty,
+            Convert.ToBase64String(new byte[32]),
+            new string('a', 64),
+            "11111111-2222-3333-4444-555555555555",
+            "alias/",
+            "arn:aws:kms:ap-southeast-1:123456789012:key/too-short",
+            KmsKeyId + "\n",
+            "local-kek://",
+            "local-kek://../escape",
+            "alias/" + new string('a', 512),
+            new string('k', 513),
+        ];
+        foreach (var invalidKeyId in invalidKeyIds)
+        {
+            Assert.Throws<ArgumentException>(() => CreateObject(encryptionKeyId: invalidKeyId));
+        }
+
+        string[] invalidAlgVersions =
+        [
+            null!,
+            string.Empty,
+            "1bad space",
+            "-leading",
+            "SSE-KMS:v1\n",
+            new string('a', 65),
+        ];
+        foreach (var invalidAlgVersion in invalidAlgVersions)
+        {
+            Assert.Throws<ArgumentException>(() => CreateObject(encryptionAlgVersion: invalidAlgVersion));
+        }
     }
 
     [Fact]
@@ -236,6 +385,7 @@ public sealed class StorageObjectMetadataModelTests
         Assert.Throws<ArgumentOutOfRangeException>(() => CreateObject(byteSize: -1));
         Assert.Throws<ArgumentException>(() => CreateObject(bucket: "Bad_Bucket"));
         Assert.Throws<ArgumentException>(() => CreateObject(bucket: "ab"));
+        Assert.Throws<ArgumentException>(() => CreateObject(bucket: "valid-bucket\n"));
         Assert.Throws<ArgumentException>(() => CreateObject(tenantId: Guid.Empty));
         Assert.Throws<ArgumentException>(() => CreateObject(id: Guid.Empty));
         Assert.Throws<ArgumentException>(() => CreateObject(profileId: Guid.Empty));
@@ -251,11 +401,8 @@ public sealed class StorageObjectMetadataModelTests
         Assert.Equal(0, normalized.UtcTicks % 10);
 
         Assert.Throws<ArgumentException>(() => StorageObject.Create(
-            TenantA,
+            CreateProfile(),
             ObjectId,
-            ProfileId,
-            "cvna-e1-primary",
-            CanonicalKey(TenantA, ObjectId),
             "v1",
             1,
             Sha256Empty,
@@ -299,12 +446,36 @@ public sealed class StorageObjectMetadataModelTests
         Assert.Empty(publicInstanceMethods);
     }
 
+    private static StorageProfile CreateProfile(
+        Guid? tenantId = null,
+        Guid? profileId = null,
+        string bucket = "cvna-e1-primary",
+        string keyPrefix = "")
+    {
+        return StorageProfile.Create(
+            tenantId ?? TenantA,
+            profileId ?? ProfileId,
+            "primary",
+            StorageProviderType.S3,
+            "https://s3.ap-southeast-1.amazonaws.com",
+            "ap-southeast-1",
+            bucket,
+            keyPrefix,
+            "vault://kv/cvna/storage",
+            StorageEncryptionMode.SseKms,
+            KmsKeyId,
+            false,
+            true,
+            true,
+            StorageLifecycleClass.Standard);
+    }
+
     private static StorageObject CreateObject(
         Guid? tenantId = null,
         Guid? id = null,
         Guid? profileId = null,
         string bucket = "cvna-e1-primary",
-        string? objectKey = null,
+        string keyPrefix = "",
         string objectVersionId = "3/L4kqtJlcpXroDTDmJ+rmSpXd3dIbrHY+MTRCxf3vjVBH40Nr8X8gdRQBpUMLUo",
         long byteSize = 4096,
         string sha256 = Sha256Empty,
@@ -316,15 +487,10 @@ public sealed class StorageObjectMetadataModelTests
         string? tag = null,
         DateTimeOffset? createdAt = null)
     {
-        var actualTenantId = tenantId ?? TenantA;
-        var actualObjectId = id ?? ObjectId;
-        var actualKey = objectKey ?? CanonicalKey(actualTenantId, actualObjectId);
+        var profile = CreateProfile(tenantId, profileId, bucket, keyPrefix);
         return StorageObject.Create(
-            actualTenantId,
-            actualObjectId,
-            profileId ?? ProfileId,
-            bucket,
-            actualKey,
+            profile,
+            id ?? ObjectId,
             objectVersionId,
             byteSize,
             sha256,

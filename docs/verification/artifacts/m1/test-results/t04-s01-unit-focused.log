@@ -1,22 +1,22 @@
 Test run for /home/dhz/proj/ImagingCloudVNC/tests/unit/CloudVNA.UnitTests/bin/Release/net10.0/CloudVNA.UnitTests.dll (.NETCoreApp,Version=v10.0)
 A total of 1 test files matched the specified pattern.
 [xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.16)
-[xUnit.net 00:00:00.13]   Discovering: CloudVNA.UnitTests
-[xUnit.net 00:00:00.25]   Discovered:  CloudVNA.UnitTests
-[xUnit.net 00:00:00.29]   Starting:    CloudVNA.UnitTests
-  Passed CloudVNA.UnitTests.StorageObjectMetadataModelTests.ByteSize_bucket_and_ids_are_validated [45 ms]
+[xUnit.net 00:00:00.25]   Discovering: CloudVNA.UnitTests
+[xUnit.net 00:00:00.65]   Discovered:  CloudVNA.UnitTests
+[xUnit.net 00:00:00.72]   Starting:    CloudVNA.UnitTests
+  Passed CloudVNA.UnitTests.StorageObjectMetadataModelTests.ByteSize_bucket_and_ids_are_validated [43 ms]
   Passed CloudVNA.UnitTests.StorageObjectMetadataModelTests.ETag_rejects_empty_quoted_whitespace_control_and_overlong_values [1 ms]
-  Passed CloudVNA.UnitTests.StorageObjectMetadataModelTests.ETag_is_transport_reference_only_and_never_substitutes_or_influences_sha256 [5 ms]
+  Passed CloudVNA.UnitTests.StorageObjectMetadataModelTests.ETag_is_transport_reference_only_and_never_substitutes_or_influences_sha256 [6 ms]
   Passed CloudVNA.UnitTests.StorageObjectMetadataModelTests.ObjectVersionId_accepts_cloud_or_internal_versions_and_rejects_invalid_values [< 1 ms]
-  Passed CloudVNA.UnitTests.StorageObjectMetadataModelTests.Create_preserves_metadata_fields_and_derives_rfc9530_digest_from_sha256 [11 ms]
+  Passed CloudVNA.UnitTests.StorageObjectMetadataModelTests.Create_preserves_metadata_fields_and_derives_rfc9530_digest_from_sha256 [18 ms]
+  Passed CloudVNA.UnitTests.StorageObjectMetadataModelTests.Encryption_metadata_enforces_mode_key_reference_and_canonical_envelope_encoding [5 ms]
   Passed CloudVNA.UnitTests.StorageObjectMetadataModelTests.CreatedAt_requires_value_and_normalizes_to_utc_microseconds [< 1 ms]
-  Passed CloudVNA.UnitTests.StorageObjectMetadataModelTests.Encryption_metadata_enforces_mode_and_envelope_field_pairing [1 ms]
-  Passed CloudVNA.UnitTests.StorageObjectMetadataModelTests.Metadata_model_is_tenant_scoped_and_has_no_public_mutators [3 ms]
-  Passed CloudVNA.UnitTests.StorageObjectMetadataModelTests.ObjectKey_must_be_canonical_for_tenant_and_object_id [1 ms]
-[xUnit.net 00:00:00.43]   Finished:    CloudVNA.UnitTests
+  Passed CloudVNA.UnitTests.StorageObjectMetadataModelTests.Metadata_model_is_tenant_scoped_and_has_no_public_mutators [5 ms]
+  Passed CloudVNA.UnitTests.StorageObjectMetadataModelTests.ObjectKey_is_derived_from_selected_profile_prefix_and_bound_to_tenant_and_object_id [5 ms]
+[xUnit.net 00:00:00.91]   Finished:    CloudVNA.UnitTests
   Passed CloudVNA.UnitTests.StorageObjectMetadataModelTests.Sha256_normalizes_hex_to_lowercase_and_rejects_invalid_values [< 1 ms]
 
 Test Run Successful.
 Total tests: 10
      Passed: 10
- Total time: 0.9562 Seconds
+ Total time: 2.0095 Seconds

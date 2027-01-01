@@ -18,17 +18,20 @@ public sealed class StorageObjectConfiguration : IEntityTypeConfiguration<Storag
             table.HasCheckConstraint(
                 "ck_storage_object_envelope_fields",
                 "(\"encryption_mode\" = 'SseKms' AND \"nonce\" IS NULL AND \"tag\" IS NULL) OR " +
-                "(\"encryption_mode\" = 'EnvelopeAesGcm' AND \"nonce\" IS NOT NULL AND \"tag\" IS NOT NULL)");
+                "(\"encryption_mode\" = 'EnvelopeAesGcm' AND \"alg_version\" = 'AES-256-GCM:v1' AND " +
+                "\"nonce\" IS NOT NULL AND \"tag\" IS NOT NULL AND " +
+                "\"nonce\" ~ '^[A-Za-z0-9+/]{16}$' AND \"tag\" ~ '^[A-Za-z0-9+/]{22}==$')");
             table.HasCheckConstraint(
                 "ck_storage_object_object_key",
-                "\"object_key\" ~ ('^(?:[A-Za-z0-9_-]+/)*tenants/' || \"tenant_id\"::text || " +
-                "'/objects/' || \"id\"::text || '$')");
+                "\"object_key\" ~ ('^(?:[A-Za-z0-9][A-Za-z0-9_-]*/(?:[A-Za-z0-9_-]+/)*)?tenants/' || " +
+                "\"tenant_id\"::text || '/objects/' || \"id\"::text || '$') " +
+                "AND char_length(\"object_key\") <= 217");
             table.HasCheckConstraint(
                 "ck_storage_object_object_version_id",
-                "\"object_version_id\" <> '' AND btrim(\"object_version_id\") = \"object_version_id\"");
+                "(\"object_version_id\" COLLATE \"C\") ~ '^[!-~]+$'");
             table.HasCheckConstraint(
                 "ck_storage_object_etag",
-                "\"etag\" <> '' AND btrim(\"etag\") = \"etag\"");
+                "(\"etag\" COLLATE \"C\") ~ '^[!#-~]+$'");
             table.HasCheckConstraint(
                 "ck_storage_object_encryption_refs",
                 "\"key_id\" <> '' AND \"alg_version\" <> ''");

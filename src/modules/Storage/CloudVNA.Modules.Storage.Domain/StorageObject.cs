@@ -18,21 +18,24 @@ public sealed class StorageObject : TenantScopedEntity
     public const int EncryptionKeyIdMaxLength = 512;
     public const int EncryptionAlgVersionMaxLength = 64;
     public const int EnvelopeFieldMaxLength = 256;
+    public const string EnvelopeAesGcmAlgVersion = "AES-256-GCM:v1";
+    public const int EnvelopeNonceByteLength = 12;
+    public const int EnvelopeTagByteLength = 16;
 
     private static readonly Regex ETagRegex = new(
-        @"^[\x21\x23-\x7E]{1,256}$",
+        @"^[\x21\x23-\x7E]{1,256}\z",
         RegexOptions.Compiled | RegexOptions.CultureInvariant);
     private static readonly Regex ObjectVersionIdRegex = new(
-        @"^[\x21-\x7E]{1,1024}$",
-        RegexOptions.Compiled | RegexOptions.CultureInvariant);
-    private static readonly Regex EncryptionKeyIdRegex = new(
-        @"^[A-Za-z0-9][A-Za-z0-9._:/+\-]{0,511}$",
+        @"^[\x21-\x7E]{1,1024}\z",
         RegexOptions.Compiled | RegexOptions.CultureInvariant);
     private static readonly Regex EncryptionAlgVersionRegex = new(
-        @"^[A-Za-z0-9][A-Za-z0-9._:/\-]{0,63}$",
+        @"^[A-Za-z0-9][A-Za-z0-9._:/\-]{0,63}\z",
         RegexOptions.Compiled | RegexOptions.CultureInvariant);
-    private static readonly Regex EnvelopeFieldRegex = new(
-        @"^[A-Za-z0-9+/_=\-]{1,256}$",
+    private static readonly Regex EnvelopeNonceRegex = new(
+        @"^[A-Za-z0-9+/]{16}\z",
+        RegexOptions.Compiled | RegexOptions.CultureInvariant);
+    private static readonly Regex EnvelopeTagRegex = new(
+        @"^[A-Za-z0-9+/]{22}==\z",
         RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
     private StorageObject()
@@ -40,11 +43,8 @@ public sealed class StorageObject : TenantScopedEntity
     }
 
     private StorageObject(
-        Guid tenantId,
+        StorageProfile profile,
         Guid id,
-        Guid storageProfileId,
-        string bucket,
-        string objectKey,
         string objectVersionId,
         long byteSize,
         string sha256,
@@ -54,39 +54,38 @@ public sealed class StorageObject : TenantScopedEntity
         string encryptionAlgVersion,
         string? nonce,
         string? tag,
-        DateTimeOffset createdAt) : base(tenantId)
+        DateTimeOffset createdAt) : base(profile.TenantId)
     {
         if (id == Guid.Empty) throw new ArgumentException("StorageObjectId 不能为空。", nameof(id));
-        if (storageProfileId == Guid.Empty) throw new ArgumentException("StorageProfileId 不能为空。", nameof(storageProfileId));
         if (byteSize < 0) throw new ArgumentOutOfRangeException(nameof(byteSize), "ByteSize 不能为负数。");
         if (!Enum.IsDefined(encryptionMode)) throw new ArgumentException("加密模式非法。", nameof(encryptionMode));
 
-        var normalizedNonce = NormalizeEnvelopeField(nonce, nameof(nonce));
-        var normalizedTag = NormalizeEnvelopeField(tag, nameof(tag));
-        ValidateEnvelopeFields(encryptionMode, normalizedNonce, normalizedTag);
+        var algVersion = ValidateEncryptionAlgVersion(encryptionAlgVersion);
+        ValidateEnvelopeFields(encryptionMode, algVersion, nonce, tag);
 
         Id = id;
-        StorageProfileId = storageProfileId;
-        Bucket = StorageProfile.ValidateBucketName(bucket);
-        ObjectKey = ValidateObjectKey(tenantId, id, objectKey);
+        StorageProfileId = profile.Id;
+        Bucket = profile.BucketName;
+        ObjectKey = new ObjectKeyBuilder(profile.TenantId, profile.KeyPrefix).Build(id);
         ObjectVersionId = ValidateObjectVersionId(objectVersionId);
         ByteSize = byteSize;
         Sha256 = NormalizeSha256(sha256);
         ETag = ValidateETag(eTag);
         EncryptionMode = encryptionMode;
         EncryptionKeyId = ValidateEncryptionKeyId(encryptionKeyId);
-        EncryptionAlgVersion = ValidateEncryptionAlgVersion(encryptionAlgVersion);
-        Nonce = normalizedNonce;
-        Tag = normalizedTag;
+        EncryptionAlgVersion = algVersion;
+        Nonce = nonce;
+        Tag = tag;
         CreatedAt = NormalizeCreatedAt(createdAt);
     }
 
+    /// <summary>
+    /// 基于已选定且归属明确的 <see cref="StorageProfile"/> 创建不可变元数据：TenantId、StorageProfileId、
+    /// Bucket 与 ObjectKey 均从同一 Profile 派生，ObjectKey 强制使用该 Profile 的 profileKeyPrefix 生成。
+    /// </summary>
     public static StorageObject Create(
-        Guid tenantId,
+        StorageProfile profile,
         Guid id,
-        Guid storageProfileId,
-        string bucket,
-        string objectKey,
         string objectVersionId,
         long byteSize,
         string sha256,
@@ -96,18 +95,24 @@ public sealed class StorageObject : TenantScopedEntity
         string encryptionAlgVersion,
         string? nonce,
         string? tag,
-        DateTimeOffset createdAt) =>
-        new(tenantId, id, storageProfileId, bucket, objectKey, objectVersionId, byteSize, sha256, eTag,
+        DateTimeOffset createdAt)
+    {
+        ArgumentNullException.ThrowIfNull(profile);
+        return new StorageObject(profile, id, objectVersionId, byteSize, sha256, eTag,
             encryptionMode, encryptionKeyId, encryptionAlgVersion, nonce, tag, createdAt);
+    }
 
     public Guid Id { get; private set; }
 
     public Guid StorageProfileId { get; private set; }
 
-    /// <summary>对象所在 BYOS Bucket；与 StorageProfile 同租户归属，不可跨租户引用 Profile。</summary>
+    /// <summary>对象所在 BYOS Bucket；从同租户 StorageProfile 派生，不可跨租户引用 Profile。</summary>
     public string Bucket { get; private set; } = string.Empty;
 
-    /// <summary>Canonical ObjectKey，必须以 tenants/{tenantId}/objects/{objectId} 规范结尾。</summary>
+    /// <summary>
+    /// Canonical ObjectKey，由所选 StorageProfile 的 profileKeyPrefix 与 TenantId/ObjectId 派生：
+    /// {profileKeyPrefix}tenants/{tenantId}/objects/{objectId}。
+    /// </summary>
     public string ObjectKey { get; private set; } = string.Empty;
 
     /// <summary>
@@ -153,40 +158,6 @@ public sealed class StorageObject : TenantScopedEntity
     /// </summary>
     public string ContentSha256Base64 => Convert.ToBase64String(Convert.FromHexString(Sha256));
 
-    private static string ValidateObjectKey(Guid tenantId, Guid objectId, string? objectKey)
-    {
-        if (string.IsNullOrEmpty(objectKey))
-        {
-            throw new ArgumentException("ObjectKey 不能为空。", nameof(objectKey));
-        }
-
-        var suffix = $"tenants/{ObjectKeyRules.NormalizeTenantId(tenantId)}/objects/{ObjectKeyRules.NormalizeObjectId(objectId)}";
-        string prefix;
-        if (string.Equals(objectKey, suffix, StringComparison.Ordinal))
-        {
-            prefix = string.Empty;
-        }
-        else if (objectKey.EndsWith("/" + suffix, StringComparison.Ordinal))
-        {
-            prefix = objectKey[..^suffix.Length];
-        }
-        else
-        {
-            throw new ArgumentException(
-                "ObjectKey 必须符合 {profileKeyPrefix}tenants/{tenantId}/objects/{objectId} 规范形式。",
-                nameof(objectKey));
-        }
-
-        try
-        {
-            return new ObjectKeyBuilder(tenantId, prefix).EnsureWithinProfile(objectKey);
-        }
-        catch (ObjectKeyGuardException exception)
-        {
-            throw new ObjectKeyGuardException(exception.ErrorCode, exception.Message, nameof(objectKey), exception);
-        }
-    }
-
     private static string ValidateObjectVersionId(string? objectVersionId)
     {
         if (string.IsNullOrEmpty(objectVersionId) || !ObjectVersionIdRegex.IsMatch(objectVersionId))
@@ -225,14 +196,24 @@ public sealed class StorageObject : TenantScopedEntity
 
     private static string ValidateEncryptionKeyId(string? encryptionKeyId)
     {
-        if (string.IsNullOrEmpty(encryptionKeyId) || !EncryptionKeyIdRegex.IsMatch(encryptionKeyId))
+        if (string.IsNullOrWhiteSpace(encryptionKeyId))
         {
             throw new ArgumentException(
-                "EncryptionKeyId 必须为 1–512 位密钥标识/引用字符（不得含空白、控制字符或原始密钥材料）。",
+                "EncryptionKeyId 必须为 AWS KMS key/alias ARN、alias/<name> 或 local-kek://<name> 引用（不得为原始密钥材料）。",
                 nameof(encryptionKeyId));
         }
 
-        return encryptionKeyId;
+        try
+        {
+            return StorageProfile.ValidateEncryptionKeyRef(encryptionKeyId, nameof(encryptionKeyId));
+        }
+        catch (ArgumentException exception)
+        {
+            throw new ArgumentException(
+                "EncryptionKeyId 必须为 AWS KMS key/alias ARN、alias/<name> 或 local-kek://<name> 引用（不得为原始密钥材料）。",
+                nameof(encryptionKeyId),
+                exception);
+        }
     }
 
     private static string ValidateEncryptionAlgVersion(string? encryptionAlgVersion)
@@ -247,35 +228,54 @@ public sealed class StorageObject : TenantScopedEntity
         return encryptionAlgVersion;
     }
 
-    private static string? NormalizeEnvelopeField(string? value, string paramName)
-    {
-        if (value is null)
-        {
-            return null;
-        }
-
-        if (string.IsNullOrEmpty(value) || !EnvelopeFieldRegex.IsMatch(value))
-        {
-            throw new ArgumentException(
-                "Nonce/Tag 必须为 1–256 位 Base64/Base64Url/Hex 字符，或按加密模式为 null。",
-                paramName);
-        }
-
-        return value;
-    }
-
-    private static void ValidateEnvelopeFields(StorageEncryptionMode encryptionMode, string? nonce, string? tag)
+    private static void ValidateEnvelopeFields(
+        StorageEncryptionMode encryptionMode, string encryptionAlgVersion, string? nonce, string? tag)
     {
         if (encryptionMode == StorageEncryptionMode.EnvelopeAesGcm)
         {
+            if (!string.Equals(encryptionAlgVersion, EnvelopeAesGcmAlgVersion, StringComparison.Ordinal))
+            {
+                throw new ArgumentException(
+                    $"EnvelopeAesGcm 的 EncryptionAlgVersion 必须为 {EnvelopeAesGcmAlgVersion}。",
+                    "encryptionAlgVersion");
+            }
+
             if (nonce is null || tag is null)
             {
                 throw new ArgumentException("EnvelopeAesGcm 必须同时提供 Nonce 与 Tag。", nameof(nonce));
             }
+
+            ValidateCanonicalBase64Field(nonce, EnvelopeNonceRegex, EnvelopeNonceByteLength, nameof(nonce));
+            ValidateCanonicalBase64Field(tag, EnvelopeTagRegex, EnvelopeTagByteLength, nameof(tag));
         }
         else if (nonce is not null || tag is not null)
         {
             throw new ArgumentException("SseKms 不应记录信封 Nonce/Tag。", nameof(nonce));
+        }
+    }
+
+    private static void ValidateCanonicalBase64Field(
+        string value, Regex canonicalRegex, int expectedByteLength, string paramName)
+    {
+        if (!canonicalRegex.IsMatch(value))
+        {
+            throw new ArgumentException(
+                $"Nonce/Tag 必须为标准 Base64（+ / 字母表、无空白）且编码长度精确匹配 " +
+                $"nonce {EnvelopeNonceByteLength} 字节（16 字符）/ tag {EnvelopeTagByteLength} 字节（22 字符 + '=='）。",
+                paramName);
+        }
+
+        var buffer = new byte[EnvelopeFieldMaxLength];
+        if (!Convert.TryFromBase64String(value, buffer, out var written) || written != expectedByteLength)
+        {
+            throw new ArgumentException(
+                $"Nonce/Tag 解码后必须精确为 {expectedByteLength} 字节。",
+                paramName);
+        }
+
+        if (!string.Equals(Convert.ToBase64String(buffer.AsSpan(0, written)), value, StringComparison.Ordinal))
+        {
+            throw new ArgumentException("Nonce/Tag 必须为规范（canonical）Base64 编码，尾部填充位必须为零。", paramName);
         }
     }
 

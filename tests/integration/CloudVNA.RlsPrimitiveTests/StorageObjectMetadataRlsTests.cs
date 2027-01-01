@@ -34,6 +34,8 @@ public sealed class StorageObjectMetadataRlsTests(RlsDatabaseFixture fixture)
     private const string VersionA =
         "3/L4kqtJlcpXroDTDmJ+rmSpXd3dIbrHY+MTRCxf3vjVBH40Nr8X8gdRQBpUMLUo";
     private const string VersionB = "internal-fixed-v1";
+    private const string ValidNonce = "AAECAwQFBgcICQoL";
+    private const string ValidTag = "AAECAwQFBgcICQoLDA0ODw==";
 
     private DbContextOptions<CloudVnaDbContext> CreateOptions() =>
         new DbContextOptionsBuilder<CloudVnaDbContext>()
@@ -97,6 +99,16 @@ public sealed class StorageObjectMetadataRlsTests(RlsDatabaseFixture fixture)
             Assert.Contains("FOREIGN KEY (tenant_id, storage_profile_id)", profileFkDefinition, StringComparison.Ordinal);
             Assert.Contains("REFERENCES storage.storage_profile(tenant_id, id)", profileFkDefinition, StringComparison.Ordinal);
 
+            var checkDefinitions = await ScalarStringAsync(
+                postgres,
+                "SELECT string_agg(c.conname || '=' || pg_get_constraintdef(c.oid), E'\\n' ORDER BY c.conname) " +
+                "FROM pg_constraint c JOIN pg_class t ON t.oid = c.conrelid " +
+                "JOIN pg_namespace n ON n.oid = t.relnamespace " +
+                "WHERE n.nspname = 'storage' AND t.relname = 'storage_object' AND c.contype = 'c'");
+            Assert.Contains("AES-256-GCM:v1", checkDefinitions, StringComparison.Ordinal);
+            Assert.Contains("COLLATE \"C\"", checkDefinitions, StringComparison.Ordinal);
+            Assert.Contains("<= 217", checkDefinitions, StringComparison.Ordinal);
+
             await using var raw = await fixture.OpenAsync("cvna_app");
             Assert.Equal(0, await ScalarLongAsync(raw, "SELECT count(*) FROM storage.storage_object"));
             await SetTenantAsync(raw, TenantA);
@@ -115,11 +127,8 @@ public sealed class StorageObjectMetadataRlsTests(RlsDatabaseFixture fixture)
             var profileA = CreateProfile(TenantA, ProfileIdA, "primary", "hospital-a/prod/");
             var profileB = CreateProfile(TenantB, ProfileIdB, "primary", "hospital-b/prod/");
             var objectA = StorageObject.Create(
-                TenantA,
+                profileA,
                 ObjectIdA,
-                ProfileIdA,
-                "cvna-e1-primary",
-                $"hospital-a/prod/tenants/{TenantA:D}/objects/{ObjectIdA:D}",
                 VersionA,
                 4096,
                 Sha256Empty.ToUpperInvariant(),
@@ -127,15 +136,12 @@ public sealed class StorageObjectMetadataRlsTests(RlsDatabaseFixture fixture)
                 StorageEncryptionMode.EnvelopeAesGcm,
                 KmsKeyId,
                 "AES-256-GCM:v1",
-                "AAECAwQFBgcICQoL",
-                "q83vEjRWeJq83vEjRWeJq84=",
+                ValidNonce,
+                ValidTag,
                 new DateTimeOffset(2027, 1, 1, 8, 30, 15, TimeSpan.FromHours(8)).AddTicks(17));
             var objectB = StorageObject.Create(
-                TenantB,
+                profileB,
                 ObjectIdB,
-                ProfileIdB,
-                "cvna-e1-primary",
-                $"hospital-b/prod/tenants/{TenantB:D}/objects/{ObjectIdB:D}",
                 VersionB,
                 0,
                 Sha256Abc,
@@ -196,7 +202,7 @@ public sealed class StorageObjectMetadataRlsTests(RlsDatabaseFixture fixture)
             Assert.Equal(KmsKeyId, loadedA.EncryptionKeyId);
             Assert.Equal("AES-256-GCM:v1", loadedA.EncryptionAlgVersion);
             Assert.Equal("AAECAwQFBgcICQoL", loadedA.Nonce);
-            Assert.Equal("q83vEjRWeJq83vEjRWeJq84=", loadedA.Tag);
+            Assert.Equal(ValidTag, loadedA.Tag);
             Assert.Equal(CreatedAt.AddTicks(10), loadedA.CreatedAt);
 
             Assert.Equal(TenantB, loadedB.TenantId);
@@ -217,7 +223,7 @@ public sealed class StorageObjectMetadataRlsTests(RlsDatabaseFixture fixture)
             await SetTenantAsync(raw, TenantA);
             Assert.Equal(1, await ScalarLongAsync(raw, "SELECT count(*) FROM storage.storage_object"));
             Assert.Equal(
-                $"{Sha256Empty}|{ETagA}|{VersionA}|EnvelopeAesGcm|AAECAwQFBgcICQoL|q83vEjRWeJq83vEjRWeJq84=",
+                $"{Sha256Empty}|{ETagA}|{VersionA}|EnvelopeAesGcm|{ValidNonce}|{ValidTag}",
                 await ScalarStringAsync(
                     raw,
                     "SELECT sha256 || '|' || etag || '|' || object_version_id || '|' || encryption_mode || '|' || " +
@@ -273,11 +279,99 @@ public sealed class StorageObjectMetadataRlsTests(RlsDatabaseFixture fixture)
                     encryptionMode: "EnvelopeAesGcm",
                     nonce: null,
                     tag: null));
+
+            // 信封模式 CHECK 还必须在数据库层拒绝空串、错误长度、非标准 Base64 与算法版本不匹配。
+            await AssertPostgresErrorAsync(
+                "23514",
+                () => InsertObjectAsync(
+                    raw,
+                    TenantA,
+                    Guid.NewGuid(),
+                    ProfileIdA,
+                    null,
+                    encryptionMode: "EnvelopeAesGcm",
+                    nonce: string.Empty,
+                    tag: string.Empty,
+                    algVersion: "AES-256-GCM:v1"));
+            await AssertPostgresErrorAsync(
+                "23514",
+                () => InsertObjectAsync(
+                    raw,
+                    TenantA,
+                    Guid.NewGuid(),
+                    ProfileIdA,
+                    null,
+                    encryptionMode: "EnvelopeAesGcm",
+                    nonce: "AAECAwQFBgcICQo=",
+                    tag: ValidTag,
+                    algVersion: "AES-256-GCM:v1"));
+            await AssertPostgresErrorAsync(
+                "23514",
+                () => InsertObjectAsync(
+                    raw,
+                    TenantA,
+                    Guid.NewGuid(),
+                    ProfileIdA,
+                    null,
+                    encryptionMode: "EnvelopeAesGcm",
+                    nonce: ValidNonce,
+                    tag: "q83vEjRWeJq83vEjRWeJq84=",
+                    algVersion: "AES-256-GCM:v1"));
+            await AssertPostgresErrorAsync(
+                "23514",
+                () => InsertObjectAsync(
+                    raw,
+                    TenantA,
+                    Guid.NewGuid(),
+                    ProfileIdA,
+                    null,
+                    encryptionMode: "EnvelopeAesGcm",
+                    nonce: ValidNonce,
+                    tag: ValidTag,
+                    algVersion: "AES-256-GCM:v2"));
+
             var mismatchedObjectId = Guid.NewGuid();
             var mismatchedKey = CanonicalKey(TenantA, Guid.NewGuid());
             await AssertPostgresErrorAsync(
                 "23514",
                 () => InsertObjectAsync(raw, TenantA, mismatchedObjectId, ProfileIdA, mismatchedKey));
+
+            // object_key CHECK 与 profileKeyPrefix 规则同步：拒绝前导 _/- 与超过 128 字符的前缀。
+            foreach (var invalidPrefix in new[] { "_bad/", "-bad/", new string('a', 129) + "/" })
+            {
+                var prefixedObjectId = Guid.NewGuid();
+                var invalidKey = $"{invalidPrefix}tenants/{TenantA:D}/objects/{prefixedObjectId:D}";
+                await AssertPostgresErrorAsync(
+                    "23514",
+                    () => InsertObjectAsync(raw, TenantA, prefixedObjectId, ProfileIdA, invalidKey));
+            }
+
+            // 版本标识与 ETag 必须为可见 ASCII（ETag 额外禁止双引号），拒绝尾部换行/空白/非 ASCII。
+            foreach (var invalidVersion in new[] { VersionB + "\n", "v1\t", "v1 é" })
+            {
+                await AssertPostgresErrorAsync(
+                    "23514",
+                    () => InsertObjectAsync(
+                        raw,
+                        TenantA,
+                        Guid.NewGuid(),
+                        ProfileIdA,
+                        null,
+                        objectVersionId: invalidVersion));
+            }
+
+            foreach (var invalidEtag in new[] { "\"quoted\"", "etag with space", "etag\n", "etag é" })
+            {
+                await AssertPostgresErrorAsync(
+                    "23514",
+                    () => InsertObjectAsync(
+                        raw,
+                        TenantA,
+                        Guid.NewGuid(),
+                        ProfileIdA,
+                        null,
+                        etag: invalidEtag));
+            }
 
             var rlsRejectedId = Guid.NewGuid();
             await AssertPostgresErrorAsync(
@@ -365,7 +459,9 @@ public sealed class StorageObjectMetadataRlsTests(RlsDatabaseFixture fixture)
         string? etag = null,
         string encryptionMode = "SseKms",
         string? nonce = null,
-        string? tag = null)
+        string? tag = null,
+        string algVersion = "SSE-KMS:v1",
+        string? objectVersionId = null)
     {
         await using var command = connection.CreateCommand();
         command.CommandText = """
@@ -381,13 +477,13 @@ public sealed class StorageObjectMetadataRlsTests(RlsDatabaseFixture fixture)
         command.Parameters.AddWithValue(
             "object_key",
             objectKey ?? CanonicalKey(tenantId, keyObjectId ?? objectId));
-        command.Parameters.AddWithValue("object_version_id", VersionB);
+        command.Parameters.AddWithValue("object_version_id", objectVersionId ?? VersionB);
         command.Parameters.AddWithValue("byte_size", byteSize);
         command.Parameters.AddWithValue("sha256", sha256 ?? Sha256Empty);
         command.Parameters.AddWithValue("etag", etag ?? "etag-" + objectId.ToString("N"));
         command.Parameters.AddWithValue("encryption_mode", encryptionMode);
         command.Parameters.AddWithValue("key_id", KmsKeyId);
-        command.Parameters.AddWithValue("alg_version", "SSE-KMS:v1");
+        command.Parameters.AddWithValue("alg_version", algVersion);
         command.Parameters.AddWithValue("nonce", (object?)nonce ?? DBNull.Value);
         command.Parameters.AddWithValue("tag", (object?)tag ?? DBNull.Value);
         command.Parameters.AddWithValue("created_at", CreatedAt);

@@ -14,19 +14,19 @@ public sealed class StorageProfile : TenantScopedEntity
     private const int SecretRefMaxLength = 512;
 
     private static readonly Regex RegionRegex = new(
-        @"^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$",
+        @"^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?\z",
         RegexOptions.Compiled | RegexOptions.CultureInvariant);
     private static readonly Regex BucketRegex = new(
-        @"^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$",
+        @"^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]\z",
         RegexOptions.Compiled | RegexOptions.CultureInvariant);
     private static readonly Regex IpV4Regex = new(
-        @"^(?:\d{1,3}\.){3}\d{1,3}$",
+        @"^(?:\d{1,3}\.){3}\d{1,3}\z",
         RegexOptions.Compiled | RegexOptions.CultureInvariant);
     private static readonly Regex KmsKeyRegex = new(
-        @"^(?:arn:aws:kms:[a-z0-9-]+:[0-9]{12}:(?:key/[0-9a-fA-F-]{36}|alias/[A-Za-z0-9/_-]{1,128})|alias/[A-Za-z0-9/_-]{1,128})$",
+        @"^(?:arn:aws:kms:[a-z0-9-]+:[0-9]{12}:(?:key/[0-9a-fA-F-]{36}|alias/[A-Za-z0-9/_-]{1,128})|alias/[A-Za-z0-9/_-]{1,128})\z",
         RegexOptions.Compiled | RegexOptions.CultureInvariant);
     private static readonly Regex LocalKekRegex = new(
-        @"^local-kek://[A-Za-z0-9._-]{1,128}$",
+        @"^local-kek://[A-Za-z0-9._-]{1,128}\z",
         RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
     private StorageProfile()
@@ -162,13 +162,13 @@ public sealed class StorageProfile : TenantScopedEntity
         return value;
     }
 
-    private static string ValidateEncryptionKeyRef(string encryptionKeyRef)
+    internal static string ValidateEncryptionKeyRef(string encryptionKeyRef, string paramName = "encryptionKeyRef")
     {
-        var value = RequireReference(encryptionKeyRef, nameof(encryptionKeyRef));
+        var value = RequireReference(encryptionKeyRef, paramName);
         if (!KmsKeyRegex.IsMatch(value) && !LocalKekRegex.IsMatch(value))
             throw new ArgumentException(
                 "EncryptionKeyRef 必须是 AWS KMS key/alias ARN、alias/<name> 或 local-kek://<name> 引用。",
-                nameof(encryptionKeyRef));
+                paramName);
         return value;
     }
 

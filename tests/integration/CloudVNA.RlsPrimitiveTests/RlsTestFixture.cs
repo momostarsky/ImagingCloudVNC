@@ -117,6 +117,7 @@ public sealed class RlsDatabaseFixture : IAsyncLifetime
             ALTER TABLE audit.audit_log ENABLE TRIGGER trg_audit_log_no_truncate;
             DELETE FROM events.inbox_message;
             DELETE FROM events.outbox_message;
+            DELETE FROM storage.storage_object;
             DELETE FROM storage.storage_profile;
             DELETE FROM tenancy.role_assignment;
             DELETE FROM tenancy.membership;

@@ -58,6 +58,8 @@ public sealed class CloudVnaDbContext : DbContext
 
     public DbSet<StorageProfile> StorageProfiles => Set<StorageProfile>();
 
+    public DbSet<StorageObject> StorageObjects => Set<StorageObject>();
+
     public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
 
     public DbSet<InboxMessage> InboxMessages => Set<InboxMessage>();

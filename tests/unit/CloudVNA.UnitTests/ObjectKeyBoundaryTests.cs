@@ -175,6 +175,8 @@ public sealed class ObjectKeyBoundaryTests
         Assert.Equal(new[] { typeof(Guid), typeof(string) }, constructorParameters.Select(p => p.ParameterType));
 
         var publicInstance = builderType.GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly);
+        var publicStatic = builderType.GetMethods(BindingFlags.Public | BindingFlags.Static | BindingFlags.DeclaredOnly);
+        Assert.Empty(publicStatic);
         var buildOverloads = publicInstance.Where(m => m.Name == nameof(ObjectKeyBuilder.Build)).ToArray();
         var build = Assert.Single(buildOverloads);
         var buildParameter = Assert.Single(build.GetParameters());

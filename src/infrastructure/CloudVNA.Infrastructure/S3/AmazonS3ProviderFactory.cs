@@ -58,7 +58,13 @@ internal sealed class AmazonS3Provider : IS3Provider
         var key = ResolveKey(request.ObjectKey);
         if (request.ContentLength == 0)
         {
-            request = new S3PutRequest(request.ObjectKey, new MemoryStream([], writable: false), 0, request.ContentType, request.Metadata);
+            request = new S3PutRequest(
+                request.ObjectKey,
+                new MemoryStream([], writable: false),
+                0,
+                request.ContentType,
+                request.Metadata,
+                request.Conditions);
         }
 
         var sdkRequest = new PutObjectRequest
@@ -68,6 +74,8 @@ internal sealed class AmazonS3Provider : IS3Provider
             InputStream = request.Content,
             ContentType = request.ContentType,
             UseChunkEncoding = true,
+            IfMatch = FormatCondition(request.Conditions?.IfMatch),
+            IfNoneMatch = FormatCondition(request.Conditions?.IfNoneMatch),
         };
         sdkRequest.Headers.ContentLength = request.ContentLength;
         foreach (var pair in request.Metadata)
@@ -83,9 +91,13 @@ internal sealed class AmazonS3Provider : IS3Provider
         return new S3PutResult(key, request.ContentLength, NormalizeETag(response.ETag), NullIfWhiteSpace(response.VersionId));
     }
 
-    public async Task<S3ObjectContent?> GetAsync(string objectKey, CancellationToken cancellationToken = default)
+    public async Task<S3ObjectContent?> GetAsync(
+        string objectKey,
+        string? versionId = null,
+        CancellationToken cancellationToken = default)
     {
         var key = ResolveKey(objectKey);
+        ValidateVersionId(versionId);
         var response = await ExecuteAsync(
             "GetObject",
             retrySafe: true,
@@ -97,9 +109,10 @@ internal sealed class AmazonS3Provider : IS3Provider
                     {
                         BucketName = BucketName,
                         Key = key,
+                        VersionId = versionId,
                     }, token);
                 }
-                catch (AmazonS3Exception ex) when (IsNotFound(ex))
+                catch (AmazonS3Exception ex) when (IsNotFound(ex) || IsVersionUnavailable(ex))
                 {
                     return null;
                 }
@@ -124,9 +137,13 @@ internal sealed class AmazonS3Provider : IS3Provider
         });
     }
 
-    public async Task<S3ObjectInfo?> HeadAsync(string objectKey, CancellationToken cancellationToken = default)
+    public async Task<S3ObjectInfo?> HeadAsync(
+        string objectKey,
+        string? versionId = null,
+        CancellationToken cancellationToken = default)
     {
         var key = ResolveKey(objectKey);
+        ValidateVersionId(versionId);
         var response = await ExecuteAsync(
             "HeadObject",
             retrySafe: true,
@@ -138,9 +155,10 @@ internal sealed class AmazonS3Provider : IS3Provider
                     {
                         BucketName = BucketName,
                         Key = key,
+                        VersionId = versionId,
                     }, token);
                 }
-                catch (AmazonS3Exception ex) when (IsNotFound(ex))
+                catch (AmazonS3Exception ex) when (IsNotFound(ex) || IsVersionUnavailable(ex))
                 {
                     return null;
                 }
@@ -161,7 +179,7 @@ internal sealed class AmazonS3Provider : IS3Provider
     }
 
     public async Task<bool> ExistsAsync(string objectKey, CancellationToken cancellationToken = default) =>
-        await HeadAsync(objectKey, cancellationToken) is not null;
+        await HeadAsync(objectKey, cancellationToken: cancellationToken) is not null;
 
     public async Task<S3MultipartUpload> InitiateMultipartUploadAsync(
         S3MultipartInitiateRequest request,
@@ -240,13 +258,15 @@ internal sealed class AmazonS3Provider : IS3Provider
             PartETags = request.Parts
                 .Select(part => new PartETag(part.PartNumber, QuoteETag(part.ETag)))
                 .ToList(),
+            IfMatch = FormatCondition(request.Conditions?.IfMatch),
+            IfNoneMatch = FormatCondition(request.Conditions?.IfNoneMatch),
         };
         var response = await ExecuteAsync(
             "CompleteMultipartUpload",
             retrySafe: false,
             (_, token) => _client.CompleteMultipartUploadAsync(sdkRequest, token),
             cancellationToken);
-        var head = await HeadAsync(request.ObjectKey, cancellationToken)
+        var head = await HeadAsync(request.ObjectKey, cancellationToken: cancellationToken)
             ?? throw new InvalidOperationException("Multipart 完成后的对象不存在。");
         return new S3PutResult(
             key,
@@ -328,7 +348,7 @@ internal sealed class AmazonS3Provider : IS3Provider
             }
 
             var result = await CompleteMultipartUploadAsync(
-                new S3CompleteMultipartRequest(request.ObjectKey, upload.UploadId, parts),
+                new S3CompleteMultipartRequest(request.ObjectKey, upload.UploadId, parts, request.Conditions),
                 cancellationToken);
             completed = true;
             return result with { ContentLength = totalBytes };
@@ -483,10 +503,33 @@ internal sealed class AmazonS3Provider : IS3Provider
     private static string QuoteETag(string etag) =>
         etag.Length >= 2 && etag[0] == '"' && etag[^1] == '"' ? etag : $"\"{etag}\"";
 
+    private static string? FormatCondition(string? value) =>
+        value is null || string.Equals(value, S3WriteConditions.AnyETag, StringComparison.Ordinal)
+            ? value
+            : QuoteETag(value);
+
+    private static void ValidateVersionId(string? versionId)
+    {
+        if (versionId is null)
+        {
+            return;
+        }
+
+        if (versionId.Length == 0 || versionId.Length > 1024 || versionId.Any(c => c < 0x21 || c > 0x7E))
+        {
+            throw new ArgumentException("VersionId 必须为 1–1024 个可见 ASCII 字符。", nameof(versionId));
+        }
+    }
+
     private static bool IsNotFound(AmazonS3Exception exception) =>
         exception.StatusCode == System.Net.HttpStatusCode.NotFound
         || string.Equals(exception.ErrorCode, "NoSuchKey", StringComparison.OrdinalIgnoreCase)
         || string.Equals(exception.ErrorCode, "NotFound", StringComparison.OrdinalIgnoreCase);
+
+    private static bool IsVersionUnavailable(AmazonS3Exception exception) =>
+        exception.StatusCode == System.Net.HttpStatusCode.MethodNotAllowed
+        || string.Equals(exception.ErrorCode, "MethodNotAllowed", StringComparison.OrdinalIgnoreCase)
+        || string.Equals(exception.ErrorCode, "NoSuchVersion", StringComparison.OrdinalIgnoreCase);
 
     private static string? NormalizeETag(string? etag) =>
         string.IsNullOrWhiteSpace(etag) ? null : etag.Trim().Trim('"');

@@ -1,0 +1,18 @@
+Test run for /home/dhz/proj/ImagingCloudVNC/tests/unit/CloudVNA.UnitTests/bin/Release/net10.0/CloudVNA.UnitTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.16)
+[xUnit.net 00:00:00.05]   Discovering: CloudVNA.UnitTests
+[xUnit.net 00:00:00.13]   Discovered:  CloudVNA.UnitTests
+[xUnit.net 00:00:00.15]   Starting:    CloudVNA.UnitTests
+[xUnit.net 00:00:00.21]   Finished:    CloudVNA.UnitTests
+  Passed CloudVNA.UnitTests.StorageObjectStoreTests.Internal_fixed_version_reads_latest_and_detects_drift_and_conditions_validate [18 ms]
+  Passed CloudVNA.UnitTests.StorageObjectStoreTests.Fixed_version_read_passes_object_version_id_and_verifies_streamed_sha256 [1 ms]
+  Passed CloudVNA.UnitTests.StorageObjectStoreTests.Missing_version_or_delete_marker_returns_null_and_hash_mismatch_is_rejected [< 1 ms]
+  Passed CloudVNA.UnitTests.StorageObjectStoreTests.Write_once_streams_sha256_and_never_uses_etag_as_sha256 [3 ms]
+  Passed CloudVNA.UnitTests.StorageObjectStoreTests.Write_once_to_existing_key_returns_conflict_and_preserves_committed_bytes [3 ms]
+  Passed CloudVNA.UnitTests.StorageObjectStoreTests.Write_once_rejects_declared_sha256_and_length_mismatch [< 1 ms]
+
+Test Run Successful.
+Total tests: 6
+     Passed: 6
+ Total time: 0.5194 Seconds

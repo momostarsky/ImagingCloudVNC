@@ -257,7 +257,11 @@ public sealed class StorageObjectConcurrencyTests
         var payloads = Enumerable.Range(0, writers)
             .Select(index => MakePayload(300 + index, 4096))
             .ToArray();
+        const int handshakePrefixBytes = 1024;
         var gate = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var readBeforeCommit = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var v2Committed = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var handshakeInterleaved = false;
         var readCount = 0;
         var mismatches = 0;
         var integrityFailures = 0;
@@ -308,6 +312,7 @@ public sealed class StorageObjectConcurrencyTests
                         payloads[index].Length,
                         "application/dicom",
                         conditions: S3WriteConditions.IfMatchETag(v1Metadata.ETag)));
+                    v2Committed.TrySetResult(true);
                     return (Index: index, Put: put, Error: (S3ProviderException?)null);
                 }
                 catch (S3ProviderException exception)
@@ -316,13 +321,32 @@ public sealed class StorageObjectConcurrencyTests
                 }
             }))
             .ToArray();
+        var handshakeReaderTask = Task.Run(async () =>
+        {
+            await using var read = await store.OpenFixedVersionAsync(v1Metadata, provider);
+            Assert.NotNull(read);
+            var prefix = await ReadPrefixAsync(read!.Content, handshakePrefixBytes);
+            Assert.Equal(handshakePrefixBytes, prefix.Length);
+            Assert.True(prefix.AsSpan().SequenceEqual(v1Payload.AsSpan(0, handshakePrefixBytes)));
+            Assert.False(read.IntegrityVerified);
+            readBeforeCommit.TrySetResult(true);
+            await v2Committed.Task.WaitAsync(TimeSpan.FromSeconds(20));
+            Assert.NotEqual(v1Metadata.ETag, provider.LatestETag(relativeKey));
+            var tail = await ReadAllBytesAsync(read.Content);
+            Assert.True(read.IntegrityVerified);
+            Assert.Equal(v1Payload, prefix.Concat(tail).ToArray());
+            handshakeInterleaved = true;
+        });
 
+        await readBeforeCommit.Task.WaitAsync(TimeSpan.FromSeconds(20));
         gate.SetResult(true);
         await Task.WhenAll(readerTasks);
         var writerResults = await Task.WhenAll(writerTasks);
+        await handshakeReaderTask;
         var winners = writerResults.Where(result => result.Put is not null).ToArray();
         var conflicts = writerResults.Where(result => result.Error is not null).ToArray();
 
+        Assert.True(handshakeInterleaved);
         Assert.Equal(readers * iterations, readCount);
         Assert.Equal(0, mismatches);
         Assert.Equal(0, integrityFailures);
@@ -464,6 +488,24 @@ public sealed class StorageObjectConcurrencyTests
         using var buffer = new MemoryStream();
         await stream.CopyToAsync(buffer);
         return buffer.ToArray();
+    }
+
+    private static async Task<byte[]> ReadPrefixAsync(Stream stream, int count)
+    {
+        var buffer = new byte[count];
+        var total = 0;
+        while (total < count)
+        {
+            var read = await stream.ReadAsync(buffer.AsMemory(total, count - total));
+            if (read == 0)
+            {
+                break;
+            }
+
+            total += read;
+        }
+
+        return total == count ? buffer : buffer[..total];
     }
 
     /// <summary>

@@ -5,8 +5,8 @@
   CloudVNA.Modules.Tenancy.Contracts -> /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Contracts/bin/Release/net10.0/CloudVNA.Modules.Tenancy.Contracts.dll
   CloudVNA.Modules.Tenancy.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Domain/bin/Release/net10.0/CloudVNA.Modules.Tenancy.Domain.dll
   CloudVNA.Modules.Storage.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Domain/bin/Release/net10.0/CloudVNA.Modules.Storage.Domain.dll
-  CloudVNA.Modules.Tenancy.Application -> /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Application/bin/Release/net10.0/CloudVNA.Modules.Tenancy.Application.dll
   CloudVNA.Modules.Storage.Application -> /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Application/bin/Release/net10.0/CloudVNA.Modules.Storage.Application.dll
+  CloudVNA.Modules.Tenancy.Application -> /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Application/bin/Release/net10.0/CloudVNA.Modules.Tenancy.Application.dll
   CloudVNA.Modules.Storage.Infrastructure -> /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Infrastructure/bin/Release/net10.0/CloudVNA.Modules.Storage.Infrastructure.dll
   CloudVNA.Modules.Tenancy.Infrastructure -> /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Infrastructure/bin/Release/net10.0/CloudVNA.Modules.Tenancy.Infrastructure.dll
   CloudVNA.Infrastructure -> /home/dhz/proj/ImagingCloudVNC/src/infrastructure/CloudVNA.Infrastructure/bin/Release/net10.0/CloudVNA.Infrastructure.dll
@@ -14,57 +14,57 @@
 Test run for /home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll (.NETCoreApp,Version=v10.0)
 A total of 1 test files matched the specified pattern.
 [xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.16)
-[xUnit.net 00:00:00.07]   Discovering: CloudVNA.RlsPrimitiveTests
-[xUnit.net 00:00:00.10]   Discovered:  CloudVNA.RlsPrimitiveTests
-[xUnit.net 00:00:00.12]   Starting:    CloudVNA.RlsPrimitiveTests
-  Passed CloudVNA.RlsPrimitiveTests.TenantContextEnforcementTests.Accessor_MissingContextIsFailClosed_AndScopesRestorePrevious [6 ms]
-  Passed CloudVNA.RlsPrimitiveTests.TenantContextEnforcementTests.HttpResolver_RejectsForgedBodyTenant_AndConflictingCandidates [2 ms]
-  Passed CloudVNA.RlsPrimitiveTests.TenantContextEnforcementTests.WorkerResolver_RequiresPersistedTenant_AndBuildsSystemIdentity [2 ms]
+[xUnit.net 00:00:00.04]   Discovering: CloudVNA.RlsPrimitiveTests
+[xUnit.net 00:00:00.07]   Discovered:  CloudVNA.RlsPrimitiveTests
+[xUnit.net 00:00:00.09]   Starting:    CloudVNA.RlsPrimitiveTests
+  Passed CloudVNA.RlsPrimitiveTests.TenantContextEnforcementTests.Accessor_MissingContextIsFailClosed_AndScopesRestorePrevious [10 ms]
+  Passed CloudVNA.RlsPrimitiveTests.TenantContextEnforcementTests.HttpResolver_RejectsForgedBodyTenant_AndConflictingCandidates [4 ms]
+  Passed CloudVNA.RlsPrimitiveTests.TenantContextEnforcementTests.WorkerResolver_RequiresPersistedTenant_AndBuildsSystemIdentity [3 ms]
   Passed CloudVNA.RlsPrimitiveTests.TenantContextEnforcementTests.HttpResolver_UsesVerifiedMembership_AndRejectsAmbiguity [< 1 ms]
-  Passed CloudVNA.RlsPrimitiveTests.TenantContextEnforcementTests.SaveChanges_MissingContextOrMismatchedTenant_IsRejectedBeforeDatabaseAccess [701 ms]
-  Passed CloudVNA.RlsPrimitiveTests.TenantContextEnforcementTests.HttpResolver_RejectsForgedHeaderTenant_WhenMembershipDoesNotMatch [11 ms]
+  Passed CloudVNA.RlsPrimitiveTests.TenantContextEnforcementTests.SaveChanges_MissingContextOrMismatchedTenant_IsRejectedBeforeDatabaseAccess [795 ms]
+  Passed CloudVNA.RlsPrimitiveTests.TenantContextEnforcementTests.HttpResolver_RejectsForgedHeaderTenant_WhenMembershipDoesNotMatch [9 ms]
   Passed CloudVNA.RlsPrimitiveTests.TenantContextEnforcementTests.PlatformResolver_RequiresApproval_AndRejectsSelfApproval [2 ms]
-  Passed CloudVNA.RlsPrimitiveTests.TenantContextRlsIntegrationTests.SaveChanges_AutoTransactionAndQueryFilter_AreBackedByRlsAndFailClosed [768 ms]
+  Passed CloudVNA.RlsPrimitiveTests.TenantContextRlsIntegrationTests.SaveChanges_AutoTransactionAndQueryFilter_AreBackedByRlsAndFailClosed [607 ms]
   Passed CloudVNA.RlsPrimitiveTests.TenantContextPrimitiveTcTests.TC_MT_004_Interceptor_pool_1000_switches_leave_zero_cross_tenant_residue [1 s]
-  Passed CloudVNA.RlsPrimitiveTests.TenantContextPrimitiveTcTests.TC_MT_005_Interceptor_blocks_session_setting_and_pool_reuse_has_zero_leak [114 ms]
-  Passed CloudVNA.RlsPrimitiveTests.TenantContextPrimitiveTcTests.TC_MT_003_No_context_interceptor_fails_closed_for_queries_transactions_and_writes [138 ms]
-  Passed CloudVNA.RlsPrimitiveTests.StorageProfileRlsTests.Ef_query_filter_and_rls_isolate_profiles_by_tenant [222 ms]
-  Passed CloudVNA.RlsPrimitiveTests.StorageProfileRlsTests.Rls_denies_cross_tenant_insert_and_db_constraints_enforce_default_and_uniqueness [84 ms]
-  Passed CloudVNA.RlsPrimitiveTests.StorageProfileRlsTests.Migration_creates_storage_profile_constraints_rls_and_indexes [112 ms]
-  Passed CloudVNA.RlsPrimitiveTests.StorageProfileObjectKeyIsolationTests.Profiles_loaded_from_db_and_their_object_keys_remain_tenant_and_profile_scoped [165 ms]
-  Passed CloudVNA.RlsPrimitiveTests.StorageObjectMetadataRlsTests.Persisted_hash_version_etag_fields_roundtrip_through_ef_and_remain_tenant_isolated [185 ms]
-  Passed CloudVNA.RlsPrimitiveTests.StorageObjectMetadataRlsTests.Migration_creates_storage_object_metadata_schema_rls_and_composite_profile_fk [81 ms]
-  Passed CloudVNA.RlsPrimitiveTests.StorageObjectMetadataRlsTests.Database_constraints_reject_invalid_metadata_duplicate_ids_cross_tenant_profile_and_rls_writes [105 ms]
-  Passed CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_005_Source_scan_rejects_non_local_session_setting [19 ms]
-  Passed CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_001_Healthy_runtime_roles_pass_startup_self_check [108 ms]
-  Passed CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_001_Any_violating_role_is_rejected_by_startup_self_check [126 ms]
-  Passed CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_002_New_tenant_table_drift_is_detected_and_blocks_self_check [111 ms]
-  Passed CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_003_No_context_select_returns_zero_and_insert_is_rejected [83 ms]
-  Passed CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_006_Rls_rejects_cross_tenant_modification_of_tenant_id [97 ms]
-  Passed CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_002_All_tenant_tables_enable_force_rls_and_have_complete_policy [105 ms]
-  Passed CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_004_Connection_pool_1000_switches_leave_zero_cross_tenant_residue [832 ms]
-  Passed CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_006_Rls_blocks_cross_tenant_with_normal_ef_raw_sql_and_ignore_query_filters [91 ms]
-  Passed CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_005_Session_level_set_is_blocked_and_next_borrow_has_zero_leak [84 ms]
-  Passed CloudVNA.RlsPrimitiveTests.OutboxDispatchInboxTests.Dispatcher_restores_system_job_tenant_and_processes_outbox_with_inbox_side_effect [185 ms]
-  Passed CloudVNA.RlsPrimitiveTests.OutboxDispatchInboxTests.Handler_failure_backs_off_then_dead_letters_without_leaving_inbox_row [186 ms]
-  Passed CloudVNA.RlsPrimitiveTests.OutboxDispatchInboxTests.Crash_before_ack_redelivery_is_deduplicated_and_acked_without_repeating_side_effect [142 ms]
-  Passed CloudVNA.RlsPrimitiveTests.OutboxDispatchInboxTests.Expired_worker_lease_is_reclaimed_while_active_lease_is_not_double_claimed [201 ms]
-  Passed CloudVNA.RlsPrimitiveTests.OutboxAuditConcurrencyCrashTests.Crash_mid_handler_rolls_back_inbox_and_business_then_retry_succeeds_once [163 ms]
-  Passed CloudVNA.RlsPrimitiveTests.OutboxAuditConcurrencyCrashTests.Concurrent_dispatchers_claim_once_and_apply_single_side_effect [245 ms]
-  Passed CloudVNA.RlsPrimitiveTests.OutboxAuditConcurrencyCrashTests.Envelope_tenant_mismatch_is_dead_lettered_with_security_alert_and_zero_cross_tenant_writes [142 ms]
-  Passed CloudVNA.RlsPrimitiveTests.OutboxAuditConcurrencyCrashTests.Concurrent_audit_appends_are_serialized_into_contiguous_hash_chain [184 ms]
+  Passed CloudVNA.RlsPrimitiveTests.TenantContextPrimitiveTcTests.TC_MT_005_Interceptor_blocks_session_setting_and_pool_reuse_has_zero_leak [115 ms]
+  Passed CloudVNA.RlsPrimitiveTests.TenantContextPrimitiveTcTests.TC_MT_003_No_context_interceptor_fails_closed_for_queries_transactions_and_writes [127 ms]
+  Passed CloudVNA.RlsPrimitiveTests.StorageProfileRlsTests.Ef_query_filter_and_rls_isolate_profiles_by_tenant [197 ms]
+  Passed CloudVNA.RlsPrimitiveTests.StorageProfileRlsTests.Rls_denies_cross_tenant_insert_and_db_constraints_enforce_default_and_uniqueness [65 ms]
+  Passed CloudVNA.RlsPrimitiveTests.StorageProfileRlsTests.Migration_creates_storage_profile_constraints_rls_and_indexes [100 ms]
+  Passed CloudVNA.RlsPrimitiveTests.StorageProfileObjectKeyIsolationTests.Profiles_loaded_from_db_and_their_object_keys_remain_tenant_and_profile_scoped [136 ms]
+  Passed CloudVNA.RlsPrimitiveTests.StorageObjectMetadataRlsTests.Persisted_hash_version_etag_fields_roundtrip_through_ef_and_remain_tenant_isolated [174 ms]
+  Passed CloudVNA.RlsPrimitiveTests.StorageObjectMetadataRlsTests.Migration_creates_storage_object_metadata_schema_rls_and_composite_profile_fk [71 ms]
+  Passed CloudVNA.RlsPrimitiveTests.StorageObjectMetadataRlsTests.Database_constraints_reject_invalid_metadata_duplicate_ids_cross_tenant_profile_and_rls_writes [94 ms]
+  Passed CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_005_Source_scan_rejects_non_local_session_setting [16 ms]
+  Passed CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_001_Healthy_runtime_roles_pass_startup_self_check [97 ms]
+  Passed CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_001_Any_violating_role_is_rejected_by_startup_self_check [132 ms]
+  Passed CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_002_New_tenant_table_drift_is_detected_and_blocks_self_check [88 ms]
+  Passed CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_003_No_context_select_returns_zero_and_insert_is_rejected [97 ms]
+  Passed CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_006_Rls_rejects_cross_tenant_modification_of_tenant_id [119 ms]
+  Passed CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_002_All_tenant_tables_enable_force_rls_and_have_complete_policy [81 ms]
+  Passed CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_004_Connection_pool_1000_switches_leave_zero_cross_tenant_residue [711 ms]
+  Passed CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_006_Rls_blocks_cross_tenant_with_normal_ef_raw_sql_and_ignore_query_filters [95 ms]
+  Passed CloudVNA.RlsPrimitiveTests.RlsPrimitiveTcTests.TC_MT_005_Session_level_set_is_blocked_and_next_borrow_has_zero_leak [81 ms]
+  Passed CloudVNA.RlsPrimitiveTests.OutboxDispatchInboxTests.Dispatcher_restores_system_job_tenant_and_processes_outbox_with_inbox_side_effect [180 ms]
+  Passed CloudVNA.RlsPrimitiveTests.OutboxDispatchInboxTests.Handler_failure_backs_off_then_dead_letters_without_leaving_inbox_row [156 ms]
+  Passed CloudVNA.RlsPrimitiveTests.OutboxDispatchInboxTests.Crash_before_ack_redelivery_is_deduplicated_and_acked_without_repeating_side_effect [135 ms]
+  Passed CloudVNA.RlsPrimitiveTests.OutboxDispatchInboxTests.Expired_worker_lease_is_reclaimed_while_active_lease_is_not_double_claimed [190 ms]
+  Passed CloudVNA.RlsPrimitiveTests.OutboxAuditConcurrencyCrashTests.Crash_mid_handler_rolls_back_inbox_and_business_then_retry_succeeds_once [151 ms]
+  Passed CloudVNA.RlsPrimitiveTests.OutboxAuditConcurrencyCrashTests.Concurrent_dispatchers_claim_once_and_apply_single_side_effect [236 ms]
+  Passed CloudVNA.RlsPrimitiveTests.OutboxAuditConcurrencyCrashTests.Envelope_tenant_mismatch_is_dead_lettered_with_security_alert_and_zero_cross_tenant_writes [120 ms]
+  Passed CloudVNA.RlsPrimitiveTests.OutboxAuditConcurrencyCrashTests.Concurrent_audit_appends_are_serialized_into_contiguous_hash_chain [175 ms]
   Passed CloudVNA.RlsPrimitiveTests.MigrationRegressionTests.Repeated_migrations_and_rollback_cycles_are_reversible_and_idempotent [1 s]
-  Passed CloudVNA.RlsPrimitiveTests.MigrationRegressionTests.Empty_context_startup_passes_readiness_and_remains_fail_closed [249 ms]
-[xUnit.net 00:00:10.89]   Finished:    CloudVNA.RlsPrimitiveTests
-  Passed CloudVNA.RlsPrimitiveTests.EventsOutboxPrimitiveTests.Business_write_and_outbox_inbox_commit_or_rollback_atomically_in_same_transaction [170 ms]
-  Passed CloudVNA.RlsPrimitiveTests.EventsOutboxPrimitiveTests.Migration_creates_events_tables_lease_fields_constraints_and_rls [158 ms]
-  Passed CloudVNA.RlsPrimitiveTests.EventsOutboxPrimitiveTests.Writer_guards_transaction_and_tenant_and_events_are_rls_isolated [111 ms]
-  Passed CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.Verifier_detects_tampered_metadata_and_deleted_middle_sequence_after_trigger_bypass [123 ms]
-  Passed CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.Migration_creates_append_only_audit_log_with_constraints_triggers_permissions_and_rls [88 ms]
-  Passed CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.Audit_writer_builds_per_tenant_hash_chain_and_verifier_accepts_untampered_chain [136 ms]
-  Passed CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.Append_only_permissions_and_triggers_reject_update_delete_truncate_for_all_roles [146 ms]
+  Passed CloudVNA.RlsPrimitiveTests.MigrationRegressionTests.Empty_context_startup_passes_readiness_and_remains_fail_closed [243 ms]
+  Passed CloudVNA.RlsPrimitiveTests.EventsOutboxPrimitiveTests.Business_write_and_outbox_inbox_commit_or_rollback_atomically_in_same_transaction [176 ms]
+  Passed CloudVNA.RlsPrimitiveTests.EventsOutboxPrimitiveTests.Migration_creates_events_tables_lease_fields_constraints_and_rls [144 ms]
+  Passed CloudVNA.RlsPrimitiveTests.EventsOutboxPrimitiveTests.Writer_guards_transaction_and_tenant_and_events_are_rls_isolated [115 ms]
+  Passed CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.Verifier_detects_tampered_metadata_and_deleted_middle_sequence_after_trigger_bypass [133 ms]
+  Passed CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.Migration_creates_append_only_audit_log_with_constraints_triggers_permissions_and_rls [75 ms]
+  Passed CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.Audit_writer_builds_per_tenant_hash_chain_and_verifier_accepts_untampered_chain [158 ms]
+[xUnit.net 00:00:09.84]   Finished:    CloudVNA.RlsPrimitiveTests
+  Passed CloudVNA.RlsPrimitiveTests.AuditAppendOnlyTests.Append_only_permissions_and_triggers_reject_update_delete_truncate_for_all_roles [170 ms]
 
 Test Run Successful.
 Total tests: 45
      Passed: 45
- Total time: 11.1964 Seconds
+ Total time: 10.1522 Seconds

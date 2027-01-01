@@ -306,7 +306,11 @@ public sealed class S3ConcurrencyContractTests(S3ContractFixture fixture, ITestO
         var payloads = Enumerable.Range(0, writers)
             .Select(index => MakePayload(300 + index, 4096))
             .ToArray();
+        const int handshakePrefixBytes = 1024;
         var gate = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var readBeforeCommit = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var v2Committed = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var handshakeInterleaved = false;
         var readCount = 0;
         var mismatches = 0;
         var integrityFailures = 0;
@@ -359,6 +363,7 @@ public sealed class S3ConcurrencyContractTests(S3ContractFixture fixture, ITestO
                         payloads[index].Length,
                         "application/dicom",
                         conditions: S3WriteConditions.IfMatchETag(v1Metadata.ETag)));
+                    v2Committed.TrySetResult(true);
                     writerOutcomes.Add(new VersionRaceOutcome(index, put, null, null));
                 }
                 catch (S3ProviderException exception) when (exception.Category == S3ErrorCategory.Conflict)
@@ -371,11 +376,33 @@ public sealed class S3ConcurrencyContractTests(S3ContractFixture fixture, ITestO
                 }
             }))
             .ToArray();
+        var handshakeReaderTask = Task.Run(async () =>
+        {
+            await using var read = await _store.OpenFixedVersionAsync(v1Metadata, provider);
+            Assert.NotNull(read);
+            var prefix = await ReadPrefixAsync(read!.Content, handshakePrefixBytes);
+            Assert.Equal(handshakePrefixBytes, prefix.Length);
+            Assert.True(prefix.AsSpan().SequenceEqual(v1Payload.AsSpan(0, handshakePrefixBytes)));
+            Assert.False(read.IntegrityVerified);
+            readBeforeCommit.TrySetResult(true);
+            await v2Committed.Task.WaitAsync(TimeSpan.FromSeconds(20));
+            var latestDuringRead = await provider.HeadAsync(relativeKey);
+            Assert.NotNull(latestDuringRead);
+            Assert.NotEqual(v1Metadata.ETag, latestDuringRead!.ETag);
+            Assert.Equal(4096, latestDuringRead.ContentLength);
+            var tail = await ReadAllBytesAsync(read.Content);
+            Assert.True(read.IntegrityVerified);
+            Assert.Equal(v1Payload, prefix.Concat(tail).ToArray());
+            handshakeInterleaved = true;
+        });
 
+        await readBeforeCommit.Task.WaitAsync(TimeSpan.FromSeconds(20));
         gate.SetResult(true);
         await Task.WhenAll(readerTasks);
         await Task.WhenAll(writerTasks);
+        await handshakeReaderTask;
 
+        Assert.True(handshakeInterleaved);
         Assert.Empty(readerErrors);
         Assert.Equal(readers * iterations, readCount);
         Assert.Equal(0, mismatches);
@@ -426,6 +453,7 @@ public sealed class S3ConcurrencyContractTests(S3ContractFixture fixture, ITestO
         output.WriteLine(
             $"TC_STO_011_CONCURRENT_FIXED_READ=PASS readers={readers} iterations={iterations} reads={readCount} " +
             $"mismatches=0 integrity_failures=0 reader_errors=0 writers={writers} winners=1 conflicts={writers - 1} " +
+            $"handshake_interleaved=true handshake_prefix_bytes={handshakePrefixBytes} " +
             $"v1_version={v1Metadata.ObjectVersionId} v2_version={winnerPut.VersionId} torn_reads=0");
     }
 
@@ -571,6 +599,24 @@ public sealed class S3ConcurrencyContractTests(S3ContractFixture fixture, ITestO
         using var buffer = new MemoryStream();
         await stream.CopyToAsync(buffer);
         return buffer.ToArray();
+    }
+
+    private static async Task<byte[]> ReadPrefixAsync(Stream stream, int count)
+    {
+        var buffer = new byte[count];
+        var total = 0;
+        while (total < count)
+        {
+            var read = await stream.ReadAsync(buffer.AsMemory(total, count - total));
+            if (read == 0)
+            {
+                break;
+            }
+
+            total += read;
+        }
+
+        return total == count ? buffer : buffer[..total];
     }
 
     private sealed record WriteOnceOutcome(

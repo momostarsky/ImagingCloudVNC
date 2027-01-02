@@ -118,7 +118,18 @@ public sealed class RlsDatabaseFixture : IAsyncLifetime
             DELETE FROM events.inbox_message;
             DELETE FROM events.outbox_message;
             DELETE FROM storage.storage_object;
+            DELETE FROM storage.storage_quota_reservation;
+            DELETE FROM storage.storage_credential;
+            DELETE FROM identity.certificate_recovery_request;
+            DELETE FROM identity.certificate_credential;
+            DELETE FROM gateways.enrollment_token;
+            DELETE FROM gateways.gateway_callback_profile;
+            DELETE FROM gateways.calling_ae_binding;
+            DELETE FROM gateways.gateway;
             DELETE FROM storage.storage_profile;
+            DELETE FROM tenancy.platform_access_ticket;
+            DELETE FROM tenancy.role_permission;
+            DELETE FROM tenancy.role;
             DELETE FROM tenancy.role_assignment;
             DELETE FROM tenancy.membership;
             DELETE FROM tenancy.tenant;

@@ -1,0 +1,32 @@
+# CVNA X0 准出评审（Pass）自动化验证日志
+# 评审基态 commit: 5e9f2de322b0c2a47a5e4ffeae23b6bee9b554c2
+# 生成时间(UTC): 2027-01-02T10:16:19Z
+
+## 1. 评审产物存在性
+PASS docs/verification/m0-gate-review.md exists non-empty
+PASS docs/verification/m0-evidence-manifest.json exists non-empty
+PASS docs/verification/artifacts/m0/SHA256SUMS exists non-empty
+PASS docs/verification/artifacts/m0/manifest/evidence-manifest-x0.json exists non-empty
+PASS docs/verification/artifacts/m0/t10-s04-conformance-x0-evidence.md exists non-empty
+PASS docs/verification/artifacts/m0/test-summary.json exists non-empty
+PASS contracts/openapi/v1/openapi.yaml exists non-empty
+
+## 2. 契约与证据哈希清单
+PASS contracts SHA256SUMS
+PASS check-contracts.py
+PASS artifacts/m0 SHA256SUMS
+
+## 3. Manifest / 评审记录 / 索引 / 状态一致性机械校验
+PASS GATE_REVIEW_CHECK=PASS
+PASS MANIFEST_CHECK=PASS
+PASS EVIDENCE_INDEX_CHECK=PASS
+PASS DOC_SYNC_CHECK=PASS
+PASS python validation
+
+## 4. 生产源码零变更
+PASS src diff from base d0e8529 to X0 review commit c4a51f5 empty
+SRC_DIFF_STAT: 0 lines
+
+PASS_COUNT=12 FAIL_COUNT=0
+TC_X0_GATE_REVIEW_VERIFICATION=PASS
+X0_EXIT=0

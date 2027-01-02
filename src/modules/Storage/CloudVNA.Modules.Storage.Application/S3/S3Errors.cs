@@ -10,6 +10,10 @@ public enum S3ErrorCategory
     Transient,
     Conflict,
     InvalidRequest,
+    KmsAccessDenied,
+    KmsKeyNotFound,
+    KmsKeyUnavailable,
+    KmsKeyInvalid,
     Unknown,
 }
 

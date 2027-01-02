@@ -1,0 +1,90 @@
+{
+  "probe": "T10-S02-pg-bys-reconciliation",
+  "environment": "LOCAL_EQUIVALENT_NOT_AWS",
+  "postgresImage": "postgres:16",
+  "minioImage": "minio/minio:RELEASE.2025-07-23T15-54-02Z",
+  "tenantId": "11111111-1111-1111-1111-111111111111",
+  "storageProfileId": "44444444-4444-4444-8444-444444444444",
+  "bucket": "cvna-t10-recon-bucket",
+  "prefix": "hosp/",
+  "scenarios": [
+    {
+      "scenario": "missing_and_orphan",
+      "checkHashes": true,
+      "exitCode": 4,
+      "expectedExitCode": 4,
+      "issueKinds": [
+        "MissingInBucket",
+        "OrphanInBucket"
+      ],
+      "expectedIssueKinds": [
+        "MissingInBucket",
+        "OrphanInBucket"
+      ],
+      "alertSeverity": "High",
+      "passed": true
+    },
+    {
+      "scenario": "recovered_zero_diff",
+      "checkHashes": true,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "issueKinds": [],
+      "expectedIssueKinds": [],
+      "alertSeverity": "None",
+      "passed": true
+    },
+    {
+      "scenario": "partial_write_truncated",
+      "checkHashes": false,
+      "exitCode": 4,
+      "expectedExitCode": 4,
+      "issueKinds": [
+        "SizeMismatch"
+      ],
+      "expectedIssueKinds": [
+        "SizeMismatch"
+      ],
+      "alertSeverity": "High",
+      "passed": true
+    },
+    {
+      "scenario": "restored_after_truncation",
+      "checkHashes": true,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "issueKinds": [],
+      "expectedIssueKinds": [],
+      "alertSeverity": "None",
+      "passed": true
+    },
+    {
+      "scenario": "same_size_corruption_hash",
+      "checkHashes": true,
+      "exitCode": 4,
+      "expectedExitCode": 4,
+      "issueKinds": [
+        "HashMismatch"
+      ],
+      "expectedIssueKinds": [
+        "HashMismatch"
+      ],
+      "alertSeverity": "High",
+      "passed": true
+    },
+    {
+      "scenario": "restored_after_corruption",
+      "checkHashes": true,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "issueKinds": [],
+      "expectedIssueKinds": [],
+      "alertSeverity": "None",
+      "passed": true
+    }
+  ],
+  "scenarioCount": 6,
+  "passedScenarioCount": 6,
+  "secretsLogged": false,
+  "passed": true
+}

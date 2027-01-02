@@ -1,0 +1,47 @@
+{
+  "requirement": "CVNA-M2-T09-S04",
+  "suite": "platform_access_negative_matrix",
+  "scenariosChecked": 8,
+  "passed": 8,
+  "failed": 0,
+  "p0": 0,
+  "p1": 0,
+  "auditEvents": 13,
+  "securityAlertEvents": 7,
+  "auditMissing": 0,
+  "scenarios": [
+    {
+      "Scenario": "pending_ticket_no_context",
+      "Passed": true
+    },
+    {
+      "Scenario": "self_approval_denied",
+      "Passed": true
+    },
+    {
+      "Scenario": "approved_ticket_grants_context",
+      "Passed": true
+    },
+    {
+      "Scenario": "tenant_mismatch_denied",
+      "Passed": true
+    },
+    {
+      "Scenario": "permission_escalation_denied",
+      "Passed": true
+    },
+    {
+      "Scenario": "invalid_ticket_denied",
+      "Passed": true
+    },
+    {
+      "Scenario": "expired_ticket_denied",
+      "Passed": true
+    },
+    {
+      "Scenario": "revoked_ticket_denied",
+      "Passed": true
+    }
+  ],
+  "recordedAtUtc": "2027-01-02T15:31:00Z"
+}

@@ -84,13 +84,19 @@ public sealed class S3PutRequest
         long contentLength,
         string contentType = "application/octet-stream",
         IReadOnlyDictionary<string, string>? metadata = null,
-        S3WriteConditions? conditions = null)
+        S3WriteConditions? conditions = null,
+        string? sseKmsKeyId = null)
     {
         if (string.IsNullOrWhiteSpace(objectKey)) throw new ArgumentException("ObjectKey 不能为空。", nameof(objectKey));
         ArgumentNullException.ThrowIfNull(content);
         if (!content.CanRead) throw new ArgumentException("待上传流必须可读。", nameof(content));
         if (contentLength < 0) throw new ArgumentOutOfRangeException(nameof(contentLength), "ContentLength 不能为负数。");
         if (string.IsNullOrWhiteSpace(contentType)) throw new ArgumentException("ContentType 不能为空。", nameof(contentType));
+
+        if (sseKmsKeyId is not null && (string.IsNullOrWhiteSpace(sseKmsKeyId) || sseKmsKeyId.Any(char.IsControl)))
+        {
+            throw new ArgumentException("SseKmsKeyId 必须是非空且不含控制字符的密钥引用。", nameof(sseKmsKeyId));
+        }
 
         ObjectKey = objectKey;
         Content = content;
@@ -100,6 +106,7 @@ public sealed class S3PutRequest
             ? new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
             : new Dictionary<string, string>(metadata, StringComparer.OrdinalIgnoreCase);
         Conditions = conditions;
+        SseKmsKeyId = sseKmsKeyId;
     }
 
     public string ObjectKey { get; }
@@ -114,6 +121,9 @@ public sealed class S3PutRequest
 
     /// <summary>可选条件写约束（If-Match / If-None-Match）；null 表示无条件写。</summary>
     public S3WriteConditions? Conditions { get; }
+
+    /// <summary>非 null 时要求 S3 以 SSE-KMS 写入并绑定该 KMS 密钥引用；null 表示由调用方显式决定。</summary>
+    public string? SseKmsKeyId { get; }
 }
 
 public sealed record S3PutResult(
@@ -128,7 +138,9 @@ public sealed record S3ObjectInfo(
     string? ETag,
     string? ContentType,
     string? VersionId,
-    IReadOnlyDictionary<string, string> Metadata);
+    IReadOnlyDictionary<string, string> Metadata,
+    string? ServerSideEncryption = null,
+    string? KmsKeyId = null);
 
 /// <summary>对象读取结果，持有底层响应生命周期；调用方必须释放以归还连接资源。</summary>
 public sealed class S3ObjectContent : IAsyncDisposable

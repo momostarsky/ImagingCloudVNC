@@ -1,0 +1,10 @@
+{
+  "test": "unit_inmemory_atomic_consume",
+  "requirement": "CVNA-M2-T05-S03",
+  "attempts": 50,
+  "successes": 1,
+  "rejectedAlreadyConsumed": 49,
+  "elapsedMs": 24.9021,
+  "recordedAtUtc": "2027-01-02T12:00:00Z",
+  "tokenHashPrefix": "50bad46cd441"
+}

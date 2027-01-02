@@ -1,4 +1,22 @@
-// M0-T02-S01 骨架占位：仅提供可编译的最小入口，业务端点与模块挂载由后续任务实现。
+using CloudVNA.IngestionHost;
+using CloudVNA.Modules.Ingestion.Application.Security;
+
 var builder = WebApplication.CreateBuilder(args);
+
+builder.WebHost.ConfigureKestrel(options =>
+{
+    options.ConfigureHttpsDefaults(https => https.SslProtocols = TlsSecurityPolicy.AllowedProtocols);
+});
+
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddSingleton<IGatewayCertificateDirectory>(new InMemoryGatewayCertificateDirectory());
+builder.Services.AddSingleton(sp => new GatewayMtlsAuthenticator(
+    sp.GetRequiredService<IGatewayCertificateDirectory>(),
+    sp.GetRequiredService<TimeProvider>()));
+builder.Services.AddSingleton(sp => new GatewayRateLimiter(
+    GatewayRateLimitOptions.Default,
+    sp.GetRequiredService<TimeProvider>()));
+
 var app = builder.Build();
+app.UseGatewayMtlsSecurity();
 app.Run();

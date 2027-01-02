@@ -1,0 +1,12 @@
+{
+  "test": "postgres_rls_concurrent_consume",
+  "requirement": "CVNA-M2-T05-S02",
+  "database": "PostgreSQL 16 local container (cloudvna_rls_test)",
+  "role": "cvna_app",
+  "attempts": 50,
+  "successes": 1,
+  "rejectedAlreadyConsumedOrExpired": 49,
+  "elapsedMs": 34.5899,
+  "recordedAtUtc": "2027-01-02T10:24:24Z",
+  "tokenHashPrefix": "a70bf50e531c"
+}

@@ -1,0 +1,44 @@
+{
+  "requirement": "CVNA-M2-T07-S04",
+  "suite": "pki_lifecycle_negative_matrix",
+  "scenariosChecked": 8,
+  "passed": 8,
+  "failed": 0,
+  "p0": 0,
+  "p1": 0,
+  "scenarios": [
+    {
+      "Name": "unauthorized_rotation",
+      "Passed": true
+    },
+    {
+      "Name": "unauthorized_recovery_request",
+      "Passed": true
+    },
+    {
+      "Name": "cross_tenant_revocation",
+      "Passed": true
+    },
+    {
+      "Name": "self_approval_denied",
+      "Passed": true
+    },
+    {
+      "Name": "wrong_gateway_csr",
+      "Passed": true
+    },
+    {
+      "Name": "reissued_pending_activation",
+      "Passed": true
+    },
+    {
+      "Name": "old_history_preserved",
+      "Passed": true
+    },
+    {
+      "Name": "revoked_not_usable",
+      "Passed": true
+    }
+  ],
+  "recordedAtUtc": "2027-01-04T14:00:00Z"
+}

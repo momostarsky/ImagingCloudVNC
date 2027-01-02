@@ -3,4 +3,9 @@
     <ProjectReference Include="..\CloudVNA.Modules.Identity.Application\CloudVNA.Modules.Identity.Application.csproj" />
     <ProjectReference Include="..\CloudVNA.Modules.Identity.Domain\CloudVNA.Modules.Identity.Domain.csproj" />
   </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />
+  </ItemGroup>
 </Project>

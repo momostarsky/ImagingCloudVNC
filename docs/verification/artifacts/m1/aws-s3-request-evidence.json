@@ -1,0 +1,17 @@
+{
+  "schema": "cvna-aws-s3-request-evidence:v1",
+  "status": "NOT_EXECUTED",
+  "environmentLabel": "AWS_S3",
+  "reasonCode": "AWS_CREDENTIALS_NOT_PROVIDED",
+  "riskId": "R-022",
+  "bucketArnRedacted": null,
+  "region": null,
+  "testWindowUtc": null,
+  "iamPolicyDocumentSha256": null,
+  "requestIdSamples": {
+    "success": [],
+    "negative": []
+  },
+  "secretsLogged": false,
+  "note": "真实 AWS S3 未执行（当前环境无 CLOUDVNA_S3_AWS_* 凭据），未伪造请求 ID 或时间窗；获得预算与凭据后执行 bash scripts/storage/run-s3-dual-backend-matrix.sh --backend aws 并据实更新本文件。"
+}

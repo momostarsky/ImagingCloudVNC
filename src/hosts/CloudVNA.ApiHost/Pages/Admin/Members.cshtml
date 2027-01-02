@@ -1,0 +1,45 @@
+@page
+@model CloudVNA.ApiHost.Pages.Admin.MembersModel
+@{
+    ViewData["Title"] = "成员管理";
+}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8" /><title>成员管理</title></head>
+<body>
+<h1>成员管理</h1>
+@if (Model.Selected is not null)
+{
+    <section>
+        <h2>成员详情</h2>
+        <dl>
+            <dt>MemberId</dt><dd>@Model.Selected.Id</dd>
+            <dt>UserId</dt><dd>@Model.Selected.UserId</dd>
+            <dt>状态</dt><dd>@Model.Selected.Status</dd>
+            <dt>角色</dt><dd>@string.Join(", ", Model.Selected.Roles)</dd>
+        </dl>
+    </section>
+}
+else
+{
+    <table>
+        <thead><tr><th>MemberId</th><th>UserId</th><th>状态</th><th>角色</th></tr></thead>
+        <tbody>
+        @foreach (var member in Model.Members)
+        {
+            <tr>
+                <td><a href="/Admin/Members?id=@member.Id">@member.Id</a></td>
+                <td>@member.UserId</td>
+                <td>@member.Status</td>
+                <td>@string.Join(", ", member.Roles)</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    @if (Model.Capabilities.CanManageMembers)
+    {
+        <form method="post"><button type="submit" asp-page-handler="Disable">管理成员</button></form>
+    }
+}
+</body>
+</html>

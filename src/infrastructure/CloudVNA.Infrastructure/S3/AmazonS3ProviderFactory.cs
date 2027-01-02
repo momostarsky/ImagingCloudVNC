@@ -22,7 +22,7 @@ public sealed class AmazonS3ProviderFactory : IS3ProviderFactory
     }
 }
 
-internal sealed class AmazonS3Provider : IS3Provider
+internal sealed partial class AmazonS3Provider : IS3Provider
 {
     private const int MaxObjectKeyBytes = 1024;
     private readonly IAmazonS3 _client;
@@ -64,7 +64,8 @@ internal sealed class AmazonS3Provider : IS3Provider
                 0,
                 request.ContentType,
                 request.Metadata,
-                request.Conditions);
+                request.Conditions,
+                request.SseKmsKeyId);
         }
 
         var sdkRequest = new PutObjectRequest
@@ -77,6 +78,11 @@ internal sealed class AmazonS3Provider : IS3Provider
             IfMatch = FormatCondition(request.Conditions?.IfMatch),
             IfNoneMatch = FormatCondition(request.Conditions?.IfNoneMatch),
         };
+        if (request.SseKmsKeyId is not null)
+        {
+            sdkRequest.ServerSideEncryptionMethod = ServerSideEncryptionMethod.AWSKMS;
+            sdkRequest.ServerSideEncryptionKeyManagementServiceKeyId = request.SseKmsKeyId;
+        }
         sdkRequest.Headers.ContentLength = request.ContentLength;
         foreach (var pair in request.Metadata)
         {
@@ -129,7 +135,9 @@ internal sealed class AmazonS3Provider : IS3Provider
             NormalizeETag(response.ETag),
             NullIfWhiteSpace(response.Headers.ContentType),
             NullIfWhiteSpace(response.VersionId),
-            CopyMetadata(response.Metadata));
+            CopyMetadata(response.Metadata),
+            NullIfWhiteSpace(response.ServerSideEncryptionMethod?.Value),
+            NullIfWhiteSpace(response.ServerSideEncryptionKeyManagementServiceKeyId));
         return new S3ObjectContent(info, response.ResponseStream, () =>
         {
             response.Dispose();
@@ -175,7 +183,9 @@ internal sealed class AmazonS3Provider : IS3Provider
             NormalizeETag(response.ETag),
             NullIfWhiteSpace(response.Headers.ContentType),
             NullIfWhiteSpace(response.VersionId),
-            CopyMetadata(response.Metadata));
+            CopyMetadata(response.Metadata),
+            NullIfWhiteSpace(response.ServerSideEncryptionMethod?.Value),
+            NullIfWhiteSpace(response.ServerSideEncryptionKeyManagementServiceKeyId));
     }
 
     public async Task<bool> ExistsAsync(string objectKey, CancellationToken cancellationToken = default) =>
@@ -193,6 +203,12 @@ internal sealed class AmazonS3Provider : IS3Provider
             Key = key,
             ContentType = request.ContentType,
         };
+        if (request.SseKmsKeyId is not null)
+        {
+            sdkRequest.ServerSideEncryptionMethod = ServerSideEncryptionMethod.AWSKMS;
+            sdkRequest.ServerSideEncryptionKeyManagementServiceKeyId = request.SseKmsKeyId;
+        }
+
         foreach (var pair in request.Metadata)
         {
             sdkRequest.Metadata[pair.Key] = pair.Value;
@@ -312,7 +328,7 @@ internal sealed class AmazonS3Provider : IS3Provider
         ArgumentNullException.ThrowIfNull(request);
         _ = ResolveKey(request.ObjectKey);
         var upload = await InitiateMultipartUploadAsync(
-            new S3MultipartInitiateRequest(request.ObjectKey, request.ContentType, request.Metadata),
+            new S3MultipartInitiateRequest(request.ObjectKey, request.ContentType, request.Metadata, request.SseKmsKeyId),
             cancellationToken);
         var buffer = ArrayPool<byte>.Shared.Rent(request.PartSizeBytes);
         var parts = new List<S3UploadedPart>();

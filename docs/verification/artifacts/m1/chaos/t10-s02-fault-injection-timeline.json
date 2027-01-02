@@ -1,0 +1,12 @@
+{
+  "schema": "cvna-chaos-injection-timeline:v1",
+  "task": "CVNA-M1-T10-S02",
+  "environment": "LOCAL_EQUIVALENT_NOT_AWS",
+  "scenarios": [
+    {"scenario": "missing_and_orphan", "fault": "DB reference exists while BYOS object missing + unreferenced bucket object", "expectedIssueKinds": ["MissingInBucket", "OrphanInBucket"]},
+    {"scenario": "partial_write_truncated", "fault": "truncated object write (partial upload / disconnect)", "expectedIssueKinds": ["SizeMismatch"]},
+    {"scenario": "same_size_corruption_hash", "fault": "same-length byte corruption detected by sampled SHA-256", "expectedIssueKinds": ["HashMismatch"]},
+    {"scenario": "recovered_zero_diff", "fault": "restore object and remove orphan", "expectedIssueKinds": []}
+  ],
+  "note": "实际结果见 t10-s02-reconciliation-probe.json 与 t10-s02-reconciliation-probe.log；时间线为场景注入定义，未伪造 UTC 秒级时间戳。"
+}

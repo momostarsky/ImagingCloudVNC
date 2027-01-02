@@ -1,0 +1,11 @@
+{
+  "requirement": "CVNA-M2-T10-S01",
+  "matrix": "docs/verification/artifacts/m2/security/security-test-matrix.json",
+  "caseCount": 32,
+  "passCount": 20,
+  "passControlCount": 12,
+  "missingCases": 0,
+  "duplicateCases": 0,
+  "syntheticDataVerified": true,
+  "recordedAtUtc": "2027-01-02T10:23:49Z"
+}

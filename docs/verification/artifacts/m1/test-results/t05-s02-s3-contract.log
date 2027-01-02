@@ -1,0 +1,65 @@
+S3_CONTRACT_ENV=LOCAL_EQUIVALENT_NOT_AWS backend=minio image=cvna-sp0b-minio:release-2025-07-23t15-54-02z endpoint_port=46851 bucket_created_by_fixture=true credential_source=env_injection values_printed=0
+S3_CONTRACT_KMS=LOCAL_EQUIVALENT alias=alias/cvna-contract master_key_source=env_injection values_printed=0
+S3_CONTRACT_MINIO_SHA256=official-minio-release-mirror-eef6581f6509f43ece007a6f2eb4c5e3ce41498c8956e919a7ac7b4b170fa431
+  CloudVNA.Modules.Storage.Contracts -> /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Contracts/bin/Release/net10.0/CloudVNA.Modules.Storage.Contracts.dll
+  CloudVNA.Modules.Tenancy.Contracts -> /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Contracts/bin/Release/net10.0/CloudVNA.Modules.Tenancy.Contracts.dll
+  CloudVNA.Modules.BuildingBlocks.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/bin/Release/net10.0/CloudVNA.Modules.BuildingBlocks.Domain.dll
+  CloudVNA.Modules.Tenancy.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Domain/bin/Release/net10.0/CloudVNA.Modules.Tenancy.Domain.dll
+  CloudVNA.Modules.Storage.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Domain/bin/Release/net10.0/CloudVNA.Modules.Storage.Domain.dll
+  CloudVNA.Modules.Tenancy.Application -> /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Application/bin/Release/net10.0/CloudVNA.Modules.Tenancy.Application.dll
+  CloudVNA.Modules.Storage.Application -> /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Application/bin/Release/net10.0/CloudVNA.Modules.Storage.Application.dll
+  CloudVNA.Modules.Storage.Infrastructure -> /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Infrastructure/bin/Release/net10.0/CloudVNA.Modules.Storage.Infrastructure.dll
+  CloudVNA.Modules.Tenancy.Infrastructure -> /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Infrastructure/bin/Release/net10.0/CloudVNA.Modules.Tenancy.Infrastructure.dll
+  CloudVNA.Infrastructure -> /home/dhz/proj/ImagingCloudVNC/src/infrastructure/CloudVNA.Infrastructure/bin/Release/net10.0/CloudVNA.Infrastructure.dll
+  CloudVNA.S3ProviderContractTests -> /home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.S3ProviderContractTests/bin/Release/net10.0/CloudVNA.S3ProviderContractTests.dll
+Test run for /home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.S3ProviderContractTests/bin/Release/net10.0/CloudVNA.S3ProviderContractTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.16)
+[xUnit.net 00:00:00.05]   Discovering: CloudVNA.S3ProviderContractTests
+[xUnit.net 00:00:00.09]   Discovered:  CloudVNA.S3ProviderContractTests
+[xUnit.net 00:00:00.11]   Starting:    CloudVNA.S3ProviderContractTests
+  Passed CloudVNA.S3ProviderContractTests.SseKmsErrorMappingContractTests.Kms_error_codes_map_to_typed_fail_closed_exceptions_without_retry(status: 400, errorCode: "KMS.AccessDeniedException", errorMessage: null, expectedCode: "STORAGE_KMS_PERMISSION_DENIED") [244 ms]
+  Passed CloudVNA.S3ProviderContractTests.S3ErrorRetryContractTests.Non_idempotent_operations_do_not_retry_on_transient_failure [257 ms]
+  Passed CloudVNA.S3ProviderContractTests.SseKmsErrorMappingContractTests.Kms_error_codes_map_to_typed_fail_closed_exceptions_without_retry(status: 400, errorCode: "KMS.InvalidKeyUsageException", errorMessage: null, expectedCode: "STORAGE_KMS_KEY_INVALID") [12 ms]
+  Passed CloudVNA.S3ProviderContractTests.SseKmsErrorMappingContractTests.Kms_error_codes_map_to_typed_fail_closed_exceptions_without_retry(status: 403, errorCode: "AccessDenied", errorMessage: "User is not authorized to perform: kms:Decrypt on "···, expectedCode: "STORAGE_KMS_PERMISSION_DENIED") [12 ms]
+  Passed CloudVNA.S3ProviderContractTests.SseKmsErrorMappingContractTests.Kms_error_codes_map_to_typed_fail_closed_exceptions_without_retry(status: 400, errorCode: "KMS.DisabledException", errorMessage: null, expectedCode: "STORAGE_KMS_KEY_UNAVAILABLE") [9 ms]
+  Passed CloudVNA.S3ProviderContractTests.SseKmsErrorMappingContractTests.Kms_error_codes_map_to_typed_fail_closed_exceptions_without_retry(status: 400, errorCode: "KMS.NotFoundException", errorMessage: null, expectedCode: "STORAGE_KMS_KEY_NOT_FOUND") [32 ms]
+  Passed CloudVNA.S3ProviderContractTests.SseKmsStorageContractTests.TcSto012_sse_kms_put_head_get_roundtrip_records_key_and_raw_storage_is_not_plaintext [70 ms]
+  Passed CloudVNA.S3ProviderContractTests.SseKmsErrorMappingContractTests.Put_injects_sse_kms_headers_and_maps_kms_access_denied_without_retry [17 ms]
+  Passed CloudVNA.S3ProviderContractTests.SseKmsStorageContractTests.TcSto004_related_plaintext_object_without_sse_kms_is_rejected_without_returning_bytes [14 ms]
+  Passed CloudVNA.S3ProviderContractTests.SseKmsStorageContractTests.Multipart_upload_applies_sse_kms_and_roundtrips [106 ms]
+  Passed CloudVNA.S3ProviderContractTests.S3ErrorRetryContractTests.Timeout_is_mapped_and_retried_within_budget [275 ms]
+  Passed CloudVNA.S3ProviderContractTests.S3ErrorRetryContractTests.Abort_is_retry_safe_and_missing_upload_is_idempotent_success [29 ms]
+  Passed CloudVNA.S3ProviderContractTests.S3ErrorRetryContractTests.Caller_cancellation_is_preserved_and_not_retried [127 ms]
+  Passed CloudVNA.S3ProviderContractTests.S3ErrorRetryContractTests.Idempotent_read_retries_transient_errors_then_succeeds [39 ms]
+  Passed CloudVNA.S3ProviderContractTests.S3ErrorRetryContractTests.Access_denied_is_not_retried_and_does_not_leak_credentials [10 ms]
+  Passed CloudVNA.S3ProviderContractTests.S3ErrorRetryContractTests.Upload_part_retry_rewinds_seekable_stream_and_preserves_payload [19 ms]
+  Passed CloudVNA.S3ProviderContractTests.S3ErrorRetryContractTests.Transient_503_is_retried_within_budget_then_mapped [43 ms]
+  Passed CloudVNA.S3ProviderContractTests.S3ErrorRetryContractTests.Complete_multipart_maps_missing_upload_to_not_found_without_retry [11 ms]
+  Passed CloudVNA.S3ProviderContractTests.S3ErrorRetryContractTests.Options_validation_rejects_unbounded_retries_and_invalid_timeouts [4 ms]
+  Passed CloudVNA.S3ProviderContractTests.S3ProviderContractTests.Large_object_put_and_get_stream_without_full_buffering [630 ms]
+  Passed CloudVNA.S3ProviderContractTests.S3ProviderContractTests.Put_Get_Head_Exists_roundtrip_preserves_bytes_metadata_and_etag [52 ms]
+  Passed CloudVNA.S3ProviderContractTests.S3ProviderContractTests.Profiles_with_different_prefixes_are_isolated_in_same_bucket [23 ms]
+  Passed CloudVNA.S3ProviderContractTests.S3ProviderContractTests.Missing_object_returns_null_or_false [24 ms]
+  Passed CloudVNA.S3ProviderContractTests.S3ProviderContractTests.Invalid_object_keys_and_arguments_are_rejected [5 ms]
+  Passed CloudVNA.S3ProviderContractTests.S3MultipartContractTests.Multipart_invalid_arguments_and_keys_are_rejected [5 ms]
+  Passed CloudVNA.S3ProviderContractTests.S3MultipartContractTests.Multipart_abort_after_three_parts_cleans_up_parts_and_leaves_no_object [409 ms]
+  Passed CloudVNA.S3ProviderContractTests.S3MultipartContractTests.Multipart_source_stream_failure_mid_upload_aborts_and_cleans_up [46 ms]
+  Passed CloudVNA.S3ProviderContractTests.S3MultipartContractTests.Multipart_upload_103mib_min_part_size_5mib_roundtrips_and_leaves_no_upload [1 s]
+  Passed CloudVNA.S3ProviderContractTests.S3MultipartContractTests.Multipart_upload_103mib_default_part_size_roundtrips_and_leaves_no_upload [741 ms]
+  Passed CloudVNA.S3ProviderContractTests.S3ContractEvidenceTests.TcSto007_multisize_streaming_put_get_head_exists_contract [245 ms]
+  Passed CloudVNA.S3ProviderContractTests.S3ConditionalVersionContractTests.TcSto010_versioned_bucket_conditional_update_requires_matching_etag_and_preserves_versions [55 ms]
+  Passed CloudVNA.S3ProviderContractTests.S3ConditionalVersionContractTests.TcSto010_write_once_conflict_returns_standard_error_and_never_overwrites_committed_bytes [19 ms]
+  Passed CloudVNA.S3ProviderContractTests.S3ConditionalVersionContractTests.TcSto011_fixed_version_read_rejects_missing_version_delete_marker_and_hash_mismatch [40 ms]
+  Passed CloudVNA.S3ProviderContractTests.S3ConditionalVersionContractTests.TcSto005_sha256_comes_from_streamed_bytes_never_from_etag_including_multipart_etag [97 ms]
+  Passed CloudVNA.S3ProviderContractTests.S3ConditionalVersionContractTests.TcSto010_multipart_complete_honors_write_once_condition [107 ms]
+  Passed CloudVNA.S3ProviderContractTests.S3ConcurrencyContractTests.TcSto011_concurrent_fixed_version_reads_remain_consistent_during_version_race [97 ms]
+[xUnit.net 00:00:04.74]   Finished:    CloudVNA.S3ProviderContractTests
+  Passed CloudVNA.S3ProviderContractTests.S3ConcurrencyContractTests.TcSto010_concurrent_versioned_if_match_race_allows_single_v2_and_preserves_v1 [106 ms]
+  Passed CloudVNA.S3ProviderContractTests.S3ConcurrencyContractTests.TcSto010_concurrent_multipart_write_once_race_allows_exactly_one_winner [212 ms]
+  Passed CloudVNA.S3ProviderContractTests.S3ConcurrencyContractTests.TcSto010_concurrent_write_once_race_allows_exactly_one_winner_and_no_silent_overwrite [120 ms]
+
+Test Run Successful.
+Total tests: 39
+     Passed: 39
+ Total time: 5.0547 Seconds

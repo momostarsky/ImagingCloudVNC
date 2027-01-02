@@ -30,4 +30,14 @@ public sealed class Membership : TenantScopedEntity
     public Guid UserId { get; private set; }
 
     public MembershipStatus Status { get; private set; }
+
+    public void Disable()
+    {
+        Status = MembershipStatus.Disabled;
+    }
+
+    public void Reactivate()
+    {
+        Status = MembershipStatus.Active;
+    }
 }

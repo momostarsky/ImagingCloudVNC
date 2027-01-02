@@ -33,16 +33,22 @@ public sealed class S3MultipartInitiateRequest
     public S3MultipartInitiateRequest(
         string objectKey,
         string contentType = "application/octet-stream",
-        IReadOnlyDictionary<string, string>? metadata = null)
+        IReadOnlyDictionary<string, string>? metadata = null,
+        string? sseKmsKeyId = null)
     {
         if (string.IsNullOrWhiteSpace(objectKey)) throw new ArgumentException("ObjectKey 不能为空。", nameof(objectKey));
         if (string.IsNullOrWhiteSpace(contentType)) throw new ArgumentException("ContentType 不能为空。", nameof(contentType));
+        if (sseKmsKeyId is not null && (string.IsNullOrWhiteSpace(sseKmsKeyId) || sseKmsKeyId.Any(char.IsControl)))
+        {
+            throw new ArgumentException("SseKmsKeyId 必须是非空且不含控制字符的密钥引用。", nameof(sseKmsKeyId));
+        }
 
         ObjectKey = objectKey;
         ContentType = contentType;
         Metadata = metadata is null
             ? new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
             : new Dictionary<string, string>(metadata, StringComparer.OrdinalIgnoreCase);
+        SseKmsKeyId = sseKmsKeyId;
     }
 
     public string ObjectKey { get; }
@@ -50,6 +56,8 @@ public sealed class S3MultipartInitiateRequest
     public string ContentType { get; }
 
     public IReadOnlyDictionary<string, string> Metadata { get; }
+
+    public string? SseKmsKeyId { get; }
 }
 
 public sealed class S3UploadPartRequest
@@ -160,7 +168,8 @@ public sealed class S3MultipartPutRequest
         int partSizeBytes = S3MultipartConstraints.DefaultPartSizeBytes,
         string contentType = "application/octet-stream",
         IReadOnlyDictionary<string, string>? metadata = null,
-        S3WriteConditions? conditions = null)
+        S3WriteConditions? conditions = null,
+        string? sseKmsKeyId = null)
     {
         if (string.IsNullOrWhiteSpace(objectKey)) throw new ArgumentException("ObjectKey 不能为空。", nameof(objectKey));
         ArgumentNullException.ThrowIfNull(content);
@@ -173,6 +182,10 @@ public sealed class S3MultipartPutRequest
         }
 
         if (string.IsNullOrWhiteSpace(contentType)) throw new ArgumentException("ContentType 不能为空。", nameof(contentType));
+        if (sseKmsKeyId is not null && (string.IsNullOrWhiteSpace(sseKmsKeyId) || sseKmsKeyId.Any(char.IsControl)))
+        {
+            throw new ArgumentException("SseKmsKeyId 必须是非空且不含控制字符的密钥引用。", nameof(sseKmsKeyId));
+        }
 
         ObjectKey = objectKey;
         Content = content;
@@ -182,6 +195,7 @@ public sealed class S3MultipartPutRequest
             ? new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
             : new Dictionary<string, string>(metadata, StringComparer.OrdinalIgnoreCase);
         Conditions = conditions;
+        SseKmsKeyId = sseKmsKeyId;
     }
 
     public string ObjectKey { get; }
@@ -196,4 +210,6 @@ public sealed class S3MultipartPutRequest
 
     /// <summary>可选条件写约束（在 CompleteMultipartUpload 提交时生效）。</summary>
     public S3WriteConditions? Conditions { get; }
+
+    public string? SseKmsKeyId { get; }
 }

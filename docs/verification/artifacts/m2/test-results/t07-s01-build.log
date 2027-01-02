@@ -1,0 +1,74 @@
+  CloudVNA.Modules.Gateways.Contracts -> /home/dhz/proj/ImagingCloudVNC/src/modules/Gateways/CloudVNA.Modules.Gateways.Contracts/bin/Release/net10.0/CloudVNA.Modules.Gateways.Contracts.dll
+  CloudVNA.Modules.Identity.Contracts -> /home/dhz/proj/ImagingCloudVNC/src/modules/Identity/CloudVNA.Modules.Identity.Contracts/bin/Release/net10.0/CloudVNA.Modules.Identity.Contracts.dll
+  CloudVNA.Modules.Tenancy.Contracts -> /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Contracts/bin/Release/net10.0/CloudVNA.Modules.Tenancy.Contracts.dll
+  CloudVNA.Modules.BuildingBlocks.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/bin/Release/net10.0/CloudVNA.Modules.BuildingBlocks.Domain.dll
+  CloudVNA.Modules.Storage.Contracts -> /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Contracts/bin/Release/net10.0/CloudVNA.Modules.Storage.Contracts.dll
+  CloudVNA.Modules.DicomWeb.Contracts -> /home/dhz/proj/ImagingCloudVNC/src/modules/DicomWeb/CloudVNA.Modules.DicomWeb.Contracts/bin/Release/net10.0/CloudVNA.Modules.DicomWeb.Contracts.dll
+  CloudVNA.Modules.DicomMetadata.Contracts -> /home/dhz/proj/ImagingCloudVNC/src/modules/DicomMetadata/CloudVNA.Modules.DicomMetadata.Contracts/bin/Release/net10.0/CloudVNA.Modules.DicomMetadata.Contracts.dll
+  CloudVNA.Modules.DicomWeb.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/DicomWeb/CloudVNA.Modules.DicomWeb.Domain/bin/Release/net10.0/CloudVNA.Modules.DicomWeb.Domain.dll
+  CloudVNA.Modules.Manifest.Contracts -> /home/dhz/proj/ImagingCloudVNC/src/modules/Manifest/CloudVNA.Modules.Manifest.Contracts/bin/Release/net10.0/CloudVNA.Modules.Manifest.Contracts.dll
+  CloudVNA.Modules.Ingestion.Contracts -> /home/dhz/proj/ImagingCloudVNC/src/modules/Ingestion/CloudVNA.Modules.Ingestion.Contracts/bin/Release/net10.0/CloudVNA.Modules.Ingestion.Contracts.dll
+  CloudVNA.Modules.StorageCommitment.Contracts -> /home/dhz/proj/ImagingCloudVNC/src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Contracts/bin/Release/net10.0/CloudVNA.Modules.StorageCommitment.Contracts.dll
+  CloudVNA.Modules.BuildingBlocks.Contracts -> /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Contracts/bin/Release/net10.0/CloudVNA.Modules.BuildingBlocks.Contracts.dll
+  CloudVNA.Modules.ResearchExport.Contracts -> /home/dhz/proj/ImagingCloudVNC/src/modules/ResearchExport/CloudVNA.Modules.ResearchExport.Contracts/bin/Release/net10.0/CloudVNA.Modules.ResearchExport.Contracts.dll
+  CloudVNA.Modules.DicomQueryRetrieve.Contracts -> /home/dhz/proj/ImagingCloudVNC/src/modules/DicomQueryRetrieve/CloudVNA.Modules.DicomQueryRetrieve.Contracts/bin/Release/net10.0/CloudVNA.Modules.DicomQueryRetrieve.Contracts.dll
+  CloudVNA.Modules.DicomMetadata.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/DicomMetadata/CloudVNA.Modules.DicomMetadata.Domain/bin/Release/net10.0/CloudVNA.Modules.DicomMetadata.Domain.dll
+  CloudVNA.Modules.ResearchExport.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/ResearchExport/CloudVNA.Modules.ResearchExport.Domain/bin/Release/net10.0/CloudVNA.Modules.ResearchExport.Domain.dll
+  CloudVNA.Modules.Gateways.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/Gateways/CloudVNA.Modules.Gateways.Domain/bin/Release/net10.0/CloudVNA.Modules.Gateways.Domain.dll
+  CloudVNA.Modules.Tenancy.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Domain/bin/Release/net10.0/CloudVNA.Modules.Tenancy.Domain.dll
+  CloudVNA.Modules.Ingestion.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/Ingestion/CloudVNA.Modules.Ingestion.Domain/bin/Release/net10.0/CloudVNA.Modules.Ingestion.Domain.dll
+  CloudVNA.TestDataGenerator -> /home/dhz/proj/ImagingCloudVNC/tests/tools/CloudVNA.TestDataGenerator/bin/Release/net10.0/CloudVNA.TestDataGenerator.dll
+  CloudVNA.Modules.Audit.Contracts -> /home/dhz/proj/ImagingCloudVNC/src/modules/Audit/CloudVNA.Modules.Audit.Contracts/bin/Release/net10.0/CloudVNA.Modules.Audit.Contracts.dll
+  CloudVNA.Modules.Lifecycle.Contracts -> /home/dhz/proj/ImagingCloudVNC/src/modules/Lifecycle/CloudVNA.Modules.Lifecycle.Contracts/bin/Release/net10.0/CloudVNA.Modules.Lifecycle.Contracts.dll
+  CloudVNA.Modules.StorageCommitment.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Domain/bin/Release/net10.0/CloudVNA.Modules.StorageCommitment.Domain.dll
+  CloudVNA.Modules.Storage.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Domain/bin/Release/net10.0/CloudVNA.Modules.Storage.Domain.dll
+  CloudVNA.Modules.Manifest.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/Manifest/CloudVNA.Modules.Manifest.Domain/bin/Release/net10.0/CloudVNA.Modules.Manifest.Domain.dll
+  CloudVNA.Modules.Identity.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/Identity/CloudVNA.Modules.Identity.Domain/bin/Release/net10.0/CloudVNA.Modules.Identity.Domain.dll
+  CloudVNA.Modules.BuildingBlocks.Application -> /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Application/bin/Release/net10.0/CloudVNA.Modules.BuildingBlocks.Application.dll
+  CloudVNA.Modules.DicomQueryRetrieve.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/DicomQueryRetrieve/CloudVNA.Modules.DicomQueryRetrieve.Domain/bin/Release/net10.0/CloudVNA.Modules.DicomQueryRetrieve.Domain.dll
+  CloudVNA.Modules.DicomWeb.Application -> /home/dhz/proj/ImagingCloudVNC/src/modules/DicomWeb/CloudVNA.Modules.DicomWeb.Application/bin/Release/net10.0/CloudVNA.Modules.DicomWeb.Application.dll
+  CloudVNA.Modules.Lifecycle.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/Lifecycle/CloudVNA.Modules.Lifecycle.Domain/bin/Release/net10.0/CloudVNA.Modules.Lifecycle.Domain.dll
+  CloudVNA.Modules.DicomMetadata.Application -> /home/dhz/proj/ImagingCloudVNC/src/modules/DicomMetadata/CloudVNA.Modules.DicomMetadata.Application/bin/Release/net10.0/CloudVNA.Modules.DicomMetadata.Application.dll
+  CloudVNA.Modules.Gateways.Application -> /home/dhz/proj/ImagingCloudVNC/src/modules/Gateways/CloudVNA.Modules.Gateways.Application/bin/Release/net10.0/CloudVNA.Modules.Gateways.Application.dll
+  CloudVNA.Modules.Audit.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/Audit/CloudVNA.Modules.Audit.Domain/bin/Release/net10.0/CloudVNA.Modules.Audit.Domain.dll
+  CloudVNA.Modules.ResearchExport.Application -> /home/dhz/proj/ImagingCloudVNC/src/modules/ResearchExport/CloudVNA.Modules.ResearchExport.Application/bin/Release/net10.0/CloudVNA.Modules.ResearchExport.Application.dll
+  CloudVNA.Modules.Tenancy.Application -> /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Application/bin/Release/net10.0/CloudVNA.Modules.Tenancy.Application.dll
+  CloudVNA.Modules.BuildingBlocks.Infrastructure -> /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Infrastructure/bin/Release/net10.0/CloudVNA.Modules.BuildingBlocks.Infrastructure.dll
+  CloudVNA.Modules.Storage.Application -> /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Application/bin/Release/net10.0/CloudVNA.Modules.Storage.Application.dll
+  CloudVNA.Modules.Ingestion.Application -> /home/dhz/proj/ImagingCloudVNC/src/modules/Ingestion/CloudVNA.Modules.Ingestion.Application/bin/Release/net10.0/CloudVNA.Modules.Ingestion.Application.dll
+  CloudVNA.Modules.Manifest.Application -> /home/dhz/proj/ImagingCloudVNC/src/modules/Manifest/CloudVNA.Modules.Manifest.Application/bin/Release/net10.0/CloudVNA.Modules.Manifest.Application.dll
+  CloudVNA.Modules.ResearchExport.Infrastructure -> /home/dhz/proj/ImagingCloudVNC/src/modules/ResearchExport/CloudVNA.Modules.ResearchExport.Infrastructure/bin/Release/net10.0/CloudVNA.Modules.ResearchExport.Infrastructure.dll
+  CloudVNA.Modules.DicomQueryRetrieve.Application -> /home/dhz/proj/ImagingCloudVNC/src/modules/DicomQueryRetrieve/CloudVNA.Modules.DicomQueryRetrieve.Application/bin/Release/net10.0/CloudVNA.Modules.DicomQueryRetrieve.Application.dll
+  CloudVNA.Modules.Lifecycle.Application -> /home/dhz/proj/ImagingCloudVNC/src/modules/Lifecycle/CloudVNA.Modules.Lifecycle.Application/bin/Release/net10.0/CloudVNA.Modules.Lifecycle.Application.dll
+  CloudVNA.Modules.Gateways.Infrastructure -> /home/dhz/proj/ImagingCloudVNC/src/modules/Gateways/CloudVNA.Modules.Gateways.Infrastructure/bin/Release/net10.0/CloudVNA.Modules.Gateways.Infrastructure.dll
+  CloudVNA.Modules.Identity.Application -> /home/dhz/proj/ImagingCloudVNC/src/modules/Identity/CloudVNA.Modules.Identity.Application/bin/Release/net10.0/CloudVNA.Modules.Identity.Application.dll
+  CloudVNA.Modules.DicomMetadata.Infrastructure -> /home/dhz/proj/ImagingCloudVNC/src/modules/DicomMetadata/CloudVNA.Modules.DicomMetadata.Infrastructure/bin/Release/net10.0/CloudVNA.Modules.DicomMetadata.Infrastructure.dll
+  CloudVNA.Modules.DicomWeb.Infrastructure -> /home/dhz/proj/ImagingCloudVNC/src/modules/DicomWeb/CloudVNA.Modules.DicomWeb.Infrastructure/bin/Release/net10.0/CloudVNA.Modules.DicomWeb.Infrastructure.dll
+  CloudVNA.Modules.Audit.Application -> /home/dhz/proj/ImagingCloudVNC/src/modules/Audit/CloudVNA.Modules.Audit.Application/bin/Release/net10.0/CloudVNA.Modules.Audit.Application.dll
+  CloudVNA.Modules.StorageCommitment.Application -> /home/dhz/proj/ImagingCloudVNC/src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Application/bin/Release/net10.0/CloudVNA.Modules.StorageCommitment.Application.dll
+  CloudVNA.Modules.Manifest.Infrastructure -> /home/dhz/proj/ImagingCloudVNC/src/modules/Manifest/CloudVNA.Modules.Manifest.Infrastructure/bin/Release/net10.0/CloudVNA.Modules.Manifest.Infrastructure.dll
+  CloudVNA.Modules.Tenancy.Infrastructure -> /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Infrastructure/bin/Release/net10.0/CloudVNA.Modules.Tenancy.Infrastructure.dll
+  CloudVNA.DicomWebHost -> /home/dhz/proj/ImagingCloudVNC/src/hosts/CloudVNA.DicomWebHost/bin/Release/net10.0/CloudVNA.DicomWebHost.dll
+  CloudVNA.Modules.DicomQueryRetrieve.Infrastructure -> /home/dhz/proj/ImagingCloudVNC/src/modules/DicomQueryRetrieve/CloudVNA.Modules.DicomQueryRetrieve.Infrastructure/bin/Release/net10.0/CloudVNA.Modules.DicomQueryRetrieve.Infrastructure.dll
+  CloudVNA.Modules.Lifecycle.Infrastructure -> /home/dhz/proj/ImagingCloudVNC/src/modules/Lifecycle/CloudVNA.Modules.Lifecycle.Infrastructure/bin/Release/net10.0/CloudVNA.Modules.Lifecycle.Infrastructure.dll
+  CloudVNA.Modules.Identity.Infrastructure -> /home/dhz/proj/ImagingCloudVNC/src/modules/Identity/CloudVNA.Modules.Identity.Infrastructure/bin/Release/net10.0/CloudVNA.Modules.Identity.Infrastructure.dll
+  CloudVNA.ArchitectureTests -> /home/dhz/proj/ImagingCloudVNC/tests/architecture/CloudVNA.ArchitectureTests/bin/Release/net10.0/CloudVNA.ArchitectureTests.dll
+  CloudVNA.Modules.Ingestion.Infrastructure -> /home/dhz/proj/ImagingCloudVNC/src/modules/Ingestion/CloudVNA.Modules.Ingestion.Infrastructure/bin/Release/net10.0/CloudVNA.Modules.Ingestion.Infrastructure.dll
+  CloudVNA.UnitTests -> /home/dhz/proj/ImagingCloudVNC/tests/unit/CloudVNA.UnitTests/bin/Release/net10.0/CloudVNA.UnitTests.dll
+  CloudVNA.Modules.Audit.Infrastructure -> /home/dhz/proj/ImagingCloudVNC/src/modules/Audit/CloudVNA.Modules.Audit.Infrastructure/bin/Release/net10.0/CloudVNA.Modules.Audit.Infrastructure.dll
+  CloudVNA.Modules.Storage.Infrastructure -> /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Infrastructure/bin/Release/net10.0/CloudVNA.Modules.Storage.Infrastructure.dll
+  CloudVNA.DimseHost -> /home/dhz/proj/ImagingCloudVNC/src/hosts/CloudVNA.DimseHost/bin/Release/net10.0/CloudVNA.DimseHost.dll
+  CloudVNA.Infrastructure -> /home/dhz/proj/ImagingCloudVNC/src/infrastructure/CloudVNA.Infrastructure/bin/Release/net10.0/CloudVNA.Infrastructure.dll
+  CloudVNA.Modules.StorageCommitment.Infrastructure -> /home/dhz/proj/ImagingCloudVNC/src/modules/StorageCommitment/CloudVNA.Modules.StorageCommitment.Infrastructure/bin/Release/net10.0/CloudVNA.Modules.StorageCommitment.Infrastructure.dll
+  CloudVNA.ApiHost -> /home/dhz/proj/ImagingCloudVNC/src/hosts/CloudVNA.ApiHost/bin/Release/net10.0/CloudVNA.ApiHost.dll
+  CloudVNA.IngestionHost -> /home/dhz/proj/ImagingCloudVNC/src/hosts/CloudVNA.IngestionHost/bin/Release/net10.0/CloudVNA.IngestionHost.dll
+  CloudVNA.WorkerHost -> /home/dhz/proj/ImagingCloudVNC/src/hosts/CloudVNA.WorkerHost/bin/Release/net10.0/CloudVNA.WorkerHost.dll
+  CloudVNA.RlsPrimitiveTests -> /home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.RlsPrimitiveTests/bin/Release/net10.0/CloudVNA.RlsPrimitiveTests.dll
+  CloudVNA.S3ProviderContractTests -> /home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.S3ProviderContractTests/bin/Release/net10.0/CloudVNA.S3ProviderContractTests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.04
+BUILD_EXIT=0

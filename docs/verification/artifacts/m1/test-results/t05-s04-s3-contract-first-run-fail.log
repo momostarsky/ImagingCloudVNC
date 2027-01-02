@@ -1,0 +1,60 @@
+S3_CONTRACT_ENV=LOCAL_EQUIVALENT_NOT_AWS backend=minio image=cvna-sp0b-minio:release-2025-07-23t15-54-02z endpoint_port=44169 bucket_created_by_fixture=true credential_source=env_injection values_printed=0
+S3_CONTRACT_KMS=LOCAL_EQUIVALENT alias=alias/cvna-contract master_key_source=env_injection values_printed=0
+S3_CONTRACT_MINIO_SHA256=official-minio-release-mirror-eef6581f6509f43ece007a6f2eb4c5e3ce41498c8956e919a7ac7b4b170fa431
+  CloudVNA.Modules.Tenancy.Contracts -> /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Contracts/bin/Release/net10.0/CloudVNA.Modules.Tenancy.Contracts.dll
+  CloudVNA.Modules.BuildingBlocks.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/BuildingBlocks/CloudVNA.Modules.BuildingBlocks.Domain/bin/Release/net10.0/CloudVNA.Modules.BuildingBlocks.Domain.dll
+  CloudVNA.Modules.Storage.Contracts -> /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Contracts/bin/Release/net10.0/CloudVNA.Modules.Storage.Contracts.dll
+  CloudVNA.Modules.Storage.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Domain/bin/Release/net10.0/CloudVNA.Modules.Storage.Domain.dll
+  CloudVNA.Modules.Tenancy.Domain -> /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Domain/bin/Release/net10.0/CloudVNA.Modules.Tenancy.Domain.dll
+  CloudVNA.Modules.Tenancy.Application -> /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Application/bin/Release/net10.0/CloudVNA.Modules.Tenancy.Application.dll
+  CloudVNA.Modules.Storage.Application -> /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Application/bin/Release/net10.0/CloudVNA.Modules.Storage.Application.dll
+  CloudVNA.Modules.Storage.Infrastructure -> /home/dhz/proj/ImagingCloudVNC/src/modules/Storage/CloudVNA.Modules.Storage.Infrastructure/bin/Release/net10.0/CloudVNA.Modules.Storage.Infrastructure.dll
+  CloudVNA.Modules.Tenancy.Infrastructure -> /home/dhz/proj/ImagingCloudVNC/src/modules/Tenancy/CloudVNA.Modules.Tenancy.Infrastructure/bin/Release/net10.0/CloudVNA.Modules.Tenancy.Infrastructure.dll
+  CloudVNA.Infrastructure -> /home/dhz/proj/ImagingCloudVNC/src/infrastructure/CloudVNA.Infrastructure/bin/Release/net10.0/CloudVNA.Infrastructure.dll
+  CloudVNA.S3ProviderContractTests -> /home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.S3ProviderContractTests/bin/Release/net10.0/CloudVNA.S3ProviderContractTests.dll
+Test run for /home/dhz/proj/ImagingCloudVNC/tests/integration/CloudVNA.S3ProviderContractTests/bin/Release/net10.0/CloudVNA.S3ProviderContractTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:05.65]     CloudVNA.S3ProviderContractTests.EnvelopeEncryptionContractTests.Envelope_aes_gcm_roundtrips_through_minio_without_plaintext_on_disk_and_rejects_move_or_tamper [FAIL]
+  Failed CloudVNA.S3ProviderContractTests.EnvelopeEncryptionContractTests.Envelope_aes_gcm_roundtrips_through_minio_without_plaintext_on_disk_and_rejects_move_or_tamper [1 s]
+  Error Message:
+   CloudVNA.Modules.Storage.Application.S3.S3ProviderException : S3 操作 PutObject 失败：InvalidRequest（Attempts=1, Status=400, Code=AuthorizationHeaderMalformed）。
+---- Amazon.S3.AmazonS3Exception : The authorization header is malformed; the region 'us-east-1' is wrong; expecting 'ap-southeast-1'
+-------- Amazon.Runtime.Internal.HttpErrorResponseException : Exception of type 'Amazon.Runtime.Internal.HttpErrorResponseException' was thrown.
+  Stack Trace:
+     at CloudVNA.Infrastructure.S3.AmazonS3Provider.ExecuteAsync[T](String operation, Boolean retrySafe, Func`3 action, CancellationToken cancellationToken) in /_/src/infrastructure/CloudVNA.Infrastructure/S3/AmazonS3ProviderFactory.cs:line 446
+   at CloudVNA.Infrastructure.S3.AmazonS3Provider.PutAsync(S3PutRequest request, CancellationToken cancellationToken) in /_/src/infrastructure/CloudVNA.Infrastructure/S3/AmazonS3ProviderFactory.cs:line 92
+   at CloudVNA.S3ProviderContractTests.EnvelopeEncryptionContractTests.Envelope_aes_gcm_roundtrips_through_minio_without_plaintext_on_disk_and_rejects_move_or_tamper() in /_/tests/integration/CloudVNA.S3ProviderContractTests/EnvelopeEncryptionContractTests.cs:line 58
+   at CloudVNA.S3ProviderContractTests.EnvelopeEncryptionContractTests.Envelope_aes_gcm_roundtrips_through_minio_without_plaintext_on_disk_and_rejects_move_or_tamper() in /_/tests/integration/CloudVNA.S3ProviderContractTests/EnvelopeEncryptionContractTests.cs:line 118
+--- End of stack trace from previous location ---
+----- Inner Stack Trace -----
+   at Amazon.Runtime.Internal.HttpErrorResponseExceptionHandler.HandleExceptionStream(IRequestContext requestContext, IWebResponseData httpErrorResponse, HttpErrorResponseException exception, Stream responseStream)
+   at Amazon.Runtime.Internal.HttpErrorResponseExceptionHandler.HandleExceptionAsync(IExecutionContext executionContext, HttpErrorResponseException exception)
+   at Amazon.Runtime.Internal.ExceptionHandler`1.HandleAsync(IExecutionContext executionContext, Exception exception)
+   at Amazon.Runtime.Internal.ErrorHandler.ProcessExceptionAsync(IExecutionContext executionContext, Exception exception)
+   at Amazon.Runtime.Internal.ErrorHandler.InvokeAsync[T](IExecutionContext executionContext)
+   at Amazon.Runtime.Internal.CallbackHandler.InvokeAsync[T](IExecutionContext executionContext)
+   at Amazon.Runtime.Internal.Signer.InvokeAsync[T](IExecutionContext executionContext)
+   at Amazon.S3.Internal.S3Express.S3ExpressPreSigner.InvokeAsync[T](IExecutionContext executionContext)
+   at Amazon.Runtime.Internal.EndpointDiscoveryHandler.InvokeAsync[T](IExecutionContext executionContext)
+   at Amazon.Runtime.Internal.EndpointDiscoveryHandler.InvokeAsync[T](IExecutionContext executionContext)
+   at Amazon.Runtime.Internal.RetryHandler.InvokeAsync[T](IExecutionContext executionContext)
+   at Amazon.Runtime.Internal.RetryHandler.InvokeAsync[T](IExecutionContext executionContext)
+   at Amazon.Runtime.Internal.CallbackHandler.InvokeAsync[T](IExecutionContext executionContext)
+   at Amazon.Runtime.Internal.BaseAuthResolverHandler.InvokeAsync[T](IExecutionContext executionContext)
+   at Amazon.Runtime.Internal.Marshaller.InvokeAsync[T](IExecutionContext executionContext)
+   at Amazon.Runtime.Internal.CallbackHandler.InvokeAsync[T](IExecutionContext executionContext)
+   at Amazon.S3.Internal.AmazonS3ExceptionHandler.InvokeAsync[T](IExecutionContext executionContext)
+   at Amazon.Runtime.Internal.ErrorCallbackHandler.InvokeAsync[T](IExecutionContext executionContext)
+   at Amazon.Runtime.Internal.MetricsHandler.InvokeAsync[T](IExecutionContext executionContext)
+   at CloudVNA.Infrastructure.S3.AmazonS3Provider.ExecuteAsync[T](String operation, Boolean retrySafe, Func`3 action, CancellationToken cancellationToken) in /_/src/infrastructure/CloudVNA.Infrastructure/S3/AmazonS3ProviderFactory.cs:line 413
+----- Inner Stack Trace -----
+   at Amazon.Runtime.HttpWebRequestMessage.ProcessHttpResponseMessage(HttpResponseMessage responseMessage)
+   at Amazon.Runtime.HttpWebRequestMessage.GetResponseAsync(CancellationToken cancellationToken)
+   at Amazon.Runtime.Internal.HttpHandler`1.InvokeAsync[T](IExecutionContext executionContext)
+   at Amazon.Runtime.Internal.RedirectHandler.InvokeAsync[T](IExecutionContext executionContext)
+   at Amazon.Runtime.Internal.Unmarshaller.InvokeAsync[T](IExecutionContext executionContext)
+   at Amazon.S3.Internal.AmazonS3ResponseHandler.InvokeAsync[T](IExecutionContext executionContext)
+   at Amazon.Runtime.Internal.ErrorHandler.InvokeAsync[T](IExecutionContext executionContext)
+
+Failed!  - Failed:     1, Passed:    39, Skipped:     0, Total:    40, Duration: 5 s - CloudVNA.S3ProviderContractTests.dll (net10.0)
+S3_EXIT=1

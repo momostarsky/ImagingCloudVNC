@@ -3,8 +3,13 @@ namespace CloudVNA.Infrastructure.Persistence.Rls;
 internal static class RlsPolicySql
 {
     private const string Roles = "cvna_app, cvna_worker";
+    public const string PlatformOpsRole = "cvna_platform_ops";
     private const string Predicate =
         "tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid";
+    private const string PlatformPredicate =
+        "tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid " +
+        "AND current_setting('app.platform_ops', true) = 'on' " +
+        "AND NULLIF(current_setting('app.platform_ticket', true), '') IS NOT NULL";
 
     public static string GrantSchemaUsage(string schema) =>
         $"""
@@ -27,6 +32,26 @@ internal static class RlsPolicySql
             USING ({Predicate})
             WITH CHECK ({Predicate});
         GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE "{schema}"."{table}" TO {Roles};
+        """;
+
+    public static string EnablePlatformOpsPolicy(string schema, string table) =>
+        $"""
+        DROP POLICY IF EXISTS platform_ops_policy ON "{schema}"."{table}";
+        CREATE POLICY platform_ops_policy ON "{schema}"."{table}"
+            AS PERMISSIVE FOR ALL
+            TO {PlatformOpsRole}
+            USING ({PlatformPredicate})
+            WITH CHECK ({PlatformPredicate});
+        """;
+
+    public static string GrantPlatformOpsSchemaUsage(string schema) =>
+        $"""
+        GRANT USAGE ON SCHEMA "{schema}" TO {PlatformOpsRole};
+        """;
+
+    public static string DisablePlatformOpsPolicy(string schema, string table) =>
+        $"""
+        DROP POLICY IF EXISTS platform_ops_policy ON "{schema}"."{table}";
         """;
 
     public static string EnableAppendOnlyForTenantTable(string schema, string table) =>

@@ -38,20 +38,21 @@ internal static class S3ErrorMapper
     }
 
     private static S3ProviderException MapS3Exception(string operation, AmazonS3Exception exception, int attempts) =>
-        MapCore(operation, exception.ErrorCode, exception.StatusCode, attempts, exception);
+        MapCore(operation, exception.ErrorCode, exception.StatusCode, exception.Message, attempts, exception);
 
     private static S3ProviderException MapServiceException(string operation, AmazonServiceException exception, int attempts) =>
-        MapCore(operation, exception.ErrorCode, exception.StatusCode, attempts, exception);
+        MapCore(operation, exception.ErrorCode, exception.StatusCode, exception.Message, attempts, exception);
 
     private static S3ProviderException MapCore(
         string operation,
         string? errorCode,
         HttpStatusCode statusCode,
+        string? message,
         int attempts,
         Exception innerException)
     {
         var status = (int)statusCode;
-        var category = Classify(errorCode, status, out var isRetryable);
+        var category = Classify(errorCode, status, message, out var isRetryable);
         return new S3ProviderException(
             operation,
             category,
@@ -62,8 +63,35 @@ internal static class S3ErrorMapper
             innerException);
     }
 
-    private static S3ErrorCategory Classify(string? errorCode, int status, out bool isRetryable)
+    private static S3ErrorCategory Classify(string? errorCode, int status, string? message, out bool isRetryable)
     {
+        if (IsKmsError(errorCode, message))
+        {
+            if (CodeIs(errorCode, "KMS.ThrottlingException", "KMS.Throttling"))
+            {
+                isRetryable = true;
+                return S3ErrorCategory.Throttled;
+            }
+
+            isRetryable = false;
+            if (CodeIs(errorCode, "KMS.AccessDeniedException", "KMS.AccessDenied", "KMS.AuthorizationException") || status == 403)
+            {
+                return S3ErrorCategory.KmsAccessDenied;
+            }
+
+            if (CodeIs(errorCode, "KMS.NotFoundException", "KMS.KeyNotFoundException", "KMS.KeyNotFound") || status == 404)
+            {
+                return S3ErrorCategory.KmsKeyNotFound;
+            }
+
+            if (CodeIs(errorCode, "KMS.InvalidKeyUsageException", "KMS.InvalidAliasNameException", "InvalidKmsKeyId"))
+            {
+                return S3ErrorCategory.KmsKeyInvalid;
+            }
+
+            return S3ErrorCategory.KmsKeyUnavailable;
+        }
+
         if (CodeIs(errorCode, "NoSuchKey", "NoSuchUpload", "NoSuchBucket", "NotFound") || status == 404)
         {
             isRetryable = false;
@@ -116,4 +144,10 @@ internal static class S3ErrorMapper
 
     private static bool CodeIs(string? errorCode, params string[] expected) =>
         expected.Any(item => string.Equals(errorCode, item, StringComparison.OrdinalIgnoreCase));
+
+    private static bool IsKmsError(string? errorCode, string? message) =>
+        (errorCode?.StartsWith("KMS.", StringComparison.OrdinalIgnoreCase) ?? false)
+        || CodeIs(errorCode, "KmsKeyNotAvailable", "KMSKeyNotAvailable", "InvalidKmsKeyId")
+        || (message?.Contains("kms:", StringComparison.OrdinalIgnoreCase) ?? false)
+        || (message?.Contains("KMS key", StringComparison.OrdinalIgnoreCase) ?? false);
 }

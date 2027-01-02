@@ -1,0 +1,38 @@
+{
+  "schema": "cvna-m1-evidence-batch:v1",
+  "batch": "M1-SHARED",
+  "environment": "LOCAL_EQUIVALENT_NOT_AWS",
+  "fileCount": 6,
+  "files": [
+    {
+      "path": "docs/verification/artifacts/m1/aws-s3-request-evidence.json",
+      "bytes": 622,
+      "sha256": "28cc6ffb7a03512a34f423cadb573f2753e5b71c97f90cd63c3e9ed535414f4b"
+    },
+    {
+      "path": "docs/verification/artifacts/m1/chaos/orphan-gc-reconciliation.csv",
+      "bytes": 329,
+      "sha256": "5e06ffa943bdb7a3a90f59576e3909d52c2a253b72b4d6b15caa32431d799bec"
+    },
+    {
+      "path": "docs/verification/artifacts/m1/e1/e1-local-equivalent-probe.json",
+      "bytes": 1439,
+      "sha256": "af8922b2281646980f64ec30b6b4836969f550512bdb64988a89c468189798f5"
+    },
+    {
+      "path": "docs/verification/artifacts/m1/e1/e1-local-equivalent-probe.log",
+      "bytes": 1650,
+      "sha256": "32557d9a4b8b62f4e10702106905a49cd7adc6601c613fb907f2a7ca6be804dc"
+    },
+    {
+      "path": "docs/verification/artifacts/m1/perf/s3-streaming-rss.csv",
+      "bytes": 26899,
+      "sha256": "8fa1ca18182c17c56cf728c5b32d7bc18af245c6116ba3ed1a5c05f007c84f38"
+    },
+    {
+      "path": "docs/verification/artifacts/m1/test-results/test-summary.json",
+      "bytes": 4832,
+      "sha256": "946b5c1fdd5b9ad12fa884ea80f4d230d76943bab436374cd3484d6daddff1e7"
+    }
+  ]
+}

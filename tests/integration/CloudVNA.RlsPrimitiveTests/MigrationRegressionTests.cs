@@ -24,6 +24,14 @@ public sealed class MigrationRegressionTests
     private const string AuditMigration = "20261229142445_AddAuditLogAppendOnly";
     private const string StorageMigration = "20261231120003_AddStorageProfile";
     private const string StorageObjectMigration = "20270101011859_AddStorageObjectMetadata";
+    private const string StorageCredentialMigration = "20270101171932_AddStorageCredential";
+    private const string StorageQuotaMigration = "20270102030109_AddStorageQuotaReservation";
+    private const string TenancyRbacMigration = "20270102063322_AddTenancyRbacRoles";
+    private const string GatewaysMigration = "20270102072524_AddGatewaysRegistration";
+    private const string EnrollmentTokenMigration = "20270102075801_AddEnrollmentTokens";
+    private const string CertificateCredentialMigration = "20270102082435_AddCertificateCredentials";
+    private const string CertificateRecoveryMigration = "20270102084830_AddCertificateRecoveryRequests";
+    private const string PlatformAccessTicketMigration = "20270102093243_AddPlatformAccessTickets";
 
     private readonly RlsDatabaseFixture _fixture;
     private readonly ITestOutputHelper _output;
@@ -46,23 +54,31 @@ public sealed class MigrationRegressionTests
         {
             await MigrateAsync(null);
             var initial = await SnapshotAsync();
-            Assert.Equal(6, initial.MigrationIds.Count);
+            Assert.Equal(14, initial.MigrationIds.Count);
             Assert.Contains(BaselineMigration, initial.MigrationIds);
             Assert.Contains(RlsMigration, initial.MigrationIds);
             Assert.Contains(EventsMigration, initial.MigrationIds);
             Assert.Contains(AuditMigration, initial.MigrationIds);
             Assert.Contains(StorageMigration, initial.MigrationIds);
             Assert.Contains(StorageObjectMigration, initial.MigrationIds);
+            Assert.Contains(StorageCredentialMigration, initial.MigrationIds);
+            Assert.Contains(StorageQuotaMigration, initial.MigrationIds);
+            Assert.Contains(TenancyRbacMigration, initial.MigrationIds);
+            Assert.Contains(GatewaysMigration, initial.MigrationIds);
+            Assert.Contains(EnrollmentTokenMigration, initial.MigrationIds);
+            Assert.Contains(CertificateCredentialMigration, initial.MigrationIds);
+            Assert.Contains(CertificateRecoveryMigration, initial.MigrationIds);
+            Assert.Contains(PlatformAccessTicketMigration, initial.MigrationIds);
             Assert.Equal(3, initial.TenantTables);
-            Assert.Equal(2, initial.RlsForcedTables);
-            Assert.Equal(2, initial.Policies);
-            Assert.Equal(2, initial.TenantPolicies);
+            Assert.Equal(4, initial.RlsForcedTables);
+            Assert.Equal(4, initial.Policies);
+            Assert.Equal(4, initial.TenantPolicies);
             Assert.Equal(2, initial.EventTables);
             Assert.Equal(2, initial.EventRlsForcedTables);
             Assert.Equal(2, initial.EventPolicies);
             Assert.True(initial.AppSchemaUsage);
             Assert.True(initial.EventSchemaUsage);
-            Assert.Equal(2, initial.CompliantPolicyCount);
+            Assert.Equal(4, initial.CompliantPolicyCount);
             Assert.Equal(2, initial.EventCompliantPolicyCount);
             Assert.Equal(1, initial.AuditTables);
             Assert.Equal(1, initial.AuditRlsForcedTables);
@@ -81,6 +97,14 @@ public sealed class MigrationRegressionTests
             Assert.Equal(1, initial.StorageObjectFkProfile);
             Assert.Equal(1, initial.StorageObjectUniqueIndex);
             Assert.Equal(8, initial.StorageObjectChecks);
+            Assert.Equal(1, initial.StorageCredentialTables);
+            Assert.Equal(1, initial.StorageCredentialRlsForcedTables);
+            Assert.Equal(1, initial.StorageCredentialPolicies);
+            Assert.Equal(1, initial.StorageCredentialFkTenant);
+            Assert.Equal(1, initial.StorageQuotaTables);
+            Assert.Equal(1, initial.StorageQuotaRlsForcedTables);
+            Assert.Equal(1, initial.StorageQuotaPolicies);
+            Assert.Equal(1, initial.StorageQuotaFkTenant);
 
             await MigrateAsync(null);
             var repeatedUp = await SnapshotAsync();
@@ -104,6 +128,10 @@ public sealed class MigrationRegressionTests
             Assert.Equal(0, objectOnlyDown.StorageObjectFkProfile);
             Assert.Equal(0, objectOnlyDown.StorageObjectUniqueIndex);
             Assert.Equal(0, objectOnlyDown.StorageObjectChecks);
+            Assert.Equal(0, objectOnlyDown.StorageCredentialTables);
+            Assert.Equal(0, objectOnlyDown.StorageCredentialPolicies);
+            Assert.Equal(0, objectOnlyDown.StorageQuotaTables);
+            Assert.Equal(0, objectOnlyDown.StorageQuotaPolicies);
 
             await using (var admin = await OpenTempAsync("postgres"))
             {
@@ -170,6 +198,10 @@ public sealed class MigrationRegressionTests
             Assert.Equal(0, partialDown.StoragePolicies);
             Assert.Equal(0, partialDown.StorageObjectTables);
             Assert.Equal(0, partialDown.StorageObjectPolicies);
+            Assert.Equal(0, partialDown.StorageCredentialTables);
+            Assert.Equal(0, partialDown.StorageCredentialPolicies);
+            Assert.Equal(0, partialDown.StorageQuotaTables);
+            Assert.Equal(0, partialDown.StorageQuotaPolicies);
             Assert.False(partialDown.StorageSchemaUsage);
 
             await MigrateAsync(null);
@@ -195,6 +227,10 @@ public sealed class MigrationRegressionTests
             Assert.Equal(0, downToZero.StoragePolicies);
             Assert.Equal(0, downToZero.StorageObjectTables);
             Assert.Equal(0, downToZero.StorageObjectPolicies);
+            Assert.Equal(0, downToZero.StorageCredentialTables);
+            Assert.Equal(0, downToZero.StorageCredentialPolicies);
+            Assert.Equal(0, downToZero.StorageQuotaTables);
+            Assert.Equal(0, downToZero.StorageQuotaPolicies);
             Assert.False(downToZero.StorageSchemaUsage);
 
             await MigrateAsync(null);
@@ -206,7 +242,7 @@ public sealed class MigrationRegressionTests
             AssertSnapshotsEqual(initial, repeatedAfterCycle);
 
             _output.WriteLine(
-                $"Migration regression metrics: migrations=6 tenantTables=3 rlsForcedTables=2 policies=2 storageTables=1 storageRlsForced=1 " +
+                $"Migration regression metrics: migrations=8 tenantTables=3 rlsForcedTables=2 policies=2 storageTables=1 storageRlsForced=1 " +
                 $"storageObjectTables=1 storageObjectRlsForced=1 storageObjectPolicies=1 storageObjectChecks=8 " +
                 $"eventTables=2 eventRlsForcedTables=2 eventPolicies=2 compliantPolicies=2 eventCompliantPolicies=2 " +
                 $"auditTables=1 auditRlsForcedTables=1 auditPolicies=1 auditTriggers=2 schemaUsage=true " +
@@ -352,21 +388,21 @@ public sealed class MigrationRegressionTests
         var rlsForcedTables = await ScalarLongAsync(
             connection,
             "SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace " +
-            "WHERE n.nspname = 'tenancy' AND c.relname IN ('membership', 'role_assignment') " +
+            "WHERE n.nspname = 'tenancy' AND c.relname IN ('membership', 'role_assignment', 'role', 'role_permission') " +
             "AND c.relrowsecurity AND c.relforcerowsecurity");
         var policies = await ScalarLongAsync(
             connection,
             "SELECT count(*) FROM pg_policies WHERE schemaname = 'tenancy' " +
-            "AND tablename IN ('membership', 'role_assignment') AND policyname = 'tenant_isolation_policy'");
+            "AND tablename IN ('membership', 'role_assignment', 'role', 'role_permission') AND policyname = 'tenant_isolation_policy'");
         var tenantPolicies = await ScalarLongAsync(
             connection,
             "SELECT count(*) FROM pg_policies WHERE schemaname = 'tenancy' " +
-            "AND tablename IN ('membership', 'role_assignment') " +
+            "AND tablename IN ('membership', 'role_assignment', 'role', 'role_permission') " +
             "AND 'cvna_app' = ANY(roles) AND 'cvna_worker' = ANY(roles) AND cmd = 'ALL' AND permissive = 'PERMISSIVE'");
         var compliantPolicyCount = await ScalarLongAsync(
             connection,
             "SELECT count(*) FROM pg_policies WHERE schemaname = 'tenancy' " +
-            "AND tablename IN ('membership', 'role_assignment') AND policyname = 'tenant_isolation_policy' " +
+            "AND tablename IN ('membership', 'role_assignment', 'role', 'role_permission') AND policyname = 'tenant_isolation_policy' " +
             "AND qual LIKE '%app.tenant_id%' AND with_check LIKE '%app.tenant_id%' " +
             "AND 'cvna_app' = ANY(roles) AND 'cvna_worker' = ANY(roles) AND cmd = 'ALL' AND permissive = 'PERMISSIVE'");
         var appSchemaUsage = await RlsDatabaseFixture.ScalarAsync<bool>(
@@ -378,7 +414,7 @@ public sealed class MigrationRegressionTests
             "coalesce(array_to_string(roles, ','), '') || ':' || coalesce(qual, '') || ':' || " +
             "coalesce(with_check, ''), '||' ORDER BY schemaname, tablename, policyname), '') " +
             "FROM pg_policies WHERE schemaname = 'tenancy' " +
-            "AND tablename IN ('membership', 'role_assignment')");
+            "AND tablename IN ('membership', 'role_assignment', 'role', 'role_permission')");
 
         var eventTables = await ScalarLongAsync(
             connection,
@@ -465,6 +501,26 @@ public sealed class MigrationRegressionTests
             "SELECT count(*) FROM pg_constraint c JOIN pg_class t ON t.oid = c.conrelid " +
             "JOIN pg_namespace n ON n.oid = t.relnamespace " +
             "WHERE n.nspname = 'storage' AND t.relname = 'storage_object' AND c.contype = 'c'");
+        var storageCredentialTables = await ScalarLongAsync(connection,
+            "SELECT count(*) FROM pg_tables WHERE schemaname = 'storage' AND tablename = 'storage_credential'");
+        var storageCredentialRlsForcedTables = await ScalarLongAsync(connection,
+            "SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace " +
+            "WHERE n.nspname = 'storage' AND c.relname = 'storage_credential' AND c.relrowsecurity AND c.relforcerowsecurity");
+        var storageCredentialPolicies = await ScalarLongAsync(connection,
+            "SELECT count(*) FROM pg_policies WHERE schemaname = 'storage' AND tablename = 'storage_credential' " +
+            "AND policyname = 'tenant_isolation_policy' AND qual LIKE '%app.tenant_id%' AND with_check LIKE '%app.tenant_id%'");
+        var storageCredentialFkTenant = await ScalarLongAsync(connection,
+            "SELECT count(*) FROM pg_constraint WHERE conname = 'fk_storage_credential_tenant' AND contype = 'f'");
+        var storageQuotaTables = await ScalarLongAsync(connection,
+            "SELECT count(*) FROM pg_tables WHERE schemaname = 'storage' AND tablename = 'storage_quota_reservation'");
+        var storageQuotaRlsForcedTables = await ScalarLongAsync(connection,
+            "SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace " +
+            "WHERE n.nspname = 'storage' AND c.relname = 'storage_quota_reservation' AND c.relrowsecurity AND c.relforcerowsecurity");
+        var storageQuotaPolicies = await ScalarLongAsync(connection,
+            "SELECT count(*) FROM pg_policies WHERE schemaname = 'storage' AND tablename = 'storage_quota_reservation' " +
+            "AND policyname = 'tenant_isolation_policy' AND qual LIKE '%app.tenant_id%' AND with_check LIKE '%app.tenant_id%'");
+        var storageQuotaFkTenant = await ScalarLongAsync(connection,
+            "SELECT count(*) FROM pg_constraint WHERE conname = 'fk_storage_quota_reservation_tenant' AND contype = 'f'");
         var storageSchemaUsage = await RlsDatabaseFixture.ScalarAsync<bool>(
             connection,
             "SELECT CASE WHEN EXISTS (SELECT 1 FROM pg_namespace WHERE nspname = 'storage') " +
@@ -500,6 +556,14 @@ public sealed class MigrationRegressionTests
             storageObjectFkProfile,
             storageObjectUniqueIndex,
             storageObjectChecks,
+            storageCredentialTables,
+            storageCredentialRlsForcedTables,
+            storageCredentialPolicies,
+            storageCredentialFkTenant,
+            storageQuotaTables,
+            storageQuotaRlsForcedTables,
+            storageQuotaPolicies,
+            storageQuotaFkTenant,
             storageSchemaUsage);
     }
 
@@ -566,6 +630,14 @@ public sealed class MigrationRegressionTests
         Assert.Equal(expected.StorageObjectFkProfile, actual.StorageObjectFkProfile);
         Assert.Equal(expected.StorageObjectUniqueIndex, actual.StorageObjectUniqueIndex);
         Assert.Equal(expected.StorageObjectChecks, actual.StorageObjectChecks);
+        Assert.Equal(expected.StorageCredentialTables, actual.StorageCredentialTables);
+        Assert.Equal(expected.StorageCredentialRlsForcedTables, actual.StorageCredentialRlsForcedTables);
+        Assert.Equal(expected.StorageCredentialPolicies, actual.StorageCredentialPolicies);
+        Assert.Equal(expected.StorageCredentialFkTenant, actual.StorageCredentialFkTenant);
+        Assert.Equal(expected.StorageQuotaTables, actual.StorageQuotaTables);
+        Assert.Equal(expected.StorageQuotaRlsForcedTables, actual.StorageQuotaRlsForcedTables);
+        Assert.Equal(expected.StorageQuotaPolicies, actual.StorageQuotaPolicies);
+        Assert.Equal(expected.StorageQuotaFkTenant, actual.StorageQuotaFkTenant);
         Assert.Equal(expected.StorageSchemaUsage, actual.StorageSchemaUsage);
     }
 
@@ -624,5 +696,13 @@ public sealed class MigrationRegressionTests
         long StorageObjectFkProfile,
         long StorageObjectUniqueIndex,
         long StorageObjectChecks,
+        long StorageCredentialTables,
+        long StorageCredentialRlsForcedTables,
+        long StorageCredentialPolicies,
+        long StorageCredentialFkTenant,
+        long StorageQuotaTables,
+        long StorageQuotaRlsForcedTables,
+        long StorageQuotaPolicies,
+        long StorageQuotaFkTenant,
         bool StorageSchemaUsage);
 }

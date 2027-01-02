@@ -2,6 +2,8 @@
   <ItemGroup>
     <ProjectReference Include="..\..\modules\Tenancy\CloudVNA.Modules.Tenancy.Infrastructure\CloudVNA.Modules.Tenancy.Infrastructure.csproj" />
     <ProjectReference Include="..\..\modules\Storage\CloudVNA.Modules.Storage.Infrastructure\CloudVNA.Modules.Storage.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\modules\Gateways\CloudVNA.Modules.Gateways.Infrastructure\CloudVNA.Modules.Gateways.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\modules\Identity\CloudVNA.Modules.Identity.Infrastructure\CloudVNA.Modules.Identity.Infrastructure.csproj" />
   </ItemGroup>
 
   <ItemGroup>

@@ -254,6 +254,490 @@ namespace CloudVNA.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("CloudVNA.Modules.Gateways.Domain.CallingAeBinding", b =>
+                {
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("tenant_id");
+
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset>("BoundAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("bound_at");
+
+                    b.Property<string>("CallingAeTitle")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)")
+                        .HasColumnName("calling_ae_title");
+
+                    b.Property<Guid>("GatewayId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("gateway_id");
+
+                    b.HasKey("TenantId", "Id");
+
+                    b.HasIndex("TenantId", "CallingAeTitle")
+                        .IsUnique()
+                        .HasDatabaseName("ux_calling_ae_binding_tenant_title");
+
+                    b.HasIndex("TenantId", "GatewayId")
+                        .HasDatabaseName("ix_calling_ae_binding_tenant_gateway");
+
+                    b.ToTable("calling_ae_binding", "gateways", t =>
+                        {
+                            t.HasCheckConstraint("ck_calling_ae_binding_title", "\"calling_ae_title\" ~ '^[A-Z0-9_ -]{1,16}$'");
+                        });
+                });
+
+            modelBuilder.Entity("CloudVNA.Modules.Gateways.Domain.EnrollmentToken", b =>
+                {
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("tenant_id");
+
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset?>("ConsumedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("consumed_at");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset>("ExpiresAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("expires_at");
+
+                    b.Property<Guid>("GatewayId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("gateway_id");
+
+                    b.Property<string>("Purpose")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)")
+                        .HasColumnName("purpose");
+
+                    b.Property<DateTimeOffset?>("RevokedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("revoked_at");
+
+                    b.Property<string>("TokenHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("token_hash");
+
+                    b.HasKey("TenantId", "Id");
+
+                    b.HasIndex("TenantId", "GatewayId")
+                        .HasDatabaseName("ix_enrollment_token_tenant_gateway");
+
+                    b.HasIndex("TenantId", "TokenHash")
+                        .IsUnique()
+                        .HasDatabaseName("ux_enrollment_token_tenant_hash");
+
+                    b.ToTable("enrollment_token", "gateways", t =>
+                        {
+                            t.HasCheckConstraint("ck_enrollment_token_expires", "\"expires_at\" > \"created_at\"");
+
+                            t.HasCheckConstraint("ck_enrollment_token_hash", "\"token_hash\" ~ '^[0-9a-f]{64}$'");
+
+                            t.HasCheckConstraint("ck_enrollment_token_purpose", "char_length(\"purpose\") BETWEEN 1 AND 32");
+                        });
+                });
+
+            modelBuilder.Entity("CloudVNA.Modules.Gateways.Domain.Gateway", b =>
+                {
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("tenant_id");
+
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)")
+                        .HasColumnName("name");
+
+                    b.Property<DateTimeOffset>("RegisteredAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("registered_at");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)")
+                        .HasColumnName("status");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("TenantId", "Id");
+
+                    b.HasIndex("TenantId", "Name")
+                        .IsUnique()
+                        .HasDatabaseName("ux_gateway_tenant_name");
+
+                    b.ToTable("gateway", "gateways", t =>
+                        {
+                            t.HasCheckConstraint("ck_gateway_name", "char_length(btrim(\"name\")) BETWEEN 1 AND 128");
+
+                            t.HasCheckConstraint("ck_gateway_status", "\"status\" IN ('Active','Suspended')");
+                        });
+                });
+
+            modelBuilder.Entity("CloudVNA.Modules.Gateways.Domain.GatewayCallbackProfile", b =>
+                {
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("tenant_id");
+
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("CallbackAeTitle")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)")
+                        .HasColumnName("callback_ae_title");
+
+                    b.Property<Guid>("GatewayId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("gateway_id");
+
+                    b.Property<string>("Host")
+                        .IsRequired()
+                        .HasMaxLength(253)
+                        .HasColumnType("character varying(253)")
+                        .HasColumnName("host");
+
+                    b.Property<int>("MaxConcurrency")
+                        .HasColumnType("integer")
+                        .HasColumnName("max_concurrency");
+
+                    b.Property<int>("Port")
+                        .HasColumnType("integer")
+                        .HasColumnName("port");
+
+                    b.Property<DateTimeOffset>("RegisteredAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("registered_at");
+
+                    b.Property<string>("TlsFingerprintSha256")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("tls_fingerprint_sha256");
+
+                    b.HasKey("TenantId", "Id");
+
+                    b.HasIndex("TenantId", "GatewayId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_gateway_callback_profile_tenant_gateway");
+
+                    b.ToTable("gateway_callback_profile", "gateways", t =>
+                        {
+                            t.HasCheckConstraint("ck_gateway_callback_profile_concurrency", "\"max_concurrency\" BETWEEN 1 AND 1024");
+
+                            t.HasCheckConstraint("ck_gateway_callback_profile_fingerprint", "\"tls_fingerprint_sha256\" ~ '^[0-9a-f]{64}$'");
+
+                            t.HasCheckConstraint("ck_gateway_callback_profile_port", "\"port\" BETWEEN 1 AND 65535");
+
+                            t.HasCheckConstraint("ck_gateway_callback_profile_title", "\"callback_ae_title\" ~ '^[A-Z0-9_ -]{1,16}$'");
+                        });
+                });
+
+            modelBuilder.Entity("CloudVNA.Modules.Identity.Domain.CertificateCredential", b =>
+                {
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("tenant_id");
+
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset?>("ActivatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("activated_at");
+
+                    b.Property<byte[]>("CertificateDer")
+                        .IsRequired()
+                        .HasColumnType("bytea")
+                        .HasColumnName("certificate_der");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<string>("DerSha256")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("der_sha256");
+
+                    b.Property<Guid>("GatewayId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("gateway_id");
+
+                    b.Property<string>("IssuerDn")
+                        .IsRequired()
+                        .HasMaxLength(512)
+                        .HasColumnType("character varying(512)")
+                        .HasColumnName("issuer_dn");
+
+                    b.Property<DateTimeOffset>("NotAfter")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("not_after");
+
+                    b.Property<DateTimeOffset>("NotBefore")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("not_before");
+
+                    b.Property<DateTimeOffset?>("OverlapUntil")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("overlap_until");
+
+                    b.Property<string>("RevocationReason")
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)")
+                        .HasColumnName("revocation_reason");
+
+                    b.Property<DateTimeOffset?>("RevokedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("revoked_at");
+
+                    b.Property<string>("SerialNumber")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("serial_number");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)")
+                        .HasColumnName("status");
+
+                    b.Property<string>("SubjectDn")
+                        .IsRequired()
+                        .HasMaxLength(512)
+                        .HasColumnType("character varying(512)")
+                        .HasColumnName("subject_dn");
+
+                    b.Property<Guid?>("SupersedesCredentialId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("supersedes_credential_id");
+
+                    b.HasKey("TenantId", "Id");
+
+                    b.HasIndex("TenantId", "DerSha256")
+                        .IsUnique()
+                        .HasDatabaseName("ux_certificate_credential_tenant_der_sha256");
+
+                    b.HasIndex("TenantId", "SerialNumber")
+                        .IsUnique()
+                        .HasDatabaseName("ux_certificate_credential_tenant_serial");
+
+                    b.HasIndex("TenantId", "GatewayId", "Status")
+                        .HasDatabaseName("ix_certificate_credential_tenant_gateway_status");
+
+                    b.ToTable("certificate_credential", "identity", t =>
+                        {
+                            t.HasCheckConstraint("ck_certificate_credential_der_sha256", "\"der_sha256\" ~ '^[0-9a-f]{64}$'");
+
+                            t.HasCheckConstraint("ck_certificate_credential_serial", "char_length(\"serial_number\") BETWEEN 1 AND 64");
+
+                            t.HasCheckConstraint("ck_certificate_credential_status", "\"status\" IN ('PendingActivation','Active','Revoked','Expired','Superseded')");
+
+                            t.HasCheckConstraint("ck_certificate_credential_validity", "\"not_after\" > \"not_before\"");
+                        });
+                });
+
+            modelBuilder.Entity("CloudVNA.Modules.Identity.Domain.CertificateRecoveryRequest", b =>
+                {
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("tenant_id");
+
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset?>("ApprovedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("approved_at");
+
+                    b.Property<Guid?>("ApprovedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("approved_by");
+
+                    b.Property<Guid>("CredentialId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("credential_id");
+
+                    b.Property<string>("DecisionReason")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)")
+                        .HasColumnName("decision_reason");
+
+                    b.Property<Guid>("GatewayId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("gateway_id");
+
+                    b.Property<Guid?>("IssuedCredentialId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("issued_credential_id");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)")
+                        .HasColumnName("reason");
+
+                    b.Property<DateTimeOffset>("RequestedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("requested_at");
+
+                    b.Property<Guid>("RequestedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("requested_by");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)")
+                        .HasColumnName("status");
+
+                    b.HasKey("TenantId", "Id");
+
+                    b.HasIndex("TenantId", "GatewayId")
+                        .HasDatabaseName("ix_certificate_recovery_request_tenant_gateway");
+
+                    b.HasIndex("TenantId", "CredentialId", "Status")
+                        .HasDatabaseName("ix_certificate_recovery_request_tenant_credential_status");
+
+                    b.ToTable("certificate_recovery_request", "identity", t =>
+                        {
+                            t.HasCheckConstraint("ck_certificate_recovery_request_reason", "char_length(btrim(\"reason\")) BETWEEN 1 AND 256");
+
+                            t.HasCheckConstraint("ck_certificate_recovery_request_status", "\"status\" IN ('Pending','Approved','Rejected')");
+                        });
+                });
+
+            modelBuilder.Entity("CloudVNA.Modules.Storage.Domain.StorageCredential", b =>
+                {
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("tenant_id");
+
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset?>("ActivatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("activated_at");
+
+                    b.Property<string>("Ciphertext")
+                        .IsRequired()
+                        .HasMaxLength(16384)
+                        .HasColumnType("character varying(16384)")
+                        .HasColumnName("ciphertext");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<string>("KeyId")
+                        .IsRequired()
+                        .HasMaxLength(512)
+                        .HasColumnType("character varying(512)")
+                        .HasColumnName("key_id");
+
+                    b.Property<string>("Nonce")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("nonce");
+
+                    b.Property<DateTimeOffset?>("OverlapUntil")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("overlap_until");
+
+                    b.Property<DateTimeOffset?>("RetiredAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("retired_at");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)")
+                        .HasColumnName("status");
+
+                    b.Property<Guid>("StorageProfileId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("storage_profile_id");
+
+                    b.Property<string>("StoredAlgorithmVersion")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("algorithm_version");
+
+                    b.Property<string>("Tag")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("tag");
+
+                    b.Property<int>("VersionNo")
+                        .HasColumnType("integer")
+                        .HasColumnName("version_no");
+
+                    b.HasKey("TenantId", "Id");
+
+                    b.HasIndex("TenantId", "StorageProfileId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_storage_credential_profile_active")
+                        .HasFilter("\"status\" = 'Active'");
+
+                    b.HasIndex("TenantId", "StorageProfileId", "Status")
+                        .HasDatabaseName("ix_storage_credential_profile_status");
+
+                    b.HasIndex("TenantId", "StorageProfileId", "VersionNo")
+                        .IsUnique()
+                        .HasDatabaseName("ux_storage_credential_profile_version");
+
+                    b.ToTable("storage_credential", "storage", t =>
+                        {
+                            t.HasCheckConstraint("ck_storage_credential_algorithm", "\"algorithm_version\" = 'AES-256-GCM:v1'");
+
+                            t.HasCheckConstraint("ck_storage_credential_envelope", "\"key_id\" <> '' AND char_length(\"key_id\") <= 512 AND \"nonce\" ~ '^[A-Za-z0-9+/]{16}$' AND \"tag\" ~ '^[A-Za-z0-9+/]{22}==$' AND \"ciphertext\" ~ '^[A-Za-z0-9+/]+={0,2}$' AND char_length(\"ciphertext\") <= 16384");
+
+                            t.HasCheckConstraint("ck_storage_credential_overlap", "(\"status\" = 'Draining' AND \"overlap_until\" IS NOT NULL) OR (\"status\" <> 'Draining' AND \"overlap_until\" IS NULL)");
+
+                            t.HasCheckConstraint("ck_storage_credential_retired", "(\"status\" IN ('Superseded', 'Revoked') AND \"retired_at\" IS NOT NULL) OR (\"status\" IN ('Active', 'Draining') AND \"retired_at\" IS NULL)");
+
+                            t.HasCheckConstraint("ck_storage_credential_status", "\"status\" IN ('Active', 'Draining', 'Superseded', 'Revoked')");
+
+                            t.HasCheckConstraint("ck_storage_credential_version", "\"version_no\" > 0");
+                        });
+                });
+
             modelBuilder.Entity("CloudVNA.Modules.Storage.Domain.StorageObject", b =>
                 {
                     b.Property<Guid>("TenantId")
@@ -503,6 +987,83 @@ namespace CloudVNA.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("CloudVNA.Modules.Storage.Domain.StorageQuotaReservation", b =>
+                {
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("tenant_id");
+
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset?>("ConfirmedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("confirmed_at");
+
+                    b.Property<long?>("ConfirmedBytes")
+                        .HasColumnType("bigint")
+                        .HasColumnName("confirmed_bytes");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset>("ExpiresAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("expires_at");
+
+                    b.Property<DateTimeOffset?>("ReleasedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("released_at");
+
+                    b.Property<long>("RequestedBytes")
+                        .HasColumnType("bigint")
+                        .HasColumnName("requested_bytes");
+
+                    b.Property<string>("ReservationKey")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)")
+                        .HasColumnName("reservation_key");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)")
+                        .HasColumnName("status");
+
+                    b.Property<Guid>("StorageProfileId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("storage_profile_id");
+
+                    b.HasKey("TenantId", "Id");
+
+                    b.HasIndex("TenantId", "ReservationKey")
+                        .IsUnique()
+                        .HasDatabaseName("ux_storage_quota_reservation_tenant_key");
+
+                    b.HasIndex("TenantId", "StorageProfileId", "Status")
+                        .HasDatabaseName("ix_storage_quota_reservation_profile_status");
+
+                    b.ToTable("storage_quota_reservation", "storage", t =>
+                        {
+                            t.HasCheckConstraint("ck_storage_quota_confirmed", "\"confirmed_bytes\" IS NULL OR (\"confirmed_bytes\" > 0 AND \"confirmed_bytes\" <= \"requested_bytes\")");
+
+                            t.HasCheckConstraint("ck_storage_quota_expiry", "\"expires_at\" > \"created_at\"");
+
+                            t.HasCheckConstraint("ck_storage_quota_key", "\"reservation_key\" ~ '^[A-Za-z0-9][A-Za-z0-9:_-]{0,127}$'");
+
+                            t.HasCheckConstraint("ck_storage_quota_released", "(\"status\" = 'Released' AND \"released_at\" IS NOT NULL) OR (\"status\" <> 'Released' AND \"released_at\" IS NULL)");
+
+                            t.HasCheckConstraint("ck_storage_quota_requested_positive", "\"requested_bytes\" > 0");
+
+                            t.HasCheckConstraint("ck_storage_quota_status", "\"status\" IN ('Reserved', 'Confirmed', 'Released', 'Expired')");
+
+                            t.HasCheckConstraint("ck_storage_quota_status_fields", "(\"status\" = 'Confirmed' AND \"confirmed_bytes\" IS NOT NULL AND \"confirmed_at\" IS NOT NULL) OR (\"status\" <> 'Confirmed' AND \"confirmed_bytes\" IS NULL AND \"confirmed_at\" IS NULL)");
+                        });
+                });
+
             modelBuilder.Entity("CloudVNA.Modules.Tenancy.Domain.Membership", b =>
                 {
                     b.Property<Guid>("TenantId")
@@ -536,6 +1097,132 @@ namespace CloudVNA.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("CloudVNA.Modules.Tenancy.Domain.PlatformAccessTicket", b =>
+                {
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("tenant_id");
+
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset?>("ApprovedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("approved_at");
+
+                    b.Property<Guid?>("ApprovedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("approved_by");
+
+                    b.Property<string>("DecisionReason")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)")
+                        .HasColumnName("decision_reason");
+
+                    b.Property<DateTimeOffset>("ExpiresAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("expires_at");
+
+                    b.PrimitiveCollection<string[]>("Permissions")
+                        .IsRequired()
+                        .HasColumnType("text[]")
+                        .HasColumnName("permissions");
+
+                    b.Property<string>("ReasonCode")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)")
+                        .HasColumnName("reason_code");
+
+                    b.Property<DateTimeOffset?>("RejectedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("rejected_at");
+
+                    b.Property<Guid?>("RejectedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("rejected_by");
+
+                    b.Property<DateTimeOffset>("RequestedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("requested_at");
+
+                    b.Property<Guid>("RequestedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("requested_by");
+
+                    b.Property<DateTimeOffset?>("RevokedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("revoked_at");
+
+                    b.Property<Guid?>("RevokedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("revoked_by");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)")
+                        .HasColumnName("status");
+
+                    b.HasKey("TenantId", "Id");
+
+                    b.HasIndex("TenantId", "RequestedBy")
+                        .HasDatabaseName("ix_platform_access_ticket_tenant_requester");
+
+                    b.HasIndex("TenantId", "Status", "ExpiresAt")
+                        .HasDatabaseName("ix_platform_access_ticket_tenant_status_expires");
+
+                    b.ToTable("platform_access_ticket", "tenancy", t =>
+                        {
+                            t.HasCheckConstraint("ck_platform_access_ticket_no_self_approval", "\"approved_by\" IS NULL OR \"approved_by\" <> \"requested_by\"");
+
+                            t.HasCheckConstraint("ck_platform_access_ticket_permissions", "cardinality(\"permissions\") > 0");
+
+                            t.HasCheckConstraint("ck_platform_access_ticket_reason", "char_length(btrim(\"reason_code\")) BETWEEN 1 AND 128");
+
+                            t.HasCheckConstraint("ck_platform_access_ticket_status", "\"status\" IN ('Pending','Approved','Rejected','Revoked','Expired')");
+                        });
+                });
+
+            modelBuilder.Entity("CloudVNA.Modules.Tenancy.Domain.Role", b =>
+                {
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("tenant_id");
+
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("code");
+
+                    b.Property<string>("DisplayName")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)")
+                        .HasColumnName("display_name");
+
+                    b.Property<bool>("IsSystem")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_system");
+
+                    b.HasKey("TenantId", "Id");
+
+                    b.HasIndex("TenantId", "Code")
+                        .IsUnique()
+                        .HasDatabaseName("ux_role_tenant_code");
+
+                    b.ToTable("role", "tenancy", t =>
+                        {
+                            t.HasCheckConstraint("ck_role_code", "\"code\" ~ '^[A-Za-z0-9_]{1,64}$'");
+                        });
+                });
+
             modelBuilder.Entity("CloudVNA.Modules.Tenancy.Domain.RoleAssignment", b =>
                 {
                     b.Property<Guid>("TenantId")
@@ -563,6 +1250,38 @@ namespace CloudVNA.Infrastructure.Migrations
                         .HasDatabaseName("ux_role_assignment_tenant_membership_role");
 
                     b.ToTable("role_assignment", "tenancy");
+                });
+
+            modelBuilder.Entity("CloudVNA.Modules.Tenancy.Domain.RolePermission", b =>
+                {
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("tenant_id");
+
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("PermissionCode")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)")
+                        .HasColumnName("permission_code");
+
+                    b.Property<Guid>("RoleId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("role_id");
+
+                    b.HasKey("TenantId", "Id");
+
+                    b.HasIndex("TenantId", "RoleId", "PermissionCode")
+                        .IsUnique()
+                        .HasDatabaseName("ux_role_permission_tenant_role_code");
+
+                    b.ToTable("role_permission", "tenancy", t =>
+                        {
+                            t.HasCheckConstraint("ck_role_permission_code", "\"permission_code\" ~ '^[A-Za-z0-9._-]{1,128}$'");
+                        });
                 });
 
             modelBuilder.Entity("CloudVNA.Modules.Tenancy.Domain.Tenant", b =>
@@ -597,6 +1316,46 @@ namespace CloudVNA.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("CloudVNA.Modules.Gateways.Domain.CallingAeBinding", b =>
+                {
+                    b.HasOne("CloudVNA.Modules.Gateways.Domain.Gateway", null)
+                        .WithMany()
+                        .HasForeignKey("TenantId", "GatewayId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_calling_ae_binding_gateway");
+                });
+
+            modelBuilder.Entity("CloudVNA.Modules.Gateways.Domain.EnrollmentToken", b =>
+                {
+                    b.HasOne("CloudVNA.Modules.Gateways.Domain.Gateway", null)
+                        .WithMany()
+                        .HasForeignKey("TenantId", "GatewayId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_enrollment_token_gateway");
+                });
+
+            modelBuilder.Entity("CloudVNA.Modules.Gateways.Domain.GatewayCallbackProfile", b =>
+                {
+                    b.HasOne("CloudVNA.Modules.Gateways.Domain.Gateway", null)
+                        .WithMany()
+                        .HasForeignKey("TenantId", "GatewayId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_gateway_callback_profile_gateway");
+                });
+
+            modelBuilder.Entity("CloudVNA.Modules.Storage.Domain.StorageCredential", b =>
+                {
+                    b.HasOne("CloudVNA.Modules.Storage.Domain.StorageProfile", null)
+                        .WithMany()
+                        .HasForeignKey("TenantId", "StorageProfileId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_storage_credential_profile");
+                });
+
             modelBuilder.Entity("CloudVNA.Modules.Storage.Domain.StorageObject", b =>
                 {
                     b.HasOne("CloudVNA.Modules.Storage.Domain.StorageProfile", null)
@@ -605,6 +1364,16 @@ namespace CloudVNA.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_storage_object_profile");
+                });
+
+            modelBuilder.Entity("CloudVNA.Modules.Storage.Domain.StorageQuotaReservation", b =>
+                {
+                    b.HasOne("CloudVNA.Modules.Storage.Domain.StorageProfile", null)
+                        .WithMany()
+                        .HasForeignKey("TenantId", "StorageProfileId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_storage_quota_reservation_profile");
                 });
 
             modelBuilder.Entity("CloudVNA.Modules.Tenancy.Domain.Membership", b =>
@@ -617,6 +1386,16 @@ namespace CloudVNA.Infrastructure.Migrations
                         .HasConstraintName("fk_membership_tenant");
                 });
 
+            modelBuilder.Entity("CloudVNA.Modules.Tenancy.Domain.Role", b =>
+                {
+                    b.HasOne("CloudVNA.Modules.Tenancy.Domain.Tenant", null)
+                        .WithMany()
+                        .HasForeignKey("TenantId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_role_tenant");
+                });
+
             modelBuilder.Entity("CloudVNA.Modules.Tenancy.Domain.RoleAssignment", b =>
                 {
                     b.HasOne("CloudVNA.Modules.Tenancy.Domain.Membership", null)
@@ -625,6 +1404,16 @@ namespace CloudVNA.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_role_assignment_membership");
+                });
+
+            modelBuilder.Entity("CloudVNA.Modules.Tenancy.Domain.RolePermission", b =>
+                {
+                    b.HasOne("CloudVNA.Modules.Tenancy.Domain.Role", null)
+                        .WithMany()
+                        .HasForeignKey("TenantId", "RoleId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_role_permission_role");
                 });
 #pragma warning restore 612, 618
         }

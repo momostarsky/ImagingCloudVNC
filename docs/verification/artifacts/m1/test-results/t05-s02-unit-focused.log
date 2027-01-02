@@ -1,0 +1,27 @@
+Test run for /home/dhz/proj/ImagingCloudVNC/tests/unit/CloudVNA.UnitTests/bin/Release/net10.0/CloudVNA.UnitTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.16)
+[xUnit.net 00:00:00.06]   Discovering: CloudVNA.UnitTests
+[xUnit.net 00:00:00.12]   Discovered:  CloudVNA.UnitTests
+[xUnit.net 00:00:00.14]   Starting:    CloudVNA.UnitTests
+  Passed CloudVNA.UnitTests.SseKmsStorageServiceTests.Key_unavailable_read_rejects_before_returning_stream [38 ms]
+  Passed CloudVNA.UnitTests.SseKmsStorageServiceTests.Constructor_resolves_sse_kms_profile_and_rejects_non_sse_modes [2 ms]
+  Passed CloudVNA.UnitTests.SseKmsStorageServiceTests.Put_injects_sse_kms_key_and_verifies_head_metadata [1 ms]
+  Passed CloudVNA.UnitTests.SseKmsStorageServiceTests.Kms_provider_errors_map_to_typed_fail_closed_exceptions(providerCategory: KmsKeyUnavailable, providerCode: "KMS.DisabledException", status: 400, expectedCode: "STORAGE_KMS_KEY_UNAVAILABLE", expectedCategory: KeyUnavailable) [1 ms]
+  Passed CloudVNA.UnitTests.SseKmsStorageServiceTests.Kms_provider_errors_map_to_typed_fail_closed_exceptions(providerCategory: KmsAccessDenied, providerCode: "KMS.AccessDeniedException", status: 400, expectedCode: "STORAGE_KMS_PERMISSION_DENIED", expectedCategory: PermissionDenied) [< 1 ms]
+  Passed CloudVNA.UnitTests.SseKmsStorageServiceTests.Kms_provider_errors_map_to_typed_fail_closed_exceptions(providerCategory: KmsKeyInvalid, providerCode: "KMS.InvalidKeyUsageException", status: 400, expectedCode: "STORAGE_KMS_KEY_INVALID", expectedCategory: KeyInvalid) [< 1 ms]
+  Passed CloudVNA.UnitTests.SseKmsStorageServiceTests.Kms_provider_errors_map_to_typed_fail_closed_exceptions(providerCategory: KmsKeyNotFound, providerCode: "KMS.NotFoundException", status: 400, expectedCode: "STORAGE_KMS_KEY_NOT_FOUND", expectedCategory: KeyNotFound) [< 1 ms]
+  Passed CloudVNA.UnitTests.SseKmsStorageServiceTests.Put_fails_closed_when_sse_kms_not_applied_or_key_mismatch(sseMethod: null, keyId: null, expectedCode: "STORAGE_KMS_SSE_NOT_APPLIED") [< 1 ms]
+  Passed CloudVNA.UnitTests.SseKmsStorageServiceTests.Put_fails_closed_when_sse_kms_not_applied_or_key_mismatch(sseMethod: "aws:kms", keyId: "alias/other-key", expectedCode: "STORAGE_KMS_KEY_MISMATCH") [< 1 ms]
+[xUnit.net 00:00:00.23]   Finished:    CloudVNA.UnitTests
+  Passed CloudVNA.UnitTests.SseKmsStorageServiceTests.Put_fails_closed_when_sse_kms_not_applied_or_key_mismatch(sseMethod: "AES256", keyId: "alias/contract-test", expectedCode: "STORAGE_KMS_SSE_NOT_APPLIED") [< 1 ms]
+  Passed CloudVNA.UnitTests.SseKmsStorageServiceTests.Raw_kms_error_code_maps_even_when_provider_category_is_generic_and_non_kms_passes_through [1 ms]
+  Passed CloudVNA.UnitTests.SseKmsStorageServiceTests.Head_verifies_sse_kms_metadata_and_returns_info [< 1 ms]
+  Passed CloudVNA.UnitTests.SseKmsStorageServiceTests.Put_rejects_request_with_conflicting_key_before_provider_call [< 1 ms]
+  Passed CloudVNA.UnitTests.SseKmsStorageServiceTests.Multipart_put_injects_sse_kms_key_and_verifies_head_metadata [< 1 ms]
+  Passed CloudVNA.UnitTests.SseKmsStorageServiceTests.Open_returns_stream_when_metadata_matches_and_disposes_on_mismatch [1 ms]
+
+Test Run Successful.
+Total tests: 15
+     Passed: 15
+ Total time: 0.5452 Seconds

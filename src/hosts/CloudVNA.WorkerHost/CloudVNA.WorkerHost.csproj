@@ -1,5 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
   <ItemGroup>
+    <ProjectReference Include="..\..\infrastructure\CloudVNA.Infrastructure\CloudVNA.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\..\modules\DicomMetadata\CloudVNA.Modules.DicomMetadata.Application\CloudVNA.Modules.DicomMetadata.Application.csproj" />
     <ProjectReference Include="..\..\modules\DicomMetadata\CloudVNA.Modules.DicomMetadata.Contracts\CloudVNA.Modules.DicomMetadata.Contracts.csproj" />
     <ProjectReference Include="..\..\modules\StorageCommitment\CloudVNA.Modules.StorageCommitment.Application\CloudVNA.Modules.StorageCommitment.Application.csproj" />

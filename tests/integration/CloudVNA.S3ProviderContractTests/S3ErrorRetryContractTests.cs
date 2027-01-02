@@ -316,7 +316,8 @@ internal sealed record FaultResponse(
     string? ErrorCode = null,
     string? Body = null,
     string? ETag = null,
-    int DelayMilliseconds = 0);
+    int DelayMilliseconds = 0,
+    string? ErrorMessage = null);
 
 /// <summary>最小本地 HTTP 故障注入端点，用于验证重试次数、超时映射与请求体回放。</summary>
 internal sealed class FaultInjectingS3Server : IAsyncDisposable
@@ -327,6 +328,7 @@ internal sealed class FaultInjectingS3Server : IAsyncDisposable
     private readonly Task _acceptLoop;
     private readonly bool _captureBodies;
     private readonly List<byte[]> _bodies = [];
+    private readonly List<IReadOnlyDictionary<string, string>> _headers = [];
     private int _requestCount;
 
     public FaultInjectingS3Server(
@@ -354,6 +356,17 @@ internal sealed class FaultInjectingS3Server : IAsyncDisposable
             lock (_bodies)
             {
                 return _bodies.ToArray();
+            }
+        }
+    }
+
+    public IReadOnlyList<IReadOnlyDictionary<string, string>> CapturedHeaders
+    {
+        get
+        {
+            lock (_headers)
+            {
+                return _headers.ToArray();
             }
         }
     }
@@ -410,6 +423,20 @@ internal sealed class FaultInjectingS3Server : IAsyncDisposable
         try
         {
             var attempt = Interlocked.Increment(ref _requestCount);
+            var capturedHeaders = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var key in context.Request.Headers.AllKeys)
+            {
+                if (key is not null)
+                {
+                    capturedHeaders[key] = context.Request.Headers[key] ?? string.Empty;
+                }
+            }
+
+            lock (_headers)
+            {
+                _headers.Add(capturedHeaders);
+            }
+
             if (context.Request.HasEntityBody)
             {
                 using var bodyStream = new MemoryStream();
@@ -432,7 +459,7 @@ internal sealed class FaultInjectingS3Server : IAsyncDisposable
             var payload = responseSpec.StatusCode >= 400
                 ? Encoding.UTF8.GetBytes(
                     $"<?xml version=\"1.0\" encoding=\"UTF-8\"?><Error><Code>{responseSpec.ErrorCode ?? "InternalError"}</Code>" +
-                    "<Message>injected error</Message><RequestId>injected-request-id</RequestId></Error>")
+                    $"<Message>{responseSpec.ErrorMessage ?? "injected error"}</Message><RequestId>injected-request-id</RequestId></Error>")
                 : Encoding.UTF8.GetBytes(responseSpec.Body ?? string.Empty);
             var response = context.Response;
             response.StatusCode = responseSpec.StatusCode;

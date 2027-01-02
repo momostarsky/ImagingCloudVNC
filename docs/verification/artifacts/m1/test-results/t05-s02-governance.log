@@ -1,0 +1,12 @@
+{
+  "tool": "governance-config-check",
+  "workflows": 3,
+  "workflowJobs": 9,
+  "requiredChecks": 9,
+  "prTemplateFields": 8,
+  "codeowners": [
+    "@momostarsky"
+  ],
+  "findings": [],
+  "result": "PASS"
+}

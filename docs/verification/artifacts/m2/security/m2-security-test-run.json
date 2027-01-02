@@ -1,0 +1,26 @@
+{
+  "requirement": "CVNA-M2-T10-S02",
+  "suite": "m2-security-negative-matrix",
+  "totalCases": 32,
+  "passed": 32,
+  "failed": 0,
+  "pass": 20,
+  "passControl": 12,
+  "firstRun": {
+    "defectsP0": 0,
+    "defectsP1": 0,
+    "defectsP2": 0
+  },
+  "rerun": {
+    "defectsP0": 0,
+    "defectsP1": 0,
+    "defectsP2": 0
+  },
+  "p0": 0,
+  "p1": 0,
+  "externalBlocked": [
+    "XGW-003",
+    "XGW-004"
+  ],
+  "recordedAtUtc": "2027-01-02T10:23:49Z"
+}

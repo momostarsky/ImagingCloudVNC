@@ -1,0 +1,51 @@
+Test run for /home/dhz/proj/ImagingCloudVNC/tests/unit/CloudVNA.UnitTests/bin/Release/net10.0/CloudVNA.UnitTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.16)
+[xUnit.net 00:00:00.09]   Discovering: CloudVNA.UnitTests
+[xUnit.net 00:00:00.23]   Discovered:  CloudVNA.UnitTests
+[xUnit.net 00:00:00.30]   Starting:    CloudVNA.UnitTests
+  Passed CloudVNA.UnitTests.StorageEncryptionContractTests.Sse_kms_with_local_kek_fails_closed_at_resolver_and_reference_constructor [86 ms]
+  Passed CloudVNA.UnitTests.StorageEncryptionContractTests.Resolve_parses_envelope_profile_with_kms_or_local_kek_reference(keyRef: "arn:aws:kms:ap-southeast-1:123456789012:key/111111"···, expectedKind: AwsKmsKey, expectedKmsBacked: True) [19 ms]
+  Passed CloudVNA.UnitTests.StorageEncryptionContractTests.Resolve_parses_envelope_profile_with_kms_or_local_kek_reference(keyRef: "local-kek://cvna-dev-01", expectedKind: LocalKek, expectedKmsBacked: False) [2 ms]
+  Passed CloudVNA.UnitTests.StorageEncryptionContractTests.Resolve_parses_envelope_profile_with_kms_or_local_kek_reference(keyRef: "alias/cvna-envelope", expectedKind: AwsKmsAlias, expectedKmsBacked: True) [< 1 ms]
+  Passed CloudVNA.UnitTests.StorageEncryptionContractTests.Aad_rejects_empty_tenant_profile_or_object_ids [< 1 ms]
+  Passed CloudVNA.UnitTests.StorageEncryptionContractTests.Parse_rejects_non_reference_or_malformed_inputs_fail_closed(encryptionKeyRef: "local-kek://") [< 1 ms]
+  Passed CloudVNA.UnitTests.StorageEncryptionContractTests.Parse_rejects_non_reference_or_malformed_inputs_fail_closed(encryptionKeyRef: "super-secret-plaintext-key") [< 1 ms]
+  Passed CloudVNA.UnitTests.StorageEncryptionContractTests.Parse_rejects_non_reference_or_malformed_inputs_fail_closed(encryptionKeyRef: "11111111-2222-3333-4444-555555555555") [< 1 ms]
+  Passed CloudVNA.UnitTests.StorageEncryptionContractTests.Parse_rejects_non_reference_or_malformed_inputs_fail_closed(encryptionKeyRef: "projects/p/keys/1") [< 1 ms]
+  Passed CloudVNA.UnitTests.StorageEncryptionContractTests.Parse_rejects_non_reference_or_malformed_inputs_fail_closed(encryptionKeyRef: "local-kek://cvna-dev\n") [< 1 ms]
+  Passed CloudVNA.UnitTests.StorageEncryptionContractTests.Parse_rejects_non_reference_or_malformed_inputs_fail_closed(encryptionKeyRef: "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY") [< 1 ms]
+  Passed CloudVNA.UnitTests.StorageEncryptionContractTests.Parse_rejects_non_reference_or_malformed_inputs_fail_closed(encryptionKeyRef: "alias/cvna\x01") [< 1 ms]
+  Passed CloudVNA.UnitTests.StorageEncryptionContractTests.Parse_rejects_non_reference_or_malformed_inputs_fail_closed(encryptionKeyRef: "local-kek://cvna key") [< 1 ms]
+  Passed CloudVNA.UnitTests.StorageEncryptionContractTests.Parse_rejects_non_reference_or_malformed_inputs_fail_closed(encryptionKeyRef: "arn:aws:kms:eu-west-2:12345:key/11111111-2222-3333"···) [< 1 ms]
+  Passed CloudVNA.UnitTests.StorageEncryptionContractTests.Parse_rejects_non_reference_or_malformed_inputs_fail_closed(encryptionKeyRef: "alias/") [< 1 ms]
+  Passed CloudVNA.UnitTests.StorageEncryptionContractTests.Parse_rejects_non_reference_or_malformed_inputs_fail_closed(encryptionKeyRef: " arn:aws:kms:ap-southeast-1:123456789012:key/11111"···) [< 1 ms]
+  Passed CloudVNA.UnitTests.StorageEncryptionContractTests.Parse_rejects_non_reference_or_malformed_inputs_fail_closed(encryptionKeyRef: "AKIAIOSFODNN7EXAMPLE") [< 1 ms]
+  Passed CloudVNA.UnitTests.StorageEncryptionContractTests.Parse_rejects_non_reference_or_malformed_inputs_fail_closed(encryptionKeyRef: "arn:aws:kms:eu-west-2:123456789012:alias/") [4 ms]
+  Passed CloudVNA.UnitTests.StorageEncryptionContractTests.Parse_rejects_non_reference_or_malformed_inputs_fail_closed(encryptionKeyRef: "local-kek://bad/name") [< 1 ms]
+  Passed CloudVNA.UnitTests.StorageEncryptionContractTests.Parse_fails_closed_when_encryption_mode_is_undefined(rawMode: 999, encryptionKeyRef: "arn:aws:kms:ap-southeast-1:123456789012:key/111111"···) [< 1 ms]
+  Passed CloudVNA.UnitTests.StorageEncryptionContractTests.Parse_fails_closed_when_encryption_mode_is_undefined(rawMode: 999, encryptionKeyRef: null) [< 1 ms]
+  Passed CloudVNA.UnitTests.StorageEncryptionContractTests.Parse_fails_closed_when_encryption_mode_is_undefined(rawMode: -1, encryptionKeyRef: "local-kek://cvna-dev") [< 1 ms]
+  Passed CloudVNA.UnitTests.StorageEncryptionContractTests.Key_reference_constructor_rejects_undefined_kind_or_invalid_key_id [< 1 ms]
+  Passed CloudVNA.UnitTests.StorageEncryptionContractTests.Parse_fails_closed_when_key_reference_is_not_configured(mode: EnvelopeAesGcm, encryptionKeyRef: "") [< 1 ms]
+  Passed CloudVNA.UnitTests.StorageEncryptionContractTests.Parse_fails_closed_when_key_reference_is_not_configured(mode: SseKms, encryptionKeyRef: null) [< 1 ms]
+  Passed CloudVNA.UnitTests.StorageEncryptionContractTests.Parse_fails_closed_when_key_reference_is_not_configured(mode: SseKms, encryptionKeyRef: "   ") [< 1 ms]
+  Passed CloudVNA.UnitTests.StorageEncryptionContractTests.Parse_fails_closed_when_key_reference_is_not_configured(mode: EnvelopeAesGcm, encryptionKeyRef: null) [< 1 ms]
+  Passed CloudVNA.UnitTests.StorageEncryptionContractTests.Parse_fails_closed_when_key_reference_is_not_configured(mode: SseKms, encryptionKeyRef: "") [< 1 ms]
+  Passed CloudVNA.UnitTests.StorageEncryptionContractTests.Parse_fails_closed_when_key_reference_is_not_configured(mode: EnvelopeAesGcm, encryptionKeyRef: "\t\n") [< 1 ms]
+  Passed CloudVNA.UnitTests.StorageEncryptionContractTests.Resolve_parses_kms_reference_for_sse_kms_profile(keyRef: "alias/cvna-primary", expectedKind: AwsKmsAlias) [< 1 ms]
+  Passed CloudVNA.UnitTests.StorageEncryptionContractTests.Resolve_parses_kms_reference_for_sse_kms_profile(keyRef: "arn:aws:kms:eu-west-2:123456789012:alias/cvna-prim"···, expectedKind: AwsKmsAlias) [2 ms]
+  Passed CloudVNA.UnitTests.StorageEncryptionContractTests.Resolve_parses_kms_reference_for_sse_kms_profile(keyRef: "arn:aws:kms:ap-southeast-1:123456789012:key/111111"···, expectedKind: AwsKmsKey) [< 1 ms]
+  Passed CloudVNA.UnitTests.StorageEncryptionContractTests.Resolve_requires_profile_and_rejects_undefined_profile_mode [8 ms]
+  Passed CloudVNA.UnitTests.StorageEncryptionContractTests.Kms_data_key_zeroizes_plaintext_on_dispose_and_redacts_to_string [12 ms]
+  Passed CloudVNA.UnitTests.StorageEncryptionContractTests.Parse_rejects_plaintext_like_base64_or_overlong_references_fail_closed [< 1 ms]
+  Passed CloudVNA.UnitTests.StorageEncryptionContractTests.Kms_data_key_and_envelope_reject_invalid_values [1 ms]
+[xUnit.net 00:00:00.51]   Finished:    CloudVNA.UnitTests
+  Passed CloudVNA.UnitTests.StorageEncryptionContractTests.Aad_canonical_binding_is_deterministic_and_distinct_per_object_or_tenant_or_profile [2 ms]
+  Passed CloudVNA.UnitTests.StorageEncryptionContractTests.Envelope_metadata_enforces_aes_256_gcm_v1_fields_and_canonical_base64 [2 ms]
+  Passed CloudVNA.UnitTests.StorageEncryptionContractTests.Encryption_contract_surface_is_provider_neutral_and_has_no_secret_material_properties [2 ms]
+
+Test Run Successful.
+Total tests: 39
+     Passed: 39
+ Total time: 1.0289 Seconds

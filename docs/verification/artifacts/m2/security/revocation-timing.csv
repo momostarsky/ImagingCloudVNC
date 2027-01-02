@@ -1,0 +1,4 @@
+operation,path,measured_ms,threshold_ms,within_sla,measurement_kind,recorded_at_utc
+role_change_to_new_permission,active_invalidation,0.0111,5000,true,wall_clock_stopwatch,2027-01-02T09:00:30Z
+token_revocation_to_deny,active_invalidation,0.0055,5000,true,wall_clock_stopwatch,2027-01-02T09:00:30Z
+ttl_fallback_convergence,ttl_fallback,30000.0000,30000,true,simulated_clock_advance,2027-01-02T09:00:30Z

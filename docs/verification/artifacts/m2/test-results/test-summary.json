@@ -1,0 +1,52 @@
+{
+  "schema": "cvna-m2-test-summary:v1",
+  "milestone": "M2",
+  "recordedAtUtc": "2027-01-02T10:00:00Z",
+  "environment": "LOCAL_EQUIVALENT",
+  "unitTests": {
+    "total": 302,
+    "passed": 302,
+    "failed": 0,
+    "skipped": 0
+  },
+  "architectureTests": {
+    "total": 52,
+    "passed": 52,
+    "failed": 0
+  },
+  "rlsTests": {
+    "total": 58,
+    "passed": 58,
+    "failed": 0
+  },
+  "s3ContractTests": {
+    "total": 40,
+    "passed": 40,
+    "failed": 0
+  },
+  "x0Regression": {
+    "passCount": 12,
+    "failCount": 0
+  },
+  "governanceCheck": "PASS",
+  "buildWarnings": 0,
+  "defects": {
+    "p0": 0,
+    "p1": 0
+  },
+  "securityMatrix": {
+    "totalCases": 32,
+    "pass": 20,
+    "passControl": 12,
+    "failed": 0
+  },
+  "externalBlocked": [
+    "XGW-003",
+    "XGW-004"
+  ],
+  "pendingSignatures": [
+    "threat-model-identity-rls.md: independent security owner",
+    "m2-gate-review.md: independent security owner/platform ops/architecture owner"
+  ],
+  "notes": "本地等价环境执行；外部 Gateway/CA 联调与独立安全签署未完成，未伪造外部结果或签署。"
+}

@@ -1,0 +1,4 @@
+$ bash scripts/storage/run-cross-tenant-storage-negative-tests.sh
+T10_S01_CROSS_TENANT_NEGATIVE=PASS environment=LOCAL_EQUIVALENT_NOT_AWS cross_denied=8/8 cross_read_bytes=0 own_authorized=2/2 secrets_logged=false
+CROSS_TENANT_NEGATIVE_JSON=/home/dhz/proj/ImagingCloudVNC/docs/verification/artifacts/m1/t10-s01-cross-tenant-negative.json
+CROSS_TENANT_NEGATIVE_EXIT=0

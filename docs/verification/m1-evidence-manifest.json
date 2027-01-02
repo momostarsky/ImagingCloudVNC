@@ -1,0 +1,58 @@
+{
+  "schema": "cvna-m1-evidence-manifest:v1",
+  "milestone": "M1",
+  "environment": "LOCAL_EQUIVALENT_NOT_AWS",
+  "generatedAtUtc": "2027-01-02T00:00:00Z",
+  "baselineCommit": "b84a09e90d7da40a667c3180efae37575d99284f",
+  "worktreeDirtyFiles": 321,
+  "batches": {
+    "CVNA-M1-T01": {
+      "manifest": "docs/verification/artifacts/m1/manifest/m1-batch-t01.json",
+      "fileCount": 22
+    },
+    "CVNA-M1-T02": {
+      "manifest": "docs/verification/artifacts/m1/manifest/m1-batch-t02.json",
+      "fileCount": 37
+    },
+    "CVNA-M1-T03": {
+      "manifest": "docs/verification/artifacts/m1/manifest/m1-batch-t03.json",
+      "fileCount": 30
+    },
+    "CVNA-M1-T04": {
+      "manifest": "docs/verification/artifacts/m1/manifest/m1-batch-t04.json",
+      "fileCount": 30
+    },
+    "CVNA-M1-T05": {
+      "manifest": "docs/verification/artifacts/m1/manifest/m1-batch-t05.json",
+      "fileCount": 48
+    },
+    "CVNA-M1-T06": {
+      "manifest": "docs/verification/artifacts/m1/manifest/m1-batch-t06.json",
+      "fileCount": 36
+    },
+    "CVNA-M1-T07": {
+      "manifest": "docs/verification/artifacts/m1/manifest/m1-batch-t07.json",
+      "fileCount": 36
+    },
+    "CVNA-M1-T08": {
+      "manifest": "docs/verification/artifacts/m1/manifest/m1-batch-t08.json",
+      "fileCount": 48
+    },
+    "CVNA-M1-T09": {
+      "manifest": "docs/verification/artifacts/m1/manifest/m1-batch-t09.json",
+      "fileCount": 38
+    },
+    "CVNA-M1-T10": {
+      "manifest": "docs/verification/artifacts/m1/manifest/m1-batch-t10.json",
+      "fileCount": 55
+    },
+    "M1-SHARED": {
+      "manifest": "docs/verification/artifacts/m1/manifest/m1-batch-shared.json",
+      "fileCount": 6
+    }
+  },
+  "notes": [
+    "证据均在本地等价环境采集；真实 AWS 补证 R-022 Open。",
+    "SHA-256 清单见 docs/verification/artifacts/m1/SHA256SUMS。"
+  ]
+}

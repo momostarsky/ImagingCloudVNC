@@ -1,0 +1,44 @@
+@page
+@model CloudVNA.ApiHost.Pages.Admin.GatewaysModel
+@{
+    ViewData["Title"] = "Gateway 管理";
+}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8" /><title>Gateway 管理</title></head>
+<body>
+<h1>Gateway 管理</h1>
+@if (Model.Selected is not null)
+{
+    <section>
+        <h2>Gateway 详情</h2>
+        <dl>
+            <dt>GatewayId</dt><dd>@Model.Selected.Id</dd>
+            <dt>名称</dt><dd>@Model.Selected.Name</dd>
+            <dt>状态</dt><dd>@Model.Selected.Status</dd>
+        </dl>
+    </section>
+}
+else
+{
+    <table>
+        <thead><tr><th>GatewayId</th><th>名称</th><th>状态</th><th>注册时间</th></tr></thead>
+        <tbody>
+        @foreach (var gateway in Model.Gateways)
+        {
+            <tr>
+                <td><a href="/Admin/Gateways?id=@gateway.Id">@gateway.Id</a></td>
+                <td>@gateway.Name</td>
+                <td>@gateway.Status</td>
+                <td>@gateway.RegisteredAt</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    @if (Model.Capabilities.CanManageGateways)
+    {
+        <form method="post"><button type="submit" asp-page-handler="Pause">管理 Gateway</button></form>
+    }
+}
+</body>
+</html>

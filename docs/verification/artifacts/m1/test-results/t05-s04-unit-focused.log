@@ -1,0 +1,16 @@
+Test run for /home/dhz/proj/ImagingCloudVNC/tests/unit/CloudVNA.UnitTests/bin/Release/net10.0/CloudVNA.UnitTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.16)
+[xUnit.net 00:00:00.04]   Discovering: CloudVNA.UnitTests
+[xUnit.net 00:00:00.13]   Discovered:  CloudVNA.UnitTests
+[xUnit.net 00:00:00.16]   Starting:    CloudVNA.UnitTests
+[xUnit.net 00:00:00.35]   Finished:    CloudVNA.UnitTests
+  Passed CloudVNA.UnitTests.EncryptionVerificationEvidenceTests.Key_version_rotation_retains_old_ciphertext_compatibility_and_rejects_tamper_or_cross_object_100_percent [109 ms]
+  Passed CloudVNA.UnitTests.EncryptionVerificationEvidenceTests.Encryption_modes_are_isolated_and_plaintext_key_material_is_rejected_everywhere [15 ms]
+  Passed CloudVNA.UnitTests.EncryptionVerificationEvidenceTests.Envelope_encryption_metadata_outputs_and_diagnostics_never_expose_plaintext_dek_or_payload [22 ms]
+
+Test Run Successful.
+Total tests: 3
+     Passed: 3
+ Total time: 0.7509 Seconds
+UNIT_FOCUSED_EXIT=0

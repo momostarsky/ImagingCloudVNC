@@ -1,0 +1,47 @@
+@page
+@model CloudVNA.ApiHost.Pages.Admin.CertificatesModel
+@{
+    ViewData["Title"] = "证书管理";
+}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8" /><title>证书管理</title></head>
+<body>
+<h1>证书管理</h1>
+@if (Model.Selected is not null)
+{
+    <section>
+        <h2>证书详情</h2>
+        <dl>
+            <dt>CredentialId</dt><dd>@Model.Selected.Id</dd>
+            <dt>GatewayId</dt><dd>@Model.Selected.GatewayId</dd>
+            <dt>状态</dt><dd>@Model.Selected.Status</dd>
+            <dt>指纹</dt><dd>@Model.Selected.DerSha256</dd>
+            <dt>有效期</dt><dd>@Model.Selected.NotBefore ~ @Model.Selected.NotAfter</dd>
+        </dl>
+    </section>
+}
+else
+{
+    <table>
+        <thead><tr><th>CredentialId</th><th>GatewayId</th><th>状态</th><th>指纹</th><th>到期时间</th></tr></thead>
+        <tbody>
+        @foreach (var certificate in Model.Certificates)
+        {
+            <tr>
+                <td><a href="/Admin/Certificates?id=@certificate.Id">@certificate.Id</a></td>
+                <td>@certificate.GatewayId</td>
+                <td>@certificate.Status</td>
+                <td>@certificate.DerSha256</td>
+                <td>@certificate.NotAfter</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    @if (Model.Capabilities.CanIssueCertificates || Model.Capabilities.CanRevokeCertificates)
+    {
+        <form method="post"><button type="submit" asp-page-handler="Revoke">管理证书</button></form>
+    }
+}
+</body>
+</html>

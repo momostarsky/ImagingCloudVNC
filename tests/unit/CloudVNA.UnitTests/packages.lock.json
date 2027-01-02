@@ -29,10 +29,34 @@
         "resolved": "3.1.5",
         "contentHash": "tKi7dSTwP4m5m9eXPM2Ime4Kn7xNf4x4zT9sdLO/G4hZVnQCRiMTWoSZqI/pYTVeI27oPPqHBKYI/DjJ9GsYgA=="
       },
+      "AWSSDK.Core": {
+        "type": "Transitive",
+        "resolved": "4.1.100.2",
+        "contentHash": "RFr59X/zFZuhAVDdUOY3O/WKTobh0DYDGwm4XTQojYEMbXKkkdAfIWBXYC60TIRsFJp7GS1cLKErPpRwB/86SQ==",
+        "dependencies": {
+          "AWSSDK.Extensions.Numerics": "[4.1.100, 5.0.0)",
+          "System.IO.Hashing": "11.0.0"
+        }
+      },
+      "AWSSDK.Extensions.Numerics": {
+        "type": "Transitive",
+        "resolved": "4.1.100",
+        "contentHash": "NrBfkUSdDNYI3HmFqPiK0RDVbEnTaXiu29JIPUCqftLhLxaFAy1DaZCzSMQeMSYPI22u+C6mUW6GVOSp7L+lRA=="
+      },
       "Microsoft.CodeCoverage": {
         "type": "Transitive",
         "resolved": "18.13.0",
         "contentHash": "O8AU4DCcO3P0PTkdW5lmXLwvYhF0Kv9EyDZTmNRxhlZuRUEcZxVlvOIlASW9zSMiQT6UPgsqdKFqo+pcKIMRfg=="
+      },
+      "Microsoft.EntityFrameworkCore.Abstractions": {
+        "type": "Transitive",
+        "resolved": "10.0.16",
+        "contentHash": "T2kfP0qUwgENbmSFgWUhzFeUw8UPXd+RVFju3lQCcGtYhTWZ3XSUy/jypA/FSVagvb1zqZzVPtLMmSJRGQIFlA=="
+      },
+      "Microsoft.EntityFrameworkCore.Analyzers": {
+        "type": "Transitive",
+        "resolved": "10.0.16",
+        "contentHash": "dsNCStcFi8YYnW3XYCdhNaMtba5AGmSbTFM0VYxz6rzWGVffxkGn7o2QdMBIGdhv3foexwbWhXRkgkXP5btdVg=="
       },
       "Microsoft.TestPlatform.ObjectModel": {
         "type": "Transitive",
@@ -46,6 +70,11 @@
         "dependencies": {
           "Microsoft.TestPlatform.ObjectModel": "18.13.0"
         }
+      },
+      "System.IO.Hashing": {
+        "type": "Transitive",
+        "resolved": "11.0.0",
+        "contentHash": "U+Bv2qCYt6eONi+arSP0QIp4uTO6os6uceBsqiAwruZ+Wo2HrRhO/0tj38M9URJtS+4DhAtT3ka2TGNFYsnhyQ=="
       },
       "xunit.abstractions": {
         "type": "Transitive",
@@ -87,8 +116,200 @@
           "xunit.extensibility.core": "[2.9.3]"
         }
       },
+      "cloudvna.apihost": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Infrastructure": "[1.0.0, )",
+          "CloudVNA.Modules.Audit.Application": "[1.0.0, )",
+          "CloudVNA.Modules.Audit.Contracts": "[1.0.0, )",
+          "CloudVNA.Modules.DicomMetadata.Application": "[1.0.0, )",
+          "CloudVNA.Modules.DicomMetadata.Contracts": "[1.0.0, )",
+          "CloudVNA.Modules.Gateways.Application": "[1.0.0, )",
+          "CloudVNA.Modules.Gateways.Contracts": "[1.0.0, )",
+          "CloudVNA.Modules.Identity.Application": "[1.0.0, )",
+          "CloudVNA.Modules.Identity.Contracts": "[1.0.0, )",
+          "CloudVNA.Modules.Lifecycle.Application": "[1.0.0, )",
+          "CloudVNA.Modules.Lifecycle.Contracts": "[1.0.0, )",
+          "CloudVNA.Modules.Manifest.Application": "[1.0.0, )",
+          "CloudVNA.Modules.Manifest.Contracts": "[1.0.0, )",
+          "CloudVNA.Modules.ResearchExport.Application": "[1.0.0, )",
+          "CloudVNA.Modules.ResearchExport.Contracts": "[1.0.0, )",
+          "CloudVNA.Modules.Storage.Application": "[1.0.0, )",
+          "CloudVNA.Modules.Storage.Contracts": "[1.0.0, )",
+          "CloudVNA.Modules.Tenancy.Application": "[1.0.0, )",
+          "CloudVNA.Modules.Tenancy.Contracts": "[1.0.0, )",
+          "Microsoft.EntityFrameworkCore": "[10.0.16, )",
+          "Npgsql.EntityFrameworkCore.PostgreSQL": "[10.0.4, )"
+        }
+      },
+      "cloudvna.infrastructure": {
+        "type": "Project",
+        "dependencies": {
+          "AWSSDK.S3": "[4.1.100.2, )",
+          "CloudVNA.Modules.Gateways.Infrastructure": "[1.0.0, )",
+          "CloudVNA.Modules.Identity.Infrastructure": "[1.0.0, )",
+          "CloudVNA.Modules.Storage.Infrastructure": "[1.0.0, )",
+          "CloudVNA.Modules.Tenancy.Infrastructure": "[1.0.0, )",
+          "Npgsql.EntityFrameworkCore.PostgreSQL": "[10.0.4, )"
+        }
+      },
+      "cloudvna.ingestionhost": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.Ingestion.Application": "[1.0.0, )",
+          "CloudVNA.Modules.Ingestion.Contracts": "[1.0.0, )",
+          "CloudVNA.Modules.StorageCommitment.Application": "[1.0.0, )",
+          "CloudVNA.Modules.StorageCommitment.Contracts": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.audit.application": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.Audit.Contracts": "[1.0.0, )",
+          "CloudVNA.Modules.Audit.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.audit.contracts": {
+        "type": "Project"
+      },
+      "cloudvna.modules.audit.domain": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.BuildingBlocks.Domain": "[1.0.0, )"
+        }
+      },
       "cloudvna.modules.buildingblocks.domain": {
         "type": "Project"
+      },
+      "cloudvna.modules.dicommetadata.application": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.DicomMetadata.Contracts": "[1.0.0, )",
+          "CloudVNA.Modules.DicomMetadata.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.dicommetadata.contracts": {
+        "type": "Project"
+      },
+      "cloudvna.modules.dicommetadata.domain": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.BuildingBlocks.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.gateways.application": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.Gateways.Contracts": "[1.0.0, )",
+          "CloudVNA.Modules.Gateways.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.gateways.contracts": {
+        "type": "Project"
+      },
+      "cloudvna.modules.gateways.domain": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.BuildingBlocks.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.gateways.infrastructure": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.Gateways.Application": "[1.0.0, )",
+          "CloudVNA.Modules.Gateways.Domain": "[1.0.0, )",
+          "Microsoft.EntityFrameworkCore": "[10.0.16, )",
+          "Microsoft.EntityFrameworkCore.Relational": "[10.0.16, )"
+        }
+      },
+      "cloudvna.modules.identity.application": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.Identity.Contracts": "[1.0.0, )",
+          "CloudVNA.Modules.Identity.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.identity.contracts": {
+        "type": "Project"
+      },
+      "cloudvna.modules.identity.domain": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.BuildingBlocks.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.identity.infrastructure": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.Identity.Application": "[1.0.0, )",
+          "CloudVNA.Modules.Identity.Domain": "[1.0.0, )",
+          "Microsoft.EntityFrameworkCore": "[10.0.16, )",
+          "Microsoft.EntityFrameworkCore.Relational": "[10.0.16, )"
+        }
+      },
+      "cloudvna.modules.ingestion.application": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.Ingestion.Contracts": "[1.0.0, )",
+          "CloudVNA.Modules.Ingestion.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.ingestion.contracts": {
+        "type": "Project"
+      },
+      "cloudvna.modules.ingestion.domain": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.BuildingBlocks.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.lifecycle.application": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.Lifecycle.Contracts": "[1.0.0, )",
+          "CloudVNA.Modules.Lifecycle.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.lifecycle.contracts": {
+        "type": "Project"
+      },
+      "cloudvna.modules.lifecycle.domain": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.BuildingBlocks.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.manifest.application": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.Manifest.Contracts": "[1.0.0, )",
+          "CloudVNA.Modules.Manifest.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.manifest.contracts": {
+        "type": "Project"
+      },
+      "cloudvna.modules.manifest.domain": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.BuildingBlocks.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.researchexport.application": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.ResearchExport.Contracts": "[1.0.0, )",
+          "CloudVNA.Modules.ResearchExport.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.researchexport.contracts": {
+        "type": "Project"
+      },
+      "cloudvna.modules.researchexport.domain": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.BuildingBlocks.Domain": "[1.0.0, )"
+        }
       },
       "cloudvna.modules.storage.application": {
         "type": "Project",
@@ -104,6 +325,101 @@
         "type": "Project",
         "dependencies": {
           "CloudVNA.Modules.BuildingBlocks.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.storage.infrastructure": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.Storage.Application": "[1.0.0, )",
+          "CloudVNA.Modules.Storage.Domain": "[1.0.0, )",
+          "Microsoft.EntityFrameworkCore": "[10.0.16, )",
+          "Microsoft.EntityFrameworkCore.Relational": "[10.0.16, )"
+        }
+      },
+      "cloudvna.modules.storagecommitment.application": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.StorageCommitment.Contracts": "[1.0.0, )",
+          "CloudVNA.Modules.StorageCommitment.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.storagecommitment.contracts": {
+        "type": "Project"
+      },
+      "cloudvna.modules.storagecommitment.domain": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.BuildingBlocks.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.tenancy.application": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.Tenancy.Contracts": "[1.0.0, )",
+          "CloudVNA.Modules.Tenancy.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.tenancy.contracts": {
+        "type": "Project"
+      },
+      "cloudvna.modules.tenancy.domain": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.BuildingBlocks.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.tenancy.infrastructure": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.Tenancy.Application": "[1.0.0, )",
+          "CloudVNA.Modules.Tenancy.Domain": "[1.0.0, )",
+          "Microsoft.EntityFrameworkCore": "[10.0.16, )",
+          "Microsoft.EntityFrameworkCore.Relational": "[10.0.16, )"
+        }
+      },
+      "AWSSDK.S3": {
+        "type": "CentralTransitive",
+        "requested": "[4.1.100.2, )",
+        "resolved": "4.1.100.2",
+        "contentHash": "taRPmS9MAKsL7mbwaeWDq/VHVcSQOUEqC7G7FgztEJP0Ihfc9DTGFUXfRmlYZRo8e1Wo53U0y/KR8WoTR4RLpQ==",
+        "dependencies": {
+          "AWSSDK.Core": "[4.1.100.2, 5.0.0)"
+        }
+      },
+      "Microsoft.EntityFrameworkCore": {
+        "type": "CentralTransitive",
+        "requested": "[10.0.16, )",
+        "resolved": "10.0.16",
+        "contentHash": "qwoVrgJ22rLp++53XnK5LFG8xlPjIGggfjOITfwnOlzKdq5toumDSDMQED89e7m7q5N3esanEqkUaanW5EaYTw==",
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore.Abstractions": "10.0.16",
+          "Microsoft.EntityFrameworkCore.Analyzers": "10.0.16"
+        }
+      },
+      "Microsoft.EntityFrameworkCore.Relational": {
+        "type": "CentralTransitive",
+        "requested": "[10.0.16, )",
+        "resolved": "10.0.16",
+        "contentHash": "tIg2/qG9bgBhksejMon7Qm79H6p+pQZms28Z9u7qKaSFLExEzgLiPyYtjb0rn2ENkUHshtuNDYnCfBvSa/EwJA==",
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore": "10.0.16"
+        }
+      },
+      "Npgsql": {
+        "type": "CentralTransitive",
+        "requested": "[10.0.4, )",
+        "resolved": "10.0.4",
+        "contentHash": "m2VCpcU9MKD8lLxTn+YaNIRWd+Gz3y/9wIaM+2ifDF24xZ2Kvvjx4CDB2BIgobr1Gj6a/gsdmfz1sQ+kmd7liw=="
+      },
+      "Npgsql.EntityFrameworkCore.PostgreSQL": {
+        "type": "CentralTransitive",
+        "requested": "[10.0.4, )",
+        "resolved": "10.0.4",
+        "contentHash": "KRFbmHOn260bgSSQTKZsKtvEFW1k1AaZUtb/IPmW31M47qMkzAOglP7FHQgMeqpZeMJ2rjRwczfEUP5lyWUAdA==",
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore": "[10.0.15, 11.0.0)",
+          "Microsoft.EntityFrameworkCore.Relational": "[10.0.15, 11.0.0)",
+          "Npgsql": "10.0.4"
         }
       }
     }

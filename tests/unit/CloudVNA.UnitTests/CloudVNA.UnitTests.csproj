@@ -5,6 +5,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" />
     <PackageReference Include="xunit" />
     <PackageReference Include="xunit.runner.visualstudio" />
@@ -14,5 +18,16 @@
     <ProjectReference Include="..\..\..\src\modules\BuildingBlocks\CloudVNA.Modules.BuildingBlocks.Domain\CloudVNA.Modules.BuildingBlocks.Domain.csproj" />
     <ProjectReference Include="..\..\..\src\modules\Storage\CloudVNA.Modules.Storage.Application\CloudVNA.Modules.Storage.Application.csproj" />
     <ProjectReference Include="..\..\..\src\modules\Storage\CloudVNA.Modules.Storage.Domain\CloudVNA.Modules.Storage.Domain.csproj" />
+    <ProjectReference Include="..\..\..\src\modules\Identity\CloudVNA.Modules.Identity.Application\CloudVNA.Modules.Identity.Application.csproj" />
+    <ProjectReference Include="..\..\..\src\modules\Identity\CloudVNA.Modules.Identity.Domain\CloudVNA.Modules.Identity.Domain.csproj" />
+    <ProjectReference Include="..\..\..\src\modules\Gateways\CloudVNA.Modules.Gateways.Application\CloudVNA.Modules.Gateways.Application.csproj" />
+    <ProjectReference Include="..\..\..\src\modules\Gateways\CloudVNA.Modules.Gateways.Contracts\CloudVNA.Modules.Gateways.Contracts.csproj" />
+    <ProjectReference Include="..\..\..\src\modules\Gateways\CloudVNA.Modules.Gateways.Domain\CloudVNA.Modules.Gateways.Domain.csproj" />
+    <ProjectReference Include="..\..\..\src\modules\Tenancy\CloudVNA.Modules.Tenancy.Application\CloudVNA.Modules.Tenancy.Application.csproj" />
+    <ProjectReference Include="..\..\..\src\modules\Tenancy\CloudVNA.Modules.Tenancy.Domain\CloudVNA.Modules.Tenancy.Domain.csproj" />
+    <ProjectReference Include="..\..\..\src\modules\Ingestion\CloudVNA.Modules.Ingestion.Application\CloudVNA.Modules.Ingestion.Application.csproj" />
+    <ProjectReference Include="..\..\..\src\hosts\CloudVNA.IngestionHost\CloudVNA.IngestionHost.csproj" />
+    <ProjectReference Include="..\..\..\src\hosts\CloudVNA.ApiHost\CloudVNA.ApiHost.csproj" />
+    <ProjectReference Include="..\..\..\src\infrastructure\CloudVNA.Infrastructure\CloudVNA.Infrastructure.csproj" />
   </ItemGroup>
 </Project>

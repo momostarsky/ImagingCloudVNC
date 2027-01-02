@@ -214,6 +214,8 @@
         "type": "Project",
         "dependencies": {
           "AWSSDK.S3": "[4.1.100.2, )",
+          "CloudVNA.Modules.Gateways.Infrastructure": "[1.0.0, )",
+          "CloudVNA.Modules.Identity.Infrastructure": "[1.0.0, )",
           "CloudVNA.Modules.Storage.Infrastructure": "[1.0.0, )",
           "CloudVNA.Modules.Tenancy.Infrastructure": "[1.0.0, )",
           "Npgsql.EntityFrameworkCore.PostgreSQL": "[10.0.4, )"
@@ -221,6 +223,56 @@
       },
       "cloudvna.modules.buildingblocks.domain": {
         "type": "Project"
+      },
+      "cloudvna.modules.gateways.application": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.Gateways.Contracts": "[1.0.0, )",
+          "CloudVNA.Modules.Gateways.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.gateways.contracts": {
+        "type": "Project"
+      },
+      "cloudvna.modules.gateways.domain": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.BuildingBlocks.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.gateways.infrastructure": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.Gateways.Application": "[1.0.0, )",
+          "CloudVNA.Modules.Gateways.Domain": "[1.0.0, )",
+          "Microsoft.EntityFrameworkCore": "[10.0.16, )",
+          "Microsoft.EntityFrameworkCore.Relational": "[10.0.16, )"
+        }
+      },
+      "cloudvna.modules.identity.application": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.Identity.Contracts": "[1.0.0, )",
+          "CloudVNA.Modules.Identity.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.identity.contracts": {
+        "type": "Project"
+      },
+      "cloudvna.modules.identity.domain": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.BuildingBlocks.Domain": "[1.0.0, )"
+        }
+      },
+      "cloudvna.modules.identity.infrastructure": {
+        "type": "Project",
+        "dependencies": {
+          "CloudVNA.Modules.Identity.Application": "[1.0.0, )",
+          "CloudVNA.Modules.Identity.Domain": "[1.0.0, )",
+          "Microsoft.EntityFrameworkCore": "[10.0.16, )",
+          "Microsoft.EntityFrameworkCore.Relational": "[10.0.16, )"
+        }
       },
       "cloudvna.modules.storage.application": {
         "type": "Project",

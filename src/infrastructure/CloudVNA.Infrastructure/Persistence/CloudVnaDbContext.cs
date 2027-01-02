@@ -7,6 +7,10 @@ using CloudVNA.Modules.Tenancy.Domain;
 using CloudVNA.Modules.Storage.Domain;
 using CloudVNA.Modules.Storage.Infrastructure.Persistence.Configurations;
 using CloudVNA.Modules.Tenancy.Infrastructure.Persistence.Configurations;
+using CloudVNA.Modules.Gateways.Domain;
+using CloudVNA.Modules.Gateways.Infrastructure.Persistence.Configurations;
+using CloudVNA.Modules.Identity.Domain;
+using CloudVNA.Modules.Identity.Infrastructure.Persistence.Configurations;
 using Microsoft.EntityFrameworkCore;
 
 namespace CloudVNA.Infrastructure.Persistence;
@@ -17,6 +21,8 @@ public sealed class CloudVnaDbContext : DbContext
     [
         typeof(TenantConfiguration).Assembly,
         typeof(StorageProfileConfiguration).Assembly,
+        typeof(GatewayConfiguration).Assembly,
+        typeof(CertificateCredentialConfiguration).Assembly,
         typeof(CloudVnaDbContext).Assembly,
     ];
 
@@ -56,9 +62,31 @@ public sealed class CloudVnaDbContext : DbContext
 
     public DbSet<RoleAssignment> RoleAssignments => Set<RoleAssignment>();
 
+    public DbSet<Role> Roles => Set<Role>();
+
+    public DbSet<RolePermission> RolePermissions => Set<RolePermission>();
+
+    public DbSet<PlatformAccessTicket> PlatformAccessTickets => Set<PlatformAccessTicket>();
+
+    public DbSet<Gateway> Gateways => Set<Gateway>();
+
+    public DbSet<CallingAeBinding> CallingAeBindings => Set<CallingAeBinding>();
+
+    public DbSet<GatewayCallbackProfile> GatewayCallbackProfiles => Set<GatewayCallbackProfile>();
+
+    public DbSet<EnrollmentToken> EnrollmentTokens => Set<EnrollmentToken>();
+
+    public DbSet<CertificateCredential> CertificateCredentials => Set<CertificateCredential>();
+
+    public DbSet<CertificateRecoveryRequest> CertificateRecoveryRequests => Set<CertificateRecoveryRequest>();
+
     public DbSet<StorageProfile> StorageProfiles => Set<StorageProfile>();
 
     public DbSet<StorageObject> StorageObjects => Set<StorageObject>();
+
+    public DbSet<StorageCredential> StorageCredentials => Set<StorageCredential>();
+
+    public DbSet<StorageQuotaReservation> StorageQuotaReservations => Set<StorageQuotaReservation>();
 
     public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
 

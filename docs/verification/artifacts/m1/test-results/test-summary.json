@@ -1,0 +1,161 @@
+{
+  "schema": "cvna-m1-test-summary:v1",
+  "generatedAtUtc": "2027-01-02T00:00:00Z",
+  "environment": "LOCAL_EQUIVALENT_NOT_AWS",
+  "suites": {
+    "unit": {
+      "passed": 265,
+      "failed": 0,
+      "skipped": 0,
+      "total": 265
+    },
+    "architecture": {
+      "passed": 52,
+      "failed": 0,
+      "skipped": 0,
+      "total": 52
+    },
+    "rlsPrimitive": {
+      "passed": 53,
+      "failed": 0,
+      "skipped": 0,
+      "total": 53
+    },
+    "s3ProviderContract": {
+      "passed": 40,
+      "failed": 0,
+      "skipped": 0,
+      "total": 40
+    },
+    "x0GateRegression": {
+      "passed": 12,
+      "failed": 0,
+      "total": 12
+    }
+  },
+  "cases": [
+    {
+      "id": "TC-STO-001",
+      "status": "Pass",
+      "environment": "LOCAL_EQUIVALENT_NOT_AWS",
+      "evidence": "t01-s03-storage-profile-model-tests.md;StorageProfileRlsTests"
+    },
+    {
+      "id": "TC-STO-002",
+      "status": "Pass",
+      "environment": "LOCAL_EQUIVALENT_NOT_AWS",
+      "evidence": "t03-s02-prefix-guard.md;ObjectKeyGuardTests"
+    },
+    {
+      "id": "TC-STO-003",
+      "status": "Pass",
+      "environment": "LOCAL_EQUIVALENT_NOT_AWS",
+      "evidence": "t03-s01-canonical-object-key.md;ObjectKeyGuardTests"
+    },
+    {
+      "id": "TC-STO-004",
+      "status": "Pass",
+      "environment": "LOCAL_EQUIVALENT_NOT_AWS",
+      "evidence": "t05-s03-envelope-aad.md;EnvelopeEncryptionContractTests"
+    },
+    {
+      "id": "TC-STO-005",
+      "status": "Pass",
+      "environment": "LOCAL_EQUIVALENT_NOT_AWS",
+      "evidence": "t04-s02-conditional-immutability.md;S3ConditionalVersionContractTests"
+    },
+    {
+      "id": "TC-STO-006",
+      "status": "Pass",
+      "environment": "LOCAL_EQUIVALENT_NOT_AWS",
+      "evidence": "t06-s03-credential-evidence.md;StorageCredentialRlsTests"
+    },
+    {
+      "id": "TC-STO-007",
+      "status": "Pass",
+      "environment": "LOCAL_EQUIVALENT_NOT_AWS",
+      "evidence": "t02-s04-s3-contract-evidence.md;S3ProviderContractTests"
+    },
+    {
+      "id": "TC-STO-008",
+      "status": "Pass",
+      "environment": "LOCAL_EQUIVALENT_NOT_AWS",
+      "evidence": "t02-s02-s3-multipart.md;S3MultipartContractTests"
+    },
+    {
+      "id": "TC-STO-009",
+      "status": "Pass",
+      "environment": "LOCAL_EQUIVALENT_NOT_AWS",
+      "evidence": "t02-s02-s3-multipart.md;S3MultipartContractTests"
+    },
+    {
+      "id": "TC-STO-010",
+      "status": "Pass",
+      "environment": "LOCAL_EQUIVALENT_NOT_AWS",
+      "evidence": "t04-s03-concurrency-evidence.md;S3ConcurrencyContractTests"
+    },
+    {
+      "id": "TC-STO-011",
+      "status": "Pass",
+      "environment": "LOCAL_EQUIVALENT_NOT_AWS",
+      "evidence": "t04-s03-concurrency-evidence.md;S3ConditionalVersionContractTests"
+    },
+    {
+      "id": "TC-STO-012",
+      "status": "Pass",
+      "environment": "LOCAL_EQUIVALENT_NOT_AWS",
+      "evidence": "t05-s02-sse-kms.md;SseKmsProviderContractTests"
+    },
+    {
+      "id": "TC-STO-013",
+      "status": "Pass",
+      "environment": "LOCAL_EQUIVALENT_NOT_AWS",
+      "evidence": "t10-s01-cross-tenant-negative.md;t10-s01-cross-tenant-negative.log (cross_denied=8/8, cross_read_bytes=0)"
+    },
+    {
+      "id": "TC-STO-014",
+      "status": "Pass",
+      "environment": "LOCAL_EQUIVALENT_NOT_AWS",
+      "evidence": "t08-s03-gc-worker.md;t08-s04-fault-consistency.md;StorageOrphanGcRlsTests"
+    },
+    {
+      "id": "TC-STO-015",
+      "status": "Pass",
+      "environment": "LOCAL_EQUIVALENT_NOT_AWS",
+      "evidence": "t10-s02-reconciliation.md;t10-s02-reconciliation-probe.log (6/6 scenarios)"
+    },
+    {
+      "id": "TC-STO-016",
+      "status": "Pass",
+      "environment": "LOCAL_EQUIVALENT_NOT_AWS",
+      "evidence": "t02-s03-error-retry.md;t02-s02-s3-multipart.md;t10-s02-reconciliation.md"
+    },
+    {
+      "id": "TC-STO-017",
+      "status": "Pass",
+      "environment": "LOCAL_EQUIVALENT_NOT_AWS",
+      "evidence": "t02-s04-s3-contract-evidence.md;perf/s3-streaming-rss.csv"
+    },
+    {
+      "id": "TC-STO-018",
+      "status": "Pass",
+      "environment": "LOCAL_EQUIVALENT_NOT_AWS",
+      "evidence": "t06-s02-credential-rotation.md;t06-s03-credential-evidence.md"
+    },
+    {
+      "id": "TC-MT-020",
+      "status": "Pass",
+      "environment": "LOCAL_EQUIVALENT_NOT_AWS",
+      "evidence": "t03-s02-prefix-guard.md;t10-s01-cross-tenant-negative.md;StorageProfileRlsTests"
+    }
+  ],
+  "mustPass": true,
+  "mustTotal": 19,
+  "mustPassed": 19,
+  "skipped": 0,
+  "notes": [
+    "全部结果为本地等价环境（LOCAL_EQUIVALENT_NOT_AWS）实测，不代表真实 AWS S3/云 KMS 验证。",
+    "真实 AWS S3 补证登记 R-022 Open；详见 m1-byos-contract-matrix.md 与 aws-s3-request-evidence.json。",
+    "TC-OPS-001 非编写者人工 BYOS 开通演练尚未完成（单执行者限制），已登记为待安排项。"
+  ]
+}

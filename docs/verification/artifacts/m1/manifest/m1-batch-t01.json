@@ -1,0 +1,118 @@
+{
+  "schema": "cvna-m1-evidence-batch:v1",
+  "batch": "CVNA-M1-T01",
+  "environment": "LOCAL_EQUIVALENT_NOT_AWS",
+  "fileCount": 22,
+  "files": [
+    {
+      "path": "docs/verification/artifacts/m1/t01-s01-storage-profile-design.md",
+      "bytes": 16593,
+      "sha256": "7ee60be1a85f0c1cbc42968568babc30f5bbb1999e32b21e0f009ad658b6ba41"
+    },
+    {
+      "path": "docs/verification/artifacts/m1/t01-s01-storage-profile.schema.json",
+      "bytes": 6380,
+      "sha256": "02b092acf9438fdf931b97c092925498fa310afcec4e37997667839bdd49d257"
+    },
+    {
+      "path": "docs/verification/artifacts/m1/t01-s02-storage-profile-migration-rls.md",
+      "bytes": 9797,
+      "sha256": "c1d5c344194877aa9ae92c29b775d56514b30ed7092ed3522431b8713a3acc5b"
+    },
+    {
+      "path": "docs/verification/artifacts/m1/t01-s03-storage-profile-model-tests.md",
+      "bytes": 7306,
+      "sha256": "76fe5d3f0d330cf9a55a59c9872be3960268580b9a655d022eba9a03906f95cb"
+    },
+    {
+      "path": "docs/verification/artifacts/m1/test-results/t01-s01-architecture.log",
+      "bytes": 497,
+      "sha256": "1494894e4a6193e4d4dcdd487c37b513e2f8aa642899c997ccb0fb13e89adabb"
+    },
+    {
+      "path": "docs/verification/artifacts/m1/test-results/t01-s01-build.log",
+      "bytes": 12837,
+      "sha256": "b9dcf31e4b06a620e33c66b31e154b998876b3512e87a333f21828d8d9d6ac81"
+    },
+    {
+      "path": "docs/verification/artifacts/m1/test-results/t01-s01-restore.log",
+      "bytes": 138,
+      "sha256": "ffbfa5dabb67fcecd726345ef2ba70c986ea861bee021cf361210caa6809c8ec"
+    },
+    {
+      "path": "docs/verification/artifacts/m1/test-results/t01-s01-static-checks.log",
+      "bytes": 491,
+      "sha256": "969b1eb22bec04a1ddcdde43cc29d06aeaac414568fb848e45edc3cfd6362f86"
+    },
+    {
+      "path": "docs/verification/artifacts/m1/test-results/t01-s02-architecture.log",
+      "bytes": 355,
+      "sha256": "1984b38323fe94ea5161c41182469f2b9b2a43a9643d5be9f5c34b8c94d0371f"
+    },
+    {
+      "path": "docs/verification/artifacts/m1/test-results/t01-s02-build.log",
+      "bytes": 12760,
+      "sha256": "241247df998feca3c0dba1509a3d32cb508391e109de47b11e069995c9569827"
+    },
+    {
+      "path": "docs/verification/artifacts/m1/test-results/t01-s02-restore.log",
+      "bytes": 80,
+      "sha256": "40d104602671164ab3958225da3e1c8cabd55f0251d6df6bc911d9d5a24f44ce"
+    },
+    {
+      "path": "docs/verification/artifacts/m1/test-results/t01-s02-rls-postgres.log",
+      "bytes": 8504,
+      "sha256": "956e7531c6eb4fae37730bd52c49afb4ca4145583e6a6daf5a23348ba8c31283"
+    },
+    {
+      "path": "docs/verification/artifacts/m1/test-results/t01-s02-static-checks.log",
+      "bytes": 379,
+      "sha256": "029076a33eac430c9ffd5036de2f207029eb68f64778de14ba3b108e170dc2eb"
+    },
+    {
+      "path": "docs/verification/artifacts/m1/test-results/t01-s02-unit.log",
+      "bytes": 322,
+      "sha256": "a9363b08768fa7663f16a3c77327a6e8d2e69a2b5455252a7a4fa175c52ffa97"
+    },
+    {
+      "path": "docs/verification/artifacts/m1/test-results/t01-s02-x0-regression.log",
+      "bytes": 1178,
+      "sha256": "05d00cbc302e69d27f787c53a858dae01ec9e4513c69527667f48e16af8a00d8"
+    },
+    {
+      "path": "docs/verification/artifacts/m1/test-results/t01-s03-architecture.log",
+      "bytes": 355,
+      "sha256": "66c9b8f37d3af90450bc13ead4ec5249a135d211eefd2a69ed4abd3bec293045"
+    },
+    {
+      "path": "docs/verification/artifacts/m1/test-results/t01-s03-build.log",
+      "bytes": 12760,
+      "sha256": "5254b4ab56a5a245c05d5f306365e66129a68e04396d517f9ccfaf1647bfaacd"
+    },
+    {
+      "path": "docs/verification/artifacts/m1/test-results/t01-s03-restore.log",
+      "bytes": 80,
+      "sha256": "40d104602671164ab3958225da3e1c8cabd55f0251d6df6bc911d9d5a24f44ce"
+    },
+    {
+      "path": "docs/verification/artifacts/m1/test-results/t01-s03-rls-regression.log",
+      "bytes": 2451,
+      "sha256": "9a7976352df63b041dc5d0fecee005a6846f285d9394349c4a727ed34f48a17f"
+    },
+    {
+      "path": "docs/verification/artifacts/m1/test-results/t01-s03-static-checks.log",
+      "bytes": 309,
+      "sha256": "2dbbd9a3265f31117291adbeb39dabef5d14fe9256e9356f0ef0468a4638e043"
+    },
+    {
+      "path": "docs/verification/artifacts/m1/test-results/t01-s03-unit.log",
+      "bytes": 13013,
+      "sha256": "c836d584e699ecf17fe4fa7562b158379812bed2e00364e64928058bc2e374ca"
+    },
+    {
+      "path": "docs/verification/artifacts/m1/test-results/t01-s03-x0-regression.log",
+      "bytes": 1178,
+      "sha256": "6500d64d0f13f8c65200d6b80772f18cae88275e58c57f30d36861b2507cd612"
+    }
+  ]
+}

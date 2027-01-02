@@ -1,0 +1,55 @@
+{
+  "requirement": "CVNA-M2-T08-S03",
+  "suite": "ingestion_mtls_rate_limit_negative",
+  "scenariosChecked": 7,
+  "passed": 7,
+  "failed": 0,
+  "p0": 0,
+  "p1": 0,
+  "logRedactionVerified": true,
+  "scenarios": [
+    {
+      "Scenario": "missing_certificate",
+      "Passed": true,
+      "Status": 401,
+      "Code": "MTLS_CERT_REQUIRED"
+    },
+    {
+      "Scenario": "spoofed_x_client_cert_header",
+      "Passed": true,
+      "Status": 401,
+      "Code": "MTLS_CERT_REQUIRED"
+    },
+    {
+      "Scenario": "plain_http_rejected",
+      "Passed": true,
+      "Status": 403,
+      "Code": "TLS_REQUIRED"
+    },
+    {
+      "Scenario": "unknown_fingerprint_same_ca",
+      "Passed": true,
+      "Status": 403,
+      "Code": "MTLS_UNKNOWN_FINGERPRINT"
+    },
+    {
+      "Scenario": "valid_certificate_first_request",
+      "Passed": true,
+      "Status": 200,
+      "Code": ""
+    },
+    {
+      "Scenario": "rate_limit_exceeded",
+      "Passed": true,
+      "Status": 429,
+      "Code": "RATE_LIMIT_EXCEEDED"
+    },
+    {
+      "Scenario": "non_gateway_path_bypass",
+      "Passed": true,
+      "Status": 200,
+      "Code": ""
+    }
+  ],
+  "recordedAtUtc": "2027-01-02T14:00:00Z"
+}
